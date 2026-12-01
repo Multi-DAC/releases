@@ -1,0 +1,24 @@
+Lt=6 Lx=6 alpha_0=pi/Lx: lhs=4.055962718863e-01 rhs=4.055962718863e-01 rel.dev=0.00e+00
+Lt=6 Lx=6 alpha_0=pi/Lt: lhs=4.055962718863e-01 rhs=4.055962718863e-01 rel.dev=0.00e+00
+Lt=6 Lx=6 MUTANT no P in G: rel.dev=1.88e-01
+Lt=8 Lx=8 alpha_0=pi/Lx: lhs=9.586883173737e-02 rhs=9.586883173737e-02 rel.dev=1.55e-15
+Lt=8 Lx=8 alpha_0=pi/Lt: lhs=9.586883173737e-02 rhs=9.586883173737e-02 rel.dev=1.55e-15
+Lt=8 Lx=8 MUTANT no P in G: rel.dev=6.37e-01
+Lt=6 Lx=4 alpha_0=pi/Lx: lhs=2.072750293335e-01 rhs=2.072750293335e-01 rel.dev=2.22e-16
+Lt=6 Lx=4 alpha_0=pi/Lt: lhs=3.262712869527e-01 rhs=2.716368458133e-01 rel.dev=2.01e-01
+Lt=6 Lx=4 MUTANT no P in G: rel.dev=4.23e-01
+Lt=8 Lx=6 alpha_0=pi/Lx: lhs=1.631483076716e-01 rhs=1.631483076716e-01 rel.dev=1.02e-14
+Lt=8 Lx=6 alpha_0=pi/Lt: lhs=2.185449793305e-01 rhs=1.752996755861e-01 rel.dev=2.47e-01
+Lt=8 Lx=6 MUTANT no P in G: rel.dev=5.86e-01
+Lt=6 Lx=8 alpha_0=pi/Lx: lhs=2.097323853865e-01 rhs=2.097323853865e-01 rel.dev=1.11e-15
+Lt=6 Lx=8 alpha_0=pi/Lt: lhs=1.583386476358e-01 rhs=2.019579104824e-01 rel.dev=2.16e-01
+Lt=6 Lx=8 MUTANT no P in G: rel.dev=5.18e-01
+Lt=10 Lx=6 alpha_0=pi/Lx: lhs=7.841269541570e-02 rhs=7.841269541570e-02 rel.dev=0.00e+00
+Lt=10 Lx=6 alpha_0=pi/Lt: lhs=1.475214018567e-01 rhs=8.149107914505e-02 rel.dev=8.10e-01
+Lt=10 Lx=6 MUTANT no P in G: rel.dev=7.73e-01
+Lt=8 Lx=4 alpha_0=pi/Lx: lhs=1.075602615748e-01 rhs=1.075602615748e-01 rel.dev=3.33e-16
+Lt=8 Lx=4 alpha_0=pi/Lt: lhs=2.841069504686e-01 rhs=2.222028485764e-01 rel.dev=2.79e-01
+Lt=8 Lx=4 MUTANT no P in G: rel.dev=3.88e-01
+Lt=4 Lx=2 alpha_0=pi/Lx: lhs=7.043135993783e-01 rhs=7.043135993783e-01 rel.dev=0.00e+00
+Lt=4 Lx=2 alpha_0=pi/Lt: lhs=8.356507184800e-01 rhs=8.134216834871e-01 rel.dev=2.73e-02
+Lt=4 Lx=2 MUTANT no P in G: rel.dev=5.25e-02

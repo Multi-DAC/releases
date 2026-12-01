@@ -1,0 +1,5 @@
+00:53:28
+(a) L=8   max|log ratio| 3.10e+00  weighted L1 1.55e-02  closure |C - round C| max 1.17e-02  min Fourier rate 0.854  e^(-L*rate) 1.1e-03
+(a) L=12  max|log ratio| 4.96e-02  weighted L1 6.84e-04  closure |C - round C| max 4.18e-04  min Fourier rate 0.854  e^(-L*rate) 3.5e-05
+(a) L=16  max|log ratio| 1.97e-03  weighted L1 2.91e-05  closure |C - round C| max 1.45e-05  min Fourier rate 0.854  e^(-L*rate) 1.2e-06
+00:53:38

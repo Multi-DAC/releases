@@ -1,0 +1,11 @@
+00:53:28
+S9 eps=0.4   beta(eps) = 1.644770217514  beta(eps)+beta(-eps) = -6.7e-16  (beta(eps) - pi)/eps = -3.742056
+S9 eps=0.2   beta(eps) = 2.332964360593  beta(eps)+beta(-eps) = -4.4e-16  (beta(eps) - pi)/eps = -4.043141
+S9 eps=0.1   beta(eps) = 2.728648497533  beta(eps)+beta(-eps) = 0.0e+00  (beta(eps) - pi)/eps = -4.129442
+S9 eps=0.05  beta(eps) = 2.934001532545  beta(eps)+beta(-eps) = 0.0e+00  (beta(eps) - pi)/eps = -4.151822
+S9 J by finite difference at eps = 1e-6 (under-resolved, see above) = 6.2897353194 (2pi = 6.2831853072);  betabar = -0.0000000000.  The prediction below uses the proved J = 2 pi.
+    L=8: max |C(h1) - prediction| over 64 h1 = 1.16e-02
+    L=16: max |C(h1) - prediction| over 64 h1 = 1.43e-05
+    L=32: max |C(h1) - prediction| over 64 h1 = 2.19e-11
+    L=64: max |C(h1) - prediction| over 64 h1 = 1.53e-11
+00:53:37

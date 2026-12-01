@@ -1,0 +1,10 @@
+T9 sanity: max|F_poly - N.N| = 2.3e-13;  max|Omega_poly - lw1.Omega| = 3.2e-13  (200 random complex points)
+T9 K = 8192 boxes per side, half-width r = pi/K = 3.835e-04
+T9 S1 (k0 real, Im k1 = +-0.7): sup|Omega| certified <= 13.238057 (centre max 13.202150);  min Re N.N certified >= +0.143931 (centre min +0.144021);  remainders R_F = 8.94e-05, R_T = 3.32e-05
+T9 S2 (Im k0 = +-0.4, Im k1 = +-0.4): sup|Omega| certified <= 5.387415 (centre max 5.381040);  min Re N.N certified >= +0.388438 (centre min +0.388520);  remainders R_F = 8.14e-05, R_T = 2.99e-05
+T9 Re N.N > 0 on both closed (poly)strips: Omega analytic there, principal branch = continued branch
+T9 L= 8: with certified M1, M2: sup|C| <= 1.177e+01   sup|W_0| <= 1.177e+00   sup|W^off| <= 9.146e-01
+T9 L=12: with certified M1, M2: sup|C| <= 6.697e-01   sup|W_0| <= 7.145e-02   sup|W^off| <= 3.547e-02
+T9 L=16: with certified M1, M2: sup|C| <= 3.919e-02   sup|W_0| <= 4.345e-03   sup|W^off| <= 1.431e-03
+T9 L=24: with certified M1, M2: sup|C| <= 1.388e-04   sup|W_0| <= 1.607e-05   sup|W^off| <= 2.373e-06
+T9 L=32: with certified M1, M2: sup|C| <= 5.033e-07   sup|W_0| <= 5.941e-08   sup|W^off| <= 3.942e-09

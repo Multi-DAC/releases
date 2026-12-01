@@ -1,0 +1,7 @@
+128 0.048763849
+256 0.048765187
+b=0.01 erfc=7.5340e-01 pair=6.7306e-01 trivial<=pair False
+b=0.05 erfc=4.8238e-01 pair=5.5249e-01 trivial<=pair True
+b=0.10 erfc=3.2049e-01 pair=4.3169e-01 trivial<=pair True
+b=0.13 erfc=2.5733e-01 pair=3.7228e-01 trivial<=pair True
+b=0.20 erfc=1.6003e-01 pair=2.6354e-01 trivial<=pair True

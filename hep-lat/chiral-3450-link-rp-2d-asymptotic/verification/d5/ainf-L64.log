@@ -1,0 +1,2 @@
+L=64 Nf=256   A_inf (L1-optimal lambda) 1.171845; (weighted-mean lambda) 1.172811; sup|rho_2 - mean| 42.840
+L=64 Nf=4096  A_inf (L1-optimal lambda) 1.172608; (weighted-mean lambda) 1.173040; sup|rho_2 - mean| 42.943

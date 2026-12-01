@@ -1,0 +1,5 @@
+00:59:08
+S1 closed form vs d5.eps_modes, 200 random k: max |diff| = 4.72e-16  PASS
+S2 L=8: |Zbar| exact-transport vs d5.py, ratio spread in log over h1 = 2.27e-02; Fourier tail 7.9e-10  CHECK
+S2 L=16: |Zbar| exact-transport vs d5.py, ratio spread in log over h1 = 1.33e-06; Fourier tail 5.3e-09  CHECK
+00:59:18

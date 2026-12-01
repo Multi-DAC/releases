@@ -1,0 +1,130 @@
+=== [1] LEMMA W1(4) FREE-FIELD BOUND, EXACT W5 ALGEBRAIC IDENTITIES, R1 DUHAMEL & R2 SPLITS ===
+  W1(4) L= 6: ratio/delta in [0.2251, 0.3968]
+  W1(4) L= 8: ratio/delta in [0.2251, 0.4013]
+  W1(4) L=12: ratio/delta in [0.2251, 0.4096]
+  W1(4) L=16: ratio/delta in [0.2251, 0.4131]
+  W1(4) L=24: ratio/delta in [0.2251, 0.4155]
+  ID1a ||[gamma_5, A_M]||_op           = 1.96e-15
+  ID1b ||[hat_gamma_5, A_M]||_op       = 2.09e-15
+  ID1c ||M^2 A_M^-1 D^-1-(D^-1-A_M^-1 D^dag)|| = 2.27e-15
+  ID2a Modulus PV split error          = 2.46e-16  (Gmod'=-1.657594e-02)
+  ID2b |Tr(hg A_M^-1 D^-1 [phi,G5 D])| = 4.44e-17
+  ID2c Chiral phase PV split error     = 1.33e-17  (Gph'=+1.645789e-04)
+  ID3a ||dS - [S, B]||_op              = 2.44e-16
+  ID3b max|K_s(x,y) + K_s(y,x)|        = 8.67e-19
+  ID3c |sum phi dqL + 1/4 sum(dphi K)| = 1.73e-18
+  ID3d max|K_s[U] - K_-s[Ubar]|        = 1.45e-17
+  ID4a ||G5 R_m + R_m hg - D A_s||_op  = 3.49e-16
+  ID4b k=1 telescoping (eps=0) error   = 3.58e-18
+  ID4c k=1 telescoping (eps=1) error   = 1.74e-18
+  ID4d k=2 telescoping (eps=0) error   = 1.17e-18
+  ID4e k=2 telescoping (eps=1) error   = 2.72e-18
+  ID4f k=3 telescoping (eps=0) error   = 1.78e-19
+  ID4g k=3 telescoping (eps=1,v5) err  = 3.09e-19
+  ID4h bare-phi elimination error      = 2.08e-19
+  ID5  max|J_nu[U] - J_nu[Ubar]|       = 1.28e-16
+  ID6  R1 Duhamel at delta=0 err       = 3.48e-12  (||LHS||=5.271e-02)
+
+=== [2] MULTI-SAMPLE NORM BOUNDS (L = 6..24, Item C & Item H), R4 COEFFICIENTS ===
+  L= 6 (n=10): ItemC max||W^-1 Rm0 W^-1, W^-.5 Rm0 W^-1||/(q el lnL)=(0.558,0.501) ||W^-1 Rm0 W^-.5||_F/(q el lnL)<=0.452 | mean||F_M,F_phi||=(0.2472,0.1086) max alg/(2M^-1 dD,comm)=(0.421,0.386) mean||dD||/(q||AT||)=0.291 mean||AT||*L/lnL=0.581 | Had<=0.8194 WEW<=1.175 AM=(0.609,0.884,0.705,0.581)
+  L= 8 (n=10): ItemC max||W^-1 Rm0 W^-1, W^-.5 Rm0 W^-1||/(q el lnL)=(0.428,0.360) ||W^-1 Rm0 W^-.5||_F/(q el lnL)<=0.319 | mean||F_M,F_phi||=(0.2241,0.0961) max alg/(2M^-1 dD,comm)=(0.407,0.388) mean||dD||/(q||AT||)=0.303 mean||AT||*L/lnL=0.549 | Had<=0.7555 WEW<=1.138 AM=(0.554,0.871,0.703,0.580)
+  L=10 (n=10): ItemC max||W^-1 Rm0 W^-1, W^-.5 Rm0 W^-1||/(q el lnL)=(0.475,0.391) ||W^-1 Rm0 W^-.5||_F/(q el lnL)<=0.340 | mean||F_M,F_phi||=(0.2654,0.1019) max alg/(2M^-1 dD,comm)=(0.398,0.378) mean||dD||/(q||AT||)=0.373 mean||AT||*L/lnL=0.552 | Had<=0.7380 WEW<=1.161 AM=(0.527,0.863,0.714,0.582)
+  L=12 (n=10): ItemC max||W^-1 Rm0 W^-1, W^-.5 Rm0 W^-1||/(q el lnL)=(0.406,0.323) ||W^-1 Rm0 W^-.5||_F/(q el lnL)<=0.281 | mean||F_M,F_phi||=(0.2327,0.0883) max alg/(2M^-1 dD,comm)=(0.379,0.366) mean||dD||/(q||AT||)=0.372 mean||AT||*L/lnL=0.513 | Had<=0.7083 WEW<=1.175 AM=(0.502,0.855,0.716,0.581)
+  L=16 (n= 6): ItemC max||W^-1 Rm0 W^-1, W^-.5 Rm0 W^-1||/(q el lnL)=(0.474,0.348) ||W^-1 Rm0 W^-.5||_F/(q el lnL)<=0.305 | mean||F_M,F_phi||=(0.2569,0.0916) max alg/(2M^-1 dD,comm)=(0.354,0.340) mean||dD||/(q||AT||)=0.431 mean||AT||*L/lnL=0.550
+  L=20 (n= 4): ItemC max||W^-1 Rm0 W^-1, W^-.5 Rm0 W^-1||/(q el lnL)=(0.434,0.320) ||W^-1 Rm0 W^-.5||_F/(q el lnL)<=0.277 | mean||F_M,F_phi||=(0.2199,0.0793) max alg/(2M^-1 dD,comm)=(0.370,0.367) mean||dD||/(q||AT||)=0.420 mean||AT||*L/lnL=0.506
+  L=24 (n= 4): ItemC max||W^-1 Rm0 W^-1, W^-.5 Rm0 W^-1||/(q el lnL)=(0.409,0.292) ||W^-1 Rm0 W^-.5||_F/(q el lnL)<=0.262 | mean||F_M,F_phi||=(0.2711,0.0859) max alg/(2M^-1 dD,comm)=(0.394,0.347) mean||dD||/(q||AT||)=0.483 mean||AT||*L/lnL=0.546
+  Exact s=0 smooth-mode saturation check (||AT||_inf = 1/L, q = 3, L = 8..64):
+    L= 8: L*||dD0||=1.9578 (<= q*c_D=3.297)  ||F_M(0)||=0.4177  FM/(2 M_L^-1 ||dD0||)=0.3715
+    L=16: L*||dD0||=2.5186 (<= q*c_D=3.297)  ||F_M(0)||=0.3403  FM/(2 M_L^-1 ||dD0||)=0.3565
+    L=32: L*||dD0||=2.8622 (<= q*c_D=3.297)  ||F_M(0)||=0.2601  FM/(2 M_L^-1 ||dD0||)=0.3634
+    L=64: L*||dD0||=3.0663 (<= q*c_D=3.297)  ||F_M(0)||=0.2003  FM/(2 M_L^-1 ||dD0||)=0.3961
+  R4 exact coefficient-vector norms (W2 Piece 3):
+    L= 16: ||v_th||^2=0.9961  ||v_A0||^2=0.2450 (lnL/4pi=0.2206)  ||v_phi||^2/L^2=0.00410
+    L= 32: ||v_th||^2=0.9990  ||v_A0||^2=0.3002 (lnL/4pi=0.2758)  ||v_phi||^2/L^2=0.00394
+    L= 64: ||v_th||^2=0.9998  ||v_A0||^2=0.3553 (lnL/4pi=0.3310)  ||v_phi||^2/L^2=0.00389
+    L=128: ||v_th||^2=0.9999  ||v_A0||^2=0.4105 (lnL/4pi=0.3861)  ||v_phi||^2/L^2=0.00387
+
+=== [3] W4 STEP B EXACT PARITIES, UNIFORM gtilde_k(|k|=1e-6..pi), DIRECT c_UV, AND SAME-L / +25 Delta_D3 ===
+  Direct 1-loop c_UV = 25 * int_{T^2} f_1^inf(k) d^2k/(2pi)^2 (m=0.7, h=(0,0)):
+    L=12: 25*mean(k!=0)=0.7767984  25*mean(all, interp f1(0))=0.7744743
+    L=16: 25*mean(k!=0)=0.7762082  25*mean(all, interp f1(0))=0.7748212
+    L=24: 25*mean(k!=0)=0.7758966  25*mean(all, interp f1(0))=0.7752710
+    O(L^-2) Richardson (L=16,24): from k!=0 -> 0.7756473, from all-k -> 0.7756310 (both < 0.78)
+  Step A parities: V2=4.6e-16 tad_m=3.3e-16 bub_m=2.8e-17 tad_p=2.8e-17 ph2=1.2e-17 ph3=3.3e-18
+  Step B |k|=0.000001: sup|gtilde_mod|= 5.766  sup|gtilde_ph|= 2.115
+  Step B |k|=0.000100: sup|gtilde_mod|= 5.316  sup|gtilde_ph|= 2.115
+  Step B |k|=0.010000: sup|gtilde_mod|= 5.315  sup|gtilde_ph|= 2.114
+  Step B |k|=0.100000: sup|gtilde_mod|= 5.258  sup|gtilde_ph|= 2.046
+  Step B |k|=0.500000: sup|gtilde_mod|= 4.176  sup|gtilde_ph|= 1.062
+  Step B |k|=1.500000: sup|gtilde_mod|= 1.903  sup|gtilde_ph|= 0.375
+  Step B |k|=3.141593: sup|gtilde_mod|= 3.539  sup|gtilde_ph|= 1.197
+  Same-L delta-uniformity (zm vs generic holonomy, no reference-size contamination):
+    L= 8: max L^2 lam|f_zm-f_gen|=0.320  max L^2 lam|phi_zm-phi_gen|=0.122
+    L=12: max L^2 lam|f_zm-f_gen|=0.324  max L^2 lam|phi_zm-phi_gen|=0.122
+    L=16: max L^2 lam|f_zm-f_gen|=0.328  max L^2 lam|phi_zm-phi_gen|=0.122
+    L=24: max L^2 lam|f_zm-f_gen|=0.334  max L^2 lam|phi_zm-phi_gen|=0.122
+
+=== [4] W5(2) EXACT L^-2 PARSEVAL IDENTITY CHECK (F1 REGRESSION) ===
+  L=3: sum|c|^2=94.623486  L^-2 sum|M3|^2=94.623486  |err|=0.00e+00
+  L=4: sum|c|^2=401.739005  L^-2 sum|M3|^2=401.739005  |err|=0.00e+00
+  L=5: sum|c|^2=325.588709  L^-2 sum|M3|^2=325.588709  |err|=0.00e+00
+
+=== [5] R6 / R1 / R2: PART 5 REGION B BOUNDS OVER MANY THETA AT e*l = 1.0 (L = 6..16) & e*l = 0.3 ===
+
+  --- Region B bounds at e*l = 1.0 with r_L = (e*l)^(2/3) L^(-2/3) ---
+  L= 6 (rL=0.3029, rL/L=5.048e-02, n_samp=8):
+    Simple ZM (pi/3,pi/3) q=3 (d3=0): |Fp0-Fp1|<=3.861e-03 |dIloc|<=1.73e-03 ||S2||/(rL/L)<=0.158 ||D00^-1 D_00(h')||<=0.092 L^2/el^2||R00,cr||<=(0.85,0.83) hop*L/el^2<=1.41 tr/rL<=0.053 id_err<=3.5e-10 gap>=0.288
+    Simple ZM (pi/4,pi/4) q=4 (d4=0): |Fp0-Fp1|<=1.333e-02 |dIloc|<=4.79e-03 ||S2||/(rL/L)<=0.406 ||D00^-1 D_00(h')||<=0.182 L^2/el^2||R00,cr||<=(1.61,1.58) hop*L/el^2<=3.05 tr/rL<=0.126 id_err<=2.5e-09 gap>=0.220
+    Double ZM (pi,pi)     q=5 (d5=0): |Fp0-Fp1|<=4.110e-02 |dIloc|<=9.81e-03 ||S2||/(rL/L)<=0.907 ||D00^-1 D_00(h')||<=0.327 L^2/el^2||R00,cr||<=(2.72,2.78) hop*L/el^2<=6.15 tr/rL<=0.250 id_err<=1.1e-08 gap>=0.147
+    Interior  (pi,pi)+.15 q=5 (d5=.75rL): |Fp0-Fp1|<=4.240e-02 |dIloc|<=9.02e-03 ||S2||/(rL/L)<=1.660 ||D00^-1 D_00(h')||<=0.327 L^2/el^2||R00,cr||<=(2.64,2.98) hop*L/el^2<=6.15 tr/rL<=0.457 id_err<=8.7e-09 gap>=0.147
+    Interior  (pi,pi)+.15 q=3 (d3=.45rL): |Fp0-Fp1|<=3.666e-03 |dIloc|<=1.61e-03 ||S2||/(rL/L)<=0.626 ||D00^-1 D_00(h')||<=0.092 L^2/el^2||R00,cr||<=(0.83,0.85) hop*L/el^2<=1.41 tr/rL<=0.210 id_err<=1.8e-10 gap>=0.288
+  L= 8 (rL=0.2500, rL/L=3.125e-02, n_samp=8):
+    Simple ZM (pi/3,pi/3) q=3 (d3=0): |Fp0-Fp1|<=8.356e-04 |dIloc|<=2.43e-04 ||S2||/(rL/L)<=0.078 ||D00^-1 D_00(h')||<=0.047 L^2/el^2||R00,cr||<=(0.76,0.75) hop*L/el^2<=0.80 tr/rL<=0.027 id_err<=4.0e-11 gap>=0.314
+    Simple ZM (pi/4,pi/4) q=4 (d4=0): |Fp0-Fp1|<=2.725e-03 |dIloc|<=6.63e-04 ||S2||/(rL/L)<=0.194 ||D00^-1 D_00(h')||<=0.089 L^2/el^2||R00,cr||<=(1.40,1.36) hop*L/el^2<=1.93 tr/rL<=0.066 id_err<=2.3e-10 gap>=0.257
+    Double ZM (pi,pi)     q=5 (d5=0): |Fp0-Fp1|<=6.934e-03 |dIloc|<=1.33e-03 ||S2||/(rL/L)<=0.407 ||D00^-1 D_00(h')||<=0.152 L^2/el^2||R00,cr||<=(2.26,2.17) hop*L/el^2<=3.50 tr/rL<=0.131 id_err<=9.3e-10 gap>=0.195
+    Interior  (pi,pi)+.15 q=5 (d5=.75rL): |Fp0-Fp1|<=7.002e-03 |dIloc|<=1.27e-03 ||S2||/(rL/L)<=0.938 ||D00^-1 D_00(h')||<=0.152 L^2/el^2||R00,cr||<=(2.29,2.19) hop*L/el^2<=3.50 tr/rL<=0.330 id_err<=8.9e-10 gap>=0.195
+    Interior  (pi,pi)+.15 q=3 (d3=.45rL): |Fp0-Fp1|<=8.088e-04 |dIloc|<=2.32e-04 ||S2||/(rL/L)<=0.517 ||D00^-1 D_00(h')||<=0.047 L^2/el^2||R00,cr||<=(0.76,0.75) hop*L/el^2<=0.80 tr/rL<=0.186 id_err<=3.6e-11 gap>=0.314
+  L=10 (rL=0.2154, rL/L=2.154e-02, n_samp=8):
+    Simple ZM (pi/3,pi/3) q=3 (d3=0): |Fp0-Fp1|<=4.298e-04 |dIloc|<=3.84e-05 ||S2||/(rL/L)<=0.031 ||D00^-1 D_00(h')||<=0.020 L^2/el^2||R00,cr||<=(0.77,0.77) hop*L/el^2<=0.28 tr/rL<=0.011 id_err<=9.0e-12 gap>=0.326
+    Simple ZM (pi/4,pi/4) q=4 (d4=0): |Fp0-Fp1|<=1.433e-03 |dIloc|<=1.07e-04 ||S2||/(rL/L)<=0.075 ||D00^-1 D_00(h')||<=0.037 L^2/el^2||R00,cr||<=(1.42,1.42) hop*L/el^2<=0.72 tr/rL<=0.028 id_err<=5.6e-11 gap>=0.273
+    Double ZM (pi,pi)     q=5 (d5=0): |Fp0-Fp1|<=3.753e-03 |dIloc|<=2.23e-04 ||S2||/(rL/L)<=0.151 ||D00^-1 D_00(h')||<=0.060 L^2/el^2||R00,cr||<=(2.34,2.32) hop*L/el^2<=1.30 tr/rL<=0.055 id_err<=2.3e-10 gap>=0.212
+    Interior  (pi,pi)+.15 q=5 (d5=.75rL): |Fp0-Fp1|<=3.539e-03 |dIloc|<=2.14e-04 ||S2||/(rL/L)<=0.913 ||D00^-1 D_00(h')||<=0.060 L^2/el^2||R00,cr||<=(2.35,2.32) hop*L/el^2<=1.30 tr/rL<=0.323 id_err<=2.2e-10 gap>=0.212
+    Interior  (pi,pi)+.15 q=3 (d3=.45rL): |Fp0-Fp1|<=4.057e-04 |dIloc|<=3.68e-05 ||S2||/(rL/L)<=0.513 ||D00^-1 D_00(h')||<=0.020 L^2/el^2||R00,cr||<=(0.77,0.76) hop*L/el^2<=0.28 tr/rL<=0.187 id_err<=8.4e-12 gap>=0.326
+  L=12 (rL=0.1908, rL/L=1.590e-02, n_samp=8):
+    Simple ZM (pi/3,pi/3) q=3 (d3=0): |Fp0-Fp1|<=5.719e-04 |dIloc|<=1.47e-05 ||S2||/(rL/L)<=0.051 ||D00^-1 D_00(h')||<=0.038 L^2/el^2||R00,cr||<=(0.79,0.79) hop*L/el^2<=0.68 tr/rL<=0.019 id_err<=5.4e-12 gap>=0.347
+    Simple ZM (pi/4,pi/4) q=4 (d4=0): |Fp0-Fp1|<=1.895e-03 |dIloc|<=3.59e-05 ||S2||/(rL/L)<=0.125 ||D00^-1 D_00(h')||<=0.071 L^2/el^2||R00,cr||<=(1.44,1.42) hop*L/el^2<=1.75 tr/rL<=0.045 id_err<=3.0e-11 gap>=0.304
+    Double ZM (pi,pi)     q=5 (d5=0): |Fp0-Fp1|<=4.918e-03 |dIloc|<=6.31e-05 ||S2||/(rL/L)<=0.257 ||D00^-1 D_00(h')||<=0.118 L^2/el^2||R00,cr||<=(2.32,2.28) hop*L/el^2<=3.64 tr/rL<=0.092 id_err<=1.0e-10 gap>=0.256
+    Interior  (pi,pi)+.15 q=5 (d5=.75rL): |Fp0-Fp1|<=4.488e-03 |dIloc|<=5.80e-05 ||S2||/(rL/L)<=1.072 ||D00^-1 D_00(h')||<=0.118 L^2/el^2||R00,cr||<=(2.36,2.30) hop*L/el^2<=3.64 tr/rL<=0.358 id_err<=1.0e-10 gap>=0.256
+    Interior  (pi,pi)+.15 q=3 (d3=.45rL): |Fp0-Fp1|<=5.202e-04 |dIloc|<=1.36e-05 ||S2||/(rL/L)<=0.543 ||D00^-1 D_00(h')||<=0.038 L^2/el^2||R00,cr||<=(0.79,0.79) hop*L/el^2<=0.68 tr/rL<=0.195 id_err<=5.0e-12 gap>=0.347
+  L=16 (rL=0.1575, rL/L=9.843e-03, n_samp=5):
+    Simple ZM (pi/3,pi/3) q=3 (d3=0): |Fp0-Fp1|<=5.641e-05 |dIloc|<=1.01e-07 ||S2||/(rL/L)<=0.029 ||D00^-1 D_00(h')||<=0.027 L^2/el^2||R00,cr||<=(0.76,0.75) hop*L/el^2<=0.52 tr/rL<=0.011 id_err<=2.1e-13 gap>=0.362
+    Simple ZM (pi/4,pi/4) q=4 (d4=0): |Fp0-Fp1|<=1.812e-04 |dIloc|<=2.88e-07 ||S2||/(rL/L)<=0.069 ||D00^-1 D_00(h')||<=0.050 L^2/el^2||R00,cr||<=(1.42,1.41) hop*L/el^2<=1.29 tr/rL<=0.025 id_err<=7.1e-14 gap>=0.332
+    Double ZM (pi,pi)     q=5 (d5=0): |Fp0-Fp1|<=4.517e-04 |dIloc|<=6.12e-07 ||S2||/(rL/L)<=0.137 ||D00^-1 D_00(h')||<=0.080 L^2/el^2||R00,cr||<=(2.35,2.34) hop*L/el^2<=2.67 tr/rL<=0.048 id_err<=3.5e-13 gap>=0.296
+    Interior  (pi,pi)+.15 q=5 (d5=.75rL): |Fp0-Fp1|<=4.737e-04 |dIloc|<=6.10e-07 ||S2||/(rL/L)<=0.996 ||D00^-1 D_00(h')||<=0.080 L^2/el^2||R00,cr||<=(2.32,2.35) hop*L/el^2<=2.67 tr/rL<=0.348 id_err<=3.0e-13 gap>=0.296
+    Interior  (pi,pi)+.15 q=3 (d3=.45rL): |Fp0-Fp1|<=5.857e-05 |dIloc|<=1.01e-07 ||S2||/(rL/L)<=0.530 ||D00^-1 D_00(h')||<=0.027 L^2/el^2||R00,cr||<=(0.75,0.75) hop*L/el^2<=0.52 tr/rL<=0.194 id_err<=6.4e-14 gap>=0.362
+
+  --- Region B bounds at e*l = 0.3 with r_L = (e*l)^(2/3) L^(-2/3) ---
+  L= 8 (rL=0.1120, rL/L=1.400e-02, n_samp=5):
+    Simple ZM (pi/3,pi/3) q=3 (d3=0): |Fp0-Fp1|<=9.036e-06 |dIloc|<=4.21e-06 ||S2||/(rL/L)<=0.002 ||D00^-1 D_00(h')||<=0.002 L^2/el^2||R00,cr||<=(0.59,0.59) hop*L/el^2<=0.13 tr/rL<=0.001 id_err<=2.2e-12 gap>=0.388
+    Simple ZM (pi/4,pi/4) q=4 (d4=0): |Fp0-Fp1|<=2.851e-05 |dIloc|<=1.31e-05 ||S2||/(rL/L)<=0.004 ||D00^-1 D_00(h')||<=0.004 L^2/el^2||R00,cr||<=(1.05,1.05) hop*L/el^2<=0.32 tr/rL<=0.001 id_err<=6.7e-13 gap>=0.384
+    Double ZM (pi,pi)     q=5 (d5=0): |Fp0-Fp1|<=6.944e-05 |dIloc|<=3.15e-05 ||S2||/(rL/L)<=0.008 ||D00^-1 D_00(h')||<=0.006 L^2/el^2||R00,cr||<=(1.64,1.64) hop*L/el^2<=0.63 tr/rL<=0.003 id_err<=1.0e-12 gap>=0.377
+    Interior  (pi,pi)+.15 q=5 (d5=.75rL): |Fp0-Fp1|<=6.416e-05 |dIloc|<=3.06e-05 ||S2||/(rL/L)<=0.833 ||D00^-1 D_00(h')||<=0.006 L^2/el^2||R00,cr||<=(1.64,1.65) hop*L/el^2<=0.63 tr/rL<=0.303 id_err<=8.8e-13 gap>=0.377
+    Interior  (pi,pi)+.15 q=3 (d3=.45rL): |Fp0-Fp1|<=8.353e-06 |dIloc|<=4.09e-06 ||S2||/(rL/L)<=0.496 ||D00^-1 D_00(h')||<=0.002 L^2/el^2||R00,cr||<=(0.59,0.59) hop*L/el^2<=0.13 tr/rL<=0.181 id_err<=5.0e-14 gap>=0.388
+  L=12 (rL=0.0855, rL/L=7.125e-03, n_samp=5):
+    Simple ZM (pi/3,pi/3) q=3 (d3=0): |Fp0-Fp1|<=3.957e-06 |dIloc|<=3.06e-07 ||S2||/(rL/L)<=0.002 ||D00^-1 D_00(h')||<=0.003 L^2/el^2||R00,cr||<=(0.79,0.79) hop*L/el^2<=0.20 tr/rL<=0.001 id_err<=1.0e-11 gap>=0.391
+    Simple ZM (pi/4,pi/4) q=4 (d4=0): |Fp0-Fp1|<=1.228e-05 |dIloc|<=9.38e-07 ||S2||/(rL/L)<=0.004 ||D00^-1 D_00(h')||<=0.005 L^2/el^2||R00,cr||<=(1.42,1.42) hop*L/el^2<=0.48 tr/rL<=0.001 id_err<=3.4e-12 gap>=0.389
+    Double ZM (pi,pi)     q=5 (d5=0): |Fp0-Fp1|<=2.928e-05 |dIloc|<=2.21e-06 ||S2||/(rL/L)<=0.008 ||D00^-1 D_00(h')||<=0.008 L^2/el^2||R00,cr||<=(2.23,2.23) hop*L/el^2<=0.95 tr/rL<=0.003 id_err<=2.3e-12 gap>=0.386
+    Interior  (pi,pi)+.15 q=5 (d5=.75rL): |Fp0-Fp1|<=2.912e-05 |dIloc|<=2.17e-06 ||S2||/(rL/L)<=0.834 ||D00^-1 D_00(h')||<=0.008 L^2/el^2||R00,cr||<=(2.24,2.25) hop*L/el^2<=0.95 tr/rL<=0.310 id_err<=8.9e-14 gap>=0.386
+    Interior  (pi,pi)+.15 q=3 (d3=.45rL): |Fp0-Fp1|<=3.932e-06 |dIloc|<=3.01e-07 ||S2||/(rL/L)<=0.497 ||D00^-1 D_00(h')||<=0.003 L^2/el^2||R00,cr||<=(0.79,0.80) hop*L/el^2<=0.20 tr/rL<=0.185 id_err<=6.8e-14 gap>=0.391
+
+=== [6] LEMMA D1 TAIL MINIMUM, ITEM B CHAR-FUNC BAND, & ITEM I ADMISSIBILITY (eps_0 = 0.039) ===
+  beta= 16.0: min vW on [0.5,pi] at t=0.5000 -> 0.1103*beta (vW(pi)=1.5215*beta, min vV=0.1129*beta; all >= 0.11*beta)
+  beta= 64.0: min vW on [0.5,pi] at t=0.5000 -> 0.1194*beta (vW(pi)=1.8804*beta, min vV=0.1220*beta; all >= 0.11*beta)
+  beta=256.0: min vW on [0.5,pi] at t=0.5000 -> 0.1217*beta (vW(pi)=1.9701*beta, min vV=0.1242*beta; all >= 0.11*beta)
+  Item B char-func beta=  16.0: max_{1<=|eta|<=10} |phi(sqrt(beta) eta)| = 0.564368 (e^-0.5 = 0.606531 < 1)
+  Item B char-func beta=  64.0: max_{1<=|eta|<=10} |phi(sqrt(beta) eta)| = 0.596933 (e^-0.5 = 0.606531 < 1)
+  Item B char-func beta= 256.0: max_{1<=|eta|<=10} |phi(sqrt(beta) eta)| = 0.604183 (e^-0.5 = 0.606531 < 1)
+  Item B char-func beta=4096.0: max_{1<=|eta|<=10} |phi(sqrt(beta) eta)| = 0.606385 (e^-0.5 = 0.606531 < 1)
+  Item I eps_0=0.039: 5*eps_0=0.195 < 0.200 < 0.2918; mu_0=0.4632, mu_T=0.0874, c_0=7.604036e-04, K_crit=790, c_UV=0.77565, kappa_TI/beta>=0.90228 (> 0.90174 for 2*c_UV<1.56)
+
+Done in 281.24s.

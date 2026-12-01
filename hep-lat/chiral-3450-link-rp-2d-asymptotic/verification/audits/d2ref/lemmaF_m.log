@@ -1,0 +1,7 @@
+  trial 0: max|Theta|=46.33  log LHS=-3101.4909559011  log RHS=-3101.4909559011  diff=-3.6e-12
+  trial 1: max|Theta|=22.54  log LHS=-1082.1735932159  log RHS=-1082.1735932159  diff=4.5e-13
+  trial 2: max|Theta|=18.87  log LHS=-639.8652088217  log RHS=-639.8652088217  diff=-4.5e-13
+  trial 3: max|Theta|=24.68  log LHS=-1827.7750941962  log RHS=-1827.7750941962  diff=-3.4e-12
+  trial 4: max|Theta|=15.52  log LHS=-935.0801198462  log RHS=-935.0801198462  diff=1.1e-13
+  trial 5: max|Theta|=22.42  log LHS=-1200.6747581123  log RHS=-1200.6747581123  diff=-1.4e-12
+worst |diff| = 3.637978807091713e-12

@@ -1,0 +1,24 @@
+T6 L= 8 N=32  tr: closure h0 7.537e-02  h1 1.510e-04 | D5 2.300694e-02  L^2 D5 1.47244 | spread arg Zbar 7.302e-02  max|Im(e^-ig Zbar)|/max|Zbar| 5.537e-03
+T6 L= 8 N=32  KK: closure h0 1.351e-03  h1 2.222e-04 | D5 1.810189e-02  L^2 D5 1.15852 | spread arg Zbar 1.415e-03  max|Im(e^-ig Zbar)|/max|Zbar| 2.160e-04
+T6 L= 8 N=32 avg: closure h0 1.351e-03  h1 2.222e-04 | D5 1.810536e-02  L^2 D5 1.15874 | spread arg Zbar 1.415e-03  max|Im(e^-ig Zbar)|/max|Zbar| 2.160e-04
+T6 L= 8: max_h1 | |Zbar_avg| / |Zbar_KK| - 1 | = 7.224e-04;  max_h1 | |Zbar_tr| / |Zbar_KK| - 1 | = 9.655e-01
+T6 L= 8 N=128  tr: closure h0 7.380e-02  h1 2.332e-06 | D5 2.243204e-02  L^2 D5 1.43565 | spread arg Zbar 7.324e-02  max|Im(e^-ig Zbar)|/max|Zbar| 5.385e-03
+T6 L= 8 N=128  KK: closure h0 8.838e-05  h1 3.598e-06 | D5 1.794657e-02  L^2 D5 1.14858 | spread arg Zbar 8.674e-05  max|Im(e^-ig Zbar)|/max|Zbar| 1.086e-05
+T6 L= 8 N=128 avg: closure h0 8.838e-05  h1 3.598e-06 | D5 1.795019e-02  L^2 D5 1.14881 | spread arg Zbar 8.673e-05  max|Im(e^-ig Zbar)|/max|Zbar| 1.086e-05
+T6 L= 8: max_h1 | |Zbar_avg| / |Zbar_KK| - 1 | = 7.607e-04;  max_h1 | |Zbar_tr| / |Zbar_KK| - 1 | = 9.515e-01
+T6 L=12 N=32  tr: closure h0 2.675e-03  h1 7.223e-06 | D5 8.638379e-03  L^2 D5 1.24393 | spread arg Zbar 2.588e-03  max|Im(e^-ig Zbar)|/max|Zbar| 2.011e-04
+T6 L=12 N=32  KK: closure h0 3.723e-05  h1 6.132e-06 | D5 8.636475e-03  L^2 D5 1.24365 | spread arg Zbar 3.887e-05  max|Im(e^-ig Zbar)|/max|Zbar| 5.945e-06
+T6 L=12 N=32 avg: closure h0 3.723e-05  h1 6.132e-06 | D5 8.636502e-03  L^2 D5 1.24366 | spread arg Zbar 3.887e-05  max|Im(e^-ig Zbar)|/max|Zbar| 5.945e-06
+T6 L=12: max_h1 | |Zbar_avg| / |Zbar_KK| - 1 | = 6.852e-06;  max_h1 | |Zbar_tr| / |Zbar_KK| - 1 | = 4.262e-02
+T6 L=12 N=128  tr: closure h0 2.629e-03  h1 1.126e-07 | D5 8.549422e-03  L^2 D5 1.23112 | spread arg Zbar 2.609e-03  max|Im(e^-ig Zbar)|/max|Zbar| 1.958e-04
+T6 L=12 N=128  KK: closure h0 2.439e-06  h1 9.963e-08 | D5 8.565230e-03  L^2 D5 1.23339 | spread arg Zbar 2.391e-06  max|Im(e^-ig Zbar)|/max|Zbar| 3.011e-07
+T6 L=12 N=128 avg: closure h0 2.439e-06  h1 9.963e-08 | D5 8.565258e-03  L^2 D5 1.23340 | spread arg Zbar 2.391e-06  max|Im(e^-ig Zbar)|/max|Zbar| 3.011e-07
+T6 L=12: max_h1 | |Zbar_avg| / |Zbar_KK| - 1 | = 7.280e-06;  max_h1 | |Zbar_tr| / |Zbar_KK| - 1 | = 4.268e-02
+T6 L=16 N=32  tr: closure h0 9.269e-05  h1 2.933e-07 | D5 4.765997e-03  L^2 D5 1.22010 | spread arg Zbar 8.964e-05  max|Im(e^-ig Zbar)|/max|Zbar| 7.040e-06
+T6 L=16 N=32  KK: closure h0 1.038e-06  h1 1.707e-07 | D5 4.766088e-03  L^2 D5 1.22012 | spread arg Zbar 1.082e-06  max|Im(e^-ig Zbar)|/max|Zbar| 1.654e-07
+T6 L=16 N=32 avg: closure h0 1.038e-06  h1 1.707e-07 | D5 4.766088e-03  L^2 D5 1.22012 | spread arg Zbar 1.082e-06  max|Im(e^-ig Zbar)|/max|Zbar| 1.654e-07
+T6 L=16: max_h1 | |Zbar_avg| / |Zbar_KK| - 1 | = 5.866e-08;  max_h1 | |Zbar_tr| / |Zbar_KK| - 1 | = 1.682e-03
+T6 L=16 N=128  tr: closure h0 9.133e-05  h1 4.594e-09 | D5 4.726469e-03  L^2 D5 1.20998 | spread arg Zbar 9.061e-05  max|Im(e^-ig Zbar)|/max|Zbar| 6.859e-06
+T6 L=16 N=128  KK: closure h0 6.807e-08  h1 2.781e-09 | D5 4.727207e-03  L^2 D5 1.21016 | spread arg Zbar 6.670e-08  max|Im(e^-ig Zbar)|/max|Zbar| 8.418e-09
+T6 L=16 N=128 avg: closure h0 6.807e-08  h1 2.781e-09 | D5 4.727207e-03  L^2 D5 1.21016 | spread arg Zbar 6.670e-08  max|Im(e^-ig Zbar)|/max|Zbar| 8.418e-09
+T6 L=16: max_h1 | |Zbar_avg| / |Zbar_KK| - 1 | = 6.229e-08;  max_h1 | |Zbar_tr| / |Zbar_KK| - 1 | = 1.682e-03

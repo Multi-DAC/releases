@@ -1,0 +1,37 @@
+﻿=== [1] BLIND COMBINED Lx=2 VILLAIN LINK-RP TEST (dual scalar + lift + Q=0 + exact Haar dU_cut) ===
+  -- k1=pi slice (15 pts, dual-scalar kink) --
+    beta=0.2 | W: min/max=-1.178e-14 (#neg=0/15) | VX: min/max=-4.508e-17 (#neg=0/15)
+    beta=0.5 | W: min/max=-5.581e-17 (#neg=0/15) | VX: min/max=-8.934e-18 (#neg=0/15)
+  -- k1=0  slice (15 pts, lift kink) --
+    beta=0.2 | W: min/max=-3.932e-06 (#neg=2/15) | VX: min/max=+5.380e-20 (#neg=0/15)
+    beta=0.5 | W: min/max=+1.146e-20 (#neg=0/15) | VX: min/max=+9.620e-21 (#neg=0/15)
+  -- full 5x5 grid (25 pts, BOTH active) --
+    beta=0.2 | W: min/max=-3.226e-08 (#neg=4/25) | VX: min/max=+5.261e-15 (#neg=0/25)
+    beta=0.5 | W: min/max=-1.060e-10 (#neg=2/25) | VX: min/max=+1.572e-15 (#neg=0/25)
+
+=== [2] MODULUS-FIRST CLOSENESS DECIDER (H_T, AP-AP, m=0.7) ===
+  (a) Smooth fixed-physical-momentum mode, h=(0.37,0.83):
+    L= 6: mod-vec5=+5.690e-04 (L^2*diff=+0.0205)  mod-S_Sch=+4.278e-03
+    L= 8: mod-vec5=+2.860e-04 (L^2*diff=+0.0183)  mod-S_Sch=+2.284e-03
+    L=10: mod-vec5=+1.706e-04 (L^2*diff=+0.0171)  mod-S_Sch=+1.369e-03
+    L=12: mod-vec5=+1.131e-04 (L^2*diff=+0.0163)  mod-S_Sch=+8.967e-04
+    L=16: mod-vec5=+6.040e-05 (L^2*diff=+0.0155)  mod-S_Sch=+4.648e-04
+    L=20: mod-vec5=+3.772e-05 (L^2*diff=+0.0151)  mod-S_Sch=+2.839e-04
+  (b) Exact BZ-average c_UV via single-plaquette delta probe:
+    L= 8: 25 * c_UV(q=1) = +0.782751
+    L=12: 25 * c_UV(q=1) = +0.776865
+    L=16: 25 * c_UV(q=1) = +0.775951
+    L=20: 25 * c_UV(q=1) = +0.776368
+  (c) Quantum Wilson samples (n=8, el=0.08):
+    -- h=(0.37, 0.83) --
+    L= 8: mean|mod-vec5|=8.505e-05+-2.9e-05  c_UV=+0.77330+-0.01340
+    L=12: mean|mod-vec5|=1.168e-05+-4.6e-06  c_UV=+0.78082+-0.00308
+    L=16: mean|mod-vec5|=1.874e-05+-5.5e-06  c_UV=+0.77375+-0.00338
+    L=20: mean|mod-vec5|=5.682e-06+-1.4e-06  c_UV=+0.77671+-0.00110
+    -- h=(0.0, 0.0) --
+    L= 8: mean|mod-vec5|=3.519e-07+-6.5e-08  c_UV=+0.78916+-0.00777
+    L=12: mean|mod-vec5|=1.754e-07+-3.3e-08  c_UV=+0.77553+-0.00487
+    L=16: mean|mod-vec5|=1.041e-07+-8.3e-09  c_UV=+0.77301+-0.00168
+    L=20: mean|mod-vec5|=6.831e-08+-4.9e-09  c_UV=+0.77360+-0.00263
+
+ALL CHECKS PASSED in 69.12s.

@@ -1,0 +1,72 @@
+Fresh run of verification/, 28 November 2026, launched 11:24:29 (run_fresh.py in a copy of this folder; OPENBLAS_NUM_THREADS=1;
+run times and clock readings masked before comparison; stderr set aside). Its summary, then the four diffs (- recorded, + fresh).
+Note added 11-28 12:36 (Clawd): the summary's exit column is cut at 12 characters. d5-main ran 12 invocations, and its own output file ends "EXIT 0 0 0 0 0 0 0 0 0 0 0 0". In all, the 31 jobs ran 45 invocations, and every exit code is 0.
+Second note (Clawd, after the fourth wording round): the per-invocation output files, d5-main's among them, are the run's own and are kept outside this folder; they are not shipped, because one of them records a local path.
+
+lemma-f          exit 0                 0.5 s  IDENTICAL (run times masked)
+d2               exit 0                 0.5 s  IDENTICAL (run times masked)
+prop-h           exit 0                 0.4 s  IDENTICAL (run times masked)
+prop-h-hscan     exit 0,0,0             1.2 s  EVERY RECORDED LINE FOUND, in order (the record is an excerpt)
+wren-d6          exit 0               289.0 s  IDENTICAL (run times masked)
+d7-ho            exit 0                 0.1 s  IDENTICAL (run times masked)
+d7-eval          exit 0                 1.6 s  IDENTICAL (run times masked)
+d5-fock-check    exit 0                10.0 s  DIFFERS: 2 changed lines (see d5-fock-check.diff)
+d5-fock2-a       exit 0                 7.3 s  DIFFERS: 2 changed lines (see d5-fock2-a.diff)
+d5-fock2-c       exit 0                64.4 s  IDENTICAL (run times masked)
+d5-l1opt         exit 0                 0.4 s  IDENTICAL (run times masked)
+d5-fock3         exit 0                50.8 s  IDENTICAL (run times masked)
+d5-fock4         exit 0               139.1 s  DIFFERS: 21 changed lines (see d5-fock4.diff)
+d5-fock4-s9      exit 0                 6.2 s  DIFFERS: 2 changed lines (see d5-fock4-s9.diff)
+d5-main          exit 0,0,0,0,0,0,    301.6 s  IDENTICAL (run times masked)
+lw1-T05          exit 0                26.1 s  IDENTICAL (run times masked)
+lw1-T12          exit 0                 0.7 s  IDENTICAL (run times masked)
+lw1-T34          exit 0                 6.0 s  IDENTICAL (run times masked)
+lw2              exit 0                 7.1 s  IDENTICAL (run times masked)
+lw2n             exit 0                14.4 s  IDENTICAL (run times masked)
+lw3              exit 0,0              44.5 s  IDENTICAL (run times masked)
+lw4              exit 0                 3.3 s  IDENTICAL (run times masked)
+lw5              exit 0                54.2 s  IDENTICAL (run times masked)
+thmA-cuv         exit 0               289.0 s  IDENTICAL (run times masked)
+thmA-cuv-mutant  exit 0               147.5 s  IDENTICAL (run times masked)
+thmA-W-parity    exit 0               536.4 s  IDENTICAL (run times masked)
+cand3            exit 0                69.6 s  IDENTICAL (run times masked)
+wren-d1          exit 0                20.0 s  IDENTICAL (run times masked)
+wren-d5          exit 0                 0.2 s  IDENTICAL (run times masked)
+wren-d3b         exit 0                62.2 s  IDENTICAL (run times masked)
+wren-w1-w6       exit 0               283.6 s  IDENTICAL (run times masked)
+DONE
+
+=== d5-fock-check.diff
+-<clock>
+-<clock>
+
+=== d5-fock2-a.diff
+-<clock>
+-<clock>
+
+=== d5-fock4-s9.diff
+-<clock>
+-<clock>
+
+=== d5-fock4.diff
+-  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+-  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+-  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+-  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+-  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+-  return N1 * N1 + N2 * N2 + N3 * N3
+-  return N1 * N1 + N2 * N2 + N3 * N3
+-  z = z - NN(z, k1) / d
+-S9 J = 6.2897353194 (2pi = 6.2831853072);  betabar = -0.0000000000;  4 betabar = -0.0000000000
+-    L=8: max |C(h1) - prediction| over 64 h1 = 1.41e-02
+-    L=16: max |C(h1) - prediction| over 64 h1 = 5.22e-03
+-    L=32: max |C(h1) - prediction| over 64 h1 = 5.21e-03
++S9 eps=0.4   beta(eps) = 1.644770217514  beta(eps)+beta(-eps) = -6.7e-16  (beta(eps) - pi)/eps = -3.742056
++S9 eps=0.2   beta(eps) = 2.332964360593  beta(eps)+beta(-eps) = -4.4e-16  (beta(eps) - pi)/eps = -4.043141
++S9 eps=0.1   beta(eps) = 2.728648497533  beta(eps)+beta(-eps) = 0.0e+00  (beta(eps) - pi)/eps = -4.129442
++S9 eps=0.05  beta(eps) = 2.934001532545  beta(eps)+beta(-eps) = 0.0e+00  (beta(eps) - pi)/eps = -4.151822
++S9 J by finite difference at eps = 1e-6 (under-resolved, see above) = 6.2897353194 (2pi = 6.2831853072);  betabar = -0.0000000000.  The prediction below uses the proved J = 2 pi.
++    L=8: max |C(h1) - prediction| over 64 h1 = 1.16e-02
++    L=16: max |C(h1) - prediction| over 64 h1 = 1.43e-05
++    L=32: max |C(h1) - prediction| over 64 h1 = 2.19e-11
++    L=64: max |C(h1) - prediction| over 64 h1 = 1.53e-11

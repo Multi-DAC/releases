@@ -1,0 +1,10 @@
+=== [1] BLIND COMBINED Lx=2 VILLAIN LINK-RP TEST (dual scalar + lift + Q=0 + exact Haar dU_cut) ===
+MUTANT CUV=0.776 beta=1.7 k1=pi slice (15 pts, dual-scalar kink)   VX(principal c-term on X): min/max -6.751e-13 #neg 0
+MUTANT CUV=0.776 beta=2.0 k1=pi slice (15 pts, dual-scalar kink)   VX(principal c-term on X): min/max -7.176e-17 #neg 0
+MUTANT CUV=0.776 beta=3.0 k1=pi slice (15 pts, dual-scalar kink)   VX(principal c-term on X): min/max -1.193e-19 #neg 0
+MUTANT CUV=0.776 beta=1.7 k1=0  slice (15 pts, lift kink)          VX(principal c-term on X): min/max -3.743e-06 #neg 2
+MUTANT CUV=0.776 beta=2.0 k1=0  slice (15 pts, lift kink)          VX(principal c-term on X): min/max +5.423e-14 #neg 0
+MUTANT CUV=0.776 beta=3.0 k1=0  slice (15 pts, lift kink)          VX(principal c-term on X): min/max +1.278e-16 #neg 0
+MUTANT CUV=0.776 beta=1.7 full 5x5 grid (25 pts, BOTH active)      VX(principal c-term on X): min/max -3.521e-07 #neg 5
+MUTANT CUV=0.776 beta=2.0 full 5x5 grid (25 pts, BOTH active)      VX(principal c-term on X): min/max -3.052e-10 #neg 2
+MUTANT CUV=0.776 beta=3.0 full 5x5 grid (25 pts, BOTH active)      VX(principal c-term on X): min/max +3.225e-14 #neg 0

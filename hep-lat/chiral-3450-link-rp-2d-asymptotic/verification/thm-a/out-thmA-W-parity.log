@@ -1,0 +1,19 @@
+=== [1] BLIND COMBINED Lx=2 VILLAIN LINK-RP TEST (dual scalar + lift + Q=0 + exact Haar dU_cut) ===
+W=1                        beta=0.5 k1=pi slice (15 pts, dual-scalar kink)   VX: min/max -6.891e-17 #neg 0 | asym 2.77e-16
+W=1                        beta=2.0 k1=pi slice (15 pts, dual-scalar kink)   VX: min/max -1.253e-29 #neg 0 | asym 3.11e-16
+W=1                        beta=0.5 k1=0  slice (15 pts, lift kink)          VX: min/max +9.620e-21 #neg 0 | asym 1.85e-16
+W=1                        beta=2.0 k1=0  slice (15 pts, lift kink)          VX: min/max +5.770e-25 #neg 0 | asym 1.78e-16
+W=1                        beta=0.5 full 5x5 grid (25 pts, BOTH active)      VX: min/max +1.572e-15 #neg 0 | asym 1.62e-16
+W=1                        beta=2.0 full 5x5 grid (25 pts, BOTH active)      VX: min/max +7.548e-20 #neg 0 | asym 4.44e-17
+W=1+0.5cos2th (even)       beta=0.5 k1=pi slice (15 pts, dual-scalar kink)   VX: min/max -4.897e-17 #neg 0 | asym 1.56e-16
+W=1+0.5cos2th (even)       beta=2.0 k1=pi slice (15 pts, dual-scalar kink)   VX: min/max -1.183e-16 #neg 0 | asym 1.13e-16
+W=1+0.5cos2th (even)       beta=0.5 k1=0  slice (15 pts, lift kink)          VX: min/max +1.001e-20 #neg 0 | asym 1.17e-16
+W=1+0.5cos2th (even)       beta=2.0 k1=0  slice (15 pts, lift kink)          VX: min/max +5.663e-25 #neg 0 | asym 1.13e-16
+W=1+0.5cos2th (even)       beta=0.5 full 5x5 grid (25 pts, BOTH active)      VX: min/max +6.747e-16 #neg 0 | asym 6.34e-17
+W=1+0.5cos2th (even)       beta=2.0 full 5x5 grid (25 pts, BOTH active)      VX: min/max +3.142e-20 #neg 0 | asym 2.46e-17
+W=1+0.5sin th (odd part)   beta=0.5 k1=pi slice (15 pts, dual-scalar kink)   VX: min/max -1.409e-07 #neg 4 | asym 5.35e-03
+W=1+0.5sin th (odd part)   beta=2.0 k1=pi slice (15 pts, dual-scalar kink)   VX: min/max -8.854e-09 #neg 2 | asym 2.98e-03
+W=1+0.5sin th (odd part)   beta=0.5 k1=0  slice (15 pts, lift kink)          VX: min/max -2.329e-03 #neg 2 | asym 3.51e-01
+W=1+0.5sin th (odd part)   beta=2.0 k1=0  slice (15 pts, lift kink)          VX: min/max +4.081e-25 #neg 0 | asym 2.22e-01
+W=1+0.5sin th (odd part)   beta=0.5 full 5x5 grid (25 pts, BOTH active)      VX: min/max -4.130e-04 #neg 7 | asym 1.09e-01
+W=1+0.5sin th (odd part)   beta=2.0 full 5x5 grid (25 pts, BOTH active)      VX: min/max -1.352e-09 #neg 6 | asym 2.87e-02

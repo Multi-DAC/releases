@@ -1,0 +1,19 @@
+=== [1] BLIND COMBINED Lx=2 VILLAIN LINK-RP TEST (dual scalar + lift + Q=0 + exact Haar dU_cut) ===
+CUV=0.000 beta=0.2 k1=pi slice (15 pts, dual-scalar kink)   W: min/max -1.178e-14 #neg 0 | VX: min/max -4.508e-17 #neg 0
+CUV=0.000 beta=0.5 k1=pi slice (15 pts, dual-scalar kink)   W: min/max -5.581e-17 #neg 0 | VX: min/max -8.934e-18 #neg 0
+CUV=0.000 beta=0.2 k1=0  slice (15 pts, lift kink)          W: min/max -3.932e-06 #neg 2 | VX: min/max +5.380e-20 #neg 0
+CUV=0.000 beta=0.5 k1=0  slice (15 pts, lift kink)          W: min/max +1.146e-20 #neg 0 | VX: min/max +9.620e-21 #neg 0
+CUV=0.000 beta=0.2 full 5x5 grid (25 pts, BOTH active)      W: min/max -3.226e-08 #neg 4 | VX: min/max +5.261e-15 #neg 0
+CUV=0.000 beta=0.5 full 5x5 grid (25 pts, BOTH active)      W: min/max -1.060e-10 #neg 2 | VX: min/max +1.572e-15 #neg 0
+CUV=0.776 beta=1.7 k1=pi slice (15 pts, dual-scalar kink)   W: min/max -8.748e-03 #neg 4 | VX: min/max -5.885e-17 #neg 0
+CUV=0.776 beta=2.0 k1=pi slice (15 pts, dual-scalar kink)   W: min/max -5.066e-05 #neg 3 | VX: min/max -3.293e-19 #neg 0
+CUV=0.776 beta=3.0 k1=pi slice (15 pts, dual-scalar kink)   W: min/max -4.000e-15 #neg 0 | VX: min/max -1.167e-16 #neg 0
+CUV=0.776 beta=5.0 k1=pi slice (15 pts, dual-scalar kink)   W: min/max -3.283e-17 #neg 0 | VX: min/max -2.254e-16 #neg 0
+CUV=0.776 beta=1.7 k1=0  slice (15 pts, lift kink)          W: min/max -4.679e-02 #neg 6 | VX: min/max +1.956e-13 #neg 0
+CUV=0.776 beta=2.0 k1=0  slice (15 pts, lift kink)          W: min/max -8.901e-03 #neg 4 | VX: min/max +5.384e-14 #neg 0
+CUV=0.776 beta=3.0 k1=0  slice (15 pts, lift kink)          W: min/max -3.502e-09 #neg 1 | VX: min/max +1.278e-16 #neg 0
+CUV=0.776 beta=5.0 k1=0  slice (15 pts, lift kink)          W: min/max -2.690e-18 #neg 0 | VX: min/max -1.737e-17 #neg 0
+CUV=0.776 beta=1.7 full 5x5 grid (25 pts, BOTH active)      W: min/max -3.708e-02 #neg 13 | VX: min/max +1.490e-11 #neg 0
+CUV=0.776 beta=2.0 full 5x5 grid (25 pts, BOTH active)      W: min/max -1.051e-02 #neg 9 | VX: min/max +1.849e-11 #neg 0
+CUV=0.776 beta=3.0 full 5x5 grid (25 pts, BOTH active)      W: min/max -1.111e-09 #neg 3 | VX: min/max +3.225e-14 #neg 0
+CUV=0.776 beta=5.0 full 5x5 grid (25 pts, BOTH active)      W: min/max +2.130e-20 #neg 0 | VX: min/max +2.196e-20 #neg 0

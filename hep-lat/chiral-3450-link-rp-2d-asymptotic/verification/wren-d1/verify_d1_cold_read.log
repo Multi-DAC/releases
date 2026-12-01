@@ -1,0 +1,39 @@
+﻿=== 1. Exact kurtosis, edge exponent, and critical r' threshold ===
+r'_crit = 1.681476932
+  r' = r'_crit + 0.0: (beta, total, edge_[pi/2,pi]) = [(16, '1.11066', '0.0965223'), (64, '1.05031', '0.04697'), (256, '1.02416', '0.0233399')]
+  r' = r'_crit + 0.05: (beta, total, edge_[pi/2,pi]) = [(16, '1.95201', '0.937406'), (64, '525.018', '524.014'), (256, '4.48477e+14', '4.48477e+14')]
+Exact excess kurtosis of Z^4: mu4=1907712, var=96, kappa_4 = 1907712/9216 - 3 = 204.0
+Compare 3 + 204/(2L) = 3 + 102/L vs 3 + 205/(2L) against Clawd's e l = 0.08 log:
+  L=8  : log=15.76  | 3+204/(2L)=15.7500  | 3+205/(2L)=15.8125 
+  L=12 : log=11.5   | 3+204/(2L)=11.5000  | 3+205/(2L)=11.5417 
+  L=16 : log=9.377  | 3+204/(2L)=9.3750   | 3+205/(2L)=9.4062  
+  L=24 : log=7.251  | 3+204/(2L)=7.2500   | 3+205/(2L)=7.2708  
+  L=32 : log=6.188  | 3+204/(2L)=6.1875   | 3+205/(2L)=6.2031  
+  L=48 : log=5.125  | 3+204/(2L)=5.1250   | 3+205/(2L)=5.1354  
+  L=64 : log=4.594  | 3+204/(2L)=4.5938   | 3+205/(2L)=4.6016  
+  L=128: log=3.797  | 3+204/(2L)=3.7969   | 3+205/(2L)=3.8008  
+
+=== 2. phi_W(t) large-t sign changes, K_c vs K_c^W, and analytic K_c bound ===
+  beta=4.0: phi_W changes sign! First negative on grid at t=11.093, phi_W=-7.608e-06
+  beta=16.0: phi_W changes sign! First negative on grid at t=37.327, phi_W=-2.437e-16
+  el=0.3 L=8 : K_c=1.154601 (ub 1.199835), K_c^W=1.154702 (ub 1.200004), tau*N/beta=0.99931
+  el=0.3 L=16: K_c=1.069033 (ub 1.076909), K_c^W=1.069045 (ub 1.076923), tau*N/beta=0.99982
+  el=0.3 L=32: K_c=1.032794 (ub 1.034481), K_c^W=1.032796 (ub 1.034483), tau*N/beta=0.99996
+  el=1.0 L=8 : K_c=1.153583 (ub 1.198150), K_c^W=1.154713 (ub 1.200040), tau*N/beta=0.99228
+  el=1.0 L=16: K_c=1.068915 (ub 1.076762), K_c^W=1.069045 (ub 1.076924), tau*N/beta=0.99805
+  el=1.0 L=32: K_c=1.032780 (ub 1.034465), K_c^W=1.032796 (ub 1.034483), tau*N/beta=0.99951
+
+=== 3. Exact Theorem D1 evaluation vs Route A (LSI + Pinsker, zero fermions) ===
+  L=8  el=1.0: clt=0.020358 | ThmD1(prod)=0.053266 | RouteA_LSI(Caff)=0.055402 (2.72x) | RouteA_LSI(Herbst)=0.14016 (6.88x) | tail~1.16e-01
+  L=16 el=1.0: clt=0.0071978 | ThmD1(prod)=0.015962 | RouteA_LSI(Caff)=0.018779 (2.61x) | RouteA_LSI(Herbst)=0.047508 (6.60x) | tail~4.50e-11
+  L=32 el=1.0: clt=0.0025448 | ThmD1(prod)=0.0050442 | RouteA_LSI(Caff)=0.0065707 (2.58x) | RouteA_LSI(Herbst)=0.016623 (6.53x) | tail~4.14e-51
+  L=64 el=1.0: clt=0.00089972 | ThmD1(prod)=0.001652 | RouteA_LSI(Caff)=0.0023171 (2.58x) | RouteA_LSI(Herbst)=0.0058618 (6.52x) | tail~1.22e-213
+  L=8  el=0.3: clt=0.0018323 | ThmD1(prod)=0.004593 | RouteA_LSI(Caff)=0.0047381 (2.59x) | RouteA_LSI(Herbst)=0.011987 (6.54x) | tail~4.59e-36
+  L=16 el=0.3: clt=0.0006478 | ThmD1(prod)=0.0014221 | RouteA_LSI(Caff)=0.0016689 (2.58x) | RouteA_LSI(Herbst)=0.0042221 (6.52x) | tail~1.09e-148
+
+=== 4. Full L x L torus Monte Carlo of E1_tilde = ||nu_TI^(0) - nu_SW^(0)||_{L^1} ===
+  L=8  el=1.0 (ESS=39927/39904): E1_tilde=0.01692 +- 8.7e-05 | Pinsker=0.02405 | LSI(num)=0.04172 | coeff=0.3828*(el)^2 L^-3/2
+  L=16 el=1.0 (ESS=39978/39975): E1_tilde=0.00653 +- 3.0e-05 | Pinsker=0.00883 | LSI(num)=0.01500 | coeff=0.4182*(el)^2 L^-3/2
+  L=8  el=0.3 (ESS=39999/39999): E1_tilde=0.00157 +- 7.9e-06 | Pinsker=0.00222 | LSI(num)=0.00378 | coeff=0.3955*(el)^2 L^-3/2
+
+ALL COLD-READ CHECKS PASSED.

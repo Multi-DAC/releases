@@ -1,0 +1,14 @@
+    L1 with median lambda (D5's statistic): 5.0286e+00  L^2 x 321.8300
+(c) L=8    closure 1.2e-02  L1 dev (lambda = weighted mean) 1.9211e-02  L^2 x 1.2295  sup 9.144e-01  L^2 sup 58.52
+    L1 with median lambda (D5's statistic): 4.4897e+00  L^2 x 646.5123
+(c) L=12   closure 4.2e-04  L1 dev (lambda = weighted mean) 8.6457e-03  L^2 x 1.2450  sup 3.383e-01  L^2 sup 48.71
+    L1 with median lambda (D5's statistic): 4.3355e+00  L^2 x 1109.8952
+(c) L=16   closure 1.5e-05  L1 dev (lambda = weighted mean) 4.7421e-03  L^2 x 1.2140  sup 1.784e-01  L^2 sup 45.68
+    L1 with median lambda (D5's statistic): 4.2347e+00  L^2 x 2439.1653
+(c) L=24   closure 1.8e-08  L1 dev (lambda = weighted mean) 2.0653e-03  L^2 x 1.1896  sup 7.638e-02  L^2 sup 44.00
+    L1 with median lambda (D5's statistic): 4.2006e+00  L^2 x 4301.4539
+(c) L=32   closure 8.9e-11  L1 dev (lambda = weighted mean) 1.1542e-03  L^2 x 1.1820  sup 4.246e-02  L^2 sup 43.47
+    L1 with median lambda (D5's statistic): 4.1683e+00  L^2 x 17073.5588
+(c) L=64   closure 4.7e-09  L1 dev (lambda = weighted mean) 2.8687e-04  L^2 x 1.1750  sup 1.050e-02  L^2 sup 43.00
+    L1 with median lambda (D5's statistic): 4.1604e+00  L^2 x 68163.2027
+(c) L=128  closure 1.4e-08  L1 dev (lambda = weighted mean) 7.1616e-05  L^2 x 1.1734  sup 2.617e-03  L^2 sup 42.88

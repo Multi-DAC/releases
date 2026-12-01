@@ -1,0 +1,19 @@
+  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+  N3 = b * (2 + b) + np.sin(k0) ** 2 + np.sin(k1) ** 2
+  return N1 * N1 + N2 * N2 + N3 * N3
+  return N1 * N1 + N2 * N2 + N3 * N3
+  z = z - NN(z, k1) / d
+S4 delta_0 = min |Im k0| at N.N = 0: 0.832909 at k0 = 0.000000+0.832909j, k1 = 0.000000
+    zero region |k1| < k* = 1.680883 (kappa(k*) = 0.877087); max kappa in region 0.881374
+S9 J = 6.2897353194 (2pi = 6.2831853072);  betabar = -0.0000000000;  4 betabar = -0.0000000000
+    L=8: max |C(h1) - prediction| over 64 h1 = 1.41e-02
+    L=16: max |C(h1) - prediction| over 64 h1 = 5.22e-03
+    L=32: max |C(h1) - prediction| over 64 h1 = 5.21e-03
+S10 L=8: (i) sup_h |Z[U_h]|/|Z[1]| = 0.999655;  (iii) mean_h1 |Zbar|/|Z[1]| = 0.113850 (continuum 0.119814; ratio 0.950226)
+S10 L=16: (i) sup_h |Z[U_h]|/|Z[1]| = 0.999688;  (iii) mean_h1 |Zbar|/|Z[1]| = 0.118338 (continuum 0.119814; ratio 0.987679)
+S10 L=32: (i) sup_h |Z[U_h]|/|Z[1]| = 0.999698;  (iii) mean_h1 |Zbar|/|Z[1]| = 0.119451 (continuum 0.119814; ratio 0.996973)
+S10 L=64: (i) sup_h |Z[U_h]|/|Z[1]| = 0.999700;  (iii) mean_h1 |Zbar|/|Z[1]| = 0.119724 (continuum 0.119814; ratio 0.999246)
+S10 L=128: (i) sup_h |Z[U_h]|/|Z[1]| = 0.999700;  (iii) mean_h1 |Zbar|/|Z[1]| = 0.119791 (continuum 0.119814; ratio 0.999812)

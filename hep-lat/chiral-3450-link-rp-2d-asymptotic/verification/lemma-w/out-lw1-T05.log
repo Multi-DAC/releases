@@ -1,0 +1,23 @@
+===== T0
+T0 L= 8 N= 32: d5 discrete transport closure phase arg(close0)/2pi: sup 1.1996e-02; column eps: sup 1.1784e-02;  max|arg(close0)/2pi - eps| = 2.15e-04;  max|Re close0| = 8.0e-15
+T0 L= 8 N= 64: d5 discrete transport closure phase arg(close0)/2pi: sup 1.1603e-02; column eps: sup 1.1553e-02;  max|arg(close0)/2pi - eps| = 5.54e-05;  max|Re close0| = 1.1e-14
+T0 L= 8 N=128: d5 discrete transport closure phase arg(close0)/2pi: sup 1.1745e-02; column eps: sup 1.1732e-02;  max|arg(close0)/2pi - eps| = 1.41e-05;  max|Re close0| = 9.8e-15
+T0 L=12 N= 32: d5 discrete transport closure phase arg(close0)/2pi: sup 4.2578e-04; column eps: sup 4.1994e-04;  max|arg(close0)/2pi - eps| = 5.93e-06;  max|Re close0| = 1.8e-14
+T0 L=12 N= 64: d5 discrete transport closure phase arg(close0)/2pi: sup 4.1311e-04; column eps: sup 4.1173e-04;  max|arg(close0)/2pi - eps| = 1.53e-06;  max|Re close0| = 2.1e-14
+T0 L=12 N=128: d5 discrete transport closure phase arg(close0)/2pi: sup 4.1845e-04; column eps: sup 4.1810e-04;  max|arg(close0)/2pi - eps| = 3.88e-07;  max|Re close0| = 3.6e-14
+===== T5
+T5 L= 8 W_KK: sup|W_0| 1.169e-02 sup|W_1| 1.202e-02; max|curl W - C| 1.3e-10 (sup|C| 1.04e-01); seam jumps 6.9e-17, 6.5e-17; sup_h1 osc_h0 int W_0 = 7.270e-02; O(2,Z) invariance of C 4.9e-16
+T5 L= 8 Wbar: sup|W_0| 1.186e-02 sup|W_1| 1.186e-02; max|curl W - C| 1.2e-10 (sup|C| 1.04e-01); seam jumps 4.9e-17, 4.9e-17; sup_h1 osc_h0 int W_0 = 7.272e-02
+T5 L=12 W_KK: sup|W_0| 4.167e-04 sup|W_1| 4.191e-04; max|curl W - C| 1.4e-12 (sup|C| 3.68e-03); seam jumps 2.3e-18, 2.3e-18; sup_h1 osc_h0 int W_0 = 2.591e-03; O(2,Z) invariance of C 3.9e-16
+T5 L=12 Wbar: sup|W_0| 4.179e-04 sup|W_1| 4.179e-04; max|curl W - C| 1.4e-12 (sup|C| 3.68e-03); seam jumps 1.7e-18, 1.7e-18; sup_h1 osc_h0 int W_0 = 2.591e-03
+T5 L=16 W_KK: sup|W_0| 1.448e-05 sup|W_1| 1.450e-05; max|curl W - C| 4.8e-14 (sup|C| 1.28e-04); seam jumps 8.0e-20, 7.9e-20; sup_h1 osc_h0 int W_0 = 9.001e-05; O(2,Z) invariance of C 5.9e-16
+T5 L=16 Wbar: sup|W_0| 1.449e-05 sup|W_1| 1.449e-05; max|curl W - C| 4.8e-14 (sup|C| 1.28e-04); seam jumps 6.0e-20, 6.0e-20; sup_h1 osc_h0 int W_0 = 9.001e-05
+T5 L=24 W_KK: sup|W_0| 1.759e-08 sup|W_1| 1.759e-08; max|curl W - C| 1.1e-16 (sup|C| 1.55e-07); seam jumps 9.8e-23, 9.5e-23; sup_h1 osc_h0 int W_0 = 1.094e-07; O(2,Z) invariance of C 4.7e-16
+T5 L=24 Wbar: sup|W_0| 1.759e-08 sup|W_1| 1.759e-08; max|curl W - C| 2.7e-16 (sup|C| 1.55e-07); seam jumps 7.3e-23, 7.3e-23; sup_h1 osc_h0 int W_0 = 1.094e-07
+T5 L=32 W_KK: sup|W_0| 2.183e-11 sup|W_1| 2.183e-11; max|curl W - C| 1.2e-16 (sup|C| 1.92e-10); seam jumps 1.2e-25, 1.2e-25; sup_h1 osc_h0 int W_0 = 1.357e-10; O(2,Z) invariance of C 2.8e-16
+T5 L=32 Wbar: sup|W_0| 2.183e-11 sup|W_1| 2.183e-11; max|curl W - C| 2.4e-16 (sup|C| 1.92e-10); seam jumps 8.9e-26, 8.9e-26; sup_h1 osc_h0 int W_0 = 1.357e-10
+===== T5b
+T5b L= 8 N=64 W_KK: closure phase along h0 before 7.290e-02, after the W correction 3.482e-04  (sign check, with +: 1.455e-01)
+T5b L= 8 N=64 Wbar: closure phase along h0 before 7.290e-02, after the W correction 3.482e-04  (sign check, with +: 1.455e-01)
+T5b L=12 N=64 W_KK: closure phase along h0 before 2.596e-03, after the W correction 9.609e-06  (sign check, with +: 5.183e-03)
+T5b L=12 N=64 Wbar: closure phase along h0 before 2.596e-03, after the W correction 9.609e-06  (sign check, with +: 5.183e-03)

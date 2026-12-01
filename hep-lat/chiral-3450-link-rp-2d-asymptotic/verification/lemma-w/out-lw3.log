@@ -1,0 +1,20 @@
+T7 interior: min Re N.N on the strip |Im k1| <= 0.7 (k0 real) = +1.4403e-01;  on the polystrip |Im| <= 0.4 = +3.8852e-01  (principal branch = continued branch on both)
+T7 one-variable strip (k0 real, Im k1 = +-d): M1(d); actual max_m |c_(0,m)| e^{d m} over m = 8..32 even
+T7  d=0.50: M1 = 4.5100e+00   min|N.N| = 4.560e-01  min Re N.N = +4.560e-01   max_m |c_(0,m)| e^(d m) = 3.6525e-02  OK
+T7  d=0.60: M1 = 6.6870e+00   min|N.N| = 3.169e-01  min Re N.N = +3.169e-01   max_m |c_(0,m)| e^(d m) = 8.1287e-02  OK
+T7  d=0.70: M1 = 1.3202e+01   min|N.N| = 1.739e-01  min Re N.N = +1.440e-01   max_m |c_(0,m)| e^(d m) = 1.8091e-01  OK
+T7  d=0.75: M1 = 2.4305e+01   min|N.N| = 1.047e-01  min Re N.N = +5.256e-03   max_m |c_(0,m)| e^(d m) = 2.6988e-01  OK
+T7  d=0.80: M1 = 8.6150e+01   min|N.N| = 3.962e-02  min Re N.N = -2.014e-01   max_m |c_(0,m)| e^(d m) = 4.0262e-01  OK
+T7  d=0.82: M1 = 3.3071e+02   min|N.N| = 1.518e-02  min Re N.N = -4.007e-01   max_m |c_(0,m)| e^(d m) = 4.7248e-01  OK
+T7 polystrip (Im k0 = +-d, Im k1 = +-d): M2(d); actual max over 8 <= m0, m1 <= 24 of |c| e^{d(m0+m1)}
+T7  d=0.30: M2 = 3.6174e+00   min|N.N| = 5.615e-01  min Re N.N = +5.615e-01   max |c| e^(d|m|) = 1.4075e-03  OK
+T7  d=0.40: M2 = 5.3810e+00   min|N.N| = 3.885e-01  min Re N.N = +3.885e-01   max |c| e^(d|m|) = 6.9716e-03  OK
+T7  d=0.50: M2 = 1.1484e+01   min|N.N| = 2.026e-01  min Re N.N = -1.203e+00   max |c| e^(d|m|) = 3.4531e-02  OK
+T7  d=0.55: M2 = 2.5263e+01   min|N.N| = 1.095e-01  min Re N.N = -3.280e+00   max |c| e^(d|m|) = 7.6850e-02  OK
+T7  d=0.60: M2 = 3.3699e+02   min|N.N| = 1.766e-02  min Re N.N = -6.378e+00   max |c| e^(d|m|) = 1.7103e-01  OK
+T7 chosen: d1 = 0.7, M1 = 1.3202e+01;  d2 = 0.4, M2 = 5.3810e+00
+T7 L= 8: bound sup|C| <= 1.174e+01   bound sup|W_0| <= 1.174e+00   bound sup|W_1| <= 3.261e+00
+T7 L=12: bound sup|C| <= 6.680e-01   bound sup|W_0| <= 7.126e-02   bound sup|W_1| <= 1.779e-01
+T7 L=16: bound sup|C| <= 3.909e-02   bound sup|W_0| <= 4.333e-03   bound sup|W_1| <= 1.010e-02
+T7 L=24: bound sup|C| <= 1.385e-04   bound sup|W_0| <= 1.602e-05   bound sup|W_1| <= 3.441e-05
+T7 L=32: bound sup|C| <= 5.019e-07   bound sup|W_0| <= 5.925e-08   bound sup|W_1| <= 1.224e-07

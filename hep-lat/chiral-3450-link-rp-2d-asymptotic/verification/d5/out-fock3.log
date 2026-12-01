@@ -1,0 +1,8 @@
+L=16   S6 ptp 2.45e-11 | S7 ptp 5.93e-04 (x L^4 38.86) | S8 ptp 4.68e-03 (x L^4 306.69) | min Tc 1.052e-03
+       rho_2: A_inf (weighted-mean lambda) 1.1728; (L1-optimal lambda) 1.1718; sup|rho_2 - mean| 42.84; max |L^2 log r_L - (rho_2 - mean)| 8.697e-01
+L=32   S6 ptp 1.95e-13 | S7 ptp 3.39e-05 (x L^4 35.57) | S8 ptp 3.33e-04 (x L^4 348.96) | min Tc 1.052e-03
+       rho_2: A_inf (weighted-mean lambda) 1.1728; (L1-optimal lambda) 1.1718; sup|rho_2 - mean| 42.84; max |L^2 log r_L - (rho_2 - mean)| 2.790e-01
+L=64   S6 ptp 3.14e-13 | S7 ptp 2.07e-06 (x L^4 34.70) | S8 ptp 2.14e-05 (x L^4 358.29) | min Tc 1.052e-03
+       rho_2: A_inf (weighted-mean lambda) 1.1728; (L1-optimal lambda) 1.1718; sup|rho_2 - mean| 42.84; max |L^2 log r_L - (rho_2 - mean)| 7.284e-02
+L=128  S6 ptp 7.93e-13 | S7 ptp 1.29e-07 (x L^4 34.50) | S8 ptp 1.34e-06 (x L^4 360.58) | min Tc 1.052e-03
+       rho_2: A_inf (weighted-mean lambda) 1.1728; (L1-optimal lambda) 1.1718; sup|rho_2 - mean| 42.84; max |L^2 log r_L - (rho_2 - mean)| 1.840e-02

@@ -1,0 +1,5 @@
+T8 L= 8: sup|Wbar_0 - W_0| = 2.047e-04  sup|Wbar_1 - W_1| = 2.047e-04  B_off = 1.121e-03  |c_(L,L)| = 1.158e-05  |c_(0,L)| = 6.690e-04  sup_h1 osc_h0 phi_0 = 9.691e-05
+T8 L=12: sup|Wbar_0 - W_0| = 1.526e-06  sup|Wbar_1 - W_1| = 1.526e-06  B_off = 8.316e-06  |c_(L,L)| = 8.658e-08  |c_(0,L)| = 2.383e-05  sup_h1 osc_h0 phi_0 = 7.247e-07
+T8 L=16: sup|Wbar_0 - W_0| = 1.159e-08  sup|Wbar_1 - W_1| = 1.159e-08  B_off = 6.313e-08  |c_(L,L)| = 6.576e-10  |c_(0,L)| = 8.279e-07  sup_h1 osc_h0 phi_0 = 5.504e-09
+T8 L=24: sup|Wbar_0 - W_0| = 6.686e-13  sup|Wbar_1 - W_1| = 6.686e-13  B_off = 3.642e-12  |c_(L,L)| = 3.794e-14  |c_(0,L)| = 1.006e-09  sup_h1 osc_h0 phi_0 = 3.176e-13
+T8 L=32: sup|Wbar_0 - W_0| = 5.217e-17  sup|Wbar_1 - W_1| = 5.216e-17  B_off = 3.692e-16  |c_(L,L)| = 2.333e-18  |c_(0,L)| = 1.248e-12  sup_h1 osc_h0 phi_0 = 8.815e-17
