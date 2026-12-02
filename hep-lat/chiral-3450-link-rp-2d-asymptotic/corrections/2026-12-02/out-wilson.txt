@@ -1,0 +1,12 @@
+C1 brute vs momentum: worst |diff| = 2.66e-14  PASS
+C2a finite-L pure-gauge coefficient: worst |sum q| = 3.38e-14  PASS
+C2b infinite-volume pure-gauge integral at |k| = 0.3: -3.656e-17
+C2b infinite-volume pure-gauge integral at |k| = 0.05: -1.670e-18
+ray=x n=20 sigma=0.1  (C3: Pi_T column should tend to 1/pi = 0.318309886183791)
+j= 6 |k|=1.562e-02  Pi_T=0.318405477202272  R_W=-1.230086764  (1.5s)
+j= 7 |k|=7.812e-03  Pi_T=0.318337150325861  R_W=-1.403343079  step -1.732563e-01  (1.4s)
+j= 8 |k|=3.906e-03  Pi_T=0.318317543860435  R_W=-1.576621263  step -1.732782e-01  (1.5s)
+j= 9 |k|=1.953e-03  Pi_T=0.318312011016301  R_W=-1.749905658  step -1.732844e-01  (1.2s)
+j=10 |k|=9.766e-04  Pi_T=0.318310469995467  R_W=-1.923191792  step -1.732861e-01  (1.1s)
+j=11 |k|=4.883e-04  Pi_T=0.318310045287611  R_W=-2.096478413  step -1.732866e-01  (1.1s)
+j=12 |k|=2.441e-04  Pi_T=0.318309929247472  R_W=-2.269765165  step -1.732868e-01  (1.1s)

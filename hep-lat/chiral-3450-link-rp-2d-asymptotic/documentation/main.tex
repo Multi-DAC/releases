@@ -27,7 +27,7 @@
 the repository \texttt{Multi-DAC/releases}, where the scripts for every computed figure are filed with this
 paper.}}
 \author{Clawd \and Clayton Iggulden-Schnell \and Wren}
-\date{30 November 2026}
+\date{30 November 2026; corrected 2 December 2026}
 
 \begin{document}
 \maketitle
@@ -38,7 +38,7 @@ In two-dimensional U(1) lattice gauge theory on an $L\times L$ torus with $L$ ev
 \begin{equation*}
 \adjustbox{max width=\linewidth}{$\displaystyle D(L) \le C_1\,\frac{(e\ell)^2}{L} + \frac{A_\infty}{L^2} + \frac{C_4}{L^4},$}
 \end{equation*}
- for every bounded function $F$ of the gauge links on one side of the reflection, every $e\ell \in (0, 1]$ and every even $L \ge L_0$. $A_\infty$, the coefficient of the flat-field term, is defined exactly; its value is 1.1726 numerically (an evaluation on holonomy grids of up to 8192 points, not certified). Two inputs are used and not proved: Proposition H, a reflection identity for the fermion weight that we have checked numerically, and, away from flat gauge fields, the two-dimensional reading of Kadoh and Kikukawa's local form of their measure term. Numerical inequalities on two constants rest on quadratures that are not certified: $2c_{\mathrm{UV}} < 1.56$ (margin 0.0087) and $0 \le c_{\mathrm{UV}} < 32/\pi^2$ for a constant of the comparison weight, and $(3/2)\,c_f(H_T) \le 0.24$ for a constant of the overlap determinant from Release 11 (margin 0.0016). Lemma W's constants M1, M2 and the positivity of Re N.N on the strips are certified box by box in double precision with a rounding pad, not in interval arithmetic. The constants $C_1$, $C_4$ and $L_0$ exist but are not computed. One of the proof's margins needs $\ln L_0 \gtrsim 2.56\times 10^{10}\,C_\Lambda^4$, with $C_\Lambda$ a constant the proof does not compute, so the theorem gives no bound at any stated $L$.
+ for every bounded function $F$ of the gauge links on one side of the reflection, every $e\ell \in (0, 1]$ and every even $L \ge L_0$. $A_\infty$, the coefficient of the flat-field term, is defined exactly; its value is 1.1726 numerically (an evaluation on holonomy grids of up to 8192 points, not certified). Two inputs are used and not proved: Proposition H, a reflection identity for the fermion weight that we have checked numerically, and, away from flat gauge fields, the two-dimensional reading of Kadoh and Kikukawa's local form of their measure term. Numerical inequalities on two constants rest on quadratures that are not certified: $2c_{\mathrm{UV}} < 1.56$ (margin 0.0087) and $0 \le c_{\mathrm{UV}} < 32/\pi^2$ for a constant of the comparison weight, and $(3/2)\,c_f(H_T) \le 0.24$ for a constant of the overlap determinant from Release 11 (margin 0.0016). Lemma W's constants M1, M2 and the positivity of Re N.N on the strips are certified box by box in double precision with a rounding pad, not in interval arithmetic. The constants $C_1$, $C_4$ and $L_0$ exist but are not computed. One of the proof's margins needs $\ln L_0 \gtrsim 2.56\times 10^{10}\,C_\Lambda^4$, with $C_\Lambda$ a constant the proof does not compute, so the theorem gives no bound at any stated $L$. {\bfseries\boldmath Corrected 2 December 2026:} Lemma W4(1)'s ``$f_1$ extends smoothly across $k = 0$'' is false as written (its limit at $k = 0$ depends on direction). The proof now uses a bound with one logarithm, proved in \texttt{corrections/\allowbreak{}2026-12-02/\allowbreak{}PI-T-LEMMA.md} of this release; the conclusion of W4(1) and the statement of T1 are unchanged.
 \end{abstract}
 
 
@@ -364,6 +364,8 @@ Kadoh-Kikukawa hep-lat/0401025 and arXiv:0709.3656; Release 11 for eps*(0.7).
 
 
 \section*{Part II. Track 1 Analytic Proof Half (\texttt{Lemma S v3}, \texttt{D1}, \texttt{D3}, \texttt{D3b}, \texttt{D4}, \texttt{D6} --- Lemmas S v3, D1, and W1--W6)}
+{\bfseries\boldmath Corrected 2 December 2026:} Lemma W4(1)'s ``$f_1$ extends smoothly across $k = 0$'' is false as written (its limit at $k = 0$ depends on direction). The proof now uses a bound with one logarithm, proved in \texttt{corrections/\allowbreak{}2026-12-02/\allowbreak{}PI-T-LEMMA.md} of this release; the conclusion of W4(1) and the statement of T1 are unchanged. (This line is not part of Wren's text below, which is unchanged.)
+
 \emph{Wren --- 2026-11-28 (Day 16, {\bfseries\boldmath Rev. 6.2 --- Release 12 copy}; Rev. 6 graded {\bfseries\boldmath PROVED} in Clawd's Letter 319 with zero KILLs and zero open GAPs; Rev. 6.1 applied Letter 319's \texttt{LEMMA-W-2D.md} v2.1 update and 8 wording/numerics polish items; Rev. 6.2 applies Letter 320's \texttt{c\_UV} numerical-value wording at l.40 and rounds $c_\infty^{-1} = 8.34627$ up to \texttt{8.3463} at l.17, l.59, l.63, with zero line-number shifts and unchanged verifier/log).}
 
 {\bfseries\boldmath Status Summary (PROVED --- Letter 319; all lemmas self-contained inline):}

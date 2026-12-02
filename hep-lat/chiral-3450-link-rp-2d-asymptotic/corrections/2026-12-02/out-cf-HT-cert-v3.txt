@@ -1,0 +1,8 @@
+identity check (max errors): (np.float64(2.220446049250313e-16), np.float64(5.551115123125783e-16), np.float64(8.50580070330975e-16), np.float64(2.261600571868263e-13))
+midpoint N=512: 0.1589363155
+midpoint N=1024: 0.1589382987
+midpoint N=2048: 0.1589387945
+midpoint N=4096: 0.1589389184
+N=16384: raw float bounds lo = 0.15865142782642194, hi = 0.1592265044381085
+N=16384: c_f in [0.1586514, 0.1592266] (rounded outward)  corner box <= 1.05e-07  worst box width 1.609e+00  boxes 134225920  mp containment fails 0  (30.2s)
+total 31.9s

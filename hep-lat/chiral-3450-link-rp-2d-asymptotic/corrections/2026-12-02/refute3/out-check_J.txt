@@ -1,0 +1,8 @@
+J4: max |k| |grad_k b(p,k)| over |k|/8<=|p|<=2|k|, |p+k|>=|k|/8 (fixed p)
+  |k|=1e-01: max |k||grad_k b| = 12.0347   max |b| = 7.7059
+  |k|=1e-02: max |k||grad_k b| = 12.0979   max |b| = 7.7545
+  |k|=1e-03: max |k||grad_k b| = 12.0985   max |b| = 7.7549
+J2: max |q| |grad_k b(q-k,k)| over |q|/|k| in 1e-1..1e-3, 6 k-dirs x 4 q-dirs
+  |k|=1e-01: r=1e-01: 1.1494  r=1e-02: 1.1240  r=1e-03: 1.1287
+  |k|=1e-02: r=1e-01: 1.1574  r=1e-02: 1.1320  r=1e-03: 1.1368
+  |k|=1e-03: r=1e-01: 1.1574  r=1e-02: 1.1321  r=1e-03: 1.1369

@@ -1,0 +1,4 @@
+eps=1e-02: int |D| =  31.7531   int D (radial) = -1.571706
+eps=1e-04: int |D| =  68.6045   int D (radial) = -1.574144
+eps=1e-06: int |D| = 105.4558   int D (radial) = -1.575956
+eps=1e-08: int |D| = 142.3071   int D (radial) = -1.577770

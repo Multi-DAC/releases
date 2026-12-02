@@ -22,6 +22,33 @@ exist but are not computed. One of the proof's margins
 needs ln L_0 >~ 2.56 x 10^10 C_Lambda^4, with C_Lambda a constant the proof does not compute, so the theorem gives no
 bound at any stated L.
 
+**Correction, 2 December 2026.** One step of Lemma W4(1) was asserted without proof, and part of it is false as
+written. Rev. 6.2 l.240 and l.248 (main.tex l.832 and l.855) state that the photon-mass function
+f_1 = (1 - pi Pi_T)/(2 pi lambda) "extends smoothly across k = 0". Numerically it does not. Its limit at k = 0
+depends on the direction of approach: 2 pi f_1(t khat) -> 0.189050 - sum_mu khat_mu^4/12, which is 0.10572 along an
+axis and 0.14738 along the diagonal. It is bounded.
+
+The theorem does not need smoothness. A bound with one logarithm, |f_1(k)| <= C(1 + |ln lambda(k)|), with a matching
+gradient bound, carries W4(1) to the same conclusion, E|e^{theta A_UV theta} - 1| <= C (e l)^2/L. That bound now has
+a written proof (`corrections/2026-12-02/PI-T-LEMMA.md`), attacked in two blind refuter rounds with no step killed.
+With it:
+- ||A_UV||_op is O(ln L), not O(1);
+- the Riemann sum at l.252 is O(L), not O(1);
+- the mean bound is (e l)^2/L, which is the form l.254 already used.
+
+Nothing else in the chain changes, and the statement of T1 is unchanged.
+
+One more correction: the value c_f(H_T) is now certified in interval arithmetic, c_f(H_T) in [0.1586514, 0.1592266],
+so (3/2) c_f(H_T) <= 0.2388399 < 0.24 (`corrections/2026-12-02/cf_HT_cert.py`, with its output
+`out-cf-HT-cert-v3.txt`). The line "Numerical inequalities on two constants rest on quadratures that are not
+certified" now applies to c_UV only.
+
+The paper carries the W4(1) correction as a dated line in its abstract and at the head of Part II. The eight texts are
+unchanged.
+
+- `corrections/2026-12-02/`: the files of this correction. The Pi_T lemma (`PI-T-LEMMA.md`) with its two refuter
+  reports and their scripts (`refute2/`, `refute3/`); the kernel, quadrature and Wilson-control scripts behind the
+  numbers above, with their outputs (`pit_*.py`, `out-*.txt`); and the c_f certificate (`cf_HT_cert.py`).
 - `documentation/main.pdf`: the paper, with its LaTeX source `main.tex`. It is the eight texts below typeset in one
   document, in the order listed, under an abstract that is this README's first paragraph. The words of the texts are
   unchanged; their headings moved down one level, and the typesetting renders their markdown. Where the PDF and a
