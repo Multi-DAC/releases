@@ -1,0 +1,97 @@
+﻿==============================================================================
+VERIFICATION OF 2D OFF-FLAT KADOH-KIKUKAWA CONSTRUCTION (LEMMA W5(4))
+==============================================================================
+
+[S1] Spectral gap, exact nearest-neighbor resolvent formula for dS[V], & Combes-Thomas bounds
+  Gap check (L=4,6, eps_0=0.039, q=5): min|eig(H_W)|=0.6977 (>= 0.46322), min|eig(H_T)|=0.3893 (>= 0.0874)
+  L=4, q=5 (eps_0=0.039): ||dS_eigh - dS_resolvent||_op = 2.734e-14
+  gamma_* = 0.02801; max CT ratios: K^-1=0.1978, Kt^-1=0.1978 (<= 1.0)
+  L=8, q=5: J_nu^(1)(0, z) max by d_1^tor(0, z):
+    d_1= 0: max|J| = 2.4684e-05   (analytic CT ceiling = 1.1140e+02)
+    d_1= 1: max|J| = 2.6093e-02   (analytic CT ceiling = 1.0533e+02)
+    d_1= 2: max|J| = 2.6092e-02   (analytic CT ceiling = 9.9593e+01)
+    d_1= 3: max|J| = 3.5288e-03   (analytic CT ceiling = 9.4167e+01)
+    d_1= 4: max|J| = 4.9465e-04   (analytic CT ceiling = 8.9037e+01)
+    d_1= 5: max|J| = 9.7481e-05   (analytic CT ceiling = 8.4187e+01)
+    d_1= 6: max|J| = 1.0933e-05   (analytic CT ceiling = 7.9601e+01)
+    d_1= 7: max|J| = 2.4215e-06   (analytic CT ceiling = 7.5264e+01)
+    d_1= 8: max|J| = 8.1762e-08   (analytic CT ceiling = 7.1164e+01)
+
+[S2] Ward identity, zero sum, F^(1) reconstruction, c_3450(U) decay, fixed-h variation
+  L=4: ward=3.54e-15  zsum=6.68e-17  curl_err=4.03e-15  c^(1)=-0.18830680 (-1/2pi=-0.15915494, spread=8.33e-17)  |c_3450|=5.106e-01 (spread=2.33e-15)  sum_x Ftilde=2.26e-15
+  L=6: ward=3.92e-15  zsum=8.89e-17  curl_err=4.00e-15  c^(1)=-0.15444864 (-1/2pi=-0.15915494, spread=1.94e-16)  |c_3450|=5.941e-02 (spread=5.97e-15)  sum_x Ftilde=6.01e-15
+  L=8: ward=2.92e-15  zsum=9.37e-17  curl_err=4.21e-15  c^(1)=-0.15870361 (-1/2pi=-0.15915494, spread=3.05e-16)  |c_3450|=1.942e-02 (spread=5.58e-15)  sum_x Ftilde=5.58e-15
+  L=4 fixed-h variation max|dA_exact - sum Ftilde dth| = 2.704e-13  (FD err=6.941e-08)
+
+[S3] Exact Poincare kernel P_site and local current k_mu[U](w)
+  L=4: max|d^* P_site(w; y) - (delta_y - delta_0)|  = 0.000e+00
+  L=4: max O(2,Z) covariance error of P_site      = 0.000e+00
+  L=4: max|d^* k[U] - A[U]|                       = 4.909e-14  (max|A|=6.373e-03)
+  L=4: max|k[U^alpha] - k[U]|                     = 2.037e-15
+  L=4: max|k[T_a U] - T_a k[U]|                   = 1.566e-15
+  L=4: max O(2,Z) axial-vector err of k (all 8 R) = 2.595e-15
+  L=4: max|k[Ubar] + k[U]|                        = 1.811e-15
+  L=4: max|k[U_h]| (flat field)                   = 4.574e-29
+  L=6 locality max|dk_mu(0)/dA_0(y)| by d_1^tor(0,y):
+    d_1= 0: 1.1636e-02
+    d_1= 1: 1.3378e-02
+    d_1= 2: 1.2266e-02
+    d_1= 3: 7.1973e-03
+    d_1= 4: 6.7135e-03
+    d_1= 5: 3.1372e-03
+    d_1= 6: 3.0017e-03
+  Antipodal locality |dk_mu(0)/dA_0(L/2, L/2)| across L = 4, 6, 8, 10:
+    L= 4 (d_1= 4): max|dk(0)/dA_0(L/2,L/2)| = 3.1686e-02
+    L= 6 (d_1= 6): max|dk(0)/dA_0(L/2,L/2)| = 4.0283e-03
+    L= 8 (d_1= 8): max|dk(0)/dA_0(L/2,L/2)| = 4.2870e-04
+    L=10 (d_1=10): max|dk(0)/dA_0(L/2,L/2)| = 4.8122e-05
+
+[S4] Full 3-term KK (3.33) & (3.37) off flat fields (L=4)
+  4a. Gauge Ward: |L^diam_{-d om}[U] - sum om A|  = 1.553e-12  (val=-1.0613e-03)
+  4b. Gauge inv:  |L^diam[U^alpha] - L^diam[U]|    = 3.117e-10  (val=-1.1077e-01)
+  4c. Trans inv:  |L^diam[T_a U] - L^diam[U]|      = 8.800e-10
+  4d. Integrab (full): |dL^diam - R|               = 6.611e-08  (R=9.940925e-02)
+      Term 1: |dT1 - (R - C_wl)| = 6.677e-09  Term 2: |T2 - dF| = 1.404e-10 (nested dT2=1.406e-07)  Term 3: |dT3 - C_wl| = 1.313e-11
+  4e. O(2,Z) cov: max|Lbar[U^R] - det(R) Lbar[U]|  = 2.776e-17  (Lbar=-1.1117e-01)
+  4f. Radial collapse at t=0.73:
+      L^diam_{A^T}[U_t]     = -2.444416916827e-06  (Term1=+6.8105e-03, Term2=-6.8129e-03, Term3=-2.7180e-19)
+      Lbar^diam_{A^T}[U_t]  = -2.444413469270e-06
+      sum A^T . k[U_t]        = -2.444416629297e-06
+      |L^diam - sum A^T.k|    = 2.875e-13
+      |Lbar^diam - sum A^T.k| = 3.160e-12
+  4g. Fubini Phi_k: direct=-1.669582296074e-06  fubini=-1.669582296084e-06  diff=1.063e-17
+  4h. Theorem K4(6) strict exponential locality of j^diam and jbar^diam:
+      L=4 exact split max|j^diam - (J_loc+C_0)| = 6.522e-11, seam spread = 9.333e-15
+      L= 4: Omega(dh1,dh0)=-1.3846e+00 (antipodal_diff=7.97e-11)  |C_0|=7.5161e-03  |dj^diam_0(0)/dA_0(L/2,L/2)|=3.5670e-03
+      L= 6: Omega(dh1,dh0)=-2.7129e-01 (antipodal_diff=6.26e-11)  |C_0|=8.9205e-04  |dj^diam_0(0)/dA_0(L/2,L/2)|=3.4672e-04
+      L= 8: Omega(dh1,dh0)=-5.1420e-02 (antipodal_diff=1.08e-11)  |C_0|=1.2648e-04  |dj^diam_0(0)/dA_0(L/2,L/2)|=9.7677e-06
+  4i. Theorem K4(5) Wilson-line holonomy Hol(nabla^H4) along h_0 in [0, 2*pi] (L=4):
+      generator gamma_0^WL (h1=0.0, N=128): |Hol_tr - 1|=1.239e-14  2*pi*W_0=+0.000000
+      control h1=0.9: |Hol_tr - 1|=8.830e-01  2*pi*W_0=+0.913609  |Hol_H4 - 1|=3.600e-03 (N=256) -> 8.988e-04 (N=512, ratio=4.006)  Rich=1.721e-06
+
+[S5] Flat-field exponential decay, C-parity at h=0, and Phi_k scaling in (e*l, L)
+  L= 4 flat: max|Ftilde_3450(U_h)| = 7.5347e-02   |c_3450(U_h)| = 1.8905e-01
+  L= 6 flat: max|Ftilde_3450(U_h)| = 1.2041e-02   |c_3450(U_h)| = 5.1486e-02
+  L= 8 flat: max|Ftilde_3450(U_h)| = 1.8696e-03   |c_3450(U_h)| = 1.0620e-02
+  L=10 flat: max|Ftilde_3450(U_h)| = 2.9662e-04   |c_3450(U_h)| = 2.0592e-03
+  L=4 h=0 C-parity: max|F^(1)(V_+u) - F^(1)(V_-u)| = 8.847e-15
+  L=6 Phi_k amplitude scaling at h=(0.63,-1.21) (O(amp^3 e^{-cL}) + O(amp^4)):
+    amp=1.00: Phi_k=-7.002250e-06  Phi_flat=-6.897431e-06  Phi_off/amp^4=-1.048186e-07
+    amp=0.50: Phi_k=-1.739418e-06  Phi_flat=-1.724358e-06  Phi_off/amp^4=-2.409592e-07
+    amp=0.25: Phi_k=-4.330939e-07  Phi_flat=-4.310895e-07  Phi_off/amp^4=-5.131433e-07
+  L=6 Phi_k amplitude scaling at h=(0,0) (exact C-parity => pure O(amp^4)):
+    amp=1.00: Phi_k=+1.940388e-08  Phi_flat=+8.569512e-21  Phi_off/amp^4=+1.94038765e-08
+    amp=0.50: Phi_k=+1.211053e-09  Phi_flat=+2.142378e-21  Phi_off/amp^4=+1.93768485e-08
+    amp=0.25: Phi_k=+7.566443e-11  Phi_flat=+5.355945e-22  Phi_off/amp^4=+1.93700947e-08
+  Isolated Piece (III) holonomy-shift decay at u=0.5, h=(1.17,-2.03):
+    L= 4: max|Piece_III_3450| = 4.2513e-03   max|Piece_III_(q=5)| = 1.2489e-04
+    L= 6: max|Piece_III_3450| = 9.7476e-04   max|Piece_III_(q=5)| = 2.7689e-05
+    L= 8: max|Piece_III_3450| = 2.2113e-04   max|Piece_III_(q=5)| = 9.2633e-06
+    L=10: max|Piece_III_3450| = 4.7003e-05   max|Piece_III_(q=5)| = 1.7207e-06
+  Periodic axial gauge identity max|(A_ax - A^T) + d chi| on Z_L^2:
+    L= 4: max|(A_ax - A^T) + d chi| = 1.475e-17
+    L= 6: max|(A_ax - A^T) + d chi| = 2.082e-17
+    L= 8: max|(A_ax - A^T) + d chi| = 4.163e-17
+    L=12: max|(A_ax - A^T) + d chi| = 7.286e-17
+
+ALL CHECKS PASSED in 150.58s.

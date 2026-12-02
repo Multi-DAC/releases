@@ -1,12 +1,12 @@
 [1] v_off(beta), beta' = beta - 2c
-  beta=    16  v_off=7.212324e-02  beta'*v_off=1.042078
-  beta=    24  v_off=4.566742e-02  beta'*v_off=1.025169  nonincreasing: True
-  beta=    32  v_off=3.343178e-02  beta'*v_off=1.017950  nonincreasing: True
-  beta=    64  v_off=1.614698e-02  beta'*v_off=1.008356  nonincreasing: True
-  beta=   128  v_off=7.940287e-03  beta'*v_off=1.004038  nonincreasing: True
-  beta=   256  v_off=3.937870e-03  beta'*v_off=1.001986  nonincreasing: True
-  beta=  1024  v_off=9.785238e-04  beta'*v_off=1.000490  nonincreasing: True
-  beta=  4096  v_off=2.442630e-04  beta'*v_off=1.000122  nonincreasing: True
+  beta=    16  v_off=7.216996e-02  beta'*v_off=1.042134
+  beta=    24  v_off=4.568580e-02  beta'*v_off=1.025189  nonincreasing: True
+  beta=    32  v_off=3.344155e-02  beta'*v_off=1.017961  nonincreasing: True
+  beta=    64  v_off=1.614924e-02  beta'*v_off=1.008359  nonincreasing: True
+  beta=   128  v_off=7.940830e-03  beta'*v_off=1.004039  nonincreasing: True
+  beta=   256  v_off=3.938004e-03  beta'*v_off=1.001986  nonincreasing: True
+  beta=  1024  v_off=9.785320e-04  beta'*v_off=1.000490  nonincreasing: True
+  beta=  4096  v_off=2.442635e-04  beta'*v_off=1.000122  nonincreasing: True
 [2] tr A: numerical vs proved bound
   L=   4  trA=4.2917  trA/L^2 - lnL/(2pi)=0.047594  bound=7.4250  holds=True  bound/(L^2 lnL)=0.3348 (pi/8=0.3927)  shell=13.5  shell>=bound: True
   L=   8  trA=24.2749  trA/L^2 - lnL/(2pi)=0.048341  bound=47.7344  holds=True  bound/(L^2 lnL)=0.3587 (pi/8=0.3927)  shell=76.4  shell>=bound: True
@@ -19,34 +19,34 @@
   q in Lambda_0: 3*3 + 4*4 - 5*5 = 0
   lattice points kept: 683; max |Zflat[h+2pi] - Zflat[h]| = 2.44e-15
 [4] hypotheses (a) 2 sigma_R <= pi and (b) (2L-1) erfc(pi sqrt(beta'/2)) <= 1/4; [5] ln(bound)
-  e l=1.00 L=  4  (a) 2 sigma_R=2.061 ok=True  (b) 5.0e-32 ok=True  ln(E_2 bound)=       -27.3
-  e l=1.00 L=  6  (a) 2 sigma_R=2.027 ok=True  (b) 7.0e-75 ok=True  ln(E_2 bound)=       -84.1
-  e l=1.00 L=  8  (a) 2 sigma_R=2.015 ok=True  (b) 7.0e-135 ok=True  ln(E_2 bound)=      -164.7
-  e l=1.00 L= 16  (a) 2 sigma_R=2.004 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=      -724.2
+  e l=1.00 L=  4  (a) 2 sigma_R=2.061 ok=True  (b) 5.2e-32 ok=True  ln(E_2 bound)=       -27.3
+  e l=1.00 L=  6  (a) 2 sigma_R=2.027 ok=True  (b) 7.3e-75 ok=True  ln(E_2 bound)=       -84.1
+  e l=1.00 L=  8  (a) 2 sigma_R=2.015 ok=True  (b) 7.3e-135 ok=True  ln(E_2 bound)=      -164.7
+  e l=1.00 L= 16  (a) 2 sigma_R=2.004 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=      -724.1
   e l=1.00 L= 32  (a) 2 sigma_R=2.001 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=     -2973.9
-  e l=1.00 L= 64  (a) 2 sigma_R=2.000 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -11985.5
-  e l=0.30 L=  4  (a) 2 sigma_R=0.584 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=      -835.4
-  e l=0.30 L=  6  (a) 2 sigma_R=0.593 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=     -1891.4
+  e l=1.00 L= 64  (a) 2 sigma_R=2.000 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -11985.4
+  e l=0.30 L=  4  (a) 2 sigma_R=0.584 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=      -835.3
+  e l=0.30 L=  6  (a) 2 sigma_R=0.593 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=     -1891.3
   e l=0.30 L=  8  (a) 2 sigma_R=0.596 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=     -3370.2
-  e l=0.30 L= 16  (a) 2 sigma_R=0.599 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -13512.8
-  e l=0.30 L= 32  (a) 2 sigma_R=0.600 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -54086.1
+  e l=0.30 L= 16  (a) 2 sigma_R=0.599 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -13512.7
+  e l=0.30 L= 32  (a) 2 sigma_R=0.600 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -54086.0
   e l=0.30 L= 64  (a) 2 sigma_R=0.600 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=   -216382.3
   e l=0.08 L=  4  (a) 2 sigma_R=0.155 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -12295.8
-  e l=0.08 L=  6  (a) 2 sigma_R=0.158 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -27676.7
+  e l=0.08 L=  6  (a) 2 sigma_R=0.158 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -27676.6
   e l=0.08 L=  8  (a) 2 sigma_R=0.159 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=    -49210.1
-  e l=0.08 L= 16  (a) 2 sigma_R=0.160 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=   -196869.5
+  e l=0.08 L= 16  (a) 2 sigma_R=0.160 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=   -196869.4
   e l=0.08 L= 32  (a) 2 sigma_R=0.160 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=   -787509.0
-  e l=0.08 L= 64  (a) 2 sigma_R=0.160 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=  -3150069.4
+  e l=0.08 L= 64  (a) 2 sigma_R=0.160 ok=True  (b) 0.0e+00 ok=True  ln(E_2 bound)=  -3150069.3
 [6] Lemma L: Bt(beta) >= beta' v_off; Bt nonincreasing; uniform (a), (b)
-  beta=    16  Bt=1.880750  beta'*v_off=1.042078  Bt>=exact: True
-  beta=    24  Bt=1.510530  beta'*v_off=1.025169  Bt>=exact: True
-  beta=    32  Bt=1.372212  beta'*v_off=1.017950  Bt>=exact: True
-  beta=    64  Bt=1.190782  beta'*v_off=1.008356  Bt>=exact: True
-  beta=   128  Bt=1.102820  beta'*v_off=1.004038  Bt>=exact: True
-  beta=   256  Bt=1.056297  beta'*v_off=1.001986  Bt>=exact: True
+  beta=    16  Bt=1.883167  beta'*v_off=1.042134  Bt>=exact: True
+  beta=    24  Bt=1.511039  beta'*v_off=1.025189  Bt>=exact: True
+  beta=    32  Bt=1.372414  beta'*v_off=1.017961  Bt>=exact: True
+  beta=    64  Bt=1.190816  beta'*v_off=1.008359  Bt>=exact: True
+  beta=   128  Bt=1.102827  beta'*v_off=1.004039  Bt>=exact: True
+  beta=   256  Bt=1.056299  beta'*v_off=1.001986  Bt>=exact: True
   beta=  1024  Bt=1.016964  beta'*v_off=1.000490  Bt>=exact: True
   beta=  4096  Bt=1.005033  beta'*v_off=1.000122  Bt>=exact: True
-  Bt(L^2) nonincreasing over even L = 4..4096: True; Bt(16) = 1.880750; Bt(4096^2) - 1 = 2.447e-06
-  (a) uniform: sigma_R^2 <= Bt(16) + 7/(16 - 2c) = 2.365227; 2 sqrt = 3.075859 <= pi: True
-  (b) uniform: (2L - 1) erfc(.) <= 7 exp(-pi^2 (16 - 2c)/2) = 7.577e-31 <= 1/4: True
+  Bt(L^2) nonincreasing over even L = 4..4096: True; Bt(16) = 1.883167; Bt(4096^2) - 1 = 2.447e-06
+  (a) uniform: sigma_R^2 <= Bt(16) + 7/(16 - 2c) = 2.367932; 2 sqrt = 3.077617 <= pi: True
+  (b) uniform: (2L - 1) erfc(.) <= 7 exp(-pi^2 (16 - 2c)/2) = 7.905e-31 <= 1/4: True
 DONE

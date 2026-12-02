@@ -1,0 +1,8 @@
+T2  Lbar theta-odd and chi-odd at L = 4 (Wren's eval_L_diamond / eval_Lbar_diamond, n_gl_s=8, n_gl_k=6)
+  field 0: h=(+3.113,+1.839)  Lbar=+8.1114077484e-03  Lbar[thU,th eta]=-8.1114082938e-03  |sum|=5.45e-10  (one Lbar 7s)
+           mutant unaveraged: L=+3.676746e-03 L[th]=-3.676750e-03 |sum|=4.81e-09;  mutant no det R: |sum|=3.19e-11, |diff|=1.18e-11
+  field 1: h=(+0.329,-2.007)  Lbar=+1.3658399325e-01  Lbar[thU,th eta]=-1.3658400839e-01  |sum|=1.51e-08  (one Lbar 8s)
+           mutant unaveraged: L=+1.085344e-01 L[th]=-1.085344e-01 |sum|=1.18e-08;  mutant no det R: |sum|=1.86e-12, |diff|=1.27e-11
+  chi-odd: Lbar^3450 = +2.6155361558e-01, Lbar^(chi flipped) = -2.6155361558e-01, |sum| = 0.00e+00   [79s]
+
+DONE

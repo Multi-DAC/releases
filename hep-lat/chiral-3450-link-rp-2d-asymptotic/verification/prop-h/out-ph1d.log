@@ -1,0 +1,30 @@
+T5  can the machinery see a boundary sign? (L = 4 and 6, three fields each, max over fields)
+  L=4 AP-AP: theta, no sign 0.00e+00;  theta, sign tau (mutant) 1.00e+00;  R_0, no sign 1.00e+00;  R_0, sign tau 0.00e+00
+  L=4 P-P: theta, no sign 0.00e+00;  theta, sign tau (mutant) 1.00e+00;  R_0, no sign 0.00e+00;  R_0, sign tau 1.00e+00
+  L=6 AP-AP: theta, no sign 0.00e+00;  theta, sign tau (mutant) 1.00e+00;  R_0, no sign 1.00e+00;  R_0, sign tau 0.00e+00
+  L=6 P-P: theta, no sign 0.00e+00;  theta, sign tau (mutant) 1.00e+00;  R_0, no sign 0.00e+00;  R_0, sign tau 1.00e+00
+  expected: AP-AP theta 0 / mutant O(1), R_0 O(1) / 0;  P-P theta 0 / mutant O(1), R_0 0 / O(1)   [0s]
+
+T7  T3 on admissible fields (|theta_p| <= 0.035, Q = 0, holonomy h random, no gauge phases), H_T gap along both paths
+  L=4 field 0: max|theta_p| 0.035, h=(+0.11,-2.41), min gap 0.396; q3 |rho/rho(1) - 1| 2.9e-15; q4 |rho/rho(1) - 1| 2.3e-15; q5 |rho/rho(1) - 1| 3.3e-14; product 3.0e-14
+  L=4 field 1: max|theta_p| 0.035, h=(+0.30,-2.82), min gap 0.397; q3 |rho/rho(1) - 1| 9.8e-15; q4 |rho/rho(1) - 1| 4.1e-15; q5 |rho/rho(1) - 1| 1.9e-15; product 1.2e-14
+  L=6 field 0: max|theta_p| 0.035, h=(-0.47,-0.25), min gap 0.396; q3 |rho/rho(1) - 1| 5.8e-15; q4 |rho/rho(1) - 1| 6.0e-15; q5 |rho/rho(1) - 1| 8.0e-15; product 2.8e-15
+  L=6 field 1: max|theta_p| 0.035, h=(-1.36,+1.31), min gap 0.393; q3 |rho/rho(1) - 1| 1.7e-14; q4 |rho/rho(1) - 1| 7.3e-15; q5 |rho/rho(1) - 1| 1.0e-14; product 3.5e-15
+  [2s]
+
+T6  T2's identity with a wrong partner must fail (T2's field 0, L = 4)
+  Lbar[U, eta] = +8.1114077484e-03
+  theta U, theta eta (the identity): Lbar = -8.1114082938e-03, |Lbar[U, eta] + this| = 5.45e-10
+  theta U, eta (control): Lbar = +3.6779431247e-03, |Lbar[U, eta] + this| = 1.18e-02
+  U, theta eta (control): Lbar = -3.6779422933e-03, |Lbar[U, eta] + this| = 4.43e-03
+  theta U, theta eta without the minus on eta_0 (control): Lbar = +6.3078085517e-04, |Lbar[U, eta] + this| = 8.74e-03
+  [39s]
+
+T4  eps_fd ladder on the averaged Lbar, T2's field 1 (L = 4, n_gl_s = 8, n_gl_k = 6)
+  eps_fd = 8e-05: Lbar = +1.365837717080e-01  |Lbar[U] + Lbar[thU]| = 2.424e-07  [55s]
+  eps_fd = 4e-05: Lbar = +1.365839489387e-01  |Lbar[U] + Lbar[thU]| = 6.057e-08  [71s]
+  eps_fd = 2e-05: Lbar = +1.365839932461e-01  |Lbar[U] + Lbar[thU]| = 1.514e-08  [86s]
+  eps_fd = 1e-05: Lbar = +1.365840042758e-01  |Lbar[U] + Lbar[thU]| = 3.816e-09  [101s]
+  eps_fd = 5e-06: Lbar = +1.365840071549e-01  |Lbar[U] + Lbar[thU]| = 8.801e-10  [115s]
+
+DONE

@@ -1,4 +1,4 @@
-# D5 analytic: the flat ratio is 1 + rho_2/L^2, plus the C_flat constants. Proof text v2 (v1 cold-read by Wren, her letter 03 of 11-28); v2.1 pointers to LEMMA-W-2D (11-28); v2.2 Lemma W cold-read and PROVED on flat fields (Wren 06, 11-28); v2.3 corrects the numerical value of A_inf to 1.1726 (11-28, l.313); v2.4 (11-28, after the third and fourth wording rounds) gives the sup of |rho_2 - mean| on refined grids, at least 42.94 (l.26, 92, 313), says at l.25 that the Fock-form series is on 256 holonomies, adds the h_0-grid and eps checks at l.313, and qualifies two clauses there (the analytic rho_2; the same to 6 digits at L = 64); the fourth round read an intermediate text that still carried the label v2.3 and gave the sup as 42.94/L^2, not as a lower bound; v2.5 (11-28, after the fifth round) changes this list only
+# D5 analytic: the flat ratio is 1 + rho_2/L^2, plus the C_flat constants. Proof text v2 (v1 cold-read by Wren, her letter 03 of 11-28); v2.1 pointers to LEMMA-W-2D (11-28); v2.2 Lemma W cold-read and PROVED on flat fields (Wren 06, 11-28); v2.3 corrects the numerical value of A_inf to 1.1726 (11-28, l.313); v2.4 (11-28, after the third and fourth wording rounds) gives the sup of |rho_2 - mean| on refined grids, at least 42.94 (l.26, 92, 313), says at l.25 that the Fock-form series is on 256 holonomies, adds the h_0-grid and eps checks at l.313, and qualifies two clauses there (the analytic rho_2; the same to 6 digits at L = 64); the fourth round read an intermediate text that still carried the label v2.3 and gave the sup as 42.94/L^2, not as a lower bound; v2.5 (11-28, after the fifth round) changes this list only; v2.6 (Rev. 6.3, 12-02): Prop H is PROVED on U_adm (TRACK1-STATEMENT H4), which contains the flat fields, with H4's Z_3450[1] > 0, modulo W5(4) K4(4)-(5) (DAY1.md v3), so D5's sign rests on W5(4); l.37's (CHECKED) and l.42's grade are the dated v2 text
 
 **v2 changes (Sat 11-28, after Wren's cold read, letter 03, received 01:10).** All of them are hers. I checked each
 one before applying it.
@@ -278,7 +278,7 @@ Moreover, Zbar(h_1) = sigma |Zbar(h_1)| with one sign sigma for all h_1 (uses Pr
 - Z^H4[U_h] = kappa_L Z^tr[U_h] exp(-i int Wbar.dh). KK's terms 1 and 2 vanish at every flat field, by (F1) tr P-hat(x,x) = 1 and (F2) q_L = 0.
 - W_0 = eps exactly: the h_0-charge is the integer C_int, so Lemma H's "rounding absorbed into E" is not needed under H4.
 - The axis part W^axis is O(2,Z)-invariant; only W^off, with |W^off| <= 96 M2 x_2^2 (1 + O(x_2)), x_2 = e^{-0.4 L}, M2 <= 5.388, moves |Zbar|. So the term below becomes 2 pi sup|W^off| mean|Z|/|Zbar| = O(e^{-0.8 L}/c_T), for L >= L_0.
-- The reality of Zbar on flat fields comes from (W4)'s closure and time reflection. It is not evidence for Prop H, which still carries the sign.
+- D5 cites Prop H (proved on U_adm, Rev. 6.3) for the reality of Zbar on flat fields. Its observed reality up to one global phase is attributed to (W4)'s closure with time reflection (LEMMA-W-2D l.50-54): a numerical cross-check, not evidence for the O(2,Z) average.
 - The v2 text below is kept for the record; its "A~' = 0" step is replaced by (F1)-(F2), and kappa_5, nu_5, varrho by the explicit bounds.
 
 *v2 text (READ from KK 0709.3656; constants unspecified):*
@@ -340,7 +340,7 @@ Moreover, Zbar(h_1) = sigma |Zbar(h_1)| with one sign sigma for all h_1 (uses Pr
 - **Lemma M** (v2): the kernel N and the transport phase are now PROVED by the 2x2 algebra in §3 (Wren's D5-F5). What stays an input is the identification of the transported phase with the KK measure on flat fields; that is the content of Lemma W plus letter 305's construction.
 - **KK's constants** kappa_5, nu_5 and varrho are unspecified (Lemma W). The 2D transcription is ours.
   v2.1: on flat fields, replaced by LEMMA-W-2D's certified M1 <= 13.24 (d_1 = 0.7) and M2 <= 5.388 (d_2 = 0.4). The 2D transcription of KK (3.33) and (3.37) stays the definition of H4.
-- **Prop H** is CHECKED, not proved. It is used only for the constant sign of Zbar. Without it, Corollary 1 holds for |Zbar| but not for Zbar with one complex lambda.
+- **Prop H** is PROVED on U_adm (with H4's Z_3450[1] > 0), modulo W5(4) K4(4)-(5); flat fields lie in U_adm. It is used only for the constant sign of Zbar. Without it, Corollary 1 holds for |Zbar| but not for Zbar with one complex lambda.
 - **delta_0 and delta_1** are proved positive; their values are numerical. C_R and L_0 are measured.
   - The Fock form is poor at L = 8: max |log ratio| 3.1 where T is small, weighted L^1 1.6e-2. That is the closure 1.2e-2 amplified by up to 1/T of about 950.
   - From L = 16 the D5' it gives agrees with the measured D5 to 4 digits.

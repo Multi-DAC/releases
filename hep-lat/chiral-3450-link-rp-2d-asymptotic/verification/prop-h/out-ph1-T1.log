@@ -1,0 +1,7 @@
+T1  intertwiner Pc = Pi_theta (x) gamma_1 (AP-AP, H_T, m = 0.7)
+  L=4: max residual D_W 0.0e+00, H_T (sign -) 1.7e-16, Phat_-[thU] vs Pc Phat_+ Pc^dag 1.8e-14, D_ov 3.6e-14
+        mutants (min residual over fields; must be O(1)): gamma_0 1.00e+00, theta without translation 9.58e-01
+  L=6: max residual D_W 0.0e+00, H_T (sign -) 2.8e-16, Phat_-[thU] vs Pc Phat_+ Pc^dag 5.0e-14, D_ov 1.0e-13
+        mutants (min residual over fields; must be O(1)): gamma_0 1.00e+00, theta without translation 9.99e-01
+  theta == T_(1,0) o pullback by diag(-1,1): field 0.0e+00, 1-form 0.0e+00   [0s]
+

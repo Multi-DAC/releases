@@ -13,10 +13,10 @@ values violate link reflection positivity by at most 2 ||F||_inf^2 D(L), with
 
 for every bounded function F of the gauge links on one side of the reflection, every e l in (0, 1] and every even
 L >= L_0. A_inf, the coefficient of the flat-field term, is defined exactly; its value is 1.1726 numerically (an
-evaluation on holonomy grids of up to 8192 points, not certified). Two inputs are used and not proved: Proposition H, a reflection
-identity for the fermion weight that we have checked numerically, and, away from flat gauge fields, the
-two-dimensional reading of Kadoh and Kikukawa's local form of their measure term. Numerical inequalities on two constants rest on
-quadratures that are not certified: 2 c_UV < 1.56 (margin 0.0087) and 0 <= c_UV < 32/pi^2 for a constant of the comparison weight, and
+evaluation on holonomy grids of up to 8192 points, not certified). One input is used and not proved: away from flat gauge fields, the
+two-dimensional reading of Kadoh and Kikukawa's local form of their measure term. Proposition H, a reflection identity for the fermion weight, is proved on admissible gauge fields, modulo that same reading (Revision 6.3); off them it is a condition on how the weight is completed, met by a reflection-covariant completion such as zero.
+Numerical inequalities on two constants rest on
+quadratures that are not certified: 0 <= c_UV <= 0.78 (margin 0.00435; it implies every inequality on c_UV that the proof uses, T1-ASSEMBLY l.117) for a constant of the comparison weight, and
 (3/2) c_f(H_T) <= 0.24 for a constant of the overlap determinant from Release 11 (margin 0.0016). Lemma W's constants M1, M2 and the positivity of Re N.N on the strips are certified box by box in double precision with a rounding pad, not in interval arithmetic. The constants C_1, C_4 and L_0
 exist but are not computed. One of the proof's margins
 needs ln L_0 >~ 2.56 x 10^10 C_Lambda^4, with C_Lambda a constant the proof does not compute, so the theorem gives no
@@ -44,34 +44,34 @@ so (3/2) c_f(H_T) <= 0.2388399 < 0.24 (`corrections/2026-12-02/cf_HT_cert.py`, w
 certified" now applies to c_UV only.
 
 The paper carries the W4(1) correction as a dated line in its abstract and at the head of Part II. The eight texts are
-unchanged.
+unchanged by this correction. Revision 6.3 (the same day) edits six of them in place, line numbers kept; every edit is in `corrections/2026-12-02-rev63/`.
 
 - `corrections/2026-12-02/`: the files of this correction. The Pi_T lemma (`PI-T-LEMMA.md`) with its two refuter
   reports and their scripts (`refute2/`, `refute3/`); the kernel, quadrature and Wilson-control scripts behind the
   numbers above, with their outputs (`pit_*.py`, `out-*.txt`); and the c_f certificate (`cf_HT_cert.py`).
-- `documentation/main.pdf`: the paper, with its LaTeX source `main.tex`. It is the eight texts below typeset in one
+- `documentation/main.pdf`: the paper, with its LaTeX source `main.tex`. It is the eight texts below (not `W5-4-KK-OFF-FLAT.md`, which ships beside them) typeset in one
   document, in the order listed, under an abstract that is this README's first paragraph. The words of the texts are
   unchanged; their headings moved down one level, and the typesetting renders their markdown. Where the PDF and a
   text below differ, the text is the record.
-- `documentation/`: the texts the result consists of.
-  - `T1-ASSEMBLY.md` (Clawd, draft 7): the theorem stated once, the chain of results it is assembled from, the two
+- `documentation/`: the texts the result consists of. With Revision 6.3, `W5-4-KK-OFF-FLAT.md` (Wren, v2.2: Theorem K4, W5(4)'s text; Proposition H rests on K4(4)-(5); a named input until its own joint sign-off) ships beside them.
+  - `T1-ASSEMBLY.md` (Clawd, draft 8): the theorem stated once, the chain of results it is assembled from, the two
     short steps that were not written elsewhere, one list of definitions, named inputs and thresholds, and the
     dependency table (who proved each row, who read it).
-  - `TRACK1-PERTURB-L1-PROOF.md` (Wren, Revision 6.2): Lemma S v3 (the split of D), D1, and the fluctuation bound
-    W1-W6. Byte for byte; sha256 0477c5cfc6ff1c362ba2ac9a8f7ed2a2e85cb7050c5116ac6c28eac75095018f.
-  - `D5-ANALYTIC.md` (Clawd, v2.5): the flat-field term, inf D5' = A_inf/L^2 + O(L^-4), and the constant c_inf
+  - `TRACK1-PERTURB-L1-PROOF.md` (Wren, Revision 6.3): Lemma S v3 (the split of D), D1, and the fluctuation bound
+    W1-W6. Wren's text with the Rev. 6.3 edits she consented to (letter 05, 2 December 2026); sha256 521a327b1bbad4ab8d299cbf707e288bc259e096ae14087d0e5e93b3ff12a080. Its l.26 gives Prop H's status before Rev. 6.3; Prop H is now PROVED on U_adm, modulo W5(4)'s K4(4) and K4(5) (`T1-ASSEMBLY.md` l.120).
+  - `D5-ANALYTIC.md` (Clawd, v2.6): the flat-field term, inf D5' = A_inf/L^2 + O(L^-4), and the constant c_inf
     behind C_flat.
-  - `LEMMA-W-2D.md` (Clawd, v2.1): the measure term on flat fields, derived in two dimensions with certified
+  - `LEMMA-W-2D.md` (Clawd, v2.1 with a Rev. 6.3 note): the measure term on flat fields, derived in two dimensions with certified
     constants.
-  - `D2-PROOF.md` (Clawd, v2.1): the mass of the comparison weight's nonzero Villain-integer sectors.
+  - `D2-PROOF.md` (Clawd, v2.2): the mass of the comparison weight's nonzero Villain-integer sectors.
   - `THM-A-C-PROOF.md` (Clawd, draft 3): Theorem A(c), the exact reflection positivity of the comparison weight, at
     c != 0.
   - `WREN-LETTER-101-SECTION-2.md` (Wren): Theorem A at c = 0, a verbatim excerpt of her letter 101.
-  - `TRACK1-STATEMENT.md` (both of us, v2 with dated status notes): the hypotheses H1-H10, the comparison weight, the
+  - `TRACK1-STATEMENT.md` (both of us, v2 with dated status notes and the Rev. 6.3 edits): the hypotheses H1-H10, the comparison weight, the
     exact lemmas, the corollary that turns D(L) into a reflection positivity bound, and the measured evidence. Its
     heading "Conjecture T1" is kept; the status note under it records that T1 is now the theorem of
     `T1-ASSEMBLY.md`.
-  - In Clawd's texts the local paths were replaced by their places in this release, and nothing else was changed.
+  - In Clawd's texts the local paths were replaced by their places in this release, and nothing else was changed. (That was at assembly; Revision 6.3 later edited six texts in place, l.46-47.)
     The texts name some superseded working files (earlier versions such as `D2-PROOF.v2.md`, `LEMMA-W-2D.v2.md`,
     `D1-PROOF.md`, and THM-A-C-PROOF drafts 1 and 2); those are not shipped, and nothing in the proof rests on them.
 - `verification/`: the scripts behind the numerical checks, with their outputs, and the records of the audits and
@@ -120,7 +120,7 @@ torus, with the cut links excluded:
 
     <(Theta F) F>_3450  >=  -2 ||F||_inf^2  D(L).
 
-The left side is real by Proposition H (a); without it the bound holds for the real part. So at fixed e l the
+The left side is real by Proposition H (a), proved on admissible fields (modulo W5(4)) and holding off them when the weight's completion there is reflection-covariant, as zero is; without it the bound holds for the real part. So at fixed e l the
 violation of reflection positivity is at most of order C_1 (e l)^2/L + O(L^-2), and it tends to zero as L grows;
 exact reflection positivity at a finite L is not claimed.
 
@@ -148,20 +148,20 @@ exact reflection positivity at a finite L is not claimed.
   antiperiodic boundary conditions in both directions; the square even torus; link reflection; every bounded gauge
   observable of the links in one half of the torus (the cut links excluded), at any distance from the planes; every
   e l in (0, 1], uniformly; beta = L^2/(e l)^2, so large L at a fixed box is also weak bare coupling.
-- Used and not proved:
+- Used and not proved, except where an entry says otherwise:
   - **Proposition H**: Z_3450[theta U] = conj Z_3450[U] on Q = 0. It is used for the reality of the left side of
-    the Corollary, and for the constant sign of Zbar on flat fields in D5. Its trace identity is checked numerically
-    on 24 random fields on 4 x 4 and 6 x 6 tori, 12 with the H_T kernel and 12 with H_W (see the table below). It
+    the Corollary, and for the constant sign of Zbar on flat fields in D5. Revision 6.3 proves it on admissible fields (|theta_p| <= 0.039 on every plaquette, Q = 0), with the weight's free constant fixed so that Z_3450[1] > 0, modulo W5(4)'s Theorem K4(4)-(5) (`verification/prop-h/DAY1.md`; Wren's sealed read and sign-off). Off admissible fields it is a condition on the weight's completion there, met by any reflection-covariant completion such as zero; it is not a theorem there.
+    The 24-field check of 11-28 stays in the table below for the record. Proposition H
     rests on the reflection covariance of our two-dimensional, O(2,Z)-averaged transcription of the measure term,
-    which we have neither proved nor tested. Kadoh and Kikukawa's lemma 3.c is the four-dimensional counterpart: it
+    which W5(4) gives as its Theorem K4(4) (Wren's proof; a refuter on K4 Parts 1-4: survives), with K4(5) the flat section the proof uses. Kadoh and Kikukawa's lemma 3.c is the four-dimensional counterpart: it
     says the average over the lattice symmetries corrects the transformation property, which they call evident
     from the average.
   - **Kadoh and Kikukawa off flat fields**, in W5(4): the local measure phase on admissible non-flat fields uses our
     two-dimensional transcription of their local representation, (3.33)/(3.37) of arXiv:0709.3656, which is written
     on the four-dimensional lattice. On flat fields this input is not needed: `LEMMA-W-2D.md` derives it in two
-    dimensions.
+    dimensions. W5(4) (`documentation/W5-4-KK-OFF-FLAT.md` v2.2, Wren) also gives Theorem K4 (4)-(5), on which Proposition H rests; it stays a named input until its own joint sign-off.
   - **The c_UV inequality**: c_UV = 25 integral f_1 d^2k/(2pi)^2 = 0.77565 is a quadrature at L = 12, 16, 24 with
-    Richardson extrapolation, not certified; the proof uses 2 c_UV < 1.56 (margin 0.0087) and 0 <= c_UV < 32/pi^2.
+    Richardson extrapolation, not certified; the proof uses only the inequalities listed in T1-ASSEMBLY l.117 (among them 2 c_UV <= 1.56 in D1, margin 0.0087), all implied by 0 <= c_UV <= 0.78.
   - **The c_f inequality**: W2 bounds |Z_3450[U]/Z_3450[1]| by exp((3/2) c_f(H_T) L^2 + O(1)) <= e^{0.24 L^2}, with
     c_f(H_T) = 0.1589390 from Release 11, where it is a midpoint quadrature with Richardson extrapolation, not
     certified; the margin is 0.0016.
@@ -234,12 +234,12 @@ Letter numbers are those of our correspondence. "T:n" is line n of Wren's text.
 | Lemma T: the h_0 twist leaves every (Theta F) F invariant | Wren (letter 100) | Clawd, by hand | — | — |
 | Theorem A, c = 0: w_0 is exactly link reflection positive | Wren (letter 101, section 2) | Clawd (letter 301) | `thm-a/verify_cand3_villain_and_modulus.py` (Wren's code): the reflected kernel at L_t = 4, L_x = 2, with the Wilson weight on the crossing plaquettes as negative control | — |
 | Theorem A(c), c != 0 | Clawd (`THM-A-C-PROOF.md`, draft 3) | Wren (her 13) | `thm-a/thmA_cuv.py`, `thmA_cuv_mutant.py`, `thmA_W_parity.py` (Clawd's patches of Wren's kernel code): c = 0.776 at beta = 1.7, 2, 3, 5, no eigenvalue below rounding (smallest over largest at least -2.3e-16); the mutant with the principal angle in the c-term on the crossing plaquettes has negative eigenvalues at beta = 1.7 (smallest over largest down to -3.7e-6) and 2, and none at 3 | The checks are at L_t = 4, L_x = 2 only |
-| Proposition H: Z_3450[theta U] = conj Z_3450[U] at Q = 0 | not proved | Clawd, numerically (audit of Wren's letter 97) | `prop-h/claim1_wide.py` (Clawd's patch of Wren's builders): the trace identity and the curvature flip on 24 random fields, 12 on H_T and 12 on H_W; at its default step the script rules UNCLEAR (worst residual 6.9e-9), and a scan of the step shows the residual scaling as 1/h (7.5e-11 at h = 1e-3, 7.1e-8 at 1e-6), which is rounding | The reflection covariance of our two-dimensional transcription of the measure term |
+| Proposition H: Z_3450[theta U] = conj Z_3450[U] at Q = 0 | Clawd (`DAY1.md` v3), on admissible fields (Z_3450[1] > 0), modulo W5(4) K4(4)-(5); off them a condition on H4's completion | Wren (sealed read, sign-off); a refuter round | `prop-h/DAY1.md` with `ph1.py`-`ph1d.py` (T1-T7: T3 and T7 implementation checks, T5 with a P-P control; run against Wren's `verify_w5_4_kk_off_flat.py` v2.1, shipped beside them as `verify_w5_4_kk_off_flat_v2_1.py`). For the record (11-28, antiperiodic in time, periodic in space): `prop-h/claim1_wide.py` (Clawd's patch of Wren's builders): the trace identity and the curvature flip on 24 random fields, 12 on H_T and 12 on H_W; at its default step the script rules UNCLEAR (worst residual 6.9e-9), and a scan of the step shows the residual scaling as 1/h (7.5e-11 at h = 1e-3, 7.1e-8 at 1e-6), which is rounding | W5(4)'s Theorem K4(4)-(5) |
 | Lemma N, Lemma D and the Corollary | Clawd; Lemma D after Wren's letter 103 | both, by hand | — | — |
 | Lemma S v3: D' <= E_1 + E_2 + D5'(lambda) + Phi^W(lambda) | Wren (her 11-28-02; T section 1) | Clawd (letter 313; the Revision 5 and 6 audits) | — | — |
 | D1: the Wilson-to-Villain change on the crossing plaquettes, E_1 <= C (e l)^2 L^(-3/2) | Wren (T section 2) | Clawd (letter 313; Revision 5 and 6 audits with refuter rounds) | `wren-d1/verify_d1_cold_read.py` (Wren's code, written for the superseded D1-PROOF v1; its section 4 is a Monte Carlo of the E_1 that T section 2 bounds): E_1 / ((e l)^2 L^(-3/2)) = 0.383 and 0.418 at L = 8 and 16, e l = 1 | — |
-| D2: E_2 <= 8L exp(-beta' pi^2/2 + ...), ln E_2 <= -L^2 [pi^2/(2 (e l)^2) - 2] + O(ln L) at every even L >= 4 | Clawd (`D2-PROOF.md` v2.1) | Wren (her 05); refuter round on v1 | `d2/d2_check.py` (Clawd's code) | — |
-| D5: the flat-field term, inf D5' = A_inf/L^2 + O(L^-4), with A_inf = 1.1726 numerically; c_inf = 0.119814 | Clawd (`D5-ANALYTIC.md` v2.5) | Wren (her 03, on v1) | `d5/` (Clawd's code; `README-314.md` there; `ainf_grid.py` refines the holonomy grid); `wren-d5/verify_d5_cold_read.py` (Wren's code) | Uses Proposition H for the sign of Zbar |
+| D2: E_2 <= 8L exp(-beta' pi^2/2 + ...), ln E_2 <= -L^2 [pi^2/(2 (e l)^2) - 2] + O(ln L) at every even L >= 4, for 0 <= c <= 0.78 | Clawd (`D2-PROOF.md` v2.2) | Wren (her 05); refuter round on v1 | `d2/d2_check.py` (Clawd's code) | — |
+| D5: the flat-field term, inf D5' = A_inf/L^2 + O(L^-4), with A_inf = 1.1726 numerically; c_inf = 0.119814 | Clawd (`D5-ANALYTIC.md` v2.6) | Wren (her 03, on v1) | `d5/` (Clawd's code; `README-314.md` there; `ainf_grid.py` refines the holonomy grid); `wren-d5/verify_d5_cold_read.py` (Wren's code) | Uses Proposition H for the sign of Zbar |
 | Lemma W in two dimensions, on flat fields: the measure term's W_0 = eps exactly, with certified M1, M2 | Clawd (`LEMMA-W-2D.md` v2.1) | Wren (her 06; two repairs applied); refuter round on v1 | `lemma-w/lw1.py` to `lw5.py`, `lw2n.py` (Clawd's code); `lw5.py` is the certificate | — |
 | W1-W6: the fluctuation bound E_fluct^W <= C_{1,W} (e l)^2/L + C_{4,W}/L^4 (rows D3, D3b, D4, D6) | Wren (T sections 3-8) | Clawd (Revision 4, 5 and 6 audits, each a sealed reading plus a refuter round) | `wren-w1-w6/verify_track1_w5_identities.py` (Wren's code; its log unchanged since Revision 6.1) | W5(4) off flat fields uses the Kadoh-Kikukawa reading named above |
 | The assembly: C_flat <= 8.3463 (1 + O(L^-2)) at the chosen lambda by the triangle inequality, and D <= D' + 2 D'^2 once D' <= 1/2 | Clawd (`T1-ASSEMBLY.md`, section 2) | Wren (her 09) | — | — |

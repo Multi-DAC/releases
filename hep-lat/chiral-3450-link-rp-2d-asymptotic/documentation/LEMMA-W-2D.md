@@ -371,3 +371,5 @@ The questions are kept as they were put.*
 5. **(W5), the certificate (lw5.py).** Are the polynomial forms of N.N and N.(d_0 N x d_1 N) right? Is the Taylor
    remainder with coefficient majorants a valid bound? Is the minimum principle used correctly, one variable at a time
    on the periodic strip, to carry positivity from the boundary surfaces to the closed (poly)strips?
+
+**Rev. 6.3 note (12-02).** D5 now cites Prop H, proved on U_adm, for the reality of Zbar on flat fields. The observed reality up to one global phase (l.50-54) is credited to (W4); it is a numerical cross-check, not evidence for Prop H or for the O(2,Z) average. l.28 is v2's history.

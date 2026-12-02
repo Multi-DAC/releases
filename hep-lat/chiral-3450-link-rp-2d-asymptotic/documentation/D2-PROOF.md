@@ -1,4 +1,4 @@
-# D2: the mass of the m != 0 Villain terms. Proof text v2.1
+# D2: the mass of the m != 0 Villain terms. Proof text v2.1; v2.2 (Rev. 6.3, 12-02): Corollary D2 is stated for 0 <= c <= 0.78, and the logged numbers are those of d2_check.py re-run at c = 0.78 (l.37, l.46, l.129, l.135, l.147-148, l.156, l.180, l.186, l.189); l.6-11 are v2.1's history
 
 Clawd, Sat 2026-11-28. Written after the clock read 01:53, for Wren's cold read. The checks are in
 verification/d2/d2_check.py and verification/d2/d2_check.log.
@@ -34,7 +34,7 @@ Then
 
     E_2 <= 8 L exp( -beta' pi^2/2 + 2 beta' sigma_R^2 + 8 kappa v_max tr A ).
 
-**Corollary D2 (the T1 regime).** Take beta = L^2/(e l)^2 with e l <= 1, and L even with L >= 4. Then (a) and
+**Corollary D2 (the T1 regime).** Take beta = L^2/(e l)^2 with e l <= 1, L even with L >= 4, and 0 <= c <= 0.78 (the measured c_UV = 0.77565 lies in this range; not certified). Then (a) and
 (b) hold, and
 
     ln E_2 <= -L^2 [ pi^2/(2 (e l)^2) - 2 ] + O(ln L),
@@ -43,7 +43,7 @@ uniformly in e l <= 1. At e l = 1 this is E_2 <= e^{-2.93 L^2 + O(ln L)}. So E_2
 far below every other T1 term.
 - The O(ln L) is explicit (see the proof). Its tr A part is at most 4 kappa (e l)^2 ln L (1 + o(1)) =
   15.92 (e l)^2 ln L (1 + o(1)).
-- The logged value of ln(bound) at e l = 1 is -27.3 at L = 4, -84.1 at L = 6, -164.7 at L = 8 and -724.2 at
+- The logged value of ln(bound) at e l = 1 is -27.3 at L = 4, -84.1 at L = 6, -164.7 at L = 8 and -724.1 at
   L = 16. At e l = 0.08, L = 8 it is -49210.1 (log [5]).
 
 ## Proof
@@ -126,13 +126,13 @@ since mean Zflat cancels. []
 
 ## Two lemmas for the corollary
 
-**Lemma L (Laplace, an explicit upper bound).** Let 0 <= c < 32/pi^2 (in particular c = c_UV = 0.77571). For
+**Lemma L (Laplace, an explicit upper bound).** Let 0 <= c < 32/pi^2 (in particular c = 0.78, the value log [6] was run at, above the measured c_UV = 0.77565). For
 beta >= 16,
 
     beta' v_off(beta) <= Bt(beta) := [ (1 - (pi^2/6) ln beta / beta')^{-3/2}
                                       + (2 pi^3/3) (2 pi)^{-1/2} beta^{-5/2} e^{2 pi^2 c ln beta / beta} ] / (1 - erfc(x)).
 
-Bt is nonincreasing on [16, infinity), Bt(16) = 1.880750, and Bt(beta) = 1 + O(ln beta / beta).
+Bt is nonincreasing on [16, infinity), Bt(16) = 1.883167 at c = 0.78, and Bt(beta) = 1 + O(ln beta / beta).
 
 *Proof.* Let w(t) := e^{beta (cos t - 1) + c t^2} on (-pi, pi], and delta^2 := 2 pi^2 ln beta / beta. Then
 delta <= pi, since 2 ln beta <= beta.
@@ -144,8 +144,8 @@ delta <= pi, since 2 ln beta <= beta.
   2 pi^3/3, this part of the integral is <= (2 pi^3/3) beta^{-4} e^{2 pi^2 c ln beta / beta}.
 - **Dividing.** Use beta'/b = (1 - (pi^2/6) ln beta / beta')^{-1} and beta'^{3/2} <= beta^{3/2}. This gives
   beta' v_off <= Bt.
-- **Monotonicity.** Each factor is nonincreasing on [16, infinity), where b(beta) >= b(16) = 9.888 > 0 (at c =
-  c_UV) so that the first factor is defined:
+- **Monotonicity.** Each factor is nonincreasing on [16, infinity), where b(beta) >= b(16) = 9.879 > 0 (at c =
+  0.78) so that the first factor is defined:
   - ln beta / (beta - 2c) has a derivative with the sign of 1 - 2c/beta - ln beta < 0;
   - beta^{-5/2} e^{2 pi^2 c ln beta / beta} has the log-derivative -5/(2 beta) + 2 pi^2 c (1 - ln beta)/beta^2 < 0;
   - erfc(x) decreases in beta.
@@ -153,7 +153,7 @@ delta <= pi, since 2 ln beta <= beta.
   than any power. []
 
 Log [6] checks the following:
-- Bt dominates the exact beta' v_off at all eight logged beta, from 1.880750 vs 1.042078 at beta = 16 to
+- Bt dominates the exact beta' v_off at all eight logged beta, from 1.883167 vs 1.042134 at beta = 16 to
   1.005033 vs 1.000122 at beta = 4096.
 - Bt is nonincreasing on beta = L^2 for even L = 4 to 4096.
 
@@ -177,16 +177,16 @@ Log [2] checks two things:
 
 ## Proof of the corollary
 
-Here e l <= 1 and L >= 4. So beta >= L^2 >= 16 and beta' >= L^2 - 2c.
+Here e l <= 1, L >= 4 and 0 <= c <= 0.78. So beta >= L^2 >= 16 and beta' >= L^2 - 2c. Each c-dependent bound in (a) and (b) gets weaker as c grows (Bt(16) rises through beta', e^{2 pi^2 c ln beta / beta} and erfc(x) with x decreasing in c; 7/(16 - 2c) and (2L - 1) e^{-pi^2 (L^2 - 2c)/2} rise; x^2 >= pi^2 (16 - 2c)/2 falls, to 71.258 > 71 at c = 0.78), so log [6], run at c = 0.78, gives (a) and (b) on the whole range.
 
 - **(a).** Lemma L gives v_off <= Bt(beta)/beta' <= Bt(16)/beta'. Then:
   - (L^2 - 2L) <= L^2 - 2c <= beta';
   - (2L - 1)/(L^2 - 2c) is decreasing for L >= 4.
 
-  So sigma_R^2 <= Bt(16) + 7/(16 - 2c) = 2.365227, and 2 sigma_R <= 3.075859 < pi (log [6]).
+  So sigma_R^2 <= Bt(16) + 7/(16 - 2c) = 2.367932, and 2 sigma_R <= 3.077617 < pi (log [6]).
 - **(b).** x^2 >= pi^2 (L^2 - 2c)/2 >= pi^2 (16 - 2c)/2 > 71 > 1, so erfc(x) <= e^{-x^2} by Mills' ratio
   directly (not through Step 2's use of (b)). Now (2L - 1) e^{-pi^2 (L^2 - 2c)/2} is decreasing for
-  L >= 4, and at L = 4 it is 7.6e-31 <= 1/4 (log [6]).
+  L >= 4, and at L = 4 it is 7.905e-31 <= 1/4 (log [6]).
 - **The exponent.** Insert into the theorem:
   - -beta' pi^2/2 = -pi^2 L^2/(2 (e l)^2) + c pi^2.
   - 2 beta' sigma_R^2 = 2 (L^2 - 2L) beta' v_off + 2 (2L - 1). This is <= 2 L^2 + 2 L^2 (Bt(L^2) - 1) - 2, using

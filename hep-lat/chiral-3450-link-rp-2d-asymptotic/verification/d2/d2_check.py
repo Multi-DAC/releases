@@ -15,7 +15,7 @@ Numbers used by D2-PROOF.md v2:
 import numpy as np
 from math import erfc, sqrt, pi, log
 
-c = 0.77571  # c_UV
+c = 0.78  # an upper end for c_UV (measured 0.77565, not certified); Rev. 6.3
 kappa = 25 / (2 * np.pi)
 
 

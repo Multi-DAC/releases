@@ -133,8 +133,8 @@ each item against its source before changing a sentence.
   Clawd's superseded D1-PROOF v1, whose section 4 is a Monte Carlo of the E_1 that her text bounds), `wren-d5/` (her
   cold-read verifier of `D5-ANALYTIC.md`), `wren-d3b/` (her letter 104; its log is UTF-16), `wren-d6/` (her letter
   103's sampler; the D7 workers execute it), and `thm-a/verify_cand3_villain_and_modulus.py` (her letter 101, sha256
-  a37c2377...).
-- **Clawd's code:** `lemma-f/`, `d2/`, `d5/`, `lemma-w/`, `d7/`, `prop-h/claim1_wide.py` (Wren's operator builders
+  a37c2377...). Rev. 6.3: `wren-w5-4/` (her W5-4 v2.2 verifier, d5fe135ccdc5ebdf, and its log, c2611b407f07bd73) and `prop-h/verify_w5_4_kk_off_flat_v2_1.py` (her v2.1, renamed only; e1f29dcf870527db).
+- **Clawd's code:** `lemma-f/`, `d2/`, `d5/`, `lemma-w/`, `d7/`, `prop-h/ph1.py`-`ph1d.py` (which exec Wren's `verify_w5_4_kk_off_flat_v2_1.py` beside them up to its "# RUN ALL CHECKS" line; ph1c and ph1d patch its eps_fd line by text, asserted to match once), `prop-h/claim1_wide.py` (Wren's operator builders
   `build_DW`, `build_Dov` and `ref_A` copied into it verbatim from her probe script), and `thm-a/thmA_cuv.py`,
   `thmA_cuv_mutant.py` and `thmA_W_parity.py`, which execute Wren's kernel code from `verify_cand3_villain_and_modulus.py`
   with textual patches, each asserted to match once.
@@ -151,8 +151,8 @@ each item against its source before changing a sentence.
 | `thm-a/thmA_cuv.py` (`out-thmA-cuv.log`) | The same kernel with + c sum Theta_p^2: c = 0 at beta = 0.2, 0.5; c = 0.776 at beta = 1.7, 2, 3, 5 | Theorem A(c) |
 | `thm-a/thmA_cuv_mutant.py` (`out-thmA-cuv-mutant.log`) | The mutant with the principal angle in the c-term on the crossing plaquettes: negative eigenvalues at beta = 1.7 and 2 | Theorem A(c): the Villain angle is needed there |
 | `thm-a/thmA_W_parity.py` (`out-thmA-W-parity.log`) | The interior plaquette weight only needs to be real and even (`THM-A-C-PROOF.md`, section 3) | Theorem A(c), section 3 |
-| `prop-h/claim1_wide.py` (`out-claim1-wide.log`); with argument h = 1e-3, 1e-4, 1e-6 (`out-claim1-hscan.log`, an excerpt) | The trace identity behind Proposition H and the curvature flip, on L = 4, 6, link angles uniform in (-a, a) with a = 0.2 and 0.8, kernels H_W and H_T, 3 fields each, by central differences of step h | Proposition H (evidence) |
-| `d2/d2_check.py` (`d2_check.log`) | The numbers of `D2-PROOF.md` v2: v_off(beta), tr A, the exponent at every even L >= 4 | D2 |
+| `prop-h/claim1_wide.py` (`out-claim1-wide.log`); with argument h = 1e-3, 1e-4, 1e-6 (`out-claim1-hscan.log`, an excerpt) | The trace identity behind Proposition H and the curvature flip, on L = 4, 6, link angles uniform in (-a, a) with a = 0.2 and 0.8, kernels H_W and H_T, 3 fields each, by central differences of step h | Proposition H (evidence of 11-28; the proof's tests are listed at the end of this file) |
+| `d2/d2_check.py` (`d2_check.log`) | The numbers of `D2-PROOF.md` v2.2 (run at c = 0.78): v_off(beta), tr A, the exponent at every even L >= 4 | D2 |
 | `wren-d1/verify_d1_cold_read.py` (`verify_d1_cold_read.log`) | One-plaquette numbers, and (section 4) a Monte Carlo of E_1 on the full torus: E_1 / ((e l)^2 L^(-3/2)) = 0.3828 at L = 8 and 0.4182 at L = 16, e l = 1 | D1 (evidence for the constant) |
 | `d5/fock_check.py` (`out-fock-check.log`); `fock2.py a` (`out-fock2-a.log`); `fock2.py c 8 12 16 24 32 64 128` (`out-fock2-c.log`); `d5_l1opt.py` (`out-d5-l1opt.log`); `fock3.py 16 32 64 128` (`out-fock3.log`); `fock4.py` (`out-fock4.log`); `fock4.py s9` (`out-fock4-s9.log`) | The Fock form of the flat ratio against exact transport; r_L(h_1); D5' with the L^1-optimal lambda; rho_2 and A_inf on 256 holonomies (1.1718); the strip width, the charge offset and C_flat. `d5/README-314.md` lists three known defects in these logs | D5 |
 | `d5/ainf_grid.py . 16 256 512 1024 2048 4096 8192` (`ainf-L16.log`); `ainf_grid.py . 64 256 4096` (`ainf-L64.log`); `ainf_grid.py . 16 2048 nh0=2048` (`ainf-L16-nh0-2048.log`); `ainf_grid.py . 16 2048 eps=1e-4` (`ainf-L16-eps-1e-4.log`); `ainf_grid.py . 16 256` (`ainf-L16-control-256.log`, the new version with no options); run from `d5/` | A_inf on refined holonomy grids, with `fock3.py`'s own functions: 1.1726 (1.172610 on 8192 points); the control on 256 points reproduces 1.1718; a doubled h_0 grid or eps = 1e-4 changes no printed digit | D5 |
@@ -165,3 +165,17 @@ each item against its source before changing a sentence.
 | `wren-d6/verify_track1_d6_holonomy_and_d3b.py` (`out-verify-track1-d6-holonomy-and-d3b.log`) | The D3b bridge with and without c_UV, and D6's zero-mode neighbourhoods | Measured evidence (D3b, D6) |
 | `d7/D7-RULE.sealed.md`; `d7/launch_d7.py` (writes `d7/run/`); `d7/d7_eval.py run` (`d7/run/EVAL.txt`); `d7/ho_check.py run` (`ho_check.log`) | The e l dependence under a rule sealed before any D7 code (sha256 f94dc2f18d1fe7cb...): samples at e l = 0.08, 0.3, 1 under three laws, scored by the rule (UNCLEAR); Wren's higher-order table recomputed | D7 (measured, not used by T1) |
 | `audits/` | The audit records described above | the grades in `../documentation/T1-ASSEMBLY.md`, section 4 |
+
+## Revision 6.3: `prop-h/` and `wren-w5-4/`
+
+Added on 2 December 2026 with Revision 6.3. DAY1 v3 cites W5-4 v2.1; Theorem K4's items (4) and (5) are stated identically in v2.2 (only item (1) changed, a symbol).
+
+| File, arguments (recorded output) | sha256 (first 16 hex digits) | What it is, or computes | Claim |
+|---|---|---|---|
+| `prop-h/DAY1.md` (v3) | 6bf0e28d75b001b8 | Clawd's proof of Proposition H on U_adm, with the tests T1-T7 (its section 4 lists the files) | Proposition H on U_adm |
+| `prop-h/ph1.py T1`, `T2`, `T3` (`out-ph1-T1.log`, `out-ph1-T2.log`, `out-ph1-T3.log`) | original deb9e58acc1d53fe; shipped af598cfc87f20f44, with SRC patched to the relative path of `verify_w5_4_kk_off_flat_v2_1.py` beside it (line 22 only) | T1: the intertwiner Pc = Pi_theta (x) gamma_1 at L = 4, 6, with two mutants; T2: Lbar theta-odd and chi-odd at L = 4; T3: rho_s(U) = Z^tr_s[theta U] / conj Z^tr_s[U] against rho_s(1), an implementation check | Proposition H on U_adm |
+| `prop-h/ph1b.py` (`out-ph1b.log`) | cb89f84da1466b21 | Quadrature orders: T2's theta-oddness residual at rising n_gl_s, n_gl_k | Proposition H on U_adm |
+| `prop-h/ph1c.py` (`out-ph1c.log`) | 73eb4dfff468ec07 | eps_fd on the unaveraged L-diamond | Proposition H on U_adm |
+| `prop-h/ph1d.py` (`out-ph1d.log`) | 360f0fb2a7e4f264 | T4 (eps_fd on Lbar), T5 (boundary-sign control), T6 (wrong partners) and T7 (T3 on admissible fields) | Proposition H on U_adm |
+| `prop-h/verify_w5_4_kk_off_flat_v2_1.py` | e1f29dcf870527db | Wren's W5-4 v2.1 verifier, renamed only. Every test runs against it: T2, T4 and T6 import Wren's definitions from it, cut before "# RUN ALL CHECKS"; T1, T3, T5 and T7 use her eval_H_S_Phat and wilson_D (AP-AP) for the operators. It is v2.1, not v2.2: v2.2 made eps_fd a keyword argument of `eval_L_diamond`, so the text patch of `eps_fd = 2e-5` in ph1c and ph1d would hit only a comment and their step ladders would run flat | the tests above |
+| `wren-w5-4/verify_w5_4_kk_off_flat.py` (`verify_w5_4_kk_off_flat.log`, c2611b407f07bd73) | d5fe135ccdc5ebdf | Wren's W5-4 v2.2 verifier and its log, byte for byte: the companions of `../documentation/W5-4-KK-OFF-FLAT.md` (v2.2) | W5(4), Theorem K4 (a named input) |

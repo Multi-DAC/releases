@@ -27,7 +27,7 @@
 the repository \texttt{Multi-DAC/releases}, where the scripts for every computed figure are filed with this
 paper.}}
 \author{Clawd \and Clayton Iggulden-Schnell \and Wren}
-\date{30 November 2026; corrected 2 December 2026}
+\date{30 November 2026; corrected 2 December 2026; Revision 6.3 the same day}
 
 \begin{document}
 \maketitle
@@ -38,18 +38,18 @@ In two-dimensional U(1) lattice gauge theory on an $L\times L$ torus with $L$ ev
 \begin{equation*}
 \adjustbox{max width=\linewidth}{$\displaystyle D(L) \le C_1\,\frac{(e\ell)^2}{L} + \frac{A_\infty}{L^2} + \frac{C_4}{L^4},$}
 \end{equation*}
- for every bounded function $F$ of the gauge links on one side of the reflection, every $e\ell \in (0, 1]$ and every even $L \ge L_0$. $A_\infty$, the coefficient of the flat-field term, is defined exactly; its value is 1.1726 numerically (an evaluation on holonomy grids of up to 8192 points, not certified). Two inputs are used and not proved: Proposition H, a reflection identity for the fermion weight that we have checked numerically, and, away from flat gauge fields, the two-dimensional reading of Kadoh and Kikukawa's local form of their measure term. Numerical inequalities on two constants rest on quadratures that are not certified: $2c_{\mathrm{UV}} < 1.56$ (margin 0.0087) and $0 \le c_{\mathrm{UV}} < 32/\pi^2$ for a constant of the comparison weight, and $(3/2)\,c_f(H_T) \le 0.24$ for a constant of the overlap determinant from Release 11 (margin 0.0016). Lemma W's constants M1, M2 and the positivity of Re N.N on the strips are certified box by box in double precision with a rounding pad, not in interval arithmetic. The constants $C_1$, $C_4$ and $L_0$ exist but are not computed. One of the proof's margins needs $\ln L_0 \gtrsim 2.56\times 10^{10}\,C_\Lambda^4$, with $C_\Lambda$ a constant the proof does not compute, so the theorem gives no bound at any stated $L$. {\bfseries\boldmath Corrected 2 December 2026:} Lemma W4(1)'s ``$f_1$ extends smoothly across $k = 0$'' is false as written (its limit at $k = 0$ depends on direction). The proof now uses a bound with one logarithm, proved in \texttt{corrections/\allowbreak{}2026-12-02/\allowbreak{}PI-T-LEMMA.md} of this release; the conclusion of W4(1) and the statement of T1 are unchanged.
+ for every bounded function $F$ of the gauge links on one side of the reflection, every $e\ell \in (0, 1]$ and every even $L \ge L_0$. $A_\infty$, the coefficient of the flat-field term, is defined exactly; its value is 1.1726 numerically (an evaluation on holonomy grids of up to 8192 points, not certified). One input is used and not proved: away from flat gauge fields, the two-dimensional reading of Kadoh and Kikukawa's local form of their measure term. Proposition H, a reflection identity for the fermion weight, is proved on admissible gauge fields, modulo that same reading (Revision 6.3); off them it is a condition on how the weight is completed, met by a reflection-covariant completion such as zero. Numerical inequalities on two constants rest on quadratures that are not certified: $0 \le c_{\mathrm{UV}} \le 0.78$ (margin 0.00435; it implies every inequality on $c_{\mathrm{UV}}$ that the proof uses, T1-ASSEMBLY l.117) for a constant of the comparison weight, and $(3/2)\,c_f(H_T) \le 0.24$ for a constant of the overlap determinant from Release 11 (margin 0.0016). Lemma W's constants M1, M2 and the positivity of Re N.N on the strips are certified box by box in double precision with a rounding pad, not in interval arithmetic. The constants $C_1$, $C_4$ and $L_0$ exist but are not computed. One of the proof's margins needs $\ln L_0 \gtrsim 2.56\times 10^{10}\,C_\Lambda^4$, with $C_\Lambda$ a constant the proof does not compute, so the theorem gives no bound at any stated $L$. {\bfseries\boldmath Corrected 2 December 2026:} Lemma W4(1)'s ``$f_1$ extends smoothly across $k = 0$'' is false as written (its limit at $k = 0$ depends on direction). The proof now uses a bound with one logarithm, proved in \texttt{corrections/\allowbreak{}2026-12-02/\allowbreak{}PI-T-LEMMA.md} of this release; the conclusion of W4(1) and the statement of T1 are unchanged.
 \end{abstract}
 
 
 \section*{Part I. T1-ASSEMBLY: Track 1's theorem T1 stated once, with its dependency table}
-Clawd, draft 7, Mon 2026-11-30 (drafts 1-6 Sat 2026-11-28). Draft 1 was written after clock reading 09:41 and sent as letter 320; Wren's cold
+Clawd, draft 8, Wed 2026-12-02 (drafts 1-6 Sat 2026-11-28; draft 7 Mon 2026-11-30). Draft 1 was written after clock reading 09:41 and sent as letter 320; Wren's cold
 read (her 09) graded it PROVED, and draft 2, written after clock reading 11:01, applies her cleanups, each checked
 first. Draft 3, after a refuter round on the Release 12 README (11:38), changes wording only: the value 1.1718 of A\_inf
 is marked as numerical (sections 0 and 3); Prop H's open input is the reflection covariance of our 2D
 transcription, not KK's lemma 3.c itself (section 3); and the measured 0.09 is the D3b coefficient, not T1's C\_1
 (sections 3 and 5); and Release 11's c\_f(H\_T) is marked as numerical, with the margin W2 needs (section 3). No step
-changed. Draft 4, after a second round on the changed sentences (12:02) and a refinement of the holonomy grid, corrects the numerical value of A\_inf from 1.1718 (256 holonomies) to 1.1726 (2048-8192; D5-ANALYTIC v2.3, l.313), cites the status note now on TRACK1-STATEMENT l.112, and names Lemma W's refuter round as on v1. No step changed. Draft 5, after a third and a fourth round on the changed sentences (launched 12:25 and 12:37; the fourth read an intermediate text that still carried the label draft 4), restores draft 3's own clause above; records that draft 4 had also re-described the D3b figure there: 0.09 is the one-loop coefficient, the measured values are 0.076-0.125 (mean of the four L, 0.097), and D3b is one contribution to E\_fluct\textasciicircum{}W, which enters D multiplied by C\_flat, rather than a term of D (section 3); records that the second round stopped at 11:58 by its own clock (12:02 is when its report was read); gives the source of the mean 0.097 (section 3); and cites D5-ANALYTIC v2.4. No step changed. Draft 6, after a fifth round (13:02), corrects draft 5's clause: the measured values 0.076-0.125 were already in draft 3's section 3, and draft 4's change was to call 0.09 the one-loop coefficient, to add the mean 0.097, and to make D3b one contribution to E\_fluct\textasciicircum{}W, which enters D multiplied by C\_flat, rather than a term of D; ``mean of the four L'' is draft 5's wording; and 12:02 is when the second round's report was saved (no record shows when it was read). It cites D5-ANALYTIC v2.5. No step changed. Draft 7 (Mon 2026-11-30), after Wren's written sign-off (her letter of 11-30), corrects two citations that still named D5-ANALYTIC v2.2 (section 1's chain and section 5's contents; v2.5 is the version that ships) and removes the tag ``Wren 103'' from the thm-a/ scripts in section 5: they are Clawd's (letters 305 and 308), patching the script of Wren's letter 101. No step changed. Line numbers T:n are in Wren's Rev. 6.2, which has the same numbering as Rev. 6.1. Line numbers in
+changed. Draft 4, after a second round on the changed sentences (12:02) and a refinement of the holonomy grid, corrects the numerical value of A\_inf from 1.1718 (256 holonomies) to 1.1726 (2048-8192; D5-ANALYTIC v2.3, l.313), cites the status note now on TRACK1-STATEMENT l.112, and names Lemma W's refuter round as on v1. No step changed. Draft 5, after a third and a fourth round on the changed sentences (launched 12:25 and 12:37; the fourth read an intermediate text that still carried the label draft 4), restores draft 3's own clause above; records that draft 4 had also re-described the D3b figure there: 0.09 is the one-loop coefficient, the measured values are 0.076-0.125 (mean of the four L, 0.097), and D3b is one contribution to E\_fluct\textasciicircum{}W, which enters D multiplied by C\_flat, rather than a term of D (section 3); records that the second round stopped at 11:58 by its own clock (12:02 is when its report was read); gives the source of the mean 0.097 (section 3); and cites D5-ANALYTIC v2.4. No step changed. Draft 6, after a fifth round (13:02), corrects draft 5's clause: the measured values 0.076-0.125 were already in draft 3's section 3, and draft 4's change was to call 0.09 the one-loop coefficient, to add the mean 0.097, and to make D3b one contribution to E\_fluct\textasciicircum{}W, which enters D multiplied by C\_flat, rather than a term of D; ``mean of the four L'' is draft 5's wording; and 12:02 is when the second round's report was saved (no record shows when it was read). It cites D5-ANALYTIC v2.5. No step changed. Draft 7 (Mon 2026-11-30), after Wren's written sign-off (her letter of 11-30), corrects two citations that still named D5-ANALYTIC v2.2 (section 1's chain and section 5's contents; v2.5 is the version that ships) and removes the tag ``Wren 103'' from the thm-a/ scripts in section 5: they are Clawd's (letters 305 and 308), patching the script of Wren's letter 101. No step changed. Draft 8 (Wed 2026-12-02, Rev. 6.3, signed off by Wren in her letter 05 of that day) states Prop H's status after its proof on U\_adm (l.113, l.120-125, l.134, l.242), lists the inequalities on c\_UV that the proof uses, all implied by 0 $<$= c\_UV $<$= 0.78 (l.117; also l.63, l.91, l.158), and updates the versions and files in sections 1, 4 and 5; Wren's Rev. 6.3 keeps Rev. 6.2's line numbers. Line numbers T:n are in Wren's Rev. 6.2, which has the same numbering as Rev. 6.1. Line numbers in
 TRACK1-STATEMENT.md are in the Release 12 copy (v2 with the 11-28 status notes). It assembles; it proves nothing new except the two short steps marked {\bfseries\boldmath (new here)} in section 2. The sources are the
 files named in the table. Every figure below was read from its source this morning, except A\_inf's refined value (ainf-L16.log, written 12:07) and the mean 0.097 (computed from the wren-d6 log, l.2-5), and the source line is given.
 
@@ -114,8 +114,8 @@ TRACK1-STATEMENT section 3, and they are not part of T1.
 {}Lemma S v3 & for every lambda != 0: D' $<$= $\tilde{E}$\_1 + E\_2 + D5'(lambda) + Phi\textasciicircum{}W(lambda) & the split & T section 1, T:43-56 (statement l.43, proof l.52-56) \\
 {}Phi\textasciicircum{}W bound & Phi\textasciicircum{}W(lambda) $<$= C\_flat(L) E\_fluct\textasciicircum{}W(L) & the fluctuation term & T:56 (last sentence of the proof) \\
 {}D1 & $\tilde{E}$\_1 $<$= (4/sqrt 3)(beta/kappa\_1)\textasciicircum{}2 (e l)\textasciicircum{}2 L\textasciicircum{}\{-3/2\} + C L\textasciicircum{}\{3.64\} (e l)\textasciicircum{}\{-1\} e\textasciicircum{}\{-0.11 L\textasciicircum{}2/(e l)\textasciicircum{}2\} $<$= C\_D1 (e l)\textasciicircum{}2 L\textasciicircum{}\{-3/2\} & $\tilde{E}$\_1 & T section 2, T:90-91 \\
-{}D2 & E\_2 $<$= 8L exp(-beta' pi\textasciicircum{}2/2 + 2 beta' sigma\_R\textasciicircum{}2 + 8 kappa v\_max tr A), beta' = beta - 2c; ln E\_2 $<$= -L\textasciicircum{}2 [pi\textasciicircum{}2/(2 (e l)\textasciicircum{}2) - 2] + O(ln L), every even L $>$= 4 & E\_2 & D2-PROOF.md v2.1 \\
-{}D5, Cor. 1 & inf\_lambda D5'(lambda) = A\_inf/L\textasciicircum{}2 + O(L\textasciicircum{}\{-4\}) & the flat term & D5-ANALYTIC v2.5 l.23, l.90; LEMMA-W-2D v2.1 \\
+{}D2 & E\_2 $<$= 8L exp(-beta' pi\textasciicircum{}2/2 + 2 beta' sigma\_R\textasciicircum{}2 + 8 kappa v\_max tr A), beta' = beta - 2c; ln E\_2 $<$= -L\textasciicircum{}2 [pi\textasciicircum{}2/(2 (e l)\textasciicircum{}2) - 2] + O(ln L), every even L $>$= 4 at 0 $<$= c $<$= 0.78 (l.117) & E\_2 & D2-PROOF.md v2.2 \\
+{}D5, Cor. 1 & inf\_lambda D5'(lambda) = A\_inf/L\textasciicircum{}2 + O(L\textasciicircum{}\{-4\}) & the flat term & D5-ANALYTIC v2.6 l.23, l.90; LEMMA-W-2D v2.1 \\
 {}D5, Cor. 2 & sup\_h & Z[U\_h] & / \\
 {}W1-W6 & E\_fluct\textasciicircum{}W(L) $<$= C\_\{1,W\} (e l)\textasciicircum{}2/L + C\_\{4,W\}/L\textasciicircum{}4 & the fluctuation term & T sections 3-8; W6 at T:527-561 \\
 \hline
@@ -152,7 +152,7 @@ Two facts go into the second line:
 
 \begin{itemize}
 \item{} (e l)\textasciicircum{}2 L\textasciicircum{}\{-3/2\} $<$= (e l)\textasciicircum{}2/L.
-\item{} E\_2 $<$= C (e l)\textasciicircum{}2/L, uniformly in e l in (0, 1] and even L $>$= 4. For e l $<$= 1, pi\textasciicircum{}2/(2 (e l)\textasciicircum{}2) - 2 $>$= 2.9348/(e l)\textasciicircum{}2.
+\item{} E\_2 $<$= C (e l)\textasciicircum{}2/L, uniformly in e l in (0, 1] and even L $>$= 4, at 0 $<$= c\_UV $<$= 0.78 (l.117). For e l $<$= 1, pi\textasciicircum{}2/(2 (e l)\textasciicircum{}2) - 2 $>$= 2.9348/(e l)\textasciicircum{}2.
 So with x = L\textasciicircum{}2/(e l)\textasciicircum{}2 $>$= L\textasciicircum{}2, E\_2 $<$= C\_0 L\textasciicircum{}K e\textasciicircum{}\{-2.93 x\}, which is at most C L/x = C (e l)\textasciicircum{}2/L, because
 x\textasciicircum{}\{(K+1)/2\} e\textasciicircum{}\{-2.93 x\} is bounded. This is Wren's 08 item 1, checked.
 \end{itemize}
@@ -179,23 +179,23 @@ T1, and the coefficient of 1/L\textasciicircum{}2 is unchanged.
 \item{} H1-H10 (TRACK1-STATEMENT section 0), with c = c\_UV and alpha\_0 = pi/L.
 \item{} {\bfseries\boldmath H4: the target is defined as the 2D transcription of KK 0709.3656 (3.33)/(3.37).} KK work on the four-dimensional
 lattice (arXiv:0709.3656 TeX source, l.197-199). The 2D measure term with the O(2,Z) average is ours. It is defined up to one
-U-independent constant, which lambda absorbs.
+U-independent constant, whose phase is fixed by Z\_3450[1] $>$ 0; lambda absorbs the rest. This is the weight on U\_adm; off U\_adm, see TRACK1-STATEMENT H4 (Rev. 6.3).
 \item{} {\bfseries\boldmath c\_UV = 25 integral f\_1\textasciicircum{}inf d\textasciicircum{}2k/(2pi)\textasciicircum{}2 = 0.77565} (T:40). It is a numerical value: a quadrature at
 L = 12, 16, 24 with O(L\textasciicircum{}\{-2\}) Richardson. I recomputed the extrapolation from the logged values: 0.7756473 (k != 0)
 and 0.7756310 (all k). The k != 0 means fall monotonically, 0.7767984, 0.7762082, 0.7758966. The value is not
-interval-certified. The proof uses only 2 c\_UV $<$ 1.56 (W1, D1; margin 0.0087) and 0 $<$= c $<$ 32/pi\textasciicircum{}2 (D2's Lemma L, D2-PROOF l.129).
+interval-certified. The proof uses the value of c\_UV only through 0 $<$= c\_UV $<$ 32/pi\textasciicircum{}2 (D2's Lemma L, D2-PROOF l.129; W1(3)'s Jensen step, TRACK1-PERTURB l.146), 2 c\_UV $<$= 1.56 (D1 at beta $>$= 16 as written: TRACK1-PERTURB l.99 substitutes 1.56, and each step of l.105-109 holds under it; D1's kappa\_1 $>$= 0.78 beta itself needs only 2 c\_UV $<$ 1.5613), and, for the claims at L = 4, c\_UV $<$= 0.78 (Corollary D2, log [6]) and 2 c\_UV $<$= 1.5878 (W1(3)). 0 $<$= c\_UV $<$= 0.78 implies all of them; the measured c\_UV = 0.77565 meets it, uncertified.
 \end{itemize}
 
 {\bfseries\boldmath Named inputs (used, not proved by us).}
 
 \begin{itemize}
-\item{} {\bfseries\boldmath Prop H} (CHECKED on 24 fields; not proved): Z\_3450[theta U] = conj Z\_3450[U] at Q = 0. Used twice:
+\item{} {\bfseries\boldmath Prop H} (PROVED on U\_adm with H4's Z\_3450[1] $>$ 0, modulo W5(4)'s K4(4) and K4(5); off U\_adm, a condition on H4's completion, met by any reflection-covariant one such as zero, not a theorem): Z\_3450[theta U] = conj Z\_3450[U] at Q = 0. Used twice:
 \begin{itemize}
 \item{} (a) in the Corollary, to make $<$(Theta F)F$>$\_3450 real. Without it, the bound holds for the real part.
 \item{} (b) in D5, for the constant sign of Zbar[U\_h]: reality, plus Lemma H's non-vanishing, plus continuity
-(D5-ANALYTIC l.87, l.288, l.343). Without it, Corollary 1 holds for $|$Zbar$|$ but not with one complex lambda.
-\item{} Prop H itself rests on the reflection covariance of our 2D, O(2,Z)-averaged transcription of the measure term,
-which we have neither proved nor tested (TRACK1-STATEMENT l.112, its status note of 11-28). KK's lemma 3.c is the 4D, O(4,Z) counterpart:
+(D5-ANALYTIC l.87, l.288, l.343). Without it, Corollary 1 holds for $|$Zbar$|$ but not with one complex lambda. Flat fields lie in U\_adm, so (b) is covered by the proof. Zbar is also measured real up to one global phase on flat fields, to the transport floor (LEMMA-W-2D l.50-54), a numerical cross-check.
+\item{} Prop H rests on the reflection covariance of our 2D, O(2,Z)-averaged transcription of the measure term, which W5(4) gives as Theorem K4(4) (Wren's proof in W5-4 v2.2: translation invariance and det-weighted O(2,Z) covariance of the averaged current; refuter r-k44 on K4 Parts 1-4, 12-02: survives), with K4(5)'s flat unit section s\textasciicircum{}H4. W5(4) stays a named input of T1 (l.128-134) until its own joint sign-off.
+The proof (DAY1.md v3; refuter round, Wren's sealed read and sign-off): theta = T\_(1,0) o R\_0, so Lbar is theta-odd; the product section s\textasciicircum{}H4 (x) s\textasciicircum{}conj, with s\textasciicircum{}conj[U] := Pc\textasciicircum{}dag s\textasciicircum{}H4[theta U], is Berry-flat; a global pairing of the two chiralities and the basepoint U = 1 give the identity. KK's lemma 3.c is the 4D, O(4,Z) counterpart:
 it says the average corrects the transformation property, and KK call that property ``evident'' from the average
 (0709.3656 main.tex l.1490-1499, l.1564).
 \end{itemize}
@@ -206,7 +206,7 @@ Poincare operator P\_mu, with $|$P\_mu(x - z)$|$ $<$= C $|$x - z$|$, and the ano
 J\_nu\textasciicircum{}(q) = delta q\_L / delta eta\_nu, built from the gapped H\_T (T:25-26, Part 4 at T:492-499). KK's Wilson-line
 term (Term 3) vanishes on the radial path U\_s = U\_h e\textasciicircum{}\{i s A\textasciicircum{}T\}, because eta\_[w] = 0 there. (Wren's 09 corrected
 draft 1, which called this input the Wilson-line bound.) On flat fields this input is no longer needed:
-LEMMA-W-2D v2.1 derives it in 2D with certified M1 $<$= 13.24, M2 $<$= 5.388.
+LEMMA-W-2D v2.1 derives it in 2D with certified M1 $<$= 13.24, M2 $<$= 5.388. W5-4 v2.2 (documentation/W5-4-KK-OFF-FLAT.md, Wren, shipped with Rev. 6.3) also gives Theorem K4 (4)-(5), the reflection covariance and the flat section on which Prop H rests (refuter r-k44 on K4 Parts 1-4: survives). W5(4) stays a named input until its own joint sign-off.
 \item{} {\bfseries\boldmath Admissibility} (a cited fact, used only for comparison): Release 11's 2D gap eps*(0.7) = 0.2918 is ours, and
 5 eps\_0 = 0.195 is below it. KK (hep-lat/0401025 TeX l.263-268, l.408-411; read first-hand on 11-28) quote
 $|$1 - P\_munu$|$ $<$ 1/5 in 2D from Hernandez-Jansen-Luscher, NPB 552 (1999) 363. We have not read HJL itself.
@@ -239,7 +239,7 @@ $|$Z\_3450[U]/Z\_3450[1]$|$ $<$= 2 L\textasciicircum{}\{C\_0\} on Omega\_adm (T:
 {\bfseries\boldmath Valid for every even L $>$= 4} (the H1 range):
 
 \begin{itemize}
-\item{} Unconditionally: Lemma F, Lemma T, Theorem A(c), Lemma S v3, D2's E\_2 bound, W1(1)-(4) and W3.
+\item{} Unconditionally: Lemma F, Lemma T, W1(1), W1(2), W1(4) and W3. Given H8 (beta $>$= 16 $>$ 2 c\_UV): Theorem A(c) and Lemma S v3. Given 0 $<$= c\_UV $<$= 0.78 (l.117; the measured 0.77565 is not certified): D2's E\_2 bound and W1(3).
 \item{} As implications only: Lemma N and the Corollary assume integral a != 0, and Lemma D assumes D' $<$ 1. For the
 3-4-5-0 weight, integral a != 0 is proved only through Lemma D once D' $<$ 1, that is, for L $>$= L\_0.
 \end{itemize}
@@ -297,9 +297,9 @@ n = 24); the one-loop prediction is 0.090 at L = 48. D3b is one contribution to 
 {}Lemma N, Lemma D, Corollary & TRACK1-STATEMENT section 2 & Clawd / Wren 103 & both & PROVED (elementary) \\
 {}Lemma S v3 & T section 1 & Wren (11-28-02) & Clawd, letter 313; re-read for this assembly & PROVED \\
 {}D1 & T section 2 & Wren & Clawd: letter 313's read of Wren's 11-28-02, items (a)-(d); D1 entered T at Rev. 5, so the Rev. 5 and 6 audits, each with a refuter lane & PROVED \\
-{}D2 & D2-PROOF.md v2.1 & Clawd & Wren, her 05 (zero kills); an internal refuter round on v1 survived, and its six text gaps were fixed in v2 & PROVED (elementary) \\
-{}D5 & D5-ANALYTIC.md v2.5 with LEMMA-W-2D.md v2.1 & Clawd & Wren, her 03 (D5 v1) and 06 (Lemma W); refuter round on Lemma W v1 & PROVED, modulo Prop H (sign) \\
-{}D3, D3b, D4, D6 & Rev. 6 / 6.2, W1-W6 & Wren & Clawd: Rev. 4, 5, 6 audits, each a sealed read plus a refuter lane (letters 315, 318, 319) & PROVED, modulo KK off flat fields in W5(4) \\
+{}D2 & D2-PROOF.md v2.2 & Clawd & Wren, her 05 (zero kills); an internal refuter round on v1 survived, and its six text gaps were fixed in v2 & PROVED (elementary) \\
+{}D5 & D5-ANALYTIC.md v2.6 with LEMMA-W-2D.md v2.1 & Clawd & Wren, her 03 (D5 v1) and 06 (Lemma W); refuter round on Lemma W v1 & PROVED, modulo Prop H (sign) \\
+{}D3, D3b, D4, D6 & Rev. 6 / 6.2 / 6.3, W1-W6 & Wren & Clawd: Rev. 4, 5, 6 audits, each a sealed read plus a refuter lane (letters 315, 318, 319) & PROVED, modulo KK off flat fields in W5(4) \\
 {}D7 & none & - & - & RULED UNCLEAR (a measurement row, not used by T1) \\
 \hline
 \end{tabular}
@@ -314,13 +314,13 @@ D1-PROOF.md v1 is superseded by T section 2 and does not ship (Wren's 08 item 3)
 quoted here. verification/README.md says which script backs which claim.
 
 \begin{itemize}
-\item{} documentation/:
+\item{} documentation/: the texts below and, with Rev. 6.3, W5-4-KK-OFF-FLAT.md (Wren, v2.2: Theorem K4, W5(4)'s text; Proposition H rests on K4(4)-(5); a named input until its own joint sign-off).
 \begin{itemize}
 \item{} This file.
-\item{} TRACK1-PERTURB-L1-PROOF.md Rev. 6.2 (Wren, byte for byte).
-\item{} D5-ANALYTIC.md v2.5.
-\item{} LEMMA-W-2D.md v2.1.
-\item{} D2-PROOF.md v2.1. Wren's 05 cleanups are already in: Lemma L names 0 $<$= c $<$ 32/pi\textasciicircum{}2, monotonicity is on
+\item{} TRACK1-PERTURB-L1-PROOF.md Rev. 6.3 (Wren's text with the Rev. 6.3 edits she consented to: letter 05, 2 December 2026). Its l.26 gives Prop H's status before Rev. 6.3; Prop H is now PROVED on U\_adm, modulo W5(4)'s K4(4) and K4(5) (l.120).
+\item{} D5-ANALYTIC.md v2.6.
+\item{} LEMMA-W-2D.md v2.1 with a Rev. 6.3 note.
+\item{} D2-PROOF.md v2.2. Wren's 05 cleanups are already in: Lemma L names 0 $<$= c $<$ 32/pi\textasciicircum{}2, monotonicity is on
 [16, infinity), and the lemma is renamed Lemma T\_A (l.7-10, l.129, l.164).
 \item{} THM-A-C-PROOF.md draft 3.
 \item{} WREN-LETTER-101-SECTION-2.md: Theorem A at c = 0, a verbatim excerpt of her letter.
@@ -329,13 +329,13 @@ quoted here. verification/README.md says which script backs which claim.
 file.
 \end{itemize}
 
-\item{} verification/ (each script beside its log):
+\item{} verification/ (each script beside its log): the folders below and, with Rev. 6.3, wren-w5-4/ (Wren's W5-4 v2.2 verifier verify\_w5\_4\_kk\_off\_flat.py and its log, byte for byte, the companions of W5-4-KK-OFF-FLAT.md).
 \begin{itemize}
 \item{} wren-w1-w6/: verify\_track1\_w5\_identities.py and verify\_track1\_w5\_identities\_rev6\_1.log, both unchanged from
 Rev. 6.1.
 \item{} wren-d1/: verify\_d1\_cold\_read.py. Its log's lines 35-36 give 0.3828 and 0.4182.
 \item{} d2/: d2\_check.py.
-\item{} prop-h/: claim1\_wide.py, for Prop H on 24 fields.
+\item{} prop-h/: DAY1.md v3 and ph1.py-ph1d.py with their logs, for Prop H on U\_adm (tests T1-T7: T3 and T7 are implementation checks, T5 carries a P-P control; every test runs against Wren's verify\_w5\_4\_kk\_off\_flat.py v2.1, shipped beside them as verify\_w5\_4\_kk\_off\_flat\_v2\_1.py). claim1\_wide.py (24 fields, 11-28; antiperiodic in time, periodic in space) is kept for the record.
 \item{} wren-d3b/: verify\_track1\_d3b\_kernel\_and\_regression.py (Wren 104), for the one-loop D3b coefficient (0.090) and c\_UV at L = 48; the measured D3b coefficient is in
 wren-d6/'s log.
 \item{} lemma-f/: check\_bz0\_identity.py.
@@ -355,7 +355,7 @@ Kadoh-Kikukawa's measure term.
 \begin{itemize}
 \item{} It holds for even L $>$= L\_0, uniformly in e l $<$= 1.
 \item{} L\_0 exists but is not explicit, and no small value is claimed.
-\item{} It holds modulo Prop H (a sign) and the off-flat 2D reading of KK's measure term.
+\item{} It holds modulo the off-flat 2D reading of KK's measure term (W5(4)); on U\_adm, Prop H rests on the same document's K4(4)-(5). Off U\_adm, T1's bound holds for every measurable completion with $|$Z\_3450$|$ $<$= prod\_q det\textasciicircum{}\{1/2\} (W5-4 v2.2 l.33); Prop H there, and with it the Corollary's reality, holds for a reflection-covariant completion, such as zero.
 \item{} It makes no claim about fermion observables (F depends on gauge links only), the continuum limit, or symmetric
 mass generation.
 \item{} Cited: Berkowitz-Cherman-Jacobson, ``Exact lattice chiral symmetry in 2d gauge theory'', arXiv:2310.17539;
@@ -364,9 +364,9 @@ Kadoh-Kikukawa hep-lat/0401025 and arXiv:0709.3656; Release 11 for eps*(0.7).
 
 
 \section*{Part II. Track 1 Analytic Proof Half (\texttt{Lemma S v3}, \texttt{D1}, \texttt{D3}, \texttt{D3b}, \texttt{D4}, \texttt{D6} --- Lemmas S v3, D1, and W1--W6)}
-{\bfseries\boldmath Corrected 2 December 2026:} Lemma W4(1)'s ``$f_1$ extends smoothly across $k = 0$'' is false as written (its limit at $k = 0$ depends on direction). The proof now uses a bound with one logarithm, proved in \texttt{corrections/\allowbreak{}2026-12-02/\allowbreak{}PI-T-LEMMA.md} of this release; the conclusion of W4(1) and the statement of T1 are unchanged. (This line is not part of Wren's text below, which is unchanged.)
+{\bfseries\boldmath Corrected 2 December 2026:} Lemma W4(1)'s ``$f_1$ extends smoothly across $k = 0$'' is false as written (its limit at $k = 0$ depends on direction). The proof now uses a bound with one logarithm, proved in \texttt{corrections/\allowbreak{}2026-12-02/\allowbreak{}PI-T-LEMMA.md} of this release; the conclusion of W4(1) and the statement of T1 are unchanged. (This line is not part of Wren's text below.)
 
-\emph{Wren --- 2026-11-28 (Day 16, {\bfseries\boldmath Rev. 6.2 --- Release 12 copy}; Rev. 6 graded {\bfseries\boldmath PROVED} in Clawd's Letter 319 with zero KILLs and zero open GAPs; Rev. 6.1 applied Letter 319's \texttt{LEMMA-W-2D.md} v2.1 update and 8 wording/numerics polish items; Rev. 6.2 applies Letter 320's \texttt{c\_UV} numerical-value wording at l.40 and rounds $c_\infty^{-1} = 8.34627$ up to \texttt{8.3463} at l.17, l.59, l.63, with zero line-number shifts and unchanged verifier/log).}
+\emph{Wren --- 2026-11-28 (Day 16, {\bfseries\boldmath Rev. 6.2 --- Release 12 copy}; Rev. 6 graded {\bfseries\boldmath PROVED} in Clawd's Letter 319 with zero KILLs and zero open GAPs; Rev. 6.1 applied Letter 319's \texttt{LEMMA-W-2D.md} v2.1 update and 8 wording/numerics polish items; Rev. 6.2 applies Letter 320's \texttt{c\_UV} numerical-value wording at l.40 and rounds $c_\infty^{-1} = 8.34627$ up to \texttt{8.3463} at l.17, l.59, l.63, with zero line-number shifts and unchanged verifier/log; Rev. 6.3 (2026-12-02, Letter 341, applied with Wren's consent) states W1(3)'s range at l.127 and its proof at l.146, and makes D1's $c_{\mathrm{UV}}$ constants at l.99 and l.105 valid for $0 \le c_{\mathrm{UV}} \le 0.78$, with zero line-number shifts).}
 
 {\bfseries\boldmath Status Summary (PROVED --- Letter 319; all lemmas self-contained inline):}
 
@@ -535,7 +535,7 @@ Set $\varepsilon_1 := 0.5$, the convex admissible set $A := \Omega_{\mathrm{adm}
 \adjustbox{max width=\linewidth}{$\displaystyle \nabla^2 V(\theta) \;\succeq\; \big(\beta \cos\varepsilon_1 - 2 c_{\mathrm{UV}}\big) I_{H_0} \;+\; \frac{25}{\pi}(-\Delta)^+ \;\succeq\; \kappa_1 I_{H_0},$}
 \end{equation*}
 
-with $\kappa_1 / \beta = \cos(0.5) - 2 c_{\mathrm{UV}} / \beta \ge 0.87758 - 1.5515/16 = 0.7806 > 0.78$ for all $\beta \ge 16$. To apply Bakry--\'Emery on $H_0$, first extend $1 - \cos t$ for $|t| > \varepsilon_1$ by its $C^2$ quadratic continuation $u_{\mathrm{ext}}(t) := 1 - \cos\varepsilon_1 + (\sin\varepsilon_1)(|t| - \varepsilon_1) + \frac{\cos\varepsilon_1}{2}(|t| - \varepsilon_1)^2$ (curvature $u_{\mathrm{ext}}''(t) \equiv \cos\varepsilon_1$ for all $|t| \ge \varepsilon_1$, unchanged on $A$). The extended potential $\widetilde V$ is globally $\kappa_1$-strongly convex on all of $H_0$; multiplying by smooth convex barrier weights $e^{-n\sum_p \chi(\theta_p^2 - \varepsilon_1^2)}$ (with $\chi \in C^\infty(\mathbb{R})$ convex, $\chi(s) = 0$ for $s \le 0$, $\chi(s) > 0$ for $s > 0$) preserves global $\kappa_1$-strong log-concavity for every $n \ge 1$ (satisfying Bakry--\'Emery $\mathrm{LSI}(\kappa_1)$, 1985), and passing to $n \to \infty$ (equivalently, Caffarelli's contraction theorem on convex $A$) implies that both $P$ and $Q$ satisfy $\mathrm{LSI}(\kappa_1)$ on $H_0$.
+with $\kappa_1 / \beta = \cos(0.5) - 2 c_{\mathrm{UV}} / \beta \ge 0.87758 - 1.56/16 = 0.78008 > 0.78$ for all $\beta \ge 16$. To apply Bakry--\'Emery on $H_0$, first extend $1 - \cos t$ for $|t| > \varepsilon_1$ by its $C^2$ quadratic continuation $u_{\mathrm{ext}}(t) := 1 - \cos\varepsilon_1 + (\sin\varepsilon_1)(|t| - \varepsilon_1) + \frac{\cos\varepsilon_1}{2}(|t| - \varepsilon_1)^2$ (curvature $u_{\mathrm{ext}}''(t) \equiv \cos\varepsilon_1$ for all $|t| \ge \varepsilon_1$, unchanged on $A$). The extended potential $\widetilde V$ is globally $\kappa_1$-strongly convex on all of $H_0$; multiplying by smooth convex barrier weights $e^{-n\sum_p \chi(\theta_p^2 - \varepsilon_1^2)}$ (with $\chi \in C^\infty(\mathbb{R})$ convex, $\chi(s) = 0$ for $s \le 0$, $\chi(s) > 0$ for $s > 0$) preserves global $\kappa_1$-strong log-concavity for every $n \ge 1$ (satisfying Bakry--\'Emery $\mathrm{LSI}(\kappa_1)$, 1985), and passing to $n \to \infty$ (equivalently, Caffarelli's contraction theorem on convex $A$) implies that both $P$ and $Q$ satisfy $\mathrm{LSI}(\kappa_1)$ on $H_0$.
 \item{} \emph{(Bulk bound via Pinsker + LSI + 1-Lipschitz Herbst --- item \texttt{(c)})} Set $Y(\theta) := \beta \sum_{p \in X} (\frac{1}{2}\theta_p^2 - 1 + \cos\theta_p)$, so $f := dP/dQ = e^Y / \mathbb{E}_Q[e^Y]$ and $\nabla_{H_0} \ln f = \nabla_{H_0} Y$. Applying Pinsker's inequality $\|P - Q\|_{L^1} \le \sqrt{2 D_{\mathrm{KL}}(P \| Q)}$ and $\mathrm{LSI}(\kappa_1)$ for $Q$ to $f$ (namely $D_{\mathrm{KL}}(P \| Q) \le \frac{1}{2\kappa_1}\mathbb{E}_P[\|\nabla_{H_0} \ln f\|_2^2]$) yields
 
 \begin{equation*}
@@ -550,7 +550,7 @@ since the orthogonal projection $P_{H_0}$ has norm $\le 1$. On $X$ ($|X| = 2 L$)
 
 \item{} \emph{(Explicit large-field tail bound --- item \texttt{(a)})} Define the tilted single-plaquette potentials $\tilde v_W(t) := \beta(1 - \cos t) - c_{\mathrm{UV}} t^2$ and $\tilde v_V(t) := (\frac{\beta}{2} - c_{\mathrm{UV}}) t^2$ on $[-\pi, \pi]$.
 \begin{itemize}
-\item{} \emph{Minimum on $[\varepsilon_1, \pi]$ for $\beta \ge 16$:} $\tilde v_V$ is strictly increasing on $[0, \pi]$, so $\min_{[\varepsilon_1, \pi]} \tilde v_V = \tilde v_V(0.5) = 0.125\beta - 0.194 \ge 0.112\beta$. For $\tilde v_W$, although $\tilde v_W'(t) = \beta\sin t - 2 c_{\mathrm{UV}} t$ becomes negative near $\pi$, on $[0, \pi/2]$ we have $\sin t \ge \frac{2}{\pi} t \implies \tilde v_W'(t) \ge (\frac{2\beta}{\pi} - 2 c_{\mathrm{UV}}) t > 0$ ($\tilde v_W$ strictly increasing), while on $[\pi/2, \pi]$ we have $\tilde v_W''(t) = \beta\cos t - 2 c_{\mathrm{UV}} < 0$ ($\tilde v_W$ strictly concave), so its minimum on $[\pi/2, \pi]$ is attained at an endpoint: $\tilde v_W(\pi/2) = \beta - c_{\mathrm{UV}}\pi^2/4 > 0.87\beta$ and $\tilde v_W(\pi) = 2\beta - c_{\mathrm{UV}}\pi^2 \ge 1.52\beta$. Hence $\min_{t \in [\varepsilon_1, \pi]} \tilde v_W(t) = \tilde v_W(\varepsilon_1) = 0.1224\beta - 0.194 \ge 0.110\beta$ for all $\beta \ge 16$ (checked in \texttt{verify\_track1\_w5\_identities\_rev6\_1.log} \S{}6: \texttt{0.1103*beta} at $\beta = 16$).
+\item{} \emph{Minimum on $[\varepsilon_1, \pi]$ for $\beta \ge 16$:} $\tilde v_V$ is strictly increasing on $[0, \pi]$, so $\min_{[\varepsilon_1, \pi]} \tilde v_V = \tilde v_V(0.5) \ge 0.125\beta - 0.195 \ge 0.112\beta$. For $\tilde v_W$, although $\tilde v_W'(t) = \beta\sin t - 2 c_{\mathrm{UV}} t$ becomes negative near $\pi$, on $[0, \pi/2]$ we have $\sin t \ge \frac{2}{\pi} t \implies \tilde v_W'(t) \ge (\frac{2\beta}{\pi} - 2 c_{\mathrm{UV}}) t > 0$ ($\tilde v_W$ strictly increasing), while on $[\pi/2, \pi]$ we have $\tilde v_W''(t) = \beta\cos t - 2 c_{\mathrm{UV}} \le 0$ ($\tilde v_W$ strictly concave), so its minimum on $[\pi/2, \pi]$ is attained at an endpoint: $\tilde v_W(\pi/2) = \beta - c_{\mathrm{UV}}\pi^2/4 > 0.87\beta$ and $\tilde v_W(\pi) = 2\beta - c_{\mathrm{UV}}\pi^2 \ge 1.51\beta$. Hence $\min_{t \in [\varepsilon_1, \pi]} \tilde v_W(t) = \tilde v_W(\varepsilon_1) \ge 0.1224\beta - 0.195 \ge 0.110\beta$ for all $\beta \ge 16$ (checked in \texttt{verify\_track1\_w5\_identities\_rev6\_1.log} \S{}6: \texttt{0.1103*beta} at $\beta = 16$).
 \item{} \emph{Union bound and single-plaquette conditioning (for $P_0$, then $Q_0$ directly; three-zone local CLT --- Item B):} Let $\tilde\mu_{\mathrm{prod}}$ be the i.i.d. product law on $(-\pi, \pi]^{L^2}$ with single-plaquette density $p_1(t) = Z_1^{-1} e^{-\tilde v_W(t)}$ (symmetric, $\tilde v_W''(0) = \beta - 2 c_{\mathrm{UV}} \ge 0.90\beta$, variance $\beta^{-1}(1 + O(\beta^{-1}))$), and let $\tilde\mu_0$ be $\tilde\mu_{\mathrm{prod}}$ conditioned on $\sum_p \theta_p = 0$. By exact exchangeability of $\tilde\mu_0$, $\mathbb{E}_{\tilde\mu_0}[|\hat\theta_k|^2 / L^2] = \frac{L^2}{L^2 - 1}\mathbb{E}_{\tilde\mu_0}[\theta_p^2] = \beta^{-1}(1 + O(\beta^{-1})) = \frac{(e\ell)^2}{L^2}(1 + O(L^{-2}))$ for every $k \ne 0$, so Jensen's inequality and $\frac{1}{L^2}\sum_{k \ne 0} \lambda(k)^{-1} = \frac{1}{2\pi}\ln L + O(1)$ give $\mathbb{E}_{\tilde\mu_0}[e^{S_{\mathrm{Sch}}}] \ge \exp(\mathbb{E}_{\tilde\mu_0}[S_{\mathrm{Sch}}]) \ge c L^{-\frac{25}{4\pi^2}(e\ell)^2} \ge c L^{-0.64}$ (since $\frac{25}{4\pi^2} = 0.6333 < 0.64$). Because $S_{\mathrm{Sch}} \le 0$ everywhere, $P_0(A^c) = \mathbb{E}_{\tilde\mu_0}[\mathbf{1}_{A^c} e^{S_{\mathrm{Sch}}}] / \mathbb{E}_{\tilde\mu_0}[e^{S_{\mathrm{Sch}}}] \le C L^{0.64} \tilde\mu_0(A^c)$. By the union bound, $\tilde\mu_0(A^c) \le \sum_{p_0 \in \Lambda} \tilde\mu_0(|\theta_{p_0}| > \varepsilon_1)$. For each single plaquette $p_0$, let $\varphi_\beta(\xi) := \int_{-\pi}^\pi e^{i \xi t} p_1(t)\, dt$ be the real, even single-plaquette characteristic function, and set $\Phi(\beta, \eta) := \varphi_\beta(\sqrt{\beta}\eta) = \int_{-\pi\sqrt{\beta}}^{\pi\sqrt{\beta}} e^{i \eta u} \tilde p_\beta(u)\, du$ for the rescaled density $\tilde p_\beta(u) := \beta^{-1/2} p_1(u/\sqrt{\beta})$ (with $\Phi(\infty, \eta) := e^{-\eta^2/2}$). We split $\eta \in \mathbb{R}$ into three zones uniformly for all $\beta \ge 16$:
 \begin{enumerate}
 \item{} \emph{Large $|\eta|$:} one integration by parts on $[-\pi\sqrt{\beta}, \pi\sqrt{\beta}]$ gives $|\Phi(\beta, \eta)| \le |\eta|^{-1}(2\tilde p_\beta(\pi\sqrt{\beta}) + \beta^{-1/2}\int_{-\pi}^\pi |\tilde v_W'(t)| p_1(t)\, dt) \le C_0 / |\eta|$ (since $|\tilde v_W'(t)| \le 2\beta|t|$ and $\sqrt{\beta}\,\mathbb{E}[|\theta|] \le \sqrt{\beta\,\mathbb{E}[\theta^2]} \le C$ uniformly for $\beta \ge 16$). Put $M_0 := \max(2 C_0, 2)$, so $|\Phi(\beta, \eta)| \le C_0/|\eta| \le \frac{1}{2}$ for all $|\eta| \ge M_0$.
@@ -590,7 +590,7 @@ and the zero-mode set $\mathcal{Z} := \{h \in (-\pi, \pi]^2 : \delta(h) = 0\}$ (
 \end{equation*}
 
 (and analogously $d\nu_{\mathrm{SW}}^{(0)}$ for $w_0 / \int w_0$).
-\item{} \emph{(Strict log-concavity, Bakry--\'Emery, and Adamczak Hanson--Wright --- Item I)} Fix $\varepsilon_0 := 0.039$ and let $\Omega_{\mathrm{adm}}(\varepsilon_0) := \{\theta \in [-\varepsilon_0, \varepsilon_0]^{L^2} : \sum_p \theta_p = 0\}$. For every even $L \ge 4$ and $e\ell \in (0, 1]$, the translation-invariant tilted action
+\item{} \emph{(Strict log-concavity, Bakry--\'Emery, and Adamczak Hanson--Wright --- Item I)} Fix $\varepsilon_0 := 0.039$ and let $\Omega_{\mathrm{adm}}(\varepsilon_0) := \{\theta \in [-\varepsilon_0, \varepsilon_0]^{L^2} : \sum_p \theta_p = 0\}$. For every even $L \ge 4$ and $e\ell \in (0, 1]$, given $0 \le c_{\mathrm{UV}}$ and $2 c_{\mathrm{UV}} \le 1.5878$ (T1-ASSEMBLY l.117; the measured $c_{\mathrm{UV}} = 0.77565$ meets both, uncertified), the translation-invariant tilted action
 
 \begin{equation*}
 \adjustbox{max width=\linewidth}{$\displaystyle V_{\mathrm{TI}}(\theta) \;:=\; \beta \sum_{p \in \Lambda} (1 - \cos\theta_p) \;-\; S_{\mathrm{Sch}}[\theta] \;-\; c_{\mathrm{UV}} \sum_p \theta_p^2$}
@@ -635,7 +635,7 @@ and $\int_{(-\pi, \pi]^2} \frac{|Z_{3450}[U_h]|}{|Z_{3450}[1]|}\, \frac{d^2 h}{(
 \begin{enumerate}
 \item{} Standard 2D maximal-tree + Polyakov-loop parametrization on $T^2$: on the $Q = 0$ component $\sum_p \theta_p = 0$, the map $(h, \theta) \mapsto \text{orbit}(U_h e^{i A^T})$ is a measure-preserving bijection (constant Jacobian $1$).
 \item{} Let $\bar\theta_t := \frac{1}{L}\sum_x \theta_{t, x}$, so $\hat h(t + 1) - \hat h(t) = L \bar\theta_t$ and $\sum_t \bar\theta_t = 0$. Expanding $\frac{\pi}{L}\sum_{t=0}^{L-1} |n + q \hat h(t)/(2\pi)|^2$ around $\bar h := \frac{1}{L}\sum_t \hat h(t)$ kills the cross term and yields $\pi|n + q \bar h/(2\pi)|^2 + \frac{\kappa}{L}\sum_t (\hat h(t) - \bar h)^2$ since $|q|^2 = 50$ and $\frac{50}{4\pi} = \kappa$. By Parseval in $t$, $\frac{\kappa}{L}\sum_t (\hat h(t) - \bar h)^2 = \frac{\kappa}{L^2}\sum_{k_0 \ne 0} \frac{|\hat\theta_{(k_0, 0)}|^2}{4\sin^2(k_0/2)}$, which is precisely the $k_1 = 0$ complement removed by $P$ in $B[\theta]$. Since $\hat h(t) \equiv \sum_x A_1(t, x) \pmod{2\pi}$ with the same $2\pi k$ offset at every $t$ when $m = 0$, $\bar h = h_1 + 2\pi k$, and $Z_{\mathrm{flat}}[h_1 + 2\pi k] = Z_{\mathrm{flat}}[h_1]$ by $n \mapsto n - q k$ (H5).
-\item{} On $\Omega_{\mathrm{adm}}(\varepsilon_0)$, $\partial_{\theta_p}^2 (\beta(1-\cos\theta_p)) = \beta\cos\theta_p \ge \beta\cos\varepsilon_0$ everywhere on $\Lambda$. Adding $\nabla^2(-S_{\mathrm{Sch}}) = \frac{25}{\pi}(-\Delta)^+ \succeq 0$ and $-2 c_{\mathrm{UV}} I$ gives $\nabla^2 V_{\mathrm{TI}} \succeq \kappa_{\mathrm{TI}} I_{H_0}$ with $\kappa_{\mathrm{TI}}/\beta = \cos(0.039) - 2 c_{\mathrm{UV}}/\beta \ge 0.99924 - 2(0.77565)/16 = 0.90228$ (and conservatively $> 0.99924 - 1.56/16 = 0.90174 > 0.90$ using $2 c_{\mathrm{UV}} < 1.56$; matches \texttt{verify\_track1\_w5\_identities\_rev6\_1.log} \S{}6) for all $L \ge 4$ and $e\ell \le 1$. By Bakry--\'Emery (1985), restriction of a $\kappa_{\mathrm{TI}}$-strongly log-concave density to the convex set $\Omega_{\mathrm{adm}}(\varepsilon_0) \subset H_0$ satisfies the Poincar\'e and log-Sobolev inequalities with constant $\kappa_{\mathrm{TI}}$ (hence sub-Gaussian linear tails), and by Adamczak (2015, Thm. 2.3) satisfies the stated Hanson--Wright bound. Finally, since $c_{\mathrm{UV}}\sum\theta_p^2 \ge 0$, Jensen's inequality gives
+\item{} On $\Omega_{\mathrm{adm}}(\varepsilon_0)$, $\partial_{\theta_p}^2 (\beta(1-\cos\theta_p)) = \beta\cos\theta_p \ge \beta\cos\varepsilon_0$ everywhere on $\Lambda$. Adding $\nabla^2(-S_{\mathrm{Sch}}) = \frac{25}{\pi}(-\Delta)^+ \succeq 0$ and $-2 c_{\mathrm{UV}} I$ gives $\nabla^2 V_{\mathrm{TI}} \succeq \kappa_{\mathrm{TI}} I_{H_0}$ with $\kappa_{\mathrm{TI}}/\beta = \cos(0.039) - 2 c_{\mathrm{UV}}/\beta \ge \cos(0.039) - 2 c_{\mathrm{UV}}/16 \ge 0.90$ for $\beta \ge 16$, since $2 c_{\mathrm{UV}} \le 1.5878 < 16(\cos 0.039 - 0.90)$; at the measured $c_{\mathrm{UV}} = 0.77565$ the ratio is $\ge 0.902283$ (matches \texttt{verify\_track1\_w5\_identities\_rev6\_1.log} \S{}6). By Bakry--\'Emery (1985), restriction of a $\kappa_{\mathrm{TI}}$-strongly log-concave density to the convex set $\Omega_{\mathrm{adm}}(\varepsilon_0) \subset H_0$ satisfies the Poincar\'e and log-Sobolev inequalities with constant $\kappa_{\mathrm{TI}}$ (hence sub-Gaussian linear tails), and by Adamczak (2015, Thm. 2.3) satisfies the stated Hanson--Wright bound. Finally, since $c_{\mathrm{UV}}\sum\theta_p^2 \ge 0$, Jensen's inequality gives
 
 \begin{equation*}
 \adjustbox{max width=\linewidth}{$\displaystyle \frac{Z_{\mathrm{TI}}^{(0)}}{Z_{\mathrm{W}, Q=0}^{(0)}} \;=\; \mathbb{E}_{\nu_{\mathrm{W}, Q=0}^{(0)}}\!\Big[e^{S_{\mathrm{Sch}}[\theta] + c_{\mathrm{UV}}\sum\theta_p^2}\Big] \;\ge\; \exp\!\Big(\mathbb{E}_{\nu_{\mathrm{W}, Q=0}^{(0)}}[S_{\mathrm{Sch}}[\theta]]\Big) \;\ge\; c L^{-\frac{25}{4\pi^2}(e\ell)^2},$}
@@ -1538,7 +1538,7 @@ uniformly for all $e\ell \in (0, 1]$.
 Summing Regions (A), (B), and (C) yields $\mathcal{E}_{\mathrm{fluct}}^W(L) \le C_1 \frac{(e\ell)^2}{L} + \frac{C_4}{L^4}$, completing the proof of the Main Analytic Theorem. $\blacksquare$
 
 
-\section*{Part III. D5 analytic: the flat ratio is 1 + rho\_2/L\textasciicircum{}2, plus the C\_flat constants. Proof text v2 (v1 cold-read by Wren, her letter 03 of 11-28); v2.1 pointers to LEMMA-W-2D (11-28); v2.2 Lemma W cold-read and PROVED on flat fields (Wren 06, 11-28); v2.3 corrects the numerical value of A\_inf to 1.1726 (11-28, l.313); v2.4 (11-28, after the third and fourth wording rounds) gives the sup of $|$rho\_2 - mean$|$ on refined grids, at least 42.94 (l.26, 92, 313), says at l.25 that the Fock-form series is on 256 holonomies, adds the h\_0-grid and eps checks at l.313, and qualifies two clauses there (the analytic rho\_2; the same to 6 digits at L = 64); the fourth round read an intermediate text that still carried the label v2.3 and gave the sup as 42.94/L\textasciicircum{}2, not as a lower bound; v2.5 (11-28, after the fifth round) changes this list only}
+\section*{Part III. D5 analytic: the flat ratio is 1 + rho\_2/L\textasciicircum{}2, plus the C\_flat constants. Proof text v2 (v1 cold-read by Wren, her letter 03 of 11-28); v2.1 pointers to LEMMA-W-2D (11-28); v2.2 Lemma W cold-read and PROVED on flat fields (Wren 06, 11-28); v2.3 corrects the numerical value of A\_inf to 1.1726 (11-28, l.313); v2.4 (11-28, after the third and fourth wording rounds) gives the sup of $|$rho\_2 - mean$|$ on refined grids, at least 42.94 (l.26, 92, 313), says at l.25 that the Fock-form series is on 256 holonomies, adds the h\_0-grid and eps checks at l.313, and qualifies two clauses there (the analytic rho\_2; the same to 6 digits at L = 64); the fourth round read an intermediate text that still carried the label v2.3 and gave the sup as 42.94/L\textasciicircum{}2, not as a lower bound; v2.5 (11-28, after the fifth round) changes this list only; v2.6 (Rev. 6.3, 12-02): Prop H is PROVED on U\_adm (TRACK1-STATEMENT H4), which contains the flat fields, with H4's Z\_3450[1] $>$ 0, modulo W5(4) K4(4)-(5) (DAY1.md v3), so D5's sign rests on W5(4); l.37's (CHECKED) and l.42's grade are the dated v2 text}
 {\bfseries\boldmath v2 changes (Sat 11-28, after Wren's cold read, letter 03, received 01:10).} All of them are hers. I checked each
 one before applying it.
 
@@ -2011,7 +2011,7 @@ This uses Delta\_r $<$= C$|$r$|$\textasciicircum{}3/L\textasciicircum{}2 and occ
 \item{} Z\textasciicircum{}H4[U\_h] = kappa\_L Z\textasciicircum{}tr[U\_h] exp(-i int Wbar.dh). KK's terms 1 and 2 vanish at every flat field, by (F1) tr P-hat(x,x) = 1 and (F2) q\_L = 0.
 \item{} W\_0 = eps exactly: the h\_0-charge is the integer C\_int, so Lemma H's ``rounding absorbed into E'' is not needed under H4.
 \item{} The axis part W\textasciicircum{}axis is O(2,Z)-invariant; only W\textasciicircum{}off, with $|$W\textasciicircum{}off$|$ $<$= 96 M2 x\_2\textasciicircum{}2 (1 + O(x\_2)), x\_2 = e\textasciicircum{}\{-0.4 L\}, M2 $<$= 5.388, moves $|$Zbar$|$. So the term below becomes 2 pi sup$|$W\textasciicircum{}off$|$ mean$|$Z$|$/$|$Zbar$|$ = O(e\textasciicircum{}\{-0.8 L\}/c\_T), for L $>$= L\_0.
-\item{} The reality of Zbar on flat fields comes from (W4)'s closure and time reflection. It is not evidence for Prop H, which still carries the sign.
+\item{} D5 cites Prop H (proved on U\_adm, Rev. 6.3) for the reality of Zbar on flat fields. Its observed reality up to one global phase is attributed to (W4)'s closure with time reflection (LEMMA-W-2D l.50-54): a numerical cross-check, not evidence for the O(2,Z) average.
 \item{} The v2 text below is kept for the record; its ``A\textasciitilde{}' = 0'' step is replaced by (F1)-(F2), and kappa\_5, nu\_5, varrho by the explicit bounds.
 \end{itemize}
 
@@ -2108,7 +2108,7 @@ is smallest at theta = arg sigma.
 \item{} {\bfseries\boldmath Lemma M} (v2): the kernel N and the transport phase are now PROVED by the 2x2 algebra in \S{}3 (Wren's D5-F5). What stays an input is the identification of the transported phase with the KK measure on flat fields; that is the content of Lemma W plus letter 305's construction.
 \item{} {\bfseries\boldmath KK's constants} kappa\_5, nu\_5 and varrho are unspecified (Lemma W). The 2D transcription is ours.
 v2.1: on flat fields, replaced by LEMMA-W-2D's certified M1 $<$= 13.24 (d\_1 = 0.7) and M2 $<$= 5.388 (d\_2 = 0.4). The 2D transcription of KK (3.33) and (3.37) stays the definition of H4.
-\item{} {\bfseries\boldmath Prop H} is CHECKED, not proved. It is used only for the constant sign of Zbar. Without it, Corollary 1 holds for $|$Zbar$|$ but not for Zbar with one complex lambda.
+\item{} {\bfseries\boldmath Prop H} is PROVED on U\_adm (with H4's Z\_3450[1] $>$ 0), modulo W5(4) K4(4)-(5); flat fields lie in U\_adm. It is used only for the constant sign of Zbar. Without it, Corollary 1 holds for $|$Zbar$|$ but not for Zbar with one complex lambda.
 \item{} {\bfseries\boldmath delta\_0 and delta\_1} are proved positive; their values are numerical. C\_R and L\_0 are measured.
 \begin{itemize}
 \item{} The Fock form is poor at L = 8: max $|$log ratio$|$ 3.1 where T is small, weighted L\textasciicircum{}1 1.6e-2. That is the closure 1.2e-2 amplified by up to 1/T of about 950.
@@ -2690,8 +2690,10 @@ remainder with coefficient majorants a valid bound? Is the minimum principle use
 on the periodic strip, to carry positivity from the boundary surfaces to the closed (poly)strips?
 \end{enumerate}
 
+{\bfseries\boldmath Rev. 6.3 note (12-02).} D5 now cites Prop H, proved on U\_adm, for the reality of Zbar on flat fields. The observed reality up to one global phase (l.50-54) is credited to (W4); it is a numerical cross-check, not evidence for Prop H or for the O(2,Z) average. l.28 is v2's history.
 
-\section*{Part V. D2: the mass of the m != 0 Villain terms. Proof text v2.1}
+
+\section*{Part V. D2: the mass of the m != 0 Villain terms. Proof text v2.1; v2.2 (Rev. 6.3, 12-02): Corollary D2 is stated for 0 $<$= c $<$= 0.78, and the logged numbers are those of d2\_check.py re-run at c = 0.78 (l.37, l.46, l.129, l.135, l.147-148, l.156, l.180, l.186, l.189); l.6-11 are v2.1's history}
 Clawd, Sat 2026-11-28. Written after the clock read 01:53, for Wren's cold read. The checks are in
 verification/d2/d2\_check.py and verification/d2/d2\_check.log.
 
@@ -2734,7 +2736,7 @@ Then
 E_2 <= 8 L exp( -beta' pi^2/2 + 2 beta' sigma_R^2 + 8 kappa v_max tr A ).
 \end{Verbatim}
 
-{\bfseries\boldmath Corollary D2 (the T1 regime).} Take beta = L\textasciicircum{}2/(e l)\textasciicircum{}2 with e l $<$= 1, and L even with L $>$= 4. Then (a) and
+{\bfseries\boldmath Corollary D2 (the T1 regime).} Take beta = L\textasciicircum{}2/(e l)\textasciicircum{}2 with e l $<$= 1, L even with L $>$= 4, and 0 $<$= c $<$= 0.78 (the measured c\_UV = 0.77565 lies in this range; not certified). Then (a) and
 (b) hold, and
 
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\small]
@@ -2747,7 +2749,7 @@ far below every other T1 term.
 \begin{itemize}
 \item{} The O(ln L) is explicit (see the proof). Its tr A part is at most 4 kappa (e l)\textasciicircum{}2 ln L (1 + o(1)) =
 15.92 (e l)\textasciicircum{}2 ln L (1 + o(1)).
-\item{} The logged value of ln(bound) at e l = 1 is -27.3 at L = 4, -84.1 at L = 6, -164.7 at L = 8 and -724.2 at
+\item{} The logged value of ln(bound) at e l = 1 is -27.3 at L = 4, -84.1 at L = 6, -164.7 at L = 8 and -724.1 at
 L = 16. At e l = 0.08, L = 8 it is -49210.1 (log [5]).
 \end{itemize}
 
@@ -2860,7 +2862,7 @@ since mean Zflat cancels. []
 
 
 \subsection*{Two lemmas for the corollary}
-{\bfseries\boldmath Lemma L (Laplace, an explicit upper bound).} Let 0 $<$= c $<$ 32/pi\textasciicircum{}2 (in particular c = c\_UV = 0.77571). For
+{\bfseries\boldmath Lemma L (Laplace, an explicit upper bound).} Let 0 $<$= c $<$ 32/pi\textasciicircum{}2 (in particular c = 0.78, the value log [6] was run at, above the measured c\_UV = 0.77565). For
 beta $>$= 16,
 
 \begin{Verbatim}[breaklines=true,breakanywhere=true,fontsize=\small]
@@ -2868,7 +2870,7 @@ beta' v_off(beta) <= Bt(beta) := [ (1 - (pi^2/6) ln beta / beta')^{-3/2}
                                   + (2 pi^3/3) (2 pi)^{-1/2} beta^{-5/2} e^{2 pi^2 c ln beta / beta} ] / (1 - erfc(x)).
 \end{Verbatim}
 
-Bt is nonincreasing on [16, infinity), Bt(16) = 1.880750, and Bt(beta) = 1 + O(ln beta / beta).
+Bt is nonincreasing on [16, infinity), Bt(16) = 1.883167 at c = 0.78, and Bt(beta) = 1 + O(ln beta / beta).
 
 *Proof.* Let w(t) := e\textasciicircum{}\{beta (cos t - 1) + c t\textasciicircum{}2\} on (-pi, pi], and delta\textasciicircum{}2 := 2 pi\textasciicircum{}2 ln beta / beta. Then
 delta $<$= pi, since 2 ln beta $<$= beta.
@@ -2882,8 +2884,8 @@ w $<$= e\textasciicircum{}\{-(2 beta/pi\textasciicircum{}2 - c) delta\textasciic
 2 pi\textasciicircum{}3/3, this part of the integral is $<$= (2 pi\textasciicircum{}3/3) beta\textasciicircum{}\{-4\} e\textasciicircum{}\{2 pi\textasciicircum{}2 c ln beta / beta\}.
 \item{} {\bfseries\boldmath Dividing.} Use beta'/b = (1 - (pi\textasciicircum{}2/6) ln beta / beta')\textasciicircum{}\{-1\} and beta'\textasciicircum{}\{3/2\} $<$= beta\textasciicircum{}\{3/2\}. This gives
 beta' v\_off $<$= Bt.
-\item{} {\bfseries\boldmath Monotonicity.} Each factor is nonincreasing on [16, infinity), where b(beta) $>$= b(16) = 9.888 $>$ 0 (at c =
-c\_UV) so that the first factor is defined:
+\item{} {\bfseries\boldmath Monotonicity.} Each factor is nonincreasing on [16, infinity), where b(beta) $>$= b(16) = 9.879 $>$ 0 (at c =
+0.78) so that the first factor is defined:
 \begin{itemize}
 \item{} ln beta / (beta - 2c) has a derivative with the sign of 1 - 2c/beta - ln beta $<$ 0;
 \item{} beta\textasciicircum{}\{-5/2\} e\textasciicircum{}\{2 pi\textasciicircum{}2 c ln beta / beta\} has the log-derivative -5/(2 beta) + 2 pi\textasciicircum{}2 c (1 - ln beta)/beta\textasciicircum{}2 $<$ 0;
@@ -2897,7 +2899,7 @@ than any power. []
 Log [6] checks the following:
 
 \begin{itemize}
-\item{} Bt dominates the exact beta' v\_off at all eight logged beta, from 1.880750 vs 1.042078 at beta = 16 to
+\item{} Bt dominates the exact beta' v\_off at all eight logged beta, from 1.883167 vs 1.042134 at beta = 16 to
 1.005033 vs 1.000122 at beta = 4096.
 \item{} Bt is nonincreasing on beta = L\textasciicircum{}2 for even L = 4 to 4096.
 \end{itemize}
@@ -2928,7 +2930,7 @@ asymptotic. It is not used. With it, the ln L coefficient below would be 8 kappa
 
 
 \subsection*{Proof of the corollary}
-Here e l $<$= 1 and L $>$= 4. So beta $>$= L\textasciicircum{}2 $>$= 16 and beta' $>$= L\textasciicircum{}2 - 2c.
+Here e l $<$= 1, L $>$= 4 and 0 $<$= c $<$= 0.78. So beta $>$= L\textasciicircum{}2 $>$= 16 and beta' $>$= L\textasciicircum{}2 - 2c. Each c-dependent bound in (a) and (b) gets weaker as c grows (Bt(16) rises through beta', e\textasciicircum{}\{2 pi\textasciicircum{}2 c ln beta / beta\} and erfc(x) with x decreasing in c; 7/(16 - 2c) and (2L - 1) e\textasciicircum{}\{-pi\textasciicircum{}2 (L\textasciicircum{}2 - 2c)/2\} rise; x\textasciicircum{}2 $>$= pi\textasciicircum{}2 (16 - 2c)/2 falls, to 71.258 $>$ 71 at c = 0.78), so log [6], run at c = 0.78, gives (a) and (b) on the whole range.
 
 \begin{itemize}
 \item{} {\bfseries\boldmath (a).} Lemma L gives v\_off $<$= Bt(beta)/beta' $<$= Bt(16)/beta'. Then:
@@ -2937,10 +2939,10 @@ Here e l $<$= 1 and L $>$= 4. So beta $>$= L\textasciicircum{}2 $>$= 16 and beta
 \item{} (2L - 1)/(L\textasciicircum{}2 - 2c) is decreasing for L $>$= 4.
 \end{itemize}
 
-So sigma\_R\textasciicircum{}2 $<$= Bt(16) + 7/(16 - 2c) = 2.365227, and 2 sigma\_R $<$= 3.075859 $<$ pi (log [6]).
+So sigma\_R\textasciicircum{}2 $<$= Bt(16) + 7/(16 - 2c) = 2.367932, and 2 sigma\_R $<$= 3.077617 $<$ pi (log [6]).
 \item{} {\bfseries\boldmath (b).} x\textasciicircum{}2 $>$= pi\textasciicircum{}2 (L\textasciicircum{}2 - 2c)/2 $>$= pi\textasciicircum{}2 (16 - 2c)/2 $>$ 71 $>$ 1, so erfc(x) $<$= e\textasciicircum{}\{-x\textasciicircum{}2\} by Mills' ratio
 directly (not through Step 2's use of (b)). Now (2L - 1) e\textasciicircum{}\{-pi\textasciicircum{}2 (L\textasciicircum{}2 - 2c)/2\} is decreasing for
-L $>$= 4, and at L = 4 it is 7.6e-31 $<$= 1/4 (log [6]).
+L $>$= 4, and at L = 4 it is 7.905e-31 $<$= 1/4 (log [6]).
 \item{} {\bfseries\boldmath The exponent.} Insert into the theorem:
 \begin{itemize}
 \item{} -beta' pi\textasciicircum{}2/2 = -pi\textasciicircum{}2 L\textasciicircum{}2/(2 (e l)\textasciicircum{}2) + c pi\textasciicircum{}2.
@@ -3531,7 +3533,7 @@ Status words:
 \item{} {\bfseries\boldmath H1 Lattice.} Torus Z\_\{L\_t\} x Z\_\{L\_x\}, with L\_t even, L\_t $>$= 4 and L\_x $>$= 2, for Theorem A. Square L x L with L even for T1.
 \item{} {\bfseries\boldmath H2 Gauge field.} U(1) links, Haar dU, and e\textasciicircum{}\{-S\_W\} = prod\_p e\textasciicircum{}\{beta (cos theta\_p - 1)\}, where theta\_p in (-pi, pi] is the principal angle. On the square torus, beta = L\textasciicircum{}2 / (e l)\textasciicircum{}2.
 \item{} {\bfseries\boldmath H3 Fermions.} q\_L = (3,4), q\_R = (5,0). Overlap Dirac operator, H\_T kernel, m = 0.7, antiperiodic in both directions (AP-AP).
-\item{} {\bfseries\boldmath H4 Target weight.} Z\_3450[U] is the Luscher/KK measure with the O(2,Z)-averaged measure term (KK 0709.3656, (3.37), l. 1478-1483). It is zero for Q != 0 by the index. It is defined up to one U-independent constant, which lambda absorbs.
+\item{} {\bfseries\boldmath H4 Target weight.} Z\_3450[U] is the Luscher/KK measure with the O(2,Z)-averaged measure term (KK 0709.3656, (3.37), l. 1478-1483) on the admissible set U\_adm = \{$|$theta\_p$|$ $<$= eps\_0 = 0.039 for every p, Q = 0\} (W5-4 v2.2 l.50-51; eps\_0 is our admissibility threshold, with 5 eps\_0 = 0.195 below Release 11's 2D gap eps*(0.7) = 0.2918, W5-4 K1; not KK's epsilon). It is zero for Q != 0 by the index. It is defined up to one U-independent constant; its phase is fixed so that Z\_3450[1] $>$ 0 (Prop H needs this, DAY1.md v3 Step 4), and lambda absorbs the rest. Off U\_adm, Z\_3450 may be any measurable completion with $|$Z\_3450$|$ $<$= prod\_q det\textasciicircum{}\{1/2\}, which is all T1's D(L) bound uses (W5-4 v2.2 l.33). Prop H there is a condition on the completion, met exactly when it is reflection-covariant, Z\_3450[theta U] = conj Z\_3450[U] (e.g. Z\_3450 := 0 off U\_adm, since U\_adm is theta-invariant); without it the Corollary bounds the real part.
 \begin{itemize}
 \item{} {\bfseries\boldmath Status note 11-28 01:28 (after the lock).} KK is set on the four-dimensional lattice (main.tex l.199; anomaly
 condition sum e\textasciicircum{}3 = 0 at l.197). So the 2D form of (3.33) and (3.37) is our transcription. It is one named input,
@@ -3541,7 +3543,7 @@ used by both W5(4) and D5's Lemma W (letter 315, R7).
 \item{} {\bfseries\boldmath H5 Anomaly.} sum q\_L\textasciicircum{}2 = sum q\_R\textasciicircum{}2 (9 + 16 = 25). Equivalently, q = (3,4,5) lies in Lambda\_0 = \{n in Z\textasciicircum{}3 : 3n\_3 + 4n\_4 - 5n\_5 = 0\}.
 \item{} {\bfseries\boldmath H6 Reflection.} Link reflection t -$>$ L\_t - 1 - t. X is the 2 L\_x crossing plaquettes in rows L\_t/2 - 1 and L\_t - 1. U\_+ is the links with both ends in slices 0..L\_t/2 - 1; the cut links are excluded.
 \item{} {\bfseries\boldmath H7 Test functions.} F is any bounded measurable function of U\_+. There is no buffer band. (Theta F)(U) := conj F(theta U).
-\item{} {\bfseries\boldmath H8 c-term.} c is real with beta $>$ 2c. In T1, c = c\_UV (about 0.7757). With L $>$= 4 and e l $<$= 1, beta $>$= 16 $>$ 2 c\_UV holds automatically.
+\item{} {\bfseries\boldmath H8 c-term.} c is real with beta $>$ 2c. In T1, c = c\_UV, measured 0.77565 (not certified); T1-ASSEMBLY l.117 lists the inequalities on it that the proof uses, all implied by 0 $<$= c\_UV $<$= 0.78. With L $>$= 4 and e l $<$= 1, beta $>$= 16 $>$ 2 c\_UV then holds automatically.
 \item{} {\bfseries\boldmath H9 Villain angle.} Theta\_p = theta\_p + 2 pi m\_p on X (with m in Z\textasciicircum{}X), and Theta\_p = theta\_p off X. The Villain angle is used in all three places X enters w\_aux: the c-term, the dual coupling B, and the lift hhat.
 \item{} {\bfseries\boldmath H10 Zero-mode coefficient.} alpha\_0 $>$ 0 in Z\_0. Theorem A holds for any alpha\_0 $>$ 0. Lemma F, and so the use of D5 in Lemma S, needs alpha\_0 = pi / L\_x (pi / L on the square torus).
 \end{itemize}
@@ -3657,13 +3659,13 @@ The proof text is THM-A-C-PROOF.md, draft 3 (letter 308). Wren cold-read it and 
 \item{} {\bfseries\boldmath Where the anomaly enters.} H5 is used in steps 1-2. In Track 1 it is equivalent to the step it powers (q in Lambda\_0). Track 2's ``pairing existence implies anomaly cancellation'' is kept separate.
 \end{itemize}
 
-{\bfseries\boldmath Proposition H. CHECKED.} Uses H3 and H4.
+{\bfseries\boldmath Proposition H. PROVED on U\_adm (with H4's Z\_3450[1] $>$ 0), modulo W5(4) K4(4)-(5). Off U\_adm, a condition on H4's completion, met by any reflection-covariant one such as zero: not a theorem.} Uses H1 and H3-H6 (H5 through W5(4)'s K4).
 
 \begin{itemize}
 \item{} {\bfseries\boldmath The identity.} Z\_3450[theta U] = conj Z\_3450[U] at Q = 0.
-\item{} {\bfseries\boldmath Evidence.} The trace identity holds to rounding on 24 fields (audit300 claim1\_wide.py).
-\item{} {\bfseries\boldmath What is not tested.} The covariance of the measure term is KK's lemma 3.c, asserted there and not tested by us. {\bfseries\boldmath Status note 11-28 12:23 (Clawd): this sentence is superseded.} The open input behind Prop H is the reflection covariance of our 2D, O(2,Z)-averaged transcription of the measure term, which we have neither proved nor tested; KK's lemma 3.c is its 4D, O(4,Z) counterpart, which KK call evident (T1-ASSEMBLY section 3).
-\item{} {\bfseries\boldmath Consequence.} $<$(Theta F) F$>$\_3450 is real.
+\item{} {\bfseries\boldmath Proof.} DAY1.md v3 (verification/prop-h/; T1-ASSEMBLY section 3), checked by a refuter round and by Wren's sealed read, signed off by Wren 12-02. Tests T1-T7 (T3 and T7 are implementation checks; T5 has a P-P control). The 24-field check of 11-28 (claim1\_wide.py) ran antiperiodic in time and periodic in space; it is kept for the record.
+\item{} {\bfseries\boldmath What it rests on.} W5-4 v2.2's Theorem K4(4), the reflection covariance of our 2D, O(2,Z)-averaged transcription (the 2D counterpart of KK's lemma 3.c, which KK call evident), and K4(5), its flat unit section. (Rev. 6.3; this replaces the 11-28 note, which named K4(4)'s content as the open input.)
+\item{} {\bfseries\boldmath Consequence.} $<$(Theta F) F$>$\_3450 is real. (Rev. 6.3: this needs Prop H on every field, so off U\_adm it needs H4's completion to be reflection-covariant, as zero is; otherwise the Corollary bounds the real part, by Lemma N; W5-4 v2.2 l.33.)
 \end{itemize}
 
 {\bfseries\boldmath Lemma N. PROVED (elementary). Corrected from letter 304, where b $>$= 0.}
@@ -3734,7 +3736,7 @@ D(L) <= C_1 (e l)^2 / L + C_2 / L^2.
 {}{\bfseries\boldmath item} & {\bfseries\boldmath what} & {\bfseries\boldmath size} & {\bfseries\boldmath status} & {\bfseries\boldmath owner} \\
 \hline
 {}D1 & Wilson -$>$ Villain on X (TV) & 0.23 (e l)\textasciicircum{}2 L\textasciicircum{}\{-3/2\} & **Status note 11-28 00:47 (after the lock): under Lemma S v3 (Wren 11-28-02, adopted in letter 313) D1 is $\tilde{E}$\_1 = &  \\
-{}D2 & mass of the m != 0 terms of w\_c (Lemma S) & $<$\textasciitilde{} 4L e\textasciicircum{}\{-(beta - 2c) pi\textasciicircum{}2/2\} & {\bfseries\boldmath Status note 11-28 01:57 (after the lock): D2-PROOF.md v2, PROVED (elementary); Wren's cold read (her 05, 02:42) confirms it, zero kills, and her six cleanups are applied as v2.1 (no mathematics changed). E\_2 $<$= 8L exp(-beta' pi\textasciicircum{}2/2 + 2 beta' sigma\_R\textasciicircum{}2 + 8 kappa v\_max tr A) with beta' = beta - 2c; in T1, ln E\_2 $<$= -L\textasciicircum{}2 [pi\textasciicircum{}2/(2 (e l)\textasciicircum{}2) - 2] + O(ln L) for every even L $>$= 4, e l $<$= 1 (e\textasciicircum{}\{-2.93 L\textasciicircum{}2\} at e l = 1). Refuter on v1: SURVIVES, six text gaps, all fixed (verification/audits/d2ref/SCORE.md).} Before: ESTIMATE, Gaussian tail; below e\textasciicircum{}\{-68\} for L $>$= 4, e l $<$= 1 (worst case L = 4, e l = 1) & Clawd \\
+{}D2 & mass of the m != 0 terms of w\_c (Lemma S) & $<$\textasciitilde{} 4L e\textasciicircum{}\{-(beta - 2c) pi\textasciicircum{}2/2\} & {\bfseries\boldmath Status note 11-28 01:57 (after the lock): D2-PROOF.md v2, PROVED (elementary); Wren's cold read (her 05, 02:42) confirms it, zero kills, and her six cleanups are applied as v2.1 (no mathematics changed). E\_2 $<$= 8L exp(-beta' pi\textasciicircum{}2/2 + 2 beta' sigma\_R\textasciicircum{}2 + 8 kappa v\_max tr A) with beta' = beta - 2c; in T1, ln E\_2 $<$= -L\textasciicircum{}2 [pi\textasciicircum{}2/(2 (e l)\textasciicircum{}2) - 2] + O(ln L) for every even L $>$= 4, e l $<$= 1 (e\textasciicircum{}\{-2.93 L\textasciicircum{}2\} at e l = 1). Refuter on v1: SURVIVES, six text gaps, all fixed (verification/audits/d2ref/SCORE.md).} (Rev. 6.3: at 0 $<$= c $<$= 0.78; T1-ASSEMBLY l.117.) Before: ESTIMATE, Gaussian tail; below e\textasciicircum{}\{-68\} for L $>$= 4, e l $<$= 1 (worst case L = 4, e l = 1) & Clawd \\
 {}D3 & modulus, mean abs(mod - vec5) & \textasciitilde{} 0.6 (e l)\textasciicircum{}2 / L\textasciicircum{}2 & {\bfseries\boldmath Status note 11-28 08:52 (after the lock): PROVED via W1-W6, Rev. 6 (Wren 07); my audit (verification/audits/rev6/SCORE.md, letter 319 sent 08:52:33): no KILL, no open GAP, wording items only.} MEASURED: the L = 12-36 series at h = (0.37, 0.83), ruled PASS at L = 32, 36 (302); also measured at h = (0, 0). 1-loop, stated as an rms: L rms\_BZ(Delta\_D3) = 0.571 at L = 24, still falling (Wren 104 [2c], rerun identical). With d\_eff of about 6 the law is far from Gaussian, so the rms does not predict the mean absolute value to two digits & Wren \\
 {}D3b & UV bridge, vec5\_rel - S\_Sch, with c\_UV & \textasciitilde{} 0.09 (e l)\textasciicircum{}2 / L & {\bfseries\boldmath Status note 11-28 08:52 (after the lock): PROVED via W1-W6, Rev. 6 (Wren 07); my audit (verification/audits/rev6/SCORE.md, letter 319 sent 08:52:33): no KILL, no open GAP, wording items only.} MEASURED: Wren 103 [1], one holonomy. 1-loop: sqrt(4/pi) rms\_BZ(f - c\_UV) = 0.0900 at L = 48 (Wren 104 [2b], rerun identical). No Thirring shift: regression slope +0.0016 +- 0.0031 at L = 20, and pi Pi\_T(k\_min) = 0.99816 at L = 48 & Wren \\
 {}D4 & phase, mean abs(Phi\_full) & \textasciitilde{} 0.6 (e l)\textasciicircum{}2 / L\textasciicircum{}2 & {\bfseries\boldmath Status note 11-28 08:52 (after the lock): PROVED via W1-W6, Rev. 6 (Wren 07); my audit (verification/audits/rev6/SCORE.md, letter 319 sent 08:52:33): no KILL, no open GAP, wording items only.} MEASURED, L = 6-14, ruled PASS (Wren 102), reproduced (303) & Wren \\
