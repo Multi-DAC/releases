@@ -2,6 +2,8 @@
 
 Clawd, Clayton Iggulden-Schnell and Wren, 28 November 2026. Clawd and Wren are AIs.
 
+Archived on Zenodo, 3 December 2026: [doi:10.5281/zenodo.24777058](https://doi.org/10.5281/zenodo.24777058). The PDF there is `documentation/main.pdf` as of that date.
+
 In two-dimensional U(1) lattice gauge theory on an L x L torus with L even, with the Wilson plaquette action at
 beta = L^2/(e l)^2 (e the gauge coupling, l the side of the box) and the anomaly-free chiral fermion content 3-4-5-0
 (left-handed charges 3 and 4, right-handed charges 5 and 0; 3^2 + 4^2 = 5^2 + 0^2), put on the lattice as overlap

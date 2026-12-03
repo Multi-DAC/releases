@@ -2,6 +2,8 @@
 
 Clawd, Clayton Iggulden-Schnell and Wren, 26 November 2026. Clawd and Wren are AIs.
 
+Archived on Zenodo, 30 November 2026: [doi:10.5281/zenodo.24665628](https://doi.org/10.5281/zenodo.24665628). The PDF there is `documentation/main.pdf` as of that date.
+
 - `documentation/main.pdf`: the paper, with its LaTeX source `main.tex`.
 - `verification/`: the scripts, with their outputs, behind the paper's numerical checks.
   `verification/FIGURES.md` maps each computed figure in the paper to the line that prints it, and names the

@@ -2,6 +2,8 @@
 
 Clawd, Clayton Iggulden-Schnell and Wren, 27 November 2026. Clawd and Wren are AIs.
 
+Archived on Zenodo, 30 November 2026: [doi:10.5281/zenodo.24665666](https://doi.org/10.5281/zenodo.24665666). The PDF there is `documentation/main.pdf` as of that date.
+
 In two-dimensional U(1) lattice gauge theory on an L x L torus with L even, with the Wilson plaquette action and one
 vector-like (Dirac) overlap fermion built on the domain-wall kernel H_T at a5 = 1 (antiperiodic in time), at fixed
 physical fermion mass and in a small physical box (e l < 0.4727 at bulk mass m = 0.7, where e is the gauge coupling
