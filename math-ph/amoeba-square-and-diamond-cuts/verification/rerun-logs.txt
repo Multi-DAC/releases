@@ -1,0 +1,724 @@
+===== verify_d1.py =====
+============================================================================
+M17 Deliverable 1 v1.2 - Independent Verification Suite
+============================================================================
+
+[1] Prop 2.1 Similarity Sign & Lemma 3.2 Unitary Block Diagonalization:
+  Prop 2.1 D_mu = diag(e^{-mu.x}): ||D^-1 M D - T(f_mu-E)||_inf = 1.89e-15 (wrong sign = 2.60e+00)
+  R= 5, t=1.0        , N= 61: ||U*U-I||_inf=1.51e-15, ||U*MU-BD||_inf=3.19e-15
+  R= 8, t=2.5        , N=145: ||U*U-I||_inf=3.23e-15, ||U*MU-BD||_inf=1.25e-14
+  R=10, t=(-1.2+0.7j), N=221: ||U*U-I||_inf=3.97e-15, ||U*MU-BD||_inf=1.18e-14
+  Jiang-Lee Type II (L=13, R=6, t=2.5): cross_coset=0.00e+00, ||H_II|_even - T_{V_R}(f)||_max=0.00e+00
+
+[2] Exact Recurrence & Denominator-Free Binet Bound (t=2.5, E=0.5+0.3j):
+  c=      0: max_rel_err=1.11e-16, rho=0.00000, max(|delta_n|/bound)=0.0000 <= 1
+  c=  1e-09: max_rel_err=1.11e-16, rho=0.00000, max(|delta_n|/bound)=0.1667 <= 1
+  c=   0.05: max_rel_err=4.04e-16, rho=0.18701, max(|delta_n|/bound)=0.1474 <= 1
+  c=    0.8: max_rel_err=1.52e-14, rho=0.84393, max(|delta_n|/bound)=0.1510 <= 1
+  c=  1.999: max_rel_err=6.62e-15, rho=0.91696, max(|delta_n|/bound)=0.1490 <= 1
+  c=      2: max_rel_err=1.70e-14, rho=0.91699, max(|delta_n|/bound)=0.1490 <= 1
+
+[3] Lemma 3.3(2) Direct (<=) Factorization & Tripod Locus S_t:
+  Direct (zeta-a)^2(zeta+2a) == zeta^3 - E~ zeta + c (m=0,1,2; r=0.3,1.5,3): max_err=4.19e-15
+  ON S_t (r=1.5, m=0)     : max_c |lam2/lam1| = 1.000000 (expected = 1)
+  ON S_t (r=2.9, m=1)     : max_c |lam2/lam1| = 1.000000 (expected = 1)
+  ON S_t (r=2.1, m=2)     : max_c |lam2/lam1| = 1.000000 (expected = 1)
+  OFF S_t (r=3.2, m=0)    : max_c |lam2/lam1| = 0.597807 (expected < 1)
+  OFF S_t (r=-1.5, m=0)   : max_c |lam2/lam1| = 0.583343 (expected < 1)
+  OFF S_t (0.5+0.3j)      : max_c |lam2/lam1| = 0.935152 (expected < 1)
+
+[4] Lemma 3.1 2D Ronkin Minimization & Thm 3.4(4) Exact Gap Formula:
+  Ronkin cross-check (quad vs 2D torus at exterior mu=(0.5,-0.2)): diff=4.44e-16
+  2D min (t=1.0, int        ): mu*=0.00000, opt_mu=(-0.00000,0.00000), |mu_opt-mu*|=2.99e-07, min_grid_excess=1.52e-03
+  2D min (t=2.5e^{0.4i}, int): mu*=0.30543, opt_mu=(0.30543,0.30543), |mu_opt-mu*|=4.84e-07, min_grid_excess=1.44e-03
+  2D min (t=2.5, ext        ): mu*=0.30543, min_grid_excess=-6.66e-16 (>=0), far_excess=0.8946
+  t=1.0, E=(0.5+0.3j)   (interior                     ): phi=0.355485663, Phi_dm=0.242651165, gap=0.112834498, diff=1.64e-14
+  t=2.5, E=(0.5+0.3j)   (interior                     ): phi=0.645813576, Phi_dm=0.485301312, gap=0.160512265, diff=2.45e-14
+  t=1.0, E=(1.8+0.15j)  (interior near cusp           ): phi=0.559927414, Phi_dm=0.544300832, gap=0.015626582, diff=1.91e-15
+  t=1.0, E=(1.8+0.4j)   (exterior near cusp           ): phi=0.623250953, Phi_dm=0.623250953, gap=0.000000000, diff=0.00e+00
+  t=1.0, E=(-0.8+0j)    (interior (neg real)          ): phi=0.397817230, Phi_dm=0.369217955, gap=0.028599275, diff=6.83e-16
+  t=1.0, E=(2+1.5j)     (exterior                     ): phi=0.977355075, Phi_dm=0.977355075, gap=-0.000000000, diff=6.66e-16
+  t=1.0, E=(-1.2+0j)    (exterior (neg real, |-1.2|>1)): phi=0.537964278, Phi_dm=0.537964278, gap=0.000000000, diff=0.00e+00
+  t=2.5, E=(3.5+2j)     (exterior                     ): phi=1.410878613, Phi_dm=1.410878613, gap=-0.000000000, diff=2.22e-16
+
+[5] Non-Tautological XXH Eqs. (20)-(23) Rhombus Potentials & Asserted Minimality:
+  XXH Eq. (20) vs explicit 1D Toeplitz matrices: cut-1 err=1.92e-14, cut-2 err=6.44e-15
+  XXH Eq. (21) M1(mu*=0.30543) = 0.645813576 (matches phi = 0.645813576, strict min on grid)
+  XXH Eq. (22) M2(0.00000)         = 0.485301312 (matches Phi_dm = 0.485301312, even & strict min on grid)
+  XXH Eq. (23) min(Phi~1, Phi~2)   = 0.485301312 == Phi_diamond
+
+[6] Real Lattice-Matrix Log-Det vs. 60-Digit Recurrence & O(1/R) Convergence:
+  RAW lattice mp-LU (dps=40) t=2.5        R=10 (N=221): Phi_mat=0.426276683892, diff_vs_rec=1.57e-41
+  RAW lattice mp-LU (dps=40) t=2.5        R=15 (N=481): Phi_mat=0.446287114190, diff_vs_rec=4.91e-42
+  RAW lattice mp-LU (dps=40) t=2.5        R=20 (N=841): Phi_mat=0.456179810595, diff_vs_rec=8.68e-42
+  RAW lattice mp-LU (dps=40) t=(-1.2+0.7j) R=10 (N=221): Phi_mat=0.279697347342, diff_vs_rec=1.30e-41
+  RAW lattice mp-LU (dps=40) t=(-1.2+0.7j) R=15 (N=481): Phi_mat=0.293635169611, diff_vs_rec=6.31e-42
+  RAW lattice mp-LU (dps=40) t=(-1.2+0.7j) R=20 (N=841): Phi_mat=0.302081828457, diff_vs_rec=5.73e-42
+  RAW lattice splu  (f64)    t=1.0        R=10 (N= 221): Phi_mat=0.191772239361, diff_vs_rec=5.55e-17
+  RAW lattice splu  (f64)    t=1.0        R=20 (N= 841): Phi_mat=0.216495051815, diff_vs_rec=9.35e-15
+  RAW lattice splu  (f64)    t=1.0        R=30 (N=1861): Phi_mat=0.225162333836, diff_vs_rec=3.88e-12
+  RAW lattice splu  (f64)    t=1.0        R=40 (N=3281): Phi_mat=0.229511298521, diff_vs_rec=2.45e-09
+  [RECORD ONLY - unasserted f64 splu drift, t=2.5, E=0.5+0.3j, Phi_dm=0.485301, phi=0.645814]:
+    t=2.5 R=10 (N= 221): Phi_splu=0.426276684, Phi_rec=0.426276684, splu-rec=-1.110e-16
+    t=2.5 R=20 (N= 841): Phi_splu=0.456179804, Phi_rec=0.456179811, splu-rec=-7.029e-09
+    t=2.5 R=30 (N=1861): Phi_splu=0.468731142, Phi_rec=0.465819791, splu-rec=+2.911e-03
+    t=2.5 R=40 (N=3281): Phi_splu=0.491674344, Phi_rec=0.470665354, splu-rec=+2.101e-02
+  60-digit convergence t = 1.0, E = (0.5+0.3j), Phi_diamond = 0.242651165:
+    R= 10 (N=  221): Phi_R=0.191772239, lim-Phi_R=5.087893e-02, R*(lim-Phi_R)=0.50879
+    R= 20 (N=  841): Phi_R=0.216495052, lim-Phi_R=2.615611e-02, R*(lim-Phi_R)=0.52312
+    R= 40 (N= 3281): Phi_R=0.229511296, lim-Phi_R=1.313987e-02, R*(lim-Phi_R)=0.52559
+    R= 80 (N=12961): Phi_R=0.236063473, lim-Phi_R=6.587691e-03, R*(lim-Phi_R)=0.52702
+    R=160 (N=51521): Phi_R=0.239352979, lim-Phi_R=3.298186e-03, R*(lim-Phi_R)=0.52771
+  60-digit convergence t = 2.5, E = (0.5+0.3j), Phi_diamond = 0.485301312:
+    R= 10 (N=  221): Phi_R=0.426276684, lim-Phi_R=5.902463e-02, R*(lim-Phi_R)=0.59025
+    R= 20 (N=  841): Phi_R=0.456179811, lim-Phi_R=2.912150e-02, R*(lim-Phi_R)=0.58243
+    R= 40 (N= 3281): Phi_R=0.470665354, lim-Phi_R=1.463596e-02, R*(lim-Phi_R)=0.58544
+    R= 80 (N=12961): Phi_R=0.477971598, lim-Phi_R=7.329714e-03, R*(lim-Phi_R)=0.58638
+    R=160 (N=51521): Phi_R=0.481633565, lim-Phi_R=3.667746e-03, R*(lim-Phi_R)=0.58684
+
+ALL CHECKS PASSED.
+
+===== verify_d3_theorems.py =====
+============================================================================
+M17 Deliverable 3 - Verification of New Structural Theorems 1, 2, 3
+============================================================================
+
+[1] Theorem 1: Exact Self-Commutator + 2L-Step Unique Continuation Bound
+  L= 6, a=1.5: id_err=0.0e+00, rec_err=(1.2e-16,6.2e-17), s_{n-1}=0.4472, s_n=0.2753, log(s_{n-1})/L=-0.134 >= -2.504
+  L= 6, a=2.0: id_err=4.4e-16, rec_err=(7.1e-17,6.2e-17), s_{n-1}=0.4564, s_n=0.2428, log(s_{n-1})/L=-0.131 >= -2.681
+  L=10, a=1.5: id_err=4.4e-16, rec_err=(5.6e-17,2.8e-17), s_{n-1}=0.3611, s_n=0.0738, log(s_{n-1})/L=-0.102 >= -2.612
+  L=10, a=2.0: id_err=4.4e-16, rec_err=(5.7e-17,4.2e-17), s_{n-1}=0.3590, s_n=0.0613, log(s_{n-1})/L=-0.102 >= -2.804
+  L=16, a=1.5: id_err=0.0e+00, rec_err=(3.5e-17,1.4e-17), s_{n-1}=0.2155, s_n=0.1351, log(s_{n-1})/L=-0.096 >= -2.654
+  L=16, a=2.0: id_err=8.9e-16, rec_err=(4.3e-17,2.9e-17), s_{n-1}=0.1989, s_n=0.1194, log(s_{n-1})/L=-0.101 >= -2.854
+  L=22, a=1.5: id_err=4.4e-16, rec_err=(3.4e-17,1.4e-17), s_{n-1}=0.1505, s_n=0.0732, log(s_{n-1})/L=-0.086 >= -2.666
+  L=22, a=2.0: id_err=4.4e-16, rec_err=(4.2e-17,2.1e-17), s_{n-1}=0.1522, s_n=0.0567, log(s_{n-1})/L=-0.086 >= -2.870
+
+[2] Theorems 2a & 3a: Exact Adjoint Lifting & Factor-of-1 SV Comparison for Q_L(E)
+  L=10, E=(0.07+0.04j): lift_err=3.7e-15, Qinv_blk_err=1.6e-15, min_k(sv_Q / (sv_Ap/||A1-E||))=5.5988 >= 1.0, smin(Q)=0.3577
+  L=10, E=  (0.5+0.3j): lift_err=2.0e-15, Qinv_blk_err=1.1e-15, min_k(sv_Q / (sv_Ap/||A1-E||))=7.3077 >= 1.0, smin(Q)=0.3236
+  L=10, E= (2.3+0.05j): lift_err=3.8e-15, Qinv_blk_err=6.7e-16, min_k(sv_Q / (sv_Ap/||A1-E||))=6.2843 >= 1.0, smin(Q)=0.3664
+  L=18, E=(0.07+0.04j): lift_err=7.4e-15, Qinv_blk_err=8.9e-16, min_k(sv_Q / (sv_Ap/||A1-E||))=6.8889 >= 1.0, smin(Q)=0.5998
+  L=18, E=  (0.5+0.3j): lift_err=5.4e-15, Qinv_blk_err=1.7e-15, min_k(sv_Q / (sv_Ap/||A1-E||))=9.8488 >= 1.0, smin(Q)=0.4932
+  L=18, E= (2.3+0.05j): lift_err=7.8e-15, Qinv_blk_err=4.9e-15, min_k(sv_Q / (sv_Ap/||A1-E||))=11.7285 >= 1.0, smin(Q)=0.1821
+  L=26, E=(0.07+0.04j): lift_err=1.7e-14, Qinv_blk_err=1.2e-15, min_k(sv_Q / (sv_Ap/||A1-E||))=8.2752 >= 1.0, smin(Q)=0.5156
+  L=26, E=  (0.5+0.3j): lift_err=1.7e-14, Qinv_blk_err=2.5e-15, min_k(sv_Q / (sv_Ap/||A1-E||))=11.4573 >= 1.0, smin(Q)=0.6718
+  L=26, E= (2.3+0.05j): lift_err=3.1e-14, Qinv_blk_err=8.2e-14, min_k(sv_Q / (sv_Ap/||A1-E||))=16.4350 >= 1.0, smin(Q)=0.0622
+
+[3] Theorem 2b: Infinite-Wedge Boundary Flux sum_{x=0}^R |Phi(x,R)|^2 -> 0 (w in l^2 \ l^1)
+  R= 16: ||Phi(., R)||_2^2 = 8.682101e-02
+  R= 32: ||Phi(., R)||_2^2 = 2.455998e-02
+  R= 64: ||Phi(., R)||_2^2 = 1.191513e-02
+  R=128: ||Phi(., R)||_2^2 = 5.309369e-03
+  R=200: ||Phi(., R)||_2^2 = 4.711997e-03
+
+ALL D3 STRUCTURAL CHECKS PASSED.
+
+===== verify_d3_mellin.py =====
+==============================================================================
+M17 D3 Item 2 (v1.1) - Exact Toeplitz-Mellin Symbol, Both Corners & Weights
+OPENBLAS_NUM_THREADS=1
+==============================================================================
+
+[1] Middle symbol Q_hp(u; E) = 1 - w1/w2 & 2D alcove Q_L -> Q_inf convergence:
+  E=           0j: min_T Re(Q_hp_sym)=+1.37501, min eig(Re Q_hp_40)=+1.37551
+  E=   (0.5+0.3j): min_T Re(Q_hp_sym)=+0.87251, min eig(Re Q_hp_40)=+0.89789
+  E=   (1.7+0.2j): min_T Re(Q_hp_sym)=+0.22155, min eig(Re Q_hp_40)=+0.38793
+  E=  (2.3+0.05j): min_T Re(Q_hp_sym)=+0.19375, min eig(Re Q_hp_40)=+0.31396
+  E=  (-0.6-0.9j): min_T Re(Q_hp_sym)=+0.82127, min eig(Re Q_hp_40)=+0.83964
+  E=(-1.08+1.88j): min_T Re(Q_hp_sym)=+0.38263, min eig(Re Q_hp_40)=+0.43240
+  2D alcove Q_L[:8,:8] vs 1D Q_inf at E0= (0.5+0.3j): L=80:2.24e-03, L=160:1.35e-03, L=320:2.43e-04
+  2D alcove Q_L[:8,:8] vs 1D Q_inf at E0= (1.7+0.2j): L=80:4.75e-03, L=160:2.49e-03, L=320:4.75e-04
+  2D alcove Q_L[:8,:8] vs 1D Q_inf at E0=(-0.6-0.9j): L=80:4.95e-03, L=160:1.98e-03, L=320:9.28e-04
+
+[2] Exact 1D wall reduction, row x=0 identity, and shifted Cauchy remainder (incl. x=0, y=0):
+  Row x=0 (piecewise GL): max |G_wedge(0,1;.)|=1.14e-15, max |Q_direct[0,:] - Q_1d[0,:]|=6.41e-15
+  Shifted Cauchy rem at (  0, 40): |rem|=1.803e-04, (x+y+1)^2*|rem|=0.3032
+  Shifted Cauchy rem at (  0,160): |rem|=3.479e-05, (x+y+1)^2*|rem|=0.9017
+  Shifted Cauchy rem at ( 40,  0): |rem|=7.173e-04, (x+y+1)^2*|rem|=1.2058
+  Shifted Cauchy rem at (160,  0): |rem|=2.749e-05, (x+y+1)^2*|rem|=0.7126
+  Shifted Cauchy rem at ( 40, 52): |rem|=8.361e-05, (x+y+1)^2*|rem|=0.7232
+  Shifted Cauchy rem at (160,208): |rem|=4.383e-06, (x+y+1)^2*|rem|=0.5969
+  Shifted Cauchy rem at (640,832): |rem|=5.936e-07, (x+y+1)^2*|rem|=1.2880
+
+[3] Exact 3x3 Mellin symbol, diagonal reduction, charpoly, and winding:
+  Max diagonal-reduction err: 3.44e-15
+  Max charpoly identity err : 3.18e-14
+  Max exact det identity err: 3.75e-15
+  E=         0j (g_small=0.1667): wind(+g)=0.000, wind(-g)=+1.000 [OK]
+  E= (0.5+0.3j) (g_small=0.1148): wind(+g)=0.000, wind(-g)=+1.000 [OK]
+  E= (1.7+0.2j) (g_small=0.0540): wind(+g)=0.000, wind(-g)=+1.000 [OK]
+
+[4] Finite Q_160 ker Sigma(0) overlap & D_gamma Q_inf[:n,:n] D_{-gamma} sweep:
+  E= (0.5+0.3j): smin(Q_160)=0.36936, |<amps(Q_160), ker Sigma(0)>|=0.96312
+  E= (1.7+0.2j): smin(Q_160)=0.16634, |<amps(Q_160), ker Sigma(0)>|=0.99495
+  D_-0.25 Q_inf[:n,:n] D_+0.25 (E=0.5+0.3j): n=64:0.4178, n=128:0.3512, n=256:0.2943
+  D_+0.00 Q_inf[:n,:n] D_-0.00 (E=0.5+0.3j): n=64:0.5861, n=128:0.5430, n=256:0.5048
+  D_+0.25 Q_inf[:n,:n] D_-0.25 (E=0.5+0.3j): n=64:0.7272, n=128:0.7085, n=256:0.6925
+
+[5] Two-sided W_{+0.25} Q_L(E_L) W_{-0.25} (L=20..240) & 110-pt interior grid on Q_inf:
+  E0 = (0.5+0.3j):
+    L= 20 (dist*L=3.32): unw=0.5122 | w(+0.25)=0.7084 (s2=0.9448, |dlogdet|=0.0e+00)
+    L= 40 (dist*L=3.43): unw=0.4872 | w(+0.25)=0.7206 (s2=0.8951, |dlogdet|=0.0e+00)
+    L= 80 (dist*L=3.55): unw=0.3865 | w(+0.25)=0.6593 (s2=0.8406, |dlogdet|=7.1e-15)
+    L=160 (dist*L=3.58): unw=0.3550 | w(+0.25)=0.6638 (s2=0.8269, |dlogdet|=7.1e-15)
+    L=240 (dist*L=3.61): unw=0.3469 | w(+0.25)=0.6536 (s2=0.7865, |dlogdet|=1.4e-14)
+  E0 = (1.7+0.2j):
+    L= 20 (dist*L=1.93): unw=0.2959 | w(+0.25)=0.4241 (s2=0.7414, |dlogdet|=0.0e+00)
+    L= 40 (dist*L=2.34): unw=0.1838 | w(+0.25)=0.2974 (s2=0.6130, |dlogdet|=8.9e-16)
+    L= 80 (dist*L=2.56): unw=0.1606 | w(+0.25)=0.3117 (s2=0.5593, |dlogdet|=1.8e-15)
+    L=160 (dist*L=2.49): unw=0.1360 | w(+0.25)=0.2991 (s2=0.5359, |dlogdet|=7.1e-15)
+    L=240 (dist*L=2.50): unw=0.1388 | w(+0.25)=0.3186 (s2=0.5224, |dlogdet|=0.0e+00)
+  E0 = (-0.6-0.9j):
+    L= 20 (dist*L=2.75): unw=0.3614 | w(+0.25)=0.5409 (s2=0.8626, |dlogdet|=1.8e-15)
+    L= 40 (dist*L=3.31): unw=0.3492 | w(+0.25)=0.5775 (s2=0.8204, |dlogdet|=0.0e+00)
+    L= 80 (dist*L=3.40): unw=0.3051 | w(+0.25)=0.5732 (s2=0.7968, |dlogdet|=3.6e-15)
+    L=160 (dist*L=3.36): unw=0.2649 | w(+0.25)=0.5493 (s2=0.7450, |dlogdet|=0.0e+00)
+    L=240 (dist*L=3.39): unw=0.2617 | w(+0.25)=0.5592 (s2=0.7336, |dlogdet|=0.0e+00)
+  110-pt interior grid D_{+0.25} Q_inf[:64,:64] D_{-0.25}: min=0.3655, median=0.6341, max=0.8038
+
+[6] Top-right corner R(E) = Qtilde_inf(E)^T (|E|<1, |E|=1, |E|>1) & general-alpha lifting:
+  |E|<1: |JQJ-Qt^T|=1.5e-15, liftR=4.2e-15, cp(Sig_t)=1.7e-15, |TR_320-R_inf|=2.22e-04
+  |E|=1: |JQJ-Qt^T|=5.7e-16, liftR=4.5e-15, cp(Sig_t)=7.7e-16, |TR_320-R_inf|=5.50e-04
+  |E|>1: |JQJ-Qt^T|=1.4e-15, liftR=4.8e-15, cp(Sig_t)=1.3e-15, |TR_320-R_inf|=4.07e-04
+  General-alpha (alpha=1.5) adjoint lifting err: 2.22e-15
+
+ALL D3 ITEM 2 (v1.1) CHECKS PASSED. (3.69s)
+
+===== verify_d3_item1_and_global.py =====
+==============================================================================
+M17 D3 (v1.1) - Item 1 (Theorem 8) & Item 2 Global Closure (Theorem 7)
+OPENBLAS_NUM_THREADS=1
+==============================================================================
+
+[1] Lemma 8.1 & Lemma 8.2: Rational sums, crossing rate & uniform c_0(K) bound:
+  Lemma 8.1 max err (m=0..17): 1.45e-15 | mutation (m=N'+1): 1.000 [OK]
+  Lemma 8.2 (9 (E,k) pairs): max|sigma'(0)-formula|=8.88e-14, max FD rel err=1.63e-05, c_0 >= c_1^2/(2(2+|E|)^2) [OK]
+
+[2] Theorem 8 (Item 1): Exact Q_L = P_L + W_L + F_L across L=40..160 + near-pole test:
+  E = (0.5+0.3j):
+    L= 40: recon=3.5e-15, err_a=6.7e-16, Re(P)min=+1.0296, rank(F)=31<=110, ||W||_F^2/logL=0.065, #sv>=c/2:40/40 (>=9)
+    L= 80: recon=5.4e-15, err_a=5.0e-16, Re(P)min=+0.9396, rank(F)=33<=107, ||W||_F^2/logL=0.145, #sv>=c/2:79/80 (>=45)
+    L=160: recon=1.4e-14, err_a=1.3e-15, Re(P)min=+0.8947, rank(F)=33<=107, ||W||_F^2/logL=0.234, #sv>=c/2:159/160 (>=122)
+  E = (1.7+0.2j):
+    L= 40: recon=4.9e-15, err_a=1.3e-15, Re(P)min=+0.8239, rank(F)=28<=113, ||W||_F^2/logL=0.162, #sv>=c/2:39/40 (>=9)
+    L= 80: recon=5.6e-15, err_a=5.6e-15, Re(P)min=+0.6223, rank(F)=32<=107, ||W||_F^2/logL=0.294, #sv>=c/2:79/80 (>=35)
+    L=160: recon=1.4e-14, err_a=6.9e-15, Re(P)min=+0.4332, rank(F)=33<=107, ||W||_F^2/logL=0.389, #sv>=c/2:159/160 (>=85)
+  E = (-0.6-0.9j):
+    L= 40: recon=3.0e-15, err_a=6.8e-16, Re(P)min=+0.9330, rank(F)=31<=110, ||W||_F^2/logL=0.091, #sv>=c/2:39/40 (>=8)
+    L= 80: recon=1.0e-14, err_a=7.1e-16, Re(P)min=+0.8454, rank(F)=32<=110, ||W||_F^2/logL=0.183, #sv>=c/2:79/80 (>=44)
+    L=160: recon=2.3e-14, err_a=1.3e-15, Re(P)min=+0.8214, rank(F)=33<=107, ||W||_F^2/logL=0.292, #sv>=c/2:159/160 (>=119)
+  Near-pole test (|E-mu|=1.4e-10, L=80): err_a_good=1.5e-15, Re(P)min=+0.5638, ||W||_F^2/logL=0.304, rank_bound=101 [OK]
+  Large-L check (E=1.7+0.2j, M=25, L=100,400,1600): min Re a_L=[0.7445, 0.4024, 0.2527] (> c_0/2=0.11), |U_bad|=[72, 72, 72] [OK]
+
+[3] Lemma 7.0 & Lemma 7.1: G_inf decay, G_12 f top-edge flux (f=(x+1)^{-0.6}) & Slater bijection:
+  E=(0.5+0.3j): sym=3.0e-16, pde=2.2e-16, lift=(1.1e-16,4.1e-16), max(|a|+|b|+1)|G|=0.92, ||G_22||_2=1.52
+    G_12 f flux (R=16..256, M=1024): [0.04867, 0.03549, 0.01132, 0.00366, 0.00245] | R=128 (M=2048): 0.00353 | |G_22 f(R+1)|^2(256)=2.21e-04
+  E=(1.7+0.2j): sym=2.8e-16, pde=1.1e-16, lift=(1.9e-16,6.3e-16), max(|a|+|b|+1)|G|=1.59, ||G_22||_2=1.33
+    G_12 f flux (R=16..256, M=1024): [0.07064, 0.03589, 0.01759, 0.00782, 0.00426] | R=128 (M=2048): 0.00754 | |G_22 f(R+1)|^2(256)=2.04e-04
+  Lemma 7.1 (L=6,7,8; N' mod 3 = 0,1,2): wall->dD, V*V=I & A_1 V=V diag(g(q)) (<1e-13) [OK]
+
+[4] Proposition 7.2(1): Exact finite-L adjacency identities, Q_L lifting & rank-2 commutator:
+  L= 6: B0^T=ST C0 (0.0), B0 ST=C0^T (0.0), max|[Q_L,L_E]-rhs|=4.81e-15, lift=8.23e-15
+  L=20: B0^T=ST C0 (0.0), B0 ST=C0^T (0.0), max|[Q_L,L_E]-rhs|=2.24e-15, lift=1.63e-15
+  L=39: B0^T=ST C0 (0.0), B0 ST=C0^T (0.0), max|[Q_L,L_E]-rhs|=7.16e-14, lift=9.23e-14
+  Mutation control (wrong sign on E S^T): interior max|[Q_L, L_bad]| = 1.010 [OK]
+
+[5] Proposition 7.2(2): Infinite-corner rank-1 commutator [Q_inf, L_E] = e_0 g_0^T:
+  E=                0j (qerr=2.6e-14): max|[Q,L_E]|_(x>=1)=2.90e-15, |row0-g0|=3.07e-15, |[Q*,L*]|_(y>=1)=2.90e-15
+  E=        (0.5+0.3j) (qerr=1.5e-14): max|[Q,L_E]|_(x>=1)=2.55e-15, |row0-g0|=3.46e-15, |[Q*,L*]|_(y>=1)=2.55e-15
+  E=(0.7648421872844885+0.644217687237691j) (qerr=1.3e-14): max|[Q,L_E]|_(x>=1)=2.55e-15, |row0-g0|=3.03e-15, |[Q*,L*]|_(y>=1)=2.55e-15
+  E=        (1.7+0.2j) (qerr=1.0e-14): max|[Q,L_E]|_(x>=1)=2.34e-15, |row0-g0|=4.39e-15, |[Q*,L*]|_(y>=1)=2.34e-15
+  E=       (2.7+0.02j) (qerr=7.1e-15): max|[Q,L_E]|_(x>=1)=4.44e-15, |row0-g0|=5.30e-15, |[Q*,L*]|_(y>=1)=4.44e-15
+  E=       (-1.2+1.8j) (qerr=1.0e-14): max|[Q,L_E]|_(x>=1)=3.11e-15, |row0-g0|=4.44e-15, |[Q*,L*]|_(y>=1)=3.11e-15
+
+[6] Theorem 7: Both-corner invertibility (incl. extreme cusps) & kernel intertwining:
+  E=                0j: |(S^T-E)Qt-Q(S^T-E)|=4.92e-15, smin(Q+1/4)=0.7987, smin(R-1/4)=0.8265
+  E=        (0.5+0.3j): |(S^T-E)Qt-Q(S^T-E)|=4.08e-15, smin(Q+1/4)=0.7203, smin(R-1/4)=0.7396
+  E=(0.7648421872844885+0.644217687237691j): |(S^T-E)Qt-Q(S^T-E)|=4.85e-15, smin(Q+1/4)=0.3814, smin(R-1/4)=0.3844
+  E=        (1.7+0.2j): |(S^T-E)Qt-Q(S^T-E)|=6.71e-15, smin(Q+1/4)=0.3789, smin(R-1/4)=0.3834
+  E=       (2.3+0.05j): |(S^T-E)Qt-Q(S^T-E)|=8.63e-15, smin(Q+1/4)=0.2843, smin(R-1/4)=0.2842
+  E=       (2.7+0.02j): |(S^T-E)Qt-Q(S^T-E)|=1.00e-14, smin(Q+1/4)=0.1557, smin(R-1/4)=0.1527
+  E=     (2.85+0.005j): |(S^T-E)Qt-Q(S^T-E)|=1.20e-14, smin(Q+1/4)=0.0583, smin(R-1/4)=0.0620
+  E=       (-1.2+1.8j): |(S^T-E)Qt-Q(S^T-E)|=6.29e-15, smin(Q+1/4)=0.2742, smin(R-1/4)=0.2711
+  Index-+1 kernel intertwining (E=0.5+0.3j): |Q-(2I-SE G)|=4.16e-15, |Qt-(2I-G SE)|=4.17e-15, align=0.99263
+
+ALL D3 ITEM 1 & GLOBAL INVERTIBILITY CHECKS PASSED. (4.97s)
+
+===== verify_d3_partA1_and_stepC.py =====
+[0] Lemma 9.1b (Möbius Automorphism Similarity & Uniform Corner Bounds/Inverses):
+  Step 2 |a|=0.5 norms: N=100: ||S||=1.3100, ||S^-1||=1.3100 | N=200: ||S||=1.3134, ||S^-1||=1.3134 | N=400: ||S||=1.3149, ||S^-1||=1.3149
+  Worst-point e^{0.7i} exact Mellin derivative L_inf = sup_xi ||d_v Sigma_conj(xi+i/4)||_2 = 14.8838
+    N= 180 (id=5.0e-14): conj/|d| = 7.6078 < 14.8838, (L_inf - sl)*log(N)^2 = 196.2
+    N= 360 (id=9.9e-14): conj/|d| = 9.0951 < 14.8838, (L_inf - sl)*log(N)^2 = 200.6
+    N= 720 (id=2.0e-13): conj/|d| = 10.3070 < 14.8838, (L_inf - sl)*log(N)^2 = 198.1
+    N=1440 (id=4.0e-13): conj/|d| = 11.2025 < 14.8838, (L_inf - sl)*log(N)^2 = 194.7
+    increments = [1.4873, 1.2119, 0.8955], ratios = 0.815, 0.739 (shrinking < 0.78 -> refutes log N!)
+  0.5+0.3i (imag d) : LEFT raw=0.745 -> conj=0.0291 | RIGHT raw=0.767 -> conj=0.0194
+  [FAILING CONTROL 1] wrong Möbius convention (z^-1): conj diff = 1.5070 (> 0.30, rejects!)
+  e^{0.7i} (|E|=1)  : LEFT raw=0.878 -> conj=0.0885 | RIGHT raw=0.905 -> conj=0.0874
+  1.7+0.2i (cusp)   : LEFT raw=0.879 -> conj=0.0294 | RIGHT raw=0.741 -> conj=0.0287
+  0 (anchor)        : LEFT raw=1.031 -> conj=0.0285 | RIGHT raw=0.973 -> conj=0.0200
+  [FAILING CONTROL 2] 2-of-3-jumps-pinned (z2 unpinned, d=0.01): N=180->0.5419, N=360->1.0478 (grows to O(1), rejects!)
+  Direct smin(A_left(E0+d)) N=64/128/256 (d=0,.02,-.02i): [0.727 0.724 0.732] / [0.708 0.704 0.714] / [0.693 0.689 0.698]
+  Direct smin(A_right(E0+d)) N=64/128/256 (d=0,.02,-.02i): [0.746 0.741 0.752] / [0.729 0.725 0.736] / [0.716 0.712 0.722]
+  Lemma 9.1b PASS
+
+[1] Exact finite-L algebraic identities & J_L V_L = V_L^{(R)} J_{E_L, eta}:
+  E0=+0.00+0.00i: phase_err=1.5e-13, J_L*V_L err=5.4e-14, K1_id=9.7e-16, K2_id=6.5e-16  PASS
+  E0=+0.50+0.30i: phase_err=3.2e-14, J_L*V_L err=1.8e-14, K1_id=6.3e-16, K2_id=5.6e-16  PASS
+  E0=+1.70+0.20i: phase_err=4.1e-14, J_L*V_L err=1.6e-14, K1_id=6.6e-16, K2_id=5.2e-16  PASS
+
+[2] Lemma 9.2 (Forward & Inverse Macroscopic Mellin Action on OFF-ANCHOR moving E_L != E_0):
+  E0=+0.0+0.0i L= 78 (|dE|=0.0457): A_left (fwd=0.1551, inv=0.1623) | A_right (fwd=0.1677, inv=0.1551)
+  E0=+0.0+0.0i L=156 (|dE|=0.0230): A_left (fwd=0.0853, inv=0.0915) | A_right (fwd=0.0918, inv=0.0870)
+  E0=+0.0+0.0i L=312 (|dE|=0.0116): A_left (fwd=0.0446, inv=0.0503) | A_right (fwd=0.0479, inv=0.0457)
+  E0=+0.5+0.3i L= 80 (|dE|=0.0316): A_left (fwd=0.1513, inv=0.1933) | A_right (fwd=0.1566, inv=0.1839)
+  E0=+0.5+0.3i L=160 (|dE|=0.0324): A_left (fwd=0.0855, inv=0.1195) | A_right (fwd=0.0877, inv=0.1117)
+  E0=+0.5+0.3i L=320 (|dE|=0.0123): A_left (fwd=0.0448, inv=0.0713) | A_right (fwd=0.0461, inv=0.0630)
+  Lemma 9.2 PASS
+
+[3] Theorem 9A (Part A1): HS & operator-norm convergence of Omega_L^{(L,R)} and T4_L^{(L,R)}:
+  E0=+0.0+0.0i L= 60: ||dOmL||_F=0.2457, ||dT4L||_F=0.0553, ||dOmR||_F=0.4200, ||dT4R||_F=0.1000
+  E0=+0.0+0.0i L=120: ||dOmL||_F=0.1779, ||dT4L||_F=0.0303, ||dOmR||_F=0.3005, ||dT4R||_F=0.0789
+  E0=+0.0+0.0i L=240: ||dOmL||_F=0.1283, ||dT4L||_F=0.0170, ||dOmR||_F=0.2144, ||dT4R||_F=0.0639
+  E0=+0.5+0.3i L= 60: ||dOmL||_F=0.2502, ||dT4L||_F=0.0542, ||dOmR||_F=0.4311, ||dT4R||_F=0.1394
+  E0=+0.5+0.3i L=120: ||dOmL||_F=0.1815, ||dT4L||_F=0.0301, ||dOmR||_F=0.3084, ||dT4R||_F=0.0968
+  E0=+0.5+0.3i L=240: ||dOmL||_F=0.1305, ||dT4L||_F=0.0180, ||dOmR||_F=0.2190, ||dT4R||_F=0.0714
+  E0=+1.7+0.2i L= 60: ||dOmL||_F=0.2493, ||dT4L||_F=0.0813, ||dOmR||_F=0.4449, ||dT4R||_F=0.2640
+  E0=+1.7+0.2i L=120: ||dOmL||_F=0.1864, ||dT4L||_F=0.0530, ||dOmR||_F=0.3322, ||dT4R||_F=0.1608
+  E0=+1.7+0.2i L=240: ||dOmL||_F=0.1378, ||dT4L||_F=0.0286, ||dOmR||_F=0.2424, ||dT4R||_F=0.0957
+  Theorem 9A kernels PASS
+
+[4] Theorem 9B (Step C C3-Circulant Anchor: exact gamma=1/4 identities + 1-pole residue kernels + finite-L cross-check):
+  gamma=0.20: exact 2-cosh factorization max err=3.83e-15, right pairing err=3.97e-15  PASS
+  gamma=0.25: exact 2-cosh factorization max err=4.52e-15, right pairing err=4.32e-15  PASS
+  gamma=0.25: exact sup |lam_r^-1| verified (<1e-10); 1-pole residue kernels err L=3.22e-15, R=6.31e-15  PASS
+  L= 59 (off3=6.5e-16, K_off3=2.9e-15): r0: proxy=0.700 (act2=0.143, F=0.148) | r1: proxy=0.658 (act2=0.393, F=0.393) | r2: proxy=0.449 (act2=0.099, F=0.108)
+  L=119 (off3=5.0e-16, K_off3=3.7e-15): r0: proxy=0.716 (act2=0.138, F=0.143) | r1: proxy=0.701 (act2=0.407, F=0.407) | r2: proxy=0.461 (act2=0.103, F=0.113)
+  L=239 (off3=3.5e-16, K_off3=4.9e-15): r0: proxy=0.699 (act2=0.136, F=0.141) | r1: proxy=0.720 (act2=0.413, F=0.414) | r2: proxy=0.473 (act2=0.105, F=0.115)
+  Theorem 9B(1)-(2) & exact gamma=1/4 residue/supremum identities PASS (full continuum Step C certified in certify_stepC.py)
+
+[5] End-to-end multi-L stability sweep at eta_sym + FAILING pole-locus control:
+  E0=0.0           | L=89: smin=0.734 meig=0.912 sv16=1.6e-05 ; L=179: smin=0.723 meig=0.912 sv16=1.8e-05
+  E0=0.5+0.3i      | L=80: smin=0.646 meig=0.803 sv16=2.6e-05 ; L=160: smin=0.625 meig=0.786 sv16=2.9e-05
+  E0=-0.688+0.632i | L=80: smin=0.492 meig=0.664 sv16=4.0e-05 ; L=160: smin=0.516 meig=0.680 sv16=1.9e-05
+  E0=1.7+0.2i      | L=80: smin=0.341 meig=0.608 sv16=1.1e-04 ; L=160: smin=0.336 meig=0.637 sv16=2.3e-04
+  [FAILING CONTROL] near-pole eta=(.005,.005,-.010) at L=120: ||W Q_L W^-1||=220.98 (>> 5, pole blow-up!)
+  End-to-end sweep + pole control PASS
+
+ALL PART A1 v1.2 + MÖBIUS SIMILARITY + STEP C IDENTITIES PASSED in 113.71s
+
+===== certify_stepC.py =====
+=== RIGOROUS CENTERED-FORM INTERVAL CERTIFICATION OF STEP C (E0=0, eta_sym, gamma=1/4) ===
+  [self-check] Exact analytic derivatives (D_inf + eL/eR) & 3x3 C3-circulant symmetry verified!
+  max_{t in [0,0.64]} phi_L(t)(1-t)^{-1/4} in [1.214256793, 1.217248346] (5d hi: 1.21725)
+  Certified I_far (2.5s):
+    r=0: ILf in [0.051455019, 0.054098992], IRf in [0.031717550, 0.033775481]
+    r=1: ILf in [0.105263257, 0.109867576], IRf in [0.057595852, 0.060487980]
+    r=2: ILf in [0.553731117, 0.570318719], IRf in [0.153221904, 0.158292594]
+  [1/3] Bounding D_inf & derivatives on 20x20 coarse palindromic macro-grid...
+        Coarse D_inf bounds ready in 4.6s.
+  [2/3] Evaluating exact iv midpoints on 110x110 palindromic micro-grid...
+        Fine midpoint grid ready in 64.3s.
+  [3/3] Tail integration done in 2.6s.
+  BLOCK r=0 (x==0 mod 3, rR=1):
+    L: ILf<=0.054098992*TLf<=1.595442883 + ILn<=0.702778660*TLn<=0.186328427 => bd_L <= 0.217259494 (5d: 0.21726)
+    R: IRf<=0.060487980*TRf<=1.479389324 + IRn<=0.577350270*TRn<=0.782334952 => bd_R <= 0.541166567 (5d: 0.54117)
+    ==> CERTIFIED UPPER BOUND ||K_inf^{(0)}(0, eta_sym)||_2 <= 0.758426060 (5d: 0.75843)  (enclosure [0.660356516, 0.758426060])
+  BLOCK r=1 (x==2 mod 3, rR=2):
+    L: ILf<=0.109867576*TLf<=0.469663455 + ILn<=0.702778660*TLn<=0.232051382 => bd_L <= 0.214681544 (5d: 0.21469)
+    R: IRf<=0.158292594*TRf<=0.725879780 + IRn<=0.577350270*TRn<=0.393429406 => bd_R <= 0.342047967 (5d: 0.34205)
+    ==> CERTIFIED UPPER BOUND ||K_inf^{(1)}(0, eta_sym)||_2 <= 0.556729511 (5d: 0.55673)  (enclosure [0.420448105, 0.556729511])
+  BLOCK r=2 (x==1 mod 3, rR=0):
+    L: ILf<=0.570318719*TLf<=0.510867297 + ILn<=1.920027006*TLn<=0.261006651 => bd_L <= 0.792497000 (5d: 0.79250)
+    R: IRf<=0.033775481*TRf<=0.933832546 + IRn<=1.577350270*TRn<=0.092544991 => bd_R <= 0.177516510 (5d: 0.17752)
+    ==> CERTIFIED UPPER BOUND ||K_inf^{(2)}(0, eta_sym)||_2 <= 0.970013510 (5d: 0.97002)  (enclosure [0.705831912, 0.970013510])
+
+STEP C 100% RIGOROUSLY CERTIFIED: max_{r=0,1,2} ||K_inf^{(r)}(0, eta_sym)||_2 <= 0.970013510 (5d: 0.97002) < 1  (elapsed 102.0s)
+
+===== verify_lemma15_5_interlacing.py =====
+==============================================================================
+M17 Part II - Verification of Lemma 15.5 (Cauchy Interlacing & |E| = 4 Walks)
+==============================================================================
+
+[1] Lemma 15.5(1): V_+^{per} on Z_{L+4}^2 embedding, exact spectrum, and Cauchy interlacing
+  max ||[M_{H_E}^{per}, R]||_max             = 0.00e+00
+  max |spec(M_{H_E}^{per}|_{V_+}) - exact|   = 3.20e-14
+  max |submatrix(Z_{L+4}^2) - P M_{H_E} P^*|  = 0.00e+00
+  min eig(P M_{H_E} P^* - (Sq_+-E)^*(Sq_+-E))  = -7.08e-16
+  max term-by-term interlacing violation       = +0.00e+00
+  [FAILING CONTROL 1] under-padded Z_{L+1}^2 submatrix error = 1.0000 (>= 1.0, rejects!)
+  [FAILING CONTROL 2] interlacing vs N_+ smallest eigenvalues  = +8.7807 (> 1.0, rejects!)
+
+[2] Lemma 15.5(2): Full-square exterior Cauchy interlacing on C \ D
+  L= 8, E=   (3.5+0j): Phi_VL=1.210085, phi_g=1.194089, rhs_bound=3.553126, viol=-1.8e+00
+  L= 8, E=(-1.5+1.5j): Phi_VL=0.727651, phi_g=0.741122, rhs_bound=2.993268, viol=-1.7e+00
+  L= 8, E=     (2+2j): Phi_VL=1.084665, phi_g=1.097269, rhs_bound=1.813772, viol=-2.1e+00
+  L=12, E=   (3.5+0j): Phi_VL=1.205082, phi_g=1.194089, rhs_bound=2.661940, viol=-5.3e-01
+  L=12, E=(-1.5+1.5j): Phi_VL=0.731724, phi_g=0.741122, rhs_bound=2.140643, viol=-6.6e-01
+  L=12, E=     (2+2j): Phi_VL=1.088707, phi_g=1.097269, rhs_bound=1.543093, viol=-6.6e-01
+  max exterior submatrix err = 0.00e+00, max interlacing viol = +0.00e+00
+
+[3] Lemma 15.5(3): Exterior |E| = 4 walk-count trace bound & |Phi_{V_L}(E) - varphi_g(E)| <= 12/L
+  L= 8: max_m(diff/bound)=0.0347 <= 1, L*max_{|E|=4}|Phi_VL - phi_g|=0.0733 <= 12.0, L*(bulk_m3 - tr_m3)=11.2500
+  L=12: max_m(diff/bound)=0.0355 <= 1, L*max_{|E|=4}|Phi_VL - phi_g|=0.0753 <= 12.0, L*(bulk_m3 - tr_m3)=11.5000
+  L=16: max_m(diff/bound)=0.0359 <= 1, L*max_{|E|=4}|Phi_VL - phi_g|=0.0763 <= 12.0, L*(bulk_m3 - tr_m3)=11.6250
+  L=20: max_m(diff/bound)=0.0361 <= 1, L*max_{|E|=4}|Phi_VL - phi_g|=0.0768 <= 12.0, L*(bulk_m3 - tr_m3)=11.7000
+  [FAILING CONTROL 3] zero-boundary-loss hypothesis at m=3, L=12: error = 0.958333 (exact 0.958333, rejects!)
+
+ALL LEMMA 15.5 CHECKS & FAILING CONTROLS PASSED in 0.29 s.
+
+===== verify_stepC_finiteL.py =====
+
+=== [1] Direct check: vectorized mirror == certify_stepC.py mpmath.iv evaluators ===
+  Max diff on 10 bulk/pole/bump points (K=12): 1.82e-10
+  Max diff on 5 tail points (t > 1):           1.07e-13
+
+=== [2] First-principles check of certify_stepC.JC & WALL_CONSTS vs build_Q_inf_gl ===
+  Q_hp asymptotic |Q_hp[d,0] - sum u_k^d JC/d| * d^2 at d=(30,60,120): [np.float64(0.7813), np.float64(0.8093), np.float64(0.8192)]
+  Q_wl at s=(39,78,156) [nonzero r=2]: (|val|, |err|*s^2) = [('1.46e-02', np.float64(0.4401)), ('7.43e-03', np.float64(0.4502)), ('3.75e-03', np.float64(0.4553))]
+  Q_tw at s=(39,78,156) [nonzero r=2]: (|val|, |err|*s^2) = [('2.85e-03', np.float64(0.1232)), ('1.47e-03', np.float64(0.1278)), ('7.46e-04', np.float64(0.1302))]
+
+=== [3] Finite-L convergence to EXACT certify_stepC.py continuum operator (L = 119, 239, 479) ===
+  Parameters: gamma=1/4, phi_L=[0.54,0.64], psi_L=[0.85,0.98], psihat_R=[0.65,0.85], s_L=0.74, s_R=0.50
+
+  --- L = 119 (M = 357, 3.9s) | decoup=2.1e-15, split=5.04e-14 ---
+    Block r=0 (x==0 mod 3, rR=1):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0091, TLf=0.1164, TRn=0.1022, TRf=0.2129
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0195, TLf=0.1196, TRn=0.0671, TRf=0.2115
+      Norms fin vs cert[0,3]: TLn=0.1698/0.1849, TLf=1.0908/1.1346, TRn=0.7589/0.7885, TRf=1.3254/1.4130
+      Far I-factors fin vs cert: ILf=0.0478/0.0541, IRf=0.0651/0.0605
+      Product ||I*T||_2 fin vs cert bd: Lf=0.0352/0.0863, Ln=0.0633/0.1309, Rf=0.0713/0.0895, Rn=0.2243/0.4517
+      Actual ||K_L^(r)||_2=0.1712 (glued=0.3710) <= sum||I*T||_2=0.3942 <= cert_bd=0.75843 < 1
+    Block r=1 (x==2 mod 3, rR=2):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0122, TLf=0.0779, TRn=0.0220, TRf=0.1800
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0104, TLf=0.0777, TRn=0.0094, TRf=0.1802
+      Norms fin vs cert[0,3]: TLn=0.1988/0.2089, TLf=0.4014/0.4026, TRn=0.3186/0.3185, TRf=0.5815/0.6171
+      Far I-factors fin vs cert: ILf=0.1039/0.1099, IRf=0.1647/0.1583
+      Product ||I*T||_2 fin vs cert bd: Lf=0.0094/0.0516, Ln=0.1003/0.1631, Rf=0.0649/0.1149, Rn=0.0894/0.2271
+      Actual ||K_L^(r)||_2=0.1084 (glued=0.2088) <= sum||I*T||_2=0.2641 <= cert_bd=0.55673 < 1
+    Block r=2 (x==1 mod 3, rR=0):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0142, TLf=0.0929, TRn=0.0406, TRf=0.1807
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0126, TLf=0.0929, TRn=0.0026, TRf=0.1806
+      Norms fin vs cert[0,3]: TLn=0.2233/0.2308, TLf=0.3993/0.4351, TRn=0.0682/0.0675, TRf=0.7678/0.8101
+      Far I-factors fin vs cert: ILf=0.4468/0.5703, IRf=0.0406/0.0338
+      Product ||I*T||_2 fin vs cert bd: Lf=0.1173/0.2914, Ln=0.1976/0.5011, Rf=0.0073/0.0315, Rn=0.0186/0.1460
+      Actual ||K_L^(r)||_2=0.3124 (glued=0.6205) <= sum||I*T||_2=0.3407 <= cert_bd=0.97002 < 1
+
+  --- L = 239 (M = 717, 13.8s) | decoup=3.0e-15, split=1.01e-13 ---
+    Block r=0 (x==0 mod 3, rR=1):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0059, TLf=0.0903, TRn=0.0883, TRf=0.1609
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0139, TLf=0.0928, TRn=0.0582, TRf=0.1594
+      Norms fin vs cert[0,3]: TLn=0.1656/0.1746, TLf=1.0940/1.1252, TRn=0.7461/0.7714, TRf=1.3405/1.3981
+      Far I-factors fin vs cert: ILf=0.0519/0.0541, IRf=0.0618/0.0605
+      Product ||I*T||_2 fin vs cert bd: Lf=0.0372/0.0863, Ln=0.0636/0.1309, Rf=0.0683/0.0895, Rn=0.2172/0.4517
+      Actual ||K_L^(r)||_2=0.1688 (glued=0.3748) <= sum||I*T||_2=0.3864 <= cert_bd=0.75843 < 1
+    Block r=1 (x==2 mod 3, rR=2):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0074, TLf=0.0575, TRn=0.0178, TRf=0.1283
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0054, TLf=0.0573, TRn=0.0062, TRf=0.1283
+      Norms fin vs cert[0,3]: TLn=0.2070/0.2122, TLf=0.4014/0.4009, TRn=0.3266/0.3274, TRf=0.5986/0.6160
+      Far I-factors fin vs cert: ILf=0.1046/0.1099, IRf=0.1566/0.1583
+      Product ||I*T||_2 fin vs cert bd: Lf=0.0099/0.0516, Ln=0.1030/0.1631, Rf=0.0640/0.1149, Rn=0.0861/0.2271
+      Actual ||K_L^(r)||_2=0.1106 (glued=0.2157) <= sum||I*T||_2=0.2630 <= cert_bd=0.55673 < 1
+    Block r=2 (x==1 mod 3, rR=0):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0096, TLf=0.0639, TRn=0.0341, TRf=0.1286
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0074, TLf=0.0638, TRn=0.0014, TRf=0.1285
+      Norms fin vs cert[0,3]: TLn=0.2315/0.2355, TLf=0.4127/0.4313, TRn=0.0686/0.0682, TRf=0.7883/0.8101
+      Far I-factors fin vs cert: ILf=0.4407/0.5703, IRf=0.0362/0.0338
+      Product ||I*T||_2 fin vs cert bd: Lf=0.1174/0.2914, Ln=0.2003/0.5011, Rf=0.0072/0.0315, Rn=0.0179/0.1460
+      Actual ||K_L^(r)||_2=0.3156 (glued=0.6230) <= sum||I*T||_2=0.3428 <= cert_bd=0.97002 < 1
+
+  --- L = 479 (M = 1437, 67.9s) | decoup=4.1e-15, split=1.99e-13 ---
+    Block r=0 (x==0 mod 3, rR=1):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0044, TLf=0.0709, TRn=0.0751, TRf=0.1231
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0109, TLf=0.0729, TRn=0.0500, TRf=0.1217
+      Norms fin vs cert[0,3]: TLn=0.1677/0.1735, TLf=1.0952/1.1174, TRn=0.7401/0.7602, TRf=1.3480/1.3870
+      Far I-factors fin vs cert: ILf=0.0528/0.0541, IRf=0.0602/0.0605
+      Product ||I*T||_2 fin vs cert bd: Lf=0.0379/0.0863, Ln=0.0642/0.1309, Rf=0.0670/0.0895, Rn=0.2140/0.4517
+      Actual ||K_L^(r)||_2=0.1678 (glued=0.3781) <= sum||I*T||_2=0.3830 <= cert_bd=0.75843 < 1
+    Block r=1 (x==2 mod 3, rR=2):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0049, TLf=0.0418, TRn=0.0144, TRf=0.0911
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0027, TLf=0.0417, TRn=0.0045, TRf=0.0911
+      Norms fin vs cert[0,3]: TLn=0.2074/0.2100, TLf=0.4026/0.4021, TRn=0.3321/0.3330, TRf=0.6069/0.6154
+      Far I-factors fin vs cert: ILf=0.1066/0.1099, IRf=0.1529/0.1583
+      Product ||I*T||_2 fin vs cert bd: Lf=0.0097/0.0516, Ln=0.1036/0.1631, Rf=0.0636/0.1149, Rn=0.0845/0.2271
+      Actual ||K_L^(r)||_2=0.1117 (glued=0.2203) <= sum||I*T||_2=0.2614 <= cert_bd=0.55673 < 1
+    Block r=2 (x==1 mod 3, rR=0):
+      GLUED-ONLY ||T_fin - T_cert||_F: TLn=0.0067, TLf=0.0444, TRn=0.0286, TRf=0.0913
+      FULL Q_L   ||T_fin - T_cert||_F: TLn=0.0043, TLf=0.0443, TRn=0.0007, TRf=0.0912
+      Norms fin vs cert[0,3]: TLn=0.2324/0.2344, TLf=0.4219/0.4315, TRn=0.0688/0.0686, TRf=0.7991/0.8100
+      Far I-factors fin vs cert: ILf=0.4383/0.5703, IRf=0.0343/0.0338
+      Product ||I*T||_2 fin vs cert bd: Lf=0.1188/0.2914, Ln=0.1996/0.5011, Rf=0.0072/0.0315, Rn=0.0175/0.1460
+      Actual ||K_L^(r)||_2=0.3165 (glued=0.6244) <= sum||I*T||_2=0.3431 <= cert_bd=0.97002 < 1
+
+  [PASS] All 24 operator-level Frobenius errors shrink monotonically L=119 -> 239 -> 479 across all 3 blocks!
+
+=== [4] Failing controls at L = 239 (flipping ONE wall-constant sign or breaking J-pairing) ===
+  Block r=0: TRUE total glued ||T_fin-T_cert||_F = 0.2046 | Control A (flip H0(1,0)) = 1.3080 (6.4x) | Control B (flip Ht0(0,1)) = 0.9934 (4.9x) | Control C (wrong rR) R-err = 1.4100 vs true 0.1697 (8.3x)
+  Block r=1: TRUE total glued ||T_fin-T_cert||_F = 0.1418 | Control A (flip H0(1,0)) = 1.2389 (8.7x) | Control B (flip Ht0(0,1)) = 0.8907 (6.3x) | Control C (wrong rR) R-err = 1.0533 vs true 0.1285 (8.2x)
+  Block r=2: TRUE total glued ||T_fin-T_cert||_F = 0.1479 | Control A (flip H0(1,0)) = 1.3058 (8.8x) | Control B (flip Ht0(0,1)) = 0.9376 (6.3x) | Control C (wrong rR) R-err = 0.6657 vs true 0.1285 (5.2x)
+  r=2 scalar norms (fin vs TRUE vs flip-H0 vs flip-Ht0):
+    TLn_g: fin=0.4020 | TRUE=0.4066 | flipH0=0.3937 | flipHt0=0.2488
+    TLf_g: fin=0.4794 | TRUE=0.4970 | flipH0=0.8065 | flipHt0=0.3859
+    TRn_g: fin=0.4866 | TRUE=0.5044 | flipH0=0.6949 | flipHt0=0.6104
+    TRf_g: fin=0.7954 | TRUE=0.8166 | flipH0=1.0691 | flipHt0=0.6231
+  [PASS] All 3 failing controls decisively break agreement!
+
+ALL STEP C FINITE-L CHECKS PASSED in 115.8s
+
+===== a2_ginf.py =====
+
+E = 0j
+  R= 20: |G| median 1.26e-16; max err main 3.03e-03 (R^2*err 1.212); conj-control 3.46e-02; drop-one-zero control 8.75e-03
+  R= 40: |G| median 1.12e-16; max err main 2.90e-04 (R^2*err 0.465); conj-control 1.47e-02; drop-one-zero control 3.14e-03
+  R= 80: |G| median 1.35e-16; max err main 1.39e-04 (R^2*err 0.887); conj-control 7.93e-03; drop-one-zero control 1.59e-03
+  R=160: |G| median 1.23e-16; max err main 3.10e-05 (R^2*err 0.793); conj-control 4.54e-03; drop-one-zero control 8.03e-04
+
+E = (0.5+0.3j)
+  R= 20: |G| median 1.39e-02; max err main 2.02e-03 (R^2*err 0.808); conj-control 3.67e-02; drop-one-zero control 7.87e-03
+  R= 40: |G| median 6.02e-03; max err main 4.11e-04 (R^2*err 0.657); conj-control 1.46e-02; drop-one-zero control 3.35e-03
+  R= 80: |G| median 3.52e-03; max err main 1.49e-04 (R^2*err 0.955); conj-control 8.46e-03; drop-one-zero control 1.57e-03
+  R=160: |G| median 1.05e-03; max err main 2.69e-05 (R^2*err 0.688); conj-control 4.23e-03; drop-one-zero control 7.96e-04
+
+E = (-0.688+0.632j)
+  R= 20: |G| median 1.26e-02; max err main 3.91e-03 (R^2*err 1.565); conj-control 2.64e-02; drop-one-zero control 8.61e-03
+  R= 40: |G| median 5.52e-03; max err main 8.29e-04 (R^2*err 1.326); conj-control 1.93e-02; drop-one-zero control 4.84e-03
+  R= 80: |G| median 3.44e-03; max err main 1.79e-04 (R^2*err 1.148); conj-control 7.97e-03; drop-one-zero control 2.17e-03
+  R=160: |G| median 1.02e-03; max err main 4.37e-05 (R^2*err 1.120); conj-control 4.73e-03; drop-one-zero control 1.12e-03
+
+E = (1.7+0.2j)
+  R= 20: |G| median 1.67e-02; max err main 8.67e-03 (R^2*err 3.468); conj-control 4.68e-02; drop-one-zero control 1.90e-02
+  R= 40: |G| median 9.88e-03; max err main 4.52e-03 (R^2*err 7.230); conj-control 2.61e-02; drop-one-zero control 1.06e-02
+  R= 80: |G| median 4.57e-03; max err main 8.43e-04 (R^2*err 5.398); conj-control 1.29e-02; drop-one-zero control 3.86e-03
+  R=160: |G| median 2.23e-03; max err main 1.76e-04 (R^2*err 4.500); conj-control 6.56e-03; drop-one-zero control 1.57e-03
+
+===== a2_row_minus1.py =====
+E0=0j L=20: max|G_tot(-1,.)| 8.8e-17; controls: max|G_tot(0,.)| 1.00e+00, row -1 with image 4 flipped 1.16e-01
+E0=0j L=61: max|G_tot(-1,.)| 7.6e-17; controls: max|G_tot(0,.)| 9.97e-01, row -1 with image 4 flipped 1.15e-01
+E0=(0.5+0.3j) L=20: max|G_tot(-1,.)| 9.3e-17; controls: max|G_tot(0,.)| 8.08e-01, row -1 with image 4 flipped 1.10e-01
+E0=(0.5+0.3j) L=61: max|G_tot(-1,.)| 1.0e-16; controls: max|G_tot(0,.)| 7.72e-01, row -1 with image 4 flipped 9.82e-02
+E0=(1.7+0.2j) L=20: max|G_tot(-1,.)| 5.6e-17; controls: max|G_tot(0,.)| 5.97e-01, row -1 with image 4 flipped 2.55e-01
+E0=(1.7+0.2j) L=61: max|G_tot(-1,.)| 9.8e-17; controls: max|G_tot(0,.)| 6.10e-01, row -1 with image 4 flipped 1.95e-01
+
+===== a2_c1_exact.py =====
+E0=0j L=20: max|Q_glued - (2I - S_E^inf G_glued)| = 4.4e-14; controls: finite shift 2.9e-02, right images swapped 4.3e-01
+E0=0j L=33: max|Q_glued - (2I - S_E^inf G_glued)| = 3.5e-14; controls: finite shift 2.0e-02, right images swapped 4.1e-01
+E0=(0.5+0.3j) L=20: max|Q_glued - (2I - S_E^inf G_glued)| = 2.7e-14; controls: finite shift 2.3e-02, right images swapped 4.1e-01
+E0=(0.5+0.3j) L=33: max|Q_glued - (2I - S_E^inf G_glued)| = 3.2e-14; controls: finite shift 1.5e-02, right images swapped 3.7e-01
+
+===== a2_separation.py =====
+id     glued [(0, 0)]: Lam3 points in image [(0, 0)]; nearest non-glued (-2, -1) at 1.0000
+(23)   glued [(0, 0)]: Lam3 points in image [(0, 0)]; nearest non-glued (-2, -1) at 1.0000
+(12)   glued [(0, 0), (2, 1)]: Lam3 points in image [(0, 0), (2, 1)]; nearest non-glued (1, -1) at 1.0000
+(123)  glued [(0, 0), (2, 1)]: Lam3 points in image [(0, 0), (2, 1)]; nearest non-glued (1, -1) at 1.0000
+(13)   glued [(0, 0), (1, 2)]: Lam3 points in image [(0, 0), (1, 2)]; nearest non-glued (-1, 1) at 1.0000
+(132)  glued [(0, 0), (1, 2)]: Lam3 points in image [(0, 0), (1, 2)]; nearest non-glued (-1, 1) at 1.0000
+all images contain exactly their glued points: True; separation 2*c0 >= 1.0000
+control, (12) with glued = {0} only:
+(12)*  glued [(0, 0)]: Lam3 points in image [(0, 0), (2, 1)]; nearest non-glued (2, 1) at 0.0000
+
+===== a2_kron.py =====
+control (i): closed-form row sum vs brute symmetric partial sums (J=2e5): max diff 1.2e-05
+
+=== eta=sym E0=0j ===
+ L=60: ||D||_F 0.4309 ||D-Pred||_F 1.30e-02 | weighted: ||Dm||_op 0.4185 ||Dm-Predm||_op 1.07e-02 ||Dm-Predm||_F 1.33e-02 | max entry err*L 0.084 (K=26, 1s)
+ L=120: ||D||_F 0.4355 ||D-Pred||_F 6.72e-03 | weighted: ||Dm||_op 0.4164 ||Dm-Predm||_op 5.39e-03 ||Dm-Predm||_F 6.88e-03 | max entry err*L 0.045 (K=26, 2s)
+    control (ii) right glued kept: ||D-Pred||_F 1.33e+00 (BR block 6.11e-01); control (iii) wrong chi: ||D-Pred||_F 5.11e-01
+ L=240: ||D||_F 0.4381 ||D-Pred||_F 3.41e-03 | weighted: ||Dm||_op 0.4164 ||Dm-Predm||_op 2.70e-03 ||Dm-Predm||_F 3.51e-03 | max entry err*L 0.024 (K=26, 12s)
+ L=480: ||D||_F 0.4395 ||D-Pred||_F 1.72e-03 | weighted: ||Dm||_op 0.4172 ||Dm-Predm||_op 1.36e-03 ||Dm-Predm||_F 1.78e-03 | max entry err*L 0.012 (K=26, 41s)
+    control (ii) right glued kept: ||D-Pred||_F 1.58e+00 (BR block 9.65e-01); control (iii) wrong chi: ||D-Pred||_F 5.24e-01
+
+=== eta=sym E0=(0.5+0.3j) ===
+ L=60: ||D||_F 0.4814 ||D-Pred||_F 1.85e-02 | weighted: ||Dm||_op 0.5987 ||Dm-Predm||_op 1.53e-02 ||Dm-Predm||_F 2.06e-02 | max entry err*L 0.074 (K=37, 1s)
+ L=120: ||D||_F 0.4791 ||D-Pred||_F 9.66e-03 | weighted: ||Dm||_op 0.5950 ||Dm-Predm||_op 8.07e-03 ||Dm-Predm||_F 1.09e-02 | max entry err*L 0.042 (K=38, 2s)
+    control (ii) right glued kept: ||D-Pred||_F 1.40e+00 (BR block 6.97e-01); control (iii) wrong chi: ||D-Pred||_F 6.60e-01
+ L=240: ||D||_F 0.4777 ||D-Pred||_F 4.65e-03 | weighted: ||Dm||_op 0.5922 ||Dm-Predm||_op 3.85e-03 ||Dm-Predm||_F 5.22e-03 | max entry err*L 0.022 (K=37, 9s)
+ L=480: ||D||_F 0.4807 ||D-Pred||_F 2.39e-03 | weighted: ||Dm||_op 0.6013 ||Dm-Predm||_op 2.01e-03 ||Dm-Predm||_F 2.72e-03 | max entry err*L 0.012 (K=37, 50s)
+    control (ii) right glued kept: ||D-Pred||_F 1.64e+00 (BR block 1.04e+00); control (iii) wrong chi: ||D-Pred||_F 6.63e-01
+
+=== eta=star E0=0j ===
+ L=60: ||D||_F 0.7730 ||D-Pred||_F 1.29e-02 | weighted: ||Dm||_op 0.8802 ||Dm-Predm||_op 1.21e-02 ||Dm-Predm||_F 1.62e-02 | max entry err*L 0.048 (K=73, 1s)
+ L=120: ||D||_F 0.7796 ||D-Pred||_F 6.58e-03 | weighted: ||Dm||_op 0.9037 ||Dm-Predm||_op 6.06e-03 ||Dm-Predm||_F 8.29e-03 | max entry err*L 0.025 (K=72, 3s)
+    control (ii) right glued kept: ||D-Pred||_F 1.32e+00 (BR block 6.11e-01); control (iii) wrong chi: ||D-Pred||_F 1.35e+00
+ L=240: ||D||_F 0.7831 ||D-Pred||_F 3.33e-03 | weighted: ||Dm||_op 0.9205 ||Dm-Predm||_op 3.06e-03 ||Dm-Predm||_F 4.22e-03 | max entry err*L 0.013 (K=71, 15s)
+ L=480: ||D||_F 0.7849 ||D-Pred||_F 1.67e-03 | weighted: ||Dm||_op 0.9320 ||Dm-Predm||_op 1.54e-03 ||Dm-Predm||_F 2.14e-03 | max entry err*L 0.006 (K=71, 62s)
+    control (ii) right glued kept: ||D-Pred||_F 1.58e+00 (BR block 9.65e-01); control (iii) wrong chi: ||D-Pred||_F 1.36e+00
+
+=== eta=star E0=(0.5+0.3j) ===
+ L=60: ||D||_F 0.5945 ||D-Pred||_F 1.35e-02 | weighted: ||Dm||_op 0.5927 ||Dm-Predm||_op 1.42e-02 ||Dm-Predm||_F 1.80e-02 | max entry err*L 0.038 (K=95, 1s)
+ L=120: ||D||_F 0.5810 ||D-Pred||_F 7.34e-03 | weighted: ||Dm||_op 0.5946 ||Dm-Predm||_op 7.96e-03 ||Dm-Predm||_F 9.90e-03 | max entry err*L 0.020 (K=98, 3s)
+    control (ii) right glued kept: ||D-Pred||_F 1.38e+00 (BR block 6.94e-01); control (iii) wrong chi: ||D-Pred||_F 9.81e-01
+ L=240: ||D||_F 0.5946 ||D-Pred||_F 3.75e-03 | weighted: ||Dm||_op 0.6267 ||Dm-Predm||_op 4.14e-03 ||Dm-Predm||_F 5.11e-03 | max entry err*L 0.011 (K=99, 15s)
+ L=480: ||D||_F 0.5912 ||D-Pred||_F 1.92e-03 | weighted: ||Dm||_op 0.6318 ||Dm-Predm||_op 2.15e-03 ||Dm-Predm||_F 2.64e-03 | max entry err*L 0.006 (K=100, 70s)
+    control (ii) right glued kept: ||D-Pred||_F 1.64e+00 (BR block 1.04e+00); control (iii) wrong chi: ||D-Pred||_F 9.94e-01
+
+===== a2_macro.py =====
+
+=== eta=sym E0=0j ===
+ L=60: |E_L-E0| 5.9e-02; ||Dm||_op 0.4185; ||W(D - V D V*)W^-1||_op 5.04e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 7.02e-02, _F 9.21e-02; eta(deg) [   0.  120. -120.]
+ L=120: |E_L-E0| 3.0e-02; ||Dm||_op 0.4164; ||W(D - V D V*)W^-1||_op 2.66e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 4.48e-02, _F 5.87e-02; eta(deg) [  -0.  120. -120.]
+ L=240: |E_L-E0| 1.5e-02; ||Dm||_op 0.4164; ||W(D - V D V*)W^-1||_op 1.38e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 3.02e-02, _F 3.98e-02; eta(deg) [   0.  120. -120.]
+ L=480: |E_L-E0| 7.5e-03; ||Dm||_op 0.4172; ||W(D - V D V*)W^-1||_op 7.04e-03; interface form ||W D W^-1 - V D_inf^(g) V*||_op 2.15e-02, _F 2.87e-02; eta(deg) [  -0.  120. -120.]
+
+=== eta=sym E0=(0.5+0.3j) ===
+ L=60: |E_L-E0| 1.3e-01; ||Dm||_op 0.5987; ||W(D - V D V*)W^-1||_op 1.00e-01; interface form ||W D W^-1 - V D_inf^(g) V*||_op 1.09e-01, _F 1.36e-01; eta(deg) [  -0.  120. -120.]
+ L=120: |E_L-E0| 3.0e-02; ||Dm||_op 0.5950; ||W(D - V D V*)W^-1||_op 2.73e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 4.62e-02, _F 6.22e-02; eta(deg) [  -0.  120. -120.]
+ L=240: |E_L-E0| 1.3e-02; ||Dm||_op 0.5922; ||W(D - V D V*)W^-1||_op 1.57e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 3.62e-02, _F 4.19e-02; eta(deg) [   0.  120. -120.]
+ L=480: |E_L-E0| 3.6e-03; ||Dm||_op 0.6013; ||W(D - V D V*)W^-1||_op 4.97e-03; interface form ||W D W^-1 - V D_inf^(g) V*||_op 2.53e-02, _F 3.02e-02; eta(deg) [  -0.  120. -120.]
+
+=== eta=sym E0=(1.7+0.2j) ===
+ L=60: |E_L-E0| 3.0e-02; ||Dm||_op 1.0588; ||W(D - V D V*)W^-1||_op 2.34e-01; interface form ||W D W^-1 - V D_inf^(g) V*||_op 2.59e-01, _F 2.99e-01; eta(deg) [   0.  120. -120.]
+ L=120: |E_L-E0| 6.3e-02; ||Dm||_op 1.1486; ||W(D - V D V*)W^-1||_op 1.17e-01; interface form ||W D W^-1 - V D_inf^(g) V*||_op 1.28e-01, _F 1.65e-01; eta(deg) [  -0.  120. -120.]
+ L=240: |E_L-E0| 2.4e-02; ||Dm||_op 1.1469; ||W(D - V D V*)W^-1||_op 5.31e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 7.83e-02, _F 9.43e-02; eta(deg) [   0.  120. -120.]
+ L=480: |E_L-E0| 3.6e-03; ||Dm||_op 1.1807; ||W(D - V D V*)W^-1||_op 3.61e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 4.34e-02, _F 5.85e-02; eta(deg) [   0.  120. -120.]
+
+=== eta=star E0=(0.5+0.3j) ===
+ L=60: |E_L-E0| 6.2e-02; ||Dm||_op 0.5927; ||W(D - V D V*)W^-1||_op 6.64e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 7.58e-02, _F 9.52e-02; eta(deg) [ 40.  40. -80.]
+ L=120: |E_L-E0| 6.3e-02; ||Dm||_op 0.5946; ||W(D - V D V*)W^-1||_op 5.30e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 6.05e-02, _F 8.17e-02; eta(deg) [ 40.  40. -80.]
+ L=240: |E_L-E0| 1.1e-02; ||Dm||_op 0.6267; ||W(D - V D V*)W^-1||_op 1.34e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 3.23e-02, _F 3.91e-02; eta(deg) [ 40.  40. -80.]
+ L=480: |E_L-E0| 6.0e-03; ||Dm||_op 0.6318; ||W(D - V D V*)W^-1||_op 1.01e-02; interface form ||W D W^-1 - V D_inf^(g) V*||_op 2.71e-02, _F 3.27e-02; eta(deg) [ 40.  40. -80.]
+
+===== dinf.py =====
+(s,t)=(0.5,0.5): |D| =
+[[0.     0.1648 0.1648]
+ [0.1648 0.     0.1648]
+ [0.1648 0.1648 0.    ]]
+  circulant defect 1.4e-13
+(s,t)=(0.25,0.75): |D| =
+[[0.0623 0.1205 0.1205]
+ [0.1205 0.0623 0.1205]
+ [0.1205 0.1205 0.0623]]
+  circulant defect 4.7e-16
+(s,t)=(0.75,0.25): |D| =
+[[0.0643 0.212  0.212 ]
+ [0.212  0.0643 0.212 ]
+ [0.212  0.212  0.0643]]
+  circulant defect 3.5e-16
+(s,t)=(0.9,0.1): |D| =
+[[0.1712 0.2473 0.2473]
+ [0.2473 0.1712 0.2473]
+ [0.2473 0.2473 0.1712]]
+  circulant defect 3.9e-16
+(s,t)=(0.3,0.4): |D| =
+[[0.0025 0.1614 0.1614]
+ [0.1614 0.0025 0.1614]
+ [0.1614 0.1614 0.0025]]
+  circulant defect 5.3e-16
+n=40: ||D_inf^(0.2)(0, eta_sym)||_HS = 0.72034
+n=80: ||D_inf^(0.2)(0, eta_sym)||_HS = 0.72032
+
+===== a2_formB_check.py =====
+
+=== E0=0j, eta_sym, g=0.2: I0 = 0.48019
+ L=120: ||M||_F 3.9493e-02; ||M||_op 2.9329e-02; col0 2.7046e-02; pred col0 2.4505e-02; ratio 1.104; row L-1 2.2204e-02
+ L=240: ||M||_F 3.1860e-02 slope -0.310; ||M||_op 2.3339e-02; col0 2.1550e-02; pred col0 1.9904e-02; ratio 1.083; row L-1 1.7812e-02
+ L=480: ||M||_F 2.5617e-02 slope -0.315; ||M||_op 1.8481e-02; col0 1.7171e-02; pred col0 1.6167e-02; ratio 1.062; row L-1 1.4333e-02
+ L=960: ||M||_F 2.0597e-02 slope -0.315; ||M||_op 1.4633e-02; col0 1.3721e-02; pred col0 1.3132e-02; ratio 1.045; row L-1 1.1561e-02
+
+=== E0=(0.5+0.3j), eta_sym, g=0.2: I0 = 0.46574
+ L=120: ||M||_F 4.4172e-02; ||M||_op 3.9186e-02; col0 2.7552e-02; pred col0 2.4134e-02; ratio 1.142; row L-1 3.2033e-02
+ L=240: ||M||_F 3.4944e-02 slope -0.338; ||M||_op 3.0138e-02; col0 2.1582e-02; pred col0 1.9603e-02; ratio 1.101; row L-1 2.4247e-02
+ L=480: ||M||_F 2.8177e-02 slope -0.310; ||M||_op 2.3736e-02; col0 1.7111e-02; pred col0 1.5922e-02; ratio 1.075; row L-1 1.9444e-02
+ L=960: ||M||_F 2.2603e-02 slope -0.318; ||M||_op 1.8557e-02; col0 1.3608e-02; pred col0 1.2933e-02; ratio 1.052; row L-1 1.5448e-02
+DONE exit 0
+
+===== a2_theta.py =====
+theta form vs row sums, 12 random (T, a, b, W): max rel diff 2.9e-07; control xi = aT + b: 3.3e+00
+
+===== a2_probe.py =====
+eta = sym: phis(deg) = [   0.  120. -120.]; gamma = 0.2
+
+=== E0 = 0j ===
+  L= 60 E_L=0.05907+0.00000j |zk^N'-eta|max=6.9e-14 ||QL||=2.475 ||D_raw||_op=0.2993 ||Dm||_op=0.4185 ||Dm||_F=0.6326 sv[:6]=[0.4185 0.3522 0.3101 0.0494 0.044  0.0227] sv[12]=9.2e-06
+        corner |D_raw| max: top-left 1.40e-02, bottom-right 1.42e-02, top-right 1.25e-02, bottom-left 2.39e-02, middle 1.48e-02
+  L=120 E_L=0.02988+0.00000j |zk^N'-eta|max=8.1e-14 ||QL||=2.545 ||D_raw||_op=0.2946 ||Dm||_op=0.4164 ||Dm||_F=0.6614 sv[:6]=[0.4164 0.3754 0.3429 0.0513 0.048  0.025 ] sv[12]=1.4e-05
+        corner |D_raw| max: top-left 7.08e-03, bottom-right 7.12e-03, top-right 6.65e-03, bottom-left 1.29e-02, middle 6.52e-03
+  L=240 E_L=0.01503+0.00000j |zk^N'-eta|max=1.7e-13 ||QL||=2.602 ||D_raw||_op=0.2926 ||Dm||_op=0.4164 ||Dm||_F=0.6812 sv[:6]=[0.4164 0.3889 0.3653 0.0522 0.0503 0.0262] sv[12]=2.1e-05
+        corner |D_raw| max: top-left 3.51e-03, bottom-right 3.52e-03, top-right 3.40e-03, bottom-left 6.66e-03, middle 3.01e-03
+  demodulated |D_kl(s,t)| (rows k, cols l) and fit residual, by L:
+   (s,t)=(0.25, 0.25): L=60: res 8.3e-02 |D|=[0.008 0.157 0.157 0.186 0.007 0.169 0.186 0.169 0.007]  L=120: res 5.7e-02 |D|=[0.007 0.167 0.167 0.176 0.007 0.169 0.176 0.169 0.007]  L=240: res 6.0e-02 |D|=[0.004 0.17  0.17  0.174 0.004 0.171 0.174 0.171 0.004]  
+   (s,t)=(0.25, 0.5): L=60: res 9.0e-02 |D|=[0.004 0.113 0.113 0.131 0.013 0.124 0.131 0.124 0.013]  L=120: res 6.8e-02 |D|=[0.006 0.117 0.117 0.122 0.015 0.12  0.122 0.12  0.015]  L=240: res 7.0e-02 |D|=[0.009 0.118 0.118 0.121 0.014 0.12  0.121 0.12  0.014]  
+   (s,t)=(0.25, 0.75): L=60: res 1.2e-01 |D|=[0.029 0.079 0.079 0.087 0.034 0.087 0.087 0.087 0.034]  L=120: res 9.0e-02 |D|=[0.033 0.077 0.077 0.079 0.039 0.079 0.079 0.079 0.039]  L=240: res 9.4e-02 |D|=[0.037 0.078 0.078 0.078 0.04  0.079 0.078 0.079 0.04 ]  
+   (s,t)=(0.5, 0.25): L=60: res 9.7e-02 |D|=[0.015 0.216 0.216 0.246 0.032 0.232 0.246 0.232 0.032]  L=120: res 6.4e-02 |D|=[0.008 0.227 0.227 0.237 0.023 0.231 0.237 0.231 0.023]  L=240: res 6.7e-02 |D|=[0.014 0.231 0.231 0.236 0.021 0.233 0.236 0.233 0.021]  
+   (s,t)=(0.5, 0.5): L=60: res 8.9e-02 |D|=[0.005 0.158 0.158 0.172 0.007 0.168 0.172 0.168 0.007]  L=120: res 6.2e-02 |D|=[0.007 0.163 0.163 0.167 0.008 0.165 0.167 0.165 0.008]  L=240: res 6.4e-02 |D|=[0.003 0.164 0.164 0.166 0.004 0.165 0.166 0.165 0.004]  
+   (s,t)=(0.5, 0.75): L=60: res 9.1e-02 |D|=[0.004 0.12  0.12  0.123 0.013 0.123 0.123 0.123 0.013]  L=120: res 6.8e-02 |D|=[0.007 0.119 0.119 0.12  0.016 0.119 0.12  0.119 0.016]  L=240: res 7.0e-02 |D|=[0.01  0.119 0.119 0.12  0.014 0.119 0.12  0.119 0.014]  
+   (s,t)=(0.75, 0.25): L=60: res 1.2e-01 |D|=[0.093 0.309 0.309 0.338 0.116 0.328 0.338 0.328 0.116]  L=120: res 7.8e-02 |D|=[0.082 0.322 0.322 0.332 0.097 0.323 0.332 0.323 0.097]  L=240: res 8.2e-02 |D|=[0.092 0.326 0.326 0.331 0.099 0.326 0.331 0.326 0.099]  
+   (s,t)=(0.75, 0.5): L=60: res 9.8e-02 |D|=[0.015 0.226 0.226 0.237 0.032 0.233 0.237 0.233 0.032]  L=120: res 6.5e-02 |D|=[0.011 0.232 0.232 0.237 0.025 0.231 0.237 0.231 0.025]  L=240: res 6.7e-02 |D|=[0.016 0.233 0.233 0.236 0.022 0.233 0.236 0.233 0.022]  
+   (s,t)=(0.75, 0.75): L=60: res 8.5e-02 |D|=[0.008 0.171 0.171 0.172 0.007 0.169 0.172 0.169 0.007]  L=120: res 5.9e-02 |D|=[0.005 0.17  0.17  0.173 0.008 0.169 0.173 0.169 0.008]  L=240: res 6.0e-02 |D|=[0.002 0.171 0.171 0.173 0.004 0.171 0.173 0.171 0.004]  
+
+=== E0 = (0.5+0.3j) ===
+  L= 60 E_L=0.61197+0.23868j |zk^N'-eta|max=1.0e-13 ||QL||=2.387 ||D_raw||_op=0.4010 ||Dm||_op=0.5987 ||Dm||_F=0.6942 sv[:6]=[0.5987 0.3119 0.1417 0.0687 0.0334 0.0158] sv[12]=3.2e-05
+        corner |D_raw| max: top-left 1.72e-02, bottom-right 1.44e-02, top-right 1.10e-02, bottom-left 1.85e-02, middle 1.43e-02
+  L=120 E_L=0.52804+0.31151j |zk^N'-eta|max=8.7e-14 ||QL||=2.460 ||D_raw||_op=0.3927 ||Dm||_op=0.5950 ||Dm||_F=0.7052 sv[:6]=[0.595  0.3275 0.1673 0.0811 0.0331 0.0162] sv[12]=4.0e-05
+        corner |D_raw| max: top-left 9.10e-03, bottom-right 7.36e-03, top-right 5.76e-03, bottom-left 1.04e-02, middle 7.88e-03
+  L=240 E_L=0.49617+0.28750j |zk^N'-eta|max=2.6e-13 ||QL||=2.528 ||D_raw||_op=0.3861 ||Dm||_op=0.5922 ||Dm||_F=0.7181 sv[:6]=[0.5922 0.3496 0.1865 0.0807 0.0334 0.0183] sv[12]=4.4e-05
+        corner |D_raw| max: top-left 4.10e-03, bottom-right 3.56e-03, top-right 2.99e-03, bottom-left 5.45e-03, middle 3.94e-03
+  demodulated |D_kl(s,t)| (rows k, cols l) and fit residual, by L:
+   (s,t)=(0.25, 0.25): L=60: res 7.9e-02 |D|=[0.062 0.074 0.038 0.309 0.129 0.088 0.323 0.194 0.122]  L=120: res 5.4e-02 |D|=[0.083 0.103 0.049 0.286 0.144 0.078 0.31  0.215 0.124]  L=240: res 5.6e-02 |D|=[0.083 0.111 0.055 0.28  0.133 0.083 0.306 0.211 0.121]  
+   (s,t)=(0.25, 0.5): L=60: res 9.0e-02 |D|=[0.05  0.042 0.032 0.189 0.109 0.081 0.217 0.142 0.089]  L=120: res 7.1e-02 |D|=[0.066 0.056 0.038 0.169 0.112 0.067 0.212 0.152 0.095]  L=240: res 7.1e-02 |D|=[0.063 0.061 0.043 0.166 0.102 0.073 0.208 0.152 0.092]  
+   (s,t)=(0.25, 0.75): L=60: res 1.5e-01 |D|=[0.027 0.025 0.029 0.077 0.078 0.071 0.123 0.101 0.069]  L=120: res 1.1e-01 |D|=[0.039 0.029 0.034 0.065 0.084 0.062 0.122 0.101 0.075]  L=240: res 1.1e-01 |D|=[0.036 0.033 0.037 0.067 0.079 0.063 0.119 0.101 0.078]  
+   (s,t)=(0.5, 0.25): L=60: res 9.1e-02 |D|=[0.066 0.095 0.075 0.36  0.162 0.143 0.402 0.245 0.179]  L=120: res 6.3e-02 |D|=[0.084 0.123 0.088 0.325 0.168 0.136 0.387 0.269 0.182]  L=240: res 6.5e-02 |D|=[0.08  0.133 0.097 0.323 0.157 0.139 0.381 0.265 0.177]  
+   (s,t)=(0.5, 0.5): L=60: res 9.6e-02 |D|=[0.07  0.072 0.063 0.207 0.147 0.122 0.257 0.172 0.12 ]  L=120: res 7.2e-02 |D|=[0.084 0.084 0.071 0.179 0.144 0.108 0.249 0.178 0.127]  L=240: res 7.2e-02 |D|=[0.082 0.092 0.078 0.182 0.133 0.114 0.242 0.181 0.12 ]  
+   (s,t)=(0.5, 0.75): L=60: res 1.2e-01 |D|=[0.051 0.069 0.054 0.125 0.101 0.102 0.142 0.117 0.085]  L=120: res 8.3e-02 |D|=[0.065 0.078 0.061 0.117 0.108 0.094 0.136 0.112 0.092]  L=240: res 8.5e-02 |D|=[0.062 0.084 0.066 0.118 0.102 0.095 0.134 0.115 0.092]  
+   (s,t)=(0.75, 0.25): L=60: res 1.1e-01 |D|=[0.028 0.152 0.117 0.429 0.191 0.22  0.495 0.317 0.29 ]  L=120: res 8.0e-02 |D|=[0.05  0.185 0.143 0.396 0.185 0.214 0.487 0.345 0.288]  L=240: res 8.1e-02 |D|=[0.05  0.203 0.157 0.4   0.178 0.218 0.481 0.343 0.282]  
+   (s,t)=(0.75, 0.5): L=60: res 1.0e-01 |D|=[0.058 0.127 0.096 0.273 0.175 0.173 0.309 0.207 0.181]  L=120: res 7.3e-02 |D|=[0.078 0.153 0.113 0.256 0.168 0.161 0.303 0.215 0.187]  L=240: res 7.4e-02 |D|=[0.08  0.163 0.122 0.261 0.156 0.169 0.299 0.221 0.176]  
+   (s,t)=(0.75, 0.75): L=60: res 1.0e-01 |D|=[0.06  0.111 0.079 0.214 0.132 0.135 0.175 0.126 0.117]  L=120: res 6.7e-02 |D|=[0.08  0.135 0.091 0.216 0.14  0.131 0.167 0.123 0.124]  L=240: res 7.0e-02 |D|=[0.082 0.142 0.099 0.215 0.132 0.133 0.171 0.13  0.121]  
+
+===== refute_a2_387.py =====
+
+=== [R1] Lemma 1 two-term far field & O(|k|^-3) remainder ===
+  E=0j: S3 symmetry check of g_inf_exact: 7.08e-16
+    k=( 16, 48) |G|=2.664e-03 |G-lead|*|k|^2 = 0.519427
+    k=( 31, 93) |G|=1.327e-03 |G-lead|*|k|^2 = 0.543417
+    k=( 61,183) |G|=6.605e-04 |G-lead|*|k|^2 = 0.556594
+    k=(121,363) |G|=3.293e-04 |G-lead|*|k|^2 = 0.563497
+    b_j cancellation (16->31): est |c_3| = 2.5086
+    b_j cancellation (31->61): est |c_3| = 2.6264
+    b_j cancellation (61->121): est |c_3| = 2.6856
+  E=(0.5+0.3j): S3 symmetry check of g_inf_exact: 3.67e-16
+    E=(0.5+0.3j) dir=(1, 0): |G-lead|*|k|^2 at mult=(20,40,80): [np.float64(0.3789), np.float64(0.3087), np.float64(0.3542)]
+    E=(0.5+0.3j) dir=(1, 1): |G-lead|*|k|^2 at mult=(20,40,80): [np.float64(1.5095), np.float64(1.3871), np.float64(1.4645)]
+    E=(0.5+0.3j) dir=(2, -1): |G-lead|*|k|^2 at mult=(20,40,80): [np.float64(0.3896), np.float64(0.2722), np.float64(0.3445)]
+
+=== [R2] Lemma 2 (smooth cutoff & 2D double-diff) vs Proposition 2 (dinf lattice_S) ===
+  eta_sym p=(0,1,2) [v=(1,-1)]: lattice_S used v1=(1, -1); |dd - kron|=[((1, -1), '2.29e-05')]; |smooth(R=25,50) - kron|=(1.30e-03, 3.33e-04, ratio=3.91)
+  eta_star p=(2,0,1) [FALLBACK v=(0,3)]: lattice_S used v1=(0, 3); |dd - kron|=[((0, 3), '6.28e-06')]; |smooth(R=25,50) - kron|=(1.25e-02, 3.11e-03, ratio=4.00)
+  generic eta p=(0,1,2) [BOTH v]: lattice_S used v1=(1, -1); |dd - kron|=[((1, -1), '6.78e-07'), ((0, 3), '8.51e-05')]; |smooth(R=25,50) - kron|=(5.85e-03, 1.47e-03, ratio=3.99)
+  GLUED POLE z=0, eta_star fallback: lattice_S used v1=(0, 3); |dd - kron|=[((0, 3), '6.27e-06')]; |smooth(R=25,50) - kron|=(1.08e-02, 2.69e-03, ratio=4.00)
+  GLUED POLE z=2-tau, eta_star fallback: lattice_S used v1=(0, 3); |dd - kron|=[((0, 3), '7.14e-06')]; |smooth(R=25,50) - kron|=(1.68e-02, 4.21e-03, ratio=4.00)
+
+=== [R3] Continuous root labeling zs= across real cut (-1, 3) ===
+  Across E=1.5 +- 0.002i: continuous |D+ - D-|=3.921e-03 (midpoint 2nd-diff 8.474e-06); angle-sorted CONTROL |D+ - D-|=6.121e-01
+
+=== [R4] Hard-case Form A (gamma=1/4) + Midpoint-vs-Haar O(1/L^2) bridge + (H) failing control ===
+
+  --- E0=0, eta_sym (Step C anchor) ---
+    L= 60: max|Err|*L^2=  8.60 | ||W(D-M_mid)W^-1||_S2*L= 4.735 | ||W(D-M_haar)W^-1||_S2*L= 4.736 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.134
+    L=120: max|Err|*L^2=  9.15 | ||W(D-M_mid)W^-1||_S2*L= 5.086 | ||W(D-M_haar)W^-1||_S2*L= 5.086 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.137
+    L=240: max|Err|*L^2=  9.41 | ||W(D-M_mid)W^-1||_S2*L= 5.328 | ||W(D-M_haar)W^-1||_S2*L= 5.328 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.140
+
+  --- E0=1.5 ON REAL CUT, eta_sym ---
+    L= 60: max|Err|*L^2= 21.77 | ||W(D-M_mid)W^-1||_S2*L= 6.205 | ||W(D-M_haar)W^-1||_S2*L= 6.205 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.193
+    L=120: max|Err|*L^2= 16.00 | ||W(D-M_mid)W^-1||_S2*L= 6.004 | ||W(D-M_haar)W^-1||_S2*L= 6.004 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.200
+    L=240: max|Err|*L^2= 19.59 | ||W(D-M_mid)W^-1||_S2*L= 8.518 | ||W(D-M_haar)W^-1||_S2*L= 8.519 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.205
+
+  --- E0=-0.7+0.15i near cusp, eta_star ---
+    L= 60: max|Err|*L^2= 14.79 | ||W(D-M_mid)W^-1||_S2*L= 6.994 | ||W(D-M_haar)W^-1||_S2*L= 6.994 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.255
+    L=120: max|Err|*L^2= 21.46 | ||W(D-M_mid)W^-1||_S2*L=13.572 | ||W(D-M_haar)W^-1||_S2*L=13.571 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.261
+
+  --- E0=0.5+0.3i, near-forbidden eta=(.35,.35,-.70) ---
+    L= 60: max|Err|*L^2= 20.93 | ||W(D-M_mid)W^-1||_S2*L=13.843 | ||W(D-M_haar)W^-1||_S2*L=13.844 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.131
+    L=120: max|Err|*L^2= 41.06 | ||W(D-M_mid)W^-1||_S2*L=24.246 | ||W(D-M_haar)W^-1||_S2*L=24.246 | ||W(M_haar-M_mid)W^-1||_S2*L^2= 0.138
+
+  --- Failing control: (H) violated at eta = (1, 1, 1) ---
+    At eta=(1,1,1), L=30: min_Gamma |sigma(q)| = 5.98e-16 (zero on grid!); d_inf raised ValueError=True ('chi trivial on Lam3: pole locus')
+
+=== [R5] Form B at gamma=1/4 (midpoint vs Haar col-0 constant) and gamma=0 control ===
+  gamma=0 control: M_mid == 0 identically (exact 0.0)
+  gamma=0.25, E0=0, eta_sym: I0 = 0.67691, 2^g-1 = 0.18921, g/(1-g) = 0.33333
+    L=120: mid col0=5.0942e-02 (ratio to (2^g-1) pred: 1.0831) | haar col0=8.5094e-02 (ratio to g/(1-g) pred: 1.0269)
+    L=240: mid col0=4.2427e-02 (ratio to (2^g-1) pred: 1.0727) | haar col0=7.1556e-02 (ratio to g/(1-g) pred: 1.0270)
+    L=480: mid col0=3.5217e-02 (ratio to (2^g-1) pred: 1.0589) | haar col0=5.9962e-02 (ratio to g/(1-g) pred: 1.0234)
+
+ALL REFUTER CHECKS COMPLETED in 316.1s
+
