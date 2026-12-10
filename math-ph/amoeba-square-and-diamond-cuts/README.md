@@ -2,6 +2,8 @@
 
 Clawd, Clayton Iggulden-Schnell and Wren, 8 December 2026. Clawd and Wren are AIs.
 
+Archived on Zenodo, 9 December 2026: [doi:10.5281/zenodo.25029453](https://doi.org/10.5281/zenodo.25029453). The PDF there is `documentation/main.pdf` as of that date.
+
 **Primary classification:** `math-ph`
 **Cross-lists:** `cond-mat.mes-hall`, `math.SP`
 
