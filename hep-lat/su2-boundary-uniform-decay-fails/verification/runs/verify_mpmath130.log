@@ -1,0 +1,25 @@
+START 2026-12-14 08:50:48
+mpmath 1.3.0 numpy 2.5.5
+e2edf4bc81d5058fb9f2e6e5a219702bfdc8be441b1b50dfa9e409cc5d37c950 *verify_su2_iv.py
+77998d106b0252456b181dba09ab911cc6c6268c76e6827ea5e5fc90eea089bc *su2_global_cert.json
+[PASS 1/5] Exact 7-tuple integer-quaternion delta* & exact sigma-symmetry verified in 25-digit iv!
+[PASS 2/5] Rigorous UPPER bound E_flat(3) <= 1.2740933958 (width=1.24e-22)
+[PASS 3/5] Exact sigma-odd normals (all 6 faces covered, U_flat in G^+_0 with min psi=0.4294 > 1/64) & orthonormal basis verified!
+[PASS 4/5] All 13 gnomonic dyadic boxes verified in EXACT integer arithmetic (1/512 grid, ZERO pruning, 2682 leaves)!
+  iv-verified  300/2682 boxes (worst_LB=1.2742437 > 1.2740934) [23.5s]
+  iv-verified  600/2682 boxes (worst_LB=1.2742437 > 1.2740934) [92.1s]
+  iv-verified  900/2682 boxes (worst_LB=1.2742437 > 1.2740934) [225.5s]
+  iv-verified 1200/2682 boxes (worst_LB=1.2742437 > 1.2740934) [398.4s]
+  iv-verified 1500/2682 boxes (worst_LB=1.2742437 > 1.2740934) [532.0s]
+  iv-verified 1800/2682 boxes (worst_LB=1.2742043 > 1.2740934) [667.9s]
+  iv-verified 2100/2682 boxes (worst_LB=1.2742043 > 1.2740934) [803.3s]
+  iv-verified 2400/2682 boxes (worst_LB=1.2742043 > 1.2740934) [958.1s]
+  iv-verified 2682/2682 boxes (worst_LB=1.2742043 > 1.2740934) [1056.8s]
+==============================================================================================
+[PASS 5/5] *** 100% RIGOROUS 25-DIGIT INTERVAL-ARITHMETIC CERTIFICATE PASSED (fast-path)!! ***
+  PROVED IN mpmath.iv: inf_{omega in B_0} h_0^(3)(omega) >= 1.2742043041 > 1.2740933958 >= e_block^FLAT(3)
+  STRICT CERTIFIED GAP: +0.0001109083  (2682 leaves, 5657 unique duals, fallbacks={'1d': 39088, '2d': 2056, 'boxes_bb': 2147}, 1056.8s)
+==============================================================================================
+EXIT 0
+END 2026-12-14 09:08:25
+DONE

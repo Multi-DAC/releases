@@ -1,0 +1,18 @@
+delta*: built from the table; sigma (swap x1<->x2 with Ad W) exact on all 12 edges
+U_flat slice-3 plaquette defects (my convention): max 4.44e-16
+h3(U_flat) quaternion 1.274093395773  matrix 1.274093395773  (Wren: <= 1.2740933958)
+psi_e(U_flat): {11: 0.71112, 1: 0.42936, 5: 0.42936, 2: 0.51783, 6: 0.51783}
+heff(U_flat slice 1) = 1.2701052949 (must be <= h3(U_flat))
+unconstrained min h3 = 1.2740837491 over 13 starts; found values (5 lowest): [np.float64(1.27408375), np.float64(1.27408375), np.float64(1.27408375), np.float64(1.27408375), np.float64(1.27408375)]  (Wren e_block(3) = 1.27408375)
++ ground state psi(C) = [0.71111, 0.42935, 0.42935, 0.51782, 0.51782]
+- ground state psi(C) = [-0.71111, -0.42935, -0.42935, -0.51782, -0.51782], h3 = 1.2740837491
+unconstrained min heff = 1.2699013093  psi(C) = [0.70787, 0.42789, 0.42685, 0.51536, 0.51592]
+C-S relaxation: min over 16 slice-1 configs of [min_(slices 2,3) h3 - heff(slice 1)] = 3.499e-03 (must be >= 0)
+S11: min h3 over set = 1.3399575688 psi(C)=[0.0156, 0.0479, -0.0209, -0.0033, 0.0408] | min heff over set = 1.3342648198 psi(C)=[0.0156, 0.05, -0.0225, -0.0037, 0.0415]
+S1: min h3 over set = 1.3269956639 psi(C)=[0.7401, 0.0156, 0.3943, 0.5867, 0.5027] | min heff over set = 1.3224396095 psi(C)=[0.7362, 0.0156, 0.3928, 0.5838, 0.5008]
+S5: min h3 over set = 1.3248771988 psi(C)=[0.6699, 0.4008, 0.0156, 0.5295, 0.5211] | min heff over set = 1.3199059851 psi(C)=[0.661, 0.3992, 0.0156, 0.5221, 0.5162]
+S2: min h3 over set = 1.3386498014 psi(C)=[0.2129, 0.1819, 0.0906, 0.0156, 0.2093] | min heff over set = 1.3329528218 psi(C)=[0.2089, 0.181, 0.0881, 0.0156, 0.2068]
+S6: min h3 over set = 1.3400165821 psi(C)=[-0.0, 0.0324, -0.0356, -0.0241, 0.0156] | min heff over set = 1.3343256831 psi(C)=[-0.0, 0.034, -0.0376, -0.0248, 0.0156]
+BEST FOUND over B_0: h3 1.3248771988 (Wren certified >= 1.2742043041 fast path, >= 1.2760030676 full B&B)
+BEST FOUND over B_0: heff 1.3199059851 (certificate claims inf >= 1.2742043041 via the fast path)
+E_flat = h3(U_flat) = 1.2740933958; my h3 barrier above E_flat = +0.050784; heff barrier = +0.045813

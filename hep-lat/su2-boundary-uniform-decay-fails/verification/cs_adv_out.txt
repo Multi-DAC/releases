@@ -1,0 +1,9 @@
+delta*: built from the table; sigma (swap x1<->x2 with Ad W) exact on all 12 edges
+starts 70
+min over all (s1,s2,s3) of h3 - heff(s1), matrix re-eval, 5 lowest (value, slice-1 curvature sum):
+  -4.441e-15   hor1=7.3275e-14
+  -3.553e-15   hor1=2.1760e-14
+  -3.553e-15   hor1=3.4639e-14
+  -3.553e-15   hor1=7.8604e-14
+  -3.553e-15   hor1=8.3045e-14
+most negative found: -4.441e-15 (C-S step holds on this search iff >= -1e-12)

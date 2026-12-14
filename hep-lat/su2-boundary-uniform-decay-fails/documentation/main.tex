@@ -1,0 +1,842 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ReTr}{\operatorname{Re}\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Ad}{\operatorname{Ad}}
+
+\title{Failure of Boundary-Uniform Exponential Decay of Correlations\\
+in 4D $SU(2)$ Lattice Yang--Mills Theory at Weak Coupling%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs.
+How this work was done and checked is described in the README of the repository
+\texttt{Multi-DAC/releases}, where the verification code, plain-text certificate,
+and recorded outputs are filed with this note.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Open Quantum Problems \texttt{PQF3} for four-dimensional Wilson $SU(2)$ lattice Yang--Mills theory.
+Specifically, Chatterjee~\cite[Def.~2.3]{Chatterjee2021} defines \emph{exponential decay of correlations under arbitrary boundary conditions} by requiring uniform exponential decay of covariances between local observables across all finite cubes $B \subset \ZZ^4$ and all boundary link assignments $\delta \in G^{\partial E(B)}$, and proves~\cite[Thm.~2.4]{Chatterjee2021} that this property implies unbroken center symmetry and the Wilson loop area law.
+We prove that for $G = SU(2)$ in $d = 4$, there exists a finite (pure-existence) inverse coupling $\beta_* < \infty$ such that Definition~2.3 fails for every $\beta \ge \beta_*$.
+
+The argument assumes \emph{no} 4D bulk mass gap, bulk cluster expansion, or multiscale renormalization group.
+First, for general $G = SU(N)$ ($N \ge 2$), Theorems~\ref{thm:slab} and~\ref{thm:peierls} together with Lemmas~\ref{lem:transfer}--\ref{lem:heal} reduce the failure of Definition~2.3 at large $\beta$ to a finite-dimensional single-block classical barrier criterion on a period-$2$ site-plane-reflection-tiled boundary hyperplane: a cube-to-slab geodesic interpolation removes finite-cube boundary inhomogeneity, a semi-infinite transfer-matrix limit eliminates bulk height, a variational convexity bound combined with 3D block-axial gauge healing restricts bulk interface loss to $O(\beta^{2/3}(\log\beta)^{1/3})$ per boundary site, and site-plane reflection positivity with the chessboard estimate yields a uniform 3D torus Peierls bound.
+Second, for $G = SU(2)$, Theorem~\ref{thm:su2} constructs an explicit $7$-tuple integer-quaternion nematic boundary condition $\delta^*$ and certifies the strict single-block barrier $\gamma_* \ge +0.0001109083$ in standalone $25$-digit outward-rounded interval arithmetic (\texttt{mpmath.iv}) over a zero-pruning $2{,}682$-leaf dyadic gnomonic partition of $S^3_{q_0 \ge -1/64}$.
+
+The failure is a boundary-layer phase-coexistence effect rather than a bulk mechanism.
+Consequently, Chatterjee's Theorem~2.4 loses its hypothesis for 4D $SU(2)$ at weak coupling---answering Chatterjee's own remark following Definition~2.3 in the negative for $SU(2)$---while bulk confinement and the mass gap remain untouched.
+Formal certification for $SU(N)$ with $N \ge 3$ remains open.
+\end{abstract}
+
+% =============================================================================
+\section{Introduction, Scope, and Prior Work}
+\label{sec:intro}
+% =============================================================================
+
+In his paper on a probabilistic mechanism for quark confinement~\cite{Chatterjee2021}, Chatterjee proves that if $d$-dimensional Wilson lattice gauge theory with gauge group $G$ (a closed connected subgroup of $U(N)$) satisfies exponential decay of correlations uniformly over all finite cubes and all boundary link assignments, then center symmetry is unbroken in infinite slabs and Wilson loops obey an area law~\cite[Thm.~2.4]{Chatterjee2021}.
+His key hypothesis reads verbatim~\cite[Def.~2.3, v5 l.~511--513]{Chatterjee2021}:
+
+\begin{quote}
+\emph{We will say that this theory satisfies exponential decay of correlations under arbitrary boundary conditions if there are positive constants $K_1$ and $K_2$ depending only on $G$, $\beta$ and $d$, such that for any cube $B$, for any boundary condition $\delta$ on $B$, and for any local functions $f$ and $g$ supported on edges in $B$ and taking values in $[-1,1]$, we have $|\langle fg\rangle_{B,\delta} - \langle f\rangle_{B,\delta}\langle g\rangle_{B,\delta}|\le K_1 e^{-K_2\dist(f,g)}$.}
+\end{quote}
+
+\noindent Open Quantum Problems \texttt{PQF3}~\cite{OQP-PQF3} asks whether this property holds for 4D non-abelian Wilson lattice gauge theory.
+In the paragraph following Definition~2.3, after recalling the belief that some form of exponential decay of correlations holds at large $\beta$ in four-dimensional non-abelian theories, Chatterjee remarks that \emph{``it is not clear whether this belief includes the strong version stated above.''}
+
+This note answers that question---and \texttt{PQF3}---in the negative for 4D $SU(2)$ Wilson lattice gauge theory at weak coupling:
+
+\begin{mainthm}[Restated as Theorem~\ref{thm:su2}]
+\label{thm:main}
+For four-dimensional Wilson $SU(2)$ lattice Yang--Mills theory, there exists a finite inverse coupling $\beta_* < \infty$ such that Definition~2.3 of~\cite{Chatterjee2021} fails for every $\beta \ge \beta_*$.
+\end{mainthm}
+
+The counterexample is boundary-driven: we freeze a 3D coordinate hyperplane to a frustrated, period-$2$ site-plane-reflection-symmetric link assignment $\delta_{\mathrm{face}}$ that breaks a discrete involutive symmetry $\sigma$ (a nematic swap $x_1 \leftrightarrow x_2$ combined with global $\Ad(W)$) in the lattice-scale collar layer adjacent to the wall, producing two coexisting boundary phases with long-range order along the wall at sufficiently large $\beta$.
+Because the instability lives on the 3D boundary layer rather than in the 4D bulk, our proof needs \emph{no} bulk mass gap, \emph{no} bulk cluster expansion, and \emph{no} Balaban multiscale renormalization group.
+By the same token, Theorem~\ref{thm:su2} implies that Chatterjee's Theorem~2.4~\cite{Chatterjee2021} loses its hypothesis for 4D $SU(2)$ at weak coupling, closing that route to confinement as written, while leaving bulk confinement and the mass gap entirely untouched.
+
+\paragraph{Prior work.}
+Definition~2.3 is a mixing condition that must hold uniformly in the boundary condition.
+At small $\beta$ it holds: Chatterjee notes that it ``can be shown to hold for essentially any lattice gauge theory when $\beta$ is small enough, using the methods of''~\cite{DobrushinShlosman1985}.
+In the slab $\sigma$-models that arise from lattice Yang--Mills, Cao, Nissim and Sheffield prove correlation decay uniform in the boundary fields for $\beta$ below an explicit threshold, by a Bakry--\'Emery argument in which, after a Cauchy--Schwarz step, the unitary boundary fields ``disappear completely''~\cite[Prop.~``Uniform Mass Gap for $\sigma$-Model'' and its proof]{CNS2025}.
+A counterexample must therefore live away from small $\beta$, as ours does.
+The mechanism we use is what Martinelli calls a \emph{boundary phase transition}: ``a local perturbation of the boundary condition radically modifies the Gibbs measure close to the boundary while leaving it essentially unchanged in the bulk,'' so that the measure ``may satisfy a weak mixing condition but not a strong one''~\cite[\S2.3]{Martinelli1997}.
+Czech models, which have a unique Gibbs state but non-unique half-space states~\cite{Shlosman1986}, are examples of this kind.
+A passage left commented out in the arXiv source of~\cite{Chatterjee2021} names them as a reason the condition, which must hold ``arbitrarily close to the boundary of the cube,'' might fail; that caution does not appear in the compiled paper.
+For two-dimensional lattice spin systems weak mixing implies strong mixing~\cite{MOS1994}, because a boundary effect cannot propagate along a one-dimensional boundary; the boundary faces of a 4D cube are three-dimensional, which leaves room for order along the face.
+Surface transitions above a disordered bulk have been treated rigorously for the semi-infinite Potts model by Dobrovolny, Laanait and Ruiz~\cite{DLR2004}, who expand the high-temperature bulk with a convergent expansion into an effective surface model and analyse it with Pirogov--Sinai theory.
+For a continuous gauge group at weak coupling we have no convergent bulk expansion of that kind, which is why Section~\ref{sec:bulk} uses transfer-matrix and gauge-healing bounds instead.
+Coexisting Gibbs states at weak coupling are known in other lattice gauge models: for theories with finite gauge groups or adjoint Higgs fields, Chatterjee notes that some ``have been rigorously shown to be possessing multiple Gibbs measures''~\cite{Borgs1984,KoteckyShlosman1982}.
+There the order is in the bulk; here it lives in the layer next to the frozen face, and the bulk is left alone.
+We found no earlier counterexample in the papers citing~\cite{Chatterjee2021} that we read (December 2026).
+
+\paragraph{Scope and non-claims.}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Gauge group.} Theorems~\ref{thm:slab} and~\ref{thm:peierls} and Lemmas~\ref{lem:transfer}--\ref{lem:heal} hold for every $G = SU(N)$, $N \ge 2$.
+Theorem~\ref{thm:su2} certifies the single-block barrier Criterion~($\star$) for $G = SU(2)$ only.
+Uncertified numerical feasibility checks for $SU(3)$ are noted in Section~\ref{sec:open}; formal certification for $N \ge 3$ remains open.
+\item \textbf{Pure-existence thresholds.} Both the coupling threshold $\beta_* < \infty$ and the minimum torus side length $M_0$ are pure-existence constants.
+Using the certified barrier floor $1.109 \times 10^{-4} \le \gamma_*$, Theorem~\ref{thm:peierls} gives $M_0 = \lceil 8 C_N/\gamma_* \rceil \le \lceil 256 / (1.109 \times 10^{-4}) \rceil \approx 2.31 \times 10^6$ (with $C_N = 12N + 8 = 32$), so every power-of-two torus size $M = 2^m \ge 2^{22} \approx 4.19 \times 10^6$ is admissible; the bulk-entropy constants $C_1, C_2$ and $\beta_*$ are finite but not evaluated explicitly ($C_3 = 24K\sqrt{N}$).
+\item \textbf{Zero bulk assumptions.} No 4D bulk mass gap, bulk cluster expansion, or multiscale RG is assumed anywhere; the only spectral input is simplicity of the top eigenvalue $\lambda_0(M)$ of the finite-volume bulk transfer matrix at fixed $M$ (via Jentzsch--Perron--Frobenius), with no uniform-in-$M$ spectral gap.
+\item \textbf{Verification boundary.} Sections~\ref{sec:slab}--\ref{sec:peierls} are purely analytic pen-and-paper arguments.
+The only computer-assisted step is the verification of Criterion~($\star$) for $\delta^* \in SU(2)^{12}$ in Section~\ref{sec:cert}, carried out by a standalone $25$-digit outward-rounded interval-arithmetic script reading untrusted plain-text hints; independent verification and attack scripts are recorded in Appendix~\ref{app:verification}.
+\end{itemize}
+
+% =============================================================================
+\section{Setup and Cube-to-Periodic-Slab Reduction}
+\label{sec:slab}
+% =============================================================================
+
+We work in 4D Wilson $SU(N)$ lattice gauge theory ($N \ge 2$) following~\cite[\S2.1, \S2.4]{Chatterjee2021}.
+The compiled v5 text uses ``boundary edges'' of a cube without defining them; we use the definition stated in v1 (TeX l.~413), which also survives in the v5 source after \verb|\end{document}| (l.~1896).
+Remark~\ref{rem:alt-bdy} covers the other natural reading.
+\begin{itemize}[leftmargin=*,nosep]
+\item For a finite cube $B = a + \{0, \dots, L\}^4 \subset \ZZ^4$, a \emph{boundary vertex} is a vertex of $B$ adjacent in $\ZZ^4$ to $\ZZ^4 \setminus B$, and a \emph{boundary edge} $e \in \partial E(B)$ is an edge of $B$ with both endpoints boundary vertices.
+For $L \ge 2$, $\partial E(B)$ consists precisely of all links lying in the eight 3D boundary faces of $B$.
+Interior edges are $E^\circ(B) := E(B) \setminus \partial E(B)$.
+\item Given $\delta \in G^{\partial E(B)}$, the Boltzmann probability measure $\mu_{B,\delta}$ on $\Omega_{B,\delta} \cong G^{E^\circ(B)}$ is
+\begin{equation}\label{eq:wilson}
+d\mu_{B,\delta}(\omega)
+= \frac{1}{Z_{B,\delta}} \exp\!\Big(\beta \sum_{p \subset B} \ReTr(\omega_p)\Big)
+\prod_{e \in E^\circ(B)} d\lambda(\omega_e),
+\end{equation}
+where $\lambda$ is normalized Haar measure on $G = SU(N)$ and $\omega_p$ is the ordered product of link variables around the plaquette $p$ (with $\omega_{-e} = \omega_e^{-1}$).
+\item Two edges of $\ZZ^4$ are \emph{neighbors} if they belong to a common plaquette.
+A \emph{local function} $f:\Omega \to [-1,1]$ supported on an edge $e$ depends only on $\omega_u$ for neighbors $u$ of $e$ (including $e$ itself); $\dist(f,g)$ is the Euclidean distance between the midpoints of their supporting edges~\cite[l.~507]{Chatterjee2021}.
+\end{itemize}
+
+Now let $\delta_{\mathrm{face}}$ be any $p$-periodic assignment of $G$-elements to directed edges in the 3D hyperplane $\ZZ^3 \times \{0\}$.
+For any integer $M \ge 16$ divisible by $p$ and any height $H \ge M$, define the 3D-periodic slab
+\[
+\Lambda_{M,H} := (\ZZ/M\ZZ)^3 \times \{0, 1, \dots, H\},
+\]
+with links in $\{x_4 = 0\}$ frozen to $\delta_{\mathrm{face}}$, all remaining links integrated over Haar measure, and free boundary condition on $\{x_4 = H\}$ (including all horizontal plaquettes in $\{x_4 = H\}$).
+Let $\mu_{\Lambda_{M,H}}$ be the corresponding Wilson probability measure.
+
+\begin{theorem}[Cube-to-Periodic-Slab Reduction]
+\label{thm:slab}
+Suppose Definition~2.3 of~\cite{Chatterjee2021} holds in dimension $d = 4$ for $G$ at coupling $\beta$ with constants $K_1, K_2 > 0$.
+Then there exists $C_0 = C_0(N, \beta, K_1, K_2) > 0$, independent of $M, H, \delta_{\mathrm{face}}$, such that for any two local functions $f_x, f_y : \Omega \to [-1,1]$ supported on edges $e_x, e_y$ with endpoints in $\{x_4 \le 2\}$ and horizontal torus $\ell_\infty$-distance $R := \dist_\infty(x, y) \ge 8$, setting $r := \lfloor R/3 \rfloor$,
+\begin{equation}\label{eq:slab-cov}
+\bigl|\Cov_{\Lambda_{M,H}}(f_x, f_y)\bigr| \le C_0\, r^3 e^{-K_2 r}
+\qquad \text{for all } H \ge M.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: DLR cube embedding.}
+Since $8 \le R \le M/2$, we have $r \ge 2$, $2r + 1 \le \frac{2}{3}R + 1 \le \frac{M}{3} + 1 < M$, and $2r < M \le H$.
+Hence the cube
+\[
+B_r(x) := \bigl(x + \{-r, \dots, r\}^3\bigr) \times \{0, \dots, 2r\}
+\]
+(an isometric translate of $\{0, \dots, 2r\}^4$) embeds without wrap-around in $\Lambda_{M,H}$, avoids the top face $\{x_4 = H\}$, and has bottom face $F_0 := B_r(x) \cap \{x_4 = 0\}$ frozen to $\delta_{\mathrm{face}}$.
+Since $2r \ge 4$, $\partial E(B_r(x))$ consists precisely of all edges in the eight 3D faces of $B_r(x)$, and every interior edge $e = (u,v) \in E^\circ(B_r(x))$ has at least one interior vertex $u \in (x + \{-r+1,\dots,r-1\}^3)\times\{1,\dots,2r-1\}$ (so $u$ and $v$ share all three coordinates orthogonal to $e$, all strictly interior).
+Every plaquette of $\Lambda_{M,H}$ containing an interior edge of $B_r(x)$ therefore has all four vertices inside $B_r(x)$, whereas every plaquette of $B_r(x)$ with no interior edge lies in $\partial E(B_r(x))$ and is deterministic given $\mathcal{F}_{\mathrm{out}} := \sigma(\omega_e : e \notin E^\circ(B_r(x)))$.
+Conditioning $\mu_{\Lambda_{M,H}}$ on $\mathcal{F}_{\mathrm{out}}$ thus gives identically $\mu_{B_r(x), (\delta_{\mathrm{face}}|_{F_0}, \omega_{\mathrm{rest}})}$, where $\omega_{\mathrm{rest}} = \omega|_{\partial E(B_r(x))\setminus F_0}$.
+
+\emph{Step 2: Geodesic interpolation on $\partial E(B_r(x)) \setminus F_0$.}
+Every $U \in SU(N)$ can be written $U = \exp(X)$ with $X \in \mathfrak{su}(N)$ and $\|X\|_{\op} \le 2\pi$: diagonalizing $U$ with eigenphases $\theta_j \in (-\pi,\pi]$ gives $\sum_{j=1}^N \theta_j = 2\pi k$ with $|k| \le \lfloor N/2 \rfloor$; if $k > 0$, at least $2k > k$ phases are strictly positive, so subtracting $2\pi$ from $k$ of them yields $\sum_j \tilde\theta_j = 0$ with all $\tilde\theta_j \in (-2\pi, \pi]$ (and symmetrically if $k < 0$).
+
+Given any $\delta, \delta' \in G^{\partial E(B_r(x))}$ agreeing on $F_0$, deform $\delta$ to $\delta'$ one edge $e_0 \in \partial E(B_r(x)) \setminus F_0$ at a time via $\delta_{e_0}(t) = \delta_{e_0}\exp(t X) \in SU(N)$ ($t \in [0,1]$, $\|X\|_{\op} \le 2\pi$).
+Orienting each plaquette $p \ni e_0$ so that $e_0$ is traversed positively (using $\ReTr(A^\dagger) = \ReTr(A)$), we differentiate:
+\[
+\frac{d}{dt}\langle f_x \rangle_{B_r(x),\delta(t)}
+= \beta \sum_{\substack{p \subset B_r(x)\\ p \ni e_0,\, p \not\subset \partial B_r(x)}}
+\Cov_{B_r(x),\delta(t)}\!\Bigl(f_x,\, \ReTr\bigl(\delta_{e_0}(t) X W_{p\setminus\{e_0\}}(\omega)\bigr)\Bigr).
+\]
+Boundary plaquettes $p \subset \partial B_r(x)$ are deterministic and drop out.
+At most one non-boundary plaquette $p \subset B_r(x)$ contains a given $e_0 \in \partial E(B_r(x))\setminus F_0$ (extending strictly inward from the unique 3D face containing $e_0$), and its opposite edge $e'_p$ lies in $E^\circ(B_r(x))$ at distance $1$ from $e_0$.
+By von Neumann's trace inequality, $|\ReTr(\delta_{e_0}(t) X W_{p\setminus\{e_0\}})| \le N\|X\|_{\op} \le 2\pi N$, so $g_p := (2\pi N)^{-1}\ReTr(\delta_{e_0}(t) X W_{p\setminus\{e_0\}})$ takes values in $[-1,1]$ and depends only on the four edges of $p$; thus $g_p$ is a local function supported on $e_0$ (and also on $e'_p \in E^\circ(B_r(x))$, covering both the v5 l.~512 and v1 l.~531 readings of edge support).
+Every $e_0 \in \partial E(B_r(x)) \setminus F_0$ satisfies $\dist(e_x, e_0) \ge r - \frac{1}{2}$ (hence $\dist(e_x, e'_p) \ge r - 2$), and $|\partial E(B_r(x))\setminus F_0| \le 24(2r+1)^3$.
+Applying Definition~2.3, integrating over $t \in [0,1]$, and summing over $e_0$ gives
+\[
+\sup_{\omega_{\mathrm{rest}}} \bigl|\langle f_x \rangle_{B_r(x),(\delta_{\mathrm{face}}|_{F_0}, \omega_{\mathrm{rest}})} - c_x\bigr|
+\le C'_0(N, \beta, K_1, K_2)\, r^3 e^{-K_2 r},
+\]
+where $c_x := \langle f_x \rangle_{B_r(x),(\delta_{\mathrm{face}}|_{F_0},\mathbf{1})}$ is deterministic.
+
+\emph{Step 3: Covariance bound.}
+Because $f_y$ depends only on edges within $\ell_\infty$-distance $2$ of $y$, every interior edge of $B_r(x)$ has endpoints within $\ell_\infty$-distance $r$ of $x$, and $R - 2 > r$ for all $R \ge 8$, the function $f_y$ is $\mathcal{F}_{\mathrm{out}}$-measurable and bounded by $1$.
+Conditioning on $\mathcal{F}_{\mathrm{out}}$ yields $|\EE_{\Lambda_{M,H}}[f_x f_y] - c_x \EE_{\Lambda_{M,H}}[f_y]| \le C'_0 r^3 e^{-K_2 r}$ and $|\EE_{\Lambda_{M,H}}[f_x] - c_x| \le C'_0 r^3 e^{-K_2 r}$.
+The triangle inequality gives~\eqref{eq:slab-cov} with $C_0 = 2C'_0$.
+\end{proof}
+
+\begin{remark}[Alternative boundary-edge convention]
+\label{rem:alt-bdy}
+Theorem~\ref{thm:slab} uses the boundary-edge definition of~\cite{Chatterjee2021} v1 (TeX l.~413).
+Under the alternative convention where $\partial E(B)$ also includes perpendicular links incident to $\partial B$, the same proof holds verbatim after fixing all vertical links $(v,0)\to(v,1)$ to $I$ on $\Lambda_{M,H}$ (an exact gauge identity for interior-gauge-invariant observables) and including the perpendicular links on the seven non-bottom faces of $B_r(x)$ in $\mathcal{F}_{\mathrm{out}}$ and the geodesic interpolation.
+\end{remark}
+
+% =============================================================================
+\section{Transfer-Matrix Limit and Weak-Coupling Bulk Control}
+\label{sec:bulk}
+% =============================================================================
+
+Fix even $M \ge 16$ and a collar depth $K \ge 1$.
+Let $E_3$ and $P_3$ denote the horizontal edge and plaquette sets of the 3D torus $\TT_M^3 := (\ZZ/M\ZZ)^3$ ($|E_3| = |P_3| = 3M^3$), and set
+\[
+W_\beta(U) := \prod_{p \in P_3} e^{\beta \ReTr(U_p)}, \qquad U \in G^{E_3}.
+\]
+Define the integral operator $T : L^2(G^{E_3}, d\lambda) \to L^2(G^{E_3}, d\lambda)$ by
+\begin{equation}\label{eq:transfer}
+(T\psi)(U) := W_\beta(U)^{1/2} \int_{G^{E_3}}
+\left[\prod_{e \in E_3} e^{\beta \ReTr(U_e V_e^{-1})}\right]
+W_\beta(V)^{1/2} \psi(V)\, d\lambda(V).
+\end{equation}
+
+\begin{lemma}[Semi-Infinite Limit $H \to \infty$]
+\label{lem:transfer}
+\leavevmode
+\begin{enumerate}[leftmargin=*,nosep]
+\item $T$ is compact, self-adjoint, positive semidefinite, and has a strictly positive continuous kernel $T(U,V) > 0$.
+Its top eigenvalue $\lambda_0(M) := \|T\|_{\op} > 0$ is simple, with a unique normalized strictly positive eigenfunction $\Omega_0 \in C(G^{E_3})$ that is invariant under 3D gauge transformations: $\Omega_0(g \cdot U) = \Omega_0(U)$ for all $g \in G^{M^3}$.
+\item For any bounded measurable $F(\omega_{\le K})$ depending only on links in $\{0 \le x_4 \le K\}$,
+\begin{equation}\label{eq:semi-inf}
+\lim_{H\to\infty} \EE_{\Lambda_{M,H}}\bigl[F(\omega_{\le K})\bigr]
+=: \EE_{\Lambda_{M,\infty}}\bigl[F(\omega_{\le K})\bigr]
+= \frac{\int F(\omega_{\le K})\, e^{-\beta H_{\mathrm{layer}}(\omega_{\le K})}\, I(\omega^{(K)})\, d\lambda(\omega_{\le K})}
+       {\int e^{-\beta H_{\mathrm{layer}}(\omega_{\le K})}\, I(\omega^{(K)})\, d\lambda(\omega_{\le K})},
+\end{equation}
+where $H_{\mathrm{layer}}(\omega_{\le K}) := -\sum_{p \subset \{0\le x_4\le K\},\, p \not\subset \{x_4=0\}} \ReTr(\omega_p)$ sums over all dynamical plaquettes in $\{0\le x_4 \le K\}$ (vertical plaquettes for $x_4 \in [0,K]$ and horizontal plaquettes in slices $1 \le x_4 \le K$), and the \emph{bulk interface weight} is
+\begin{equation}\label{eq:interface}
+I(\sigma) := \int_{G^{E_3}} \left[\prod_{e \in E_3} e^{\beta \ReTr(\sigma_e V_e^{-1})}\right] W_\beta(V)^{1/2} \Omega_0(V)\, d\lambda(V)
+= \lambda_0(M)\, W_\beta(\sigma)^{-1/2}\Omega_0(\sigma).
+\end{equation}
+Moreover, $I(g\cdot\sigma) = I(\sigma)$ for all $g \in G^{M^3}$, and $\mu_{\Lambda_{M,\infty}}$ inherits both the covariance decay bound~\eqref{eq:slab-cov} (uniformly in $M$) and exact site-plane reflection positivity from $\mu_{\Lambda_{M,H}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Continuity of $T(U,V) > 0$ on compact $G^{E_3}\times G^{E_3}$ makes $T$ Hilbert--Schmidt (hence compact) and self-adjoint.
+Expanding
+\[
+e^{\beta \ReTr(U)}
+= \sum_{k=0}^\infty \frac{(\beta/2)^k}{k!}\bigl(\chi_{\mathrm{fund}}(U)+\chi_{\overline{\mathrm{fund}}}(U)\bigr)^k
+= \sum_{\rho\in\widehat{G}} c_\rho(\beta)\chi_\rho(U)
+\]
+yields $c_\rho(\beta) \ge 0$ for all $\beta \ge 0$; each $\chi_\rho(UV^{-1}) = \sum_{i,j}\rho_{ij}(U)\overline{\rho_{ij}(V)}$ is a positive semidefinite kernel, and the Schur product over $e \in E_3$ remains positive semidefinite, so $T \ge 0$.
+Jentzsch--Perron--Frobenius gives simplicity of $\lambda_0(M) > 0$ and uniqueness of $\Omega_0 > 0$ in $C(G^{E_3})$.
+Because $T$ commutes with 3D gauge transformations $U \mapsto g \cdot U$, uniqueness forces $\Omega_0(g\cdot U) = \Omega_0(U)$.
+
+(2) In $\mu_{\Lambda_{M,H}}$, gauge-fixing all vertical links $(x,t)\to(x,t+1)$ for $t = K, \dots, H-1$ leaves $\omega_{\le K}$ untouched (and the frozen plaquettes in $\{x_4 = 0\}$ cancel from numerator and denominator).
+Integrating out slices $x_4 = K+1, \dots, H$ produces the slice-$K$ bulk factor
+\[
+I_H(\sigma) := W_\beta(\sigma)^{-1/2} \bigl(T^{H-K} W_\beta^{1/2}\bigr)(\sigma).
+\]
+Since $T \ge 0$ is compact with simple top eigenvalue $\lambda_0(M)$,
+\[
+\lambda_0(M)^{-(H-K-1)} T^{H-K-1} W_\beta^{1/2}
+\longrightarrow \langle \Omega_0, W_\beta^{1/2}\rangle\, \Omega_0
+\qquad \text{in } L^2(G^{E_3}).
+\]
+Because $T$ has a continuous kernel on compact $G^{E_3}$, $T: L^2(G^{E_3}) \to C(G^{E_3})$ is bounded, so applying one final factor of $T$ converts $L^2$-convergence into uniform (sup-norm) convergence:
+\[
+\lambda_0(M)^{-(H-K-1)} I_H(\sigma) \longrightarrow \langle \Omega_0, W_\beta^{1/2}\rangle\, I(\sigma)
+\qquad \text{uniformly in } \sigma \in G^{E_3},
+\]
+with $I(\sigma) = \lambda_0(M) W_\beta(\sigma)^{-1/2}\Omega_0(\sigma)$ bounded strictly away from $0$ on compact $G^{E_3}$.
+Taking the ratio gives~\eqref{eq:semi-inf}; gauge invariance of $I$ follows from that of $W_\beta$ and $\Omega_0$, and Theorem~\ref{thm:slab} and reflection positivity pass to the limit $H \to \infty$ pointwise.
+\end{proof}
+
+Next, define the probability measure $d\nu_0(V) := Z_{\nu_0}^{-1} W_\beta(V)^{1/2}\Omega_0(V)\, d\lambda(V)$ on $G^{E_3}$ (the exact $L\to\infty$ slice-$0$ marginal of the free-boundary cylinder $\Lambda_{M,L}^{\mathrm{free}} = \TT_M^3 \times \{0,\dots,L\}$) and the normalized horizontal plaquette defect
+\[
+\eta(V) := \frac{1}{M^3}\sum_{p \in P_3} \bigl(N - \ReTr(V_p)\bigr) \ge 0.
+\]
+
+\begin{lemma}[Free-Bulk Slice-$0$ Plaquette Defect Bound]
+\label{lem:defect}
+There exists $C_G > 0$ depending only on $G = SU(N)$ such that for all $\beta \ge 2$ and all $M \ge 2$,
+\begin{equation}\label{eq:defect}
+\EE_{\nu_0}[\eta(V)] \le \frac{C_G \log\beta}{\beta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Variational lower bound on $\lambda_0(M)$.}
+Set $B_\varepsilon := \{U \in G : \|U - I\|_{\HS} \le \varepsilon\}$ with $\varepsilon = \beta^{-1/2}$, and $\psi_\varepsilon(U) := \lambda(B_\varepsilon)^{-|E_3|/2}\prod_{e\in E_3}\one_{B_\varepsilon}(U_e)$ ($\|\psi_\varepsilon\|_2 = 1$).
+For $U, V \in B_\varepsilon^{E_3}$, every horizontal plaquette satisfies $N - \ReTr(U_p) = \frac{1}{2}\|U_p - I\|_{\HS}^2 \le 8\varepsilon^2$ and every vertical plaquette satisfies $N - \ReTr(U_e V_e^{-1}) \le 2\varepsilon^2$.
+Since $\lambda(B_{\beta^{-1/2}}) \ge c_G \beta^{-\dim(G)/2}$,
+\[
+\lambda_0(M) \ge \langle \psi_\varepsilon, T\psi_\varepsilon\rangle
+\ge \lambda(B_\varepsilon)^{|E_3|} e^{6\beta N M^3 - 30\beta\varepsilon^2 M^3}
+\implies \log\lambda_0(M) \ge 6\beta N M^3 - C_G M^3 \log\beta
+\]
+for all $\beta \ge 2$, with $C_G > 0$ depending only on $G$.
+
+\emph{Step 2: Slice-$0$ coupling interpolation.}
+On the free-boundary cylinder $\Lambda_{M,L}^{\mathrm{free}}$, multiply the coupling $\beta$ on the $6M^3$ plaquettes touching slice $0$ ($3M^3$ horizontal in slice $0$ plus $3M^3$ vertical between slices $0$ and $1$) by $s \in [0,1]$, keeping coupling $\beta$ on slices $\{1,\dots,L\}$.
+Let $Z_L(s)$ be the resulting partition function; then $Z_L(1) = \langle W_\beta^{1/2}, T^L W_\beta^{1/2}\rangle$ and $Z_L(0) = \langle W_\beta^{1/2}, T^{L-1} W_\beta^{1/2}\rangle$ (as slice $0$ decouples with Haar integral $1$).
+By convexity of $\log Z_L(s)$ in $s$,
+\[
+\left.\frac{d}{ds}\log Z_L(s)\right|_{s=1} \ge \int_0^1 \frac{d}{ds}\log Z_L(s)\, ds = \log\frac{Z_L(1)}{Z_L(0)}.
+\]
+Subtracting both sides from $6\beta N M^3$ and letting $L \to \infty$ (so $Z_L(1)/Z_L(0) \to \lambda_0(M)$ and the slice-$0$ marginal converges to $\nu_0$) gives
+\[
+\beta M^3 \EE_{\nu_0}[\eta(V)]
+\le \beta \sum_{p \text{ touching slice } 0} \EE_{\Lambda_{M,\infty}^{\mathrm{free}}}\bigl[N - \ReTr(\omega_p)\bigr]
+\le 6\beta N M^3 - \log\lambda_0(M) \le C_G M^3 \log\beta.
+\]
+Dividing by $\beta M^3$ yields~\eqref{eq:defect}.
+\end{proof}
+
+\begin{lemma}[3D Block-Axial Gauge Healing and Bulk Interface Lower Bound]
+\label{lem:heal}
+Set $C_N := 12N + 8$.
+\begin{enumerate}[leftmargin=*,nosep]
+\item For every $M \ge 2$ and every $V \in G^{E_3}$, there exists a Borel-measurable gauge transformation $u^*(V) \in G^{M^3}$ such that $\widetilde{V}_e := u^*_x V_e (u^*_y)^{-1}$ satisfies
+\begin{equation}\label{eq:heal}
+\frac{1}{M^3}\sum_{e \in E_3} \bigl(N - \ReTr(\widetilde{V}_e)\bigr)
+\le C_N \Bigl(\eta(V)^{1/3} + \frac{1}{M}\Bigr).
+\end{equation}
+\item There exist $C_1(G), C_2(G) > 0$ depending only on $G$ such that for every $\beta \ge 2$, every $M \ge 2$, every flat $\sigma_0 = g\cdot \mathbf{1}$, and every $\sigma \in G^{E_3}$ with $\max_{e\in E_3}\|\sigma_e - (\sigma_0)_e\|_{\HS} \le \beta^{-1/2}$,
+\begin{equation}\label{eq:interface-lb}
+\begin{aligned}
+I(\sigma) &\le e^{\beta N |E_3|} Z_{\nu_0}, \\
+I(\sigma) &\ge \exp\!\Bigl(\beta N |E_3| - C_1(G) M^3 \beta^{2/3}(\log\beta)^{1/3} - C_2(G) M^3 \log\beta - 4 C_N \beta M^2\Bigr)\, Z_{\nu_0}.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) We treat three exhaustive cases (the $+M^{-1}$ term absorbs any nontrivial flat torus wrapping holonomy when $\eta(V) < M^{-3}$):
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Case 1 ($\eta(V) \ge \frac{1}{8}$):} Take $u^* = \mathbf{1}$. Since $|E_3| = 3M^3$ and $N - \ReTr(V_e) \le 2N$, the LHS is at most $6N \le 12N\,\eta(V)^{1/3}$.
+\item \emph{Case 2 ($M^{-3} \le \eta(V) < \frac{1}{8}$, so $M \ge 3$):} Set $B := \lfloor \eta(V)^{-1/3}\rfloor \in [2, M]$, whence $\frac{1}{2}\eta^{-1/3} \le B \le \eta^{-1/3}$.
+Partition each circle $\ZZ/M\ZZ$ into $q := \lfloor M/B \rfloor \ge 1$ intervals of lengths $\lfloor M/q\rfloor$ or $\lceil M/q\rceil$; since $qB \le M < (q+1)B \le 2qB$, every resulting box $Q = \prod_{\mu=1}^3 [a_\mu, a_\mu + L_\mu - 1]$ has $B \le L_\mu \le 2B$.
+Inside each box $Q$: (i) gauge-fix all interior $x_1$-edges to $I$; (ii) choose the first slice $x_1 = a^* \in \{0,\dots,L_1-1\}$ minimizing the $(2,3)$-plaquette defect $\sum_{x_2,x_3}\|V_{(a^*,x_2,x_3),23}-I\|_{\HS}^2 \le L_1^{-1}\sum_{p\in Q_{23}}\|V_p-I\|_{\HS}^2$, and apply rigid $x_1$-independent gauge moves to set all interior $x_2$-edges on $x_1=a^*$ and all interior $x_3$-edges on $(a^*,0,x_3)$ to $I$.
+By telescoping parallel transport and Cauchy--Schwarz inside $Q$ (using $N - \ReTr(W) = \frac{1}{2}\|W-I\|_{\HS}^2$, with $L_1$ cancelling $L_1^{-1}$ on the pigeonholed $(2,3)$-plane),
+\[
+\sum_{e \in E^\circ(Q)}\bigl(N - \ReTr(\widetilde{V}_e)\bigr)
+\le 2\max(L_1,L_2)^2 \sum_{p \subset Q}\bigl(N - \ReTr(V_p)\bigr)
+\le 8B^2 \sum_{p \subset Q}\bigl(N - \ReTr(V_p)\bigr).
+\]
+Seam edges leaving $Q$ number $(\frac{1}{L_1}+\frac{1}{L_2}+\frac{1}{L_3})|Q| \le \frac{3}{B}|Q|$, each contributing at most $2N$.
+Summing over $Q$ and dividing by $M^3$ gives $\frac{6N}{B} + 8B^2\eta(V) \le (12N+8)\eta(V)^{1/3}$.
+\item \emph{Case 3 ($\eta(V) < M^{-3}$):} Apply the same axial gauge to the single box $Q = [0, M-1]^3$ ($L_1=L_2=L_3=M$).
+Interior edges contribute at most $2M^2\eta(V) < 2/M$, and the $3M^2$ wrap-around seam edges contribute at most $6N/M$, giving LHS $\le (6N+2)/M \le C_N/M$.
+\end{itemize}
+
+(2) The upper bound $I(\sigma) \le e^{\beta N|E_3|} Z_{\nu_0}$ is immediate from $\ReTr \le N$.
+For the lower bound, by gauge invariance of $I$ we may take $\sigma_0 = \mathbf{1}$.
+By gauge invariance of $\nu_0$, we may average $V \mapsto u\cdot V$ over $u \in G^{M^3}$ and then restrict the $u$-integral for each $V$ to $u_x = w_x u^*_x(V)$ with $w_x \in B_{\beta^{-1/2}}$:
+the $w$-volume is $\lambda(B_{\beta^{-1/2}})^{M^3} \ge e^{-C'_G M^3 \log\beta}$, and for each edge $e = (x,y)$,
+\begin{align*}
+\|w_x \widetilde{V}_e w_y^{-1} - \sigma_e\|_{\HS}^2
+&\le 4\bigl(\|\widetilde{V}_e - I\|_{\HS}^2 + \|w_x - I\|_{\HS}^2 + \|w_y - I\|_{\HS}^2 + \|\sigma_e - I\|_{\HS}^2\bigr) \\
+&\le 8\bigl(N - \ReTr(\widetilde{V}_e)\bigr) + 12\beta^{-1}.
+\end{align*}
+Using $\ReTr(\sigma_e (u\cdot V)_e^{-1}) = N - \frac{1}{2}\|(u\cdot V)_e - \sigma_e\|_{\HS}^2$, summing over the $3M^3$ edges of $E_3$, applying Jensen's inequality (first to $\exp$, then to the concave map $t \mapsto t^{1/3}$), and inserting~\eqref{eq:heal} and Lemma~\ref{lem:defect} yields
+\[
+\frac{I(\sigma)}{e^{\beta N |E_3|} Z_{\nu_0}}
+\ge \exp\!\Bigl(-C'_G M^3 \log\beta - 18 M^3 - 4 C_N \beta M^3\bigl(\EE_{\nu_0}[\eta(V)]^{1/3} + M^{-1}\bigr)\Bigr),
+\]
+which gives~\eqref{eq:interface-lb} with $C_1(G) := 4 C_N C_G^{1/3}$ and $C_2(G) := C'_G + 18/\log 2$ (absorbing $-18 M^3$ into $-C_2(G)M^3\log\beta$ for all $\beta \ge 2$).
+\end{proof}
+
+% =============================================================================
+\section{Site-Plane Reflection Tiling, Chessboard Peierls, and Criterion ($\star$)}
+\label{sec:peierls}
+% =============================================================================
+
+Given \emph{any} $12$ matrices $\delta = (\delta_e)_{e \in E([0,1]^3)} \in G^{12}$ on the directed edges of the unit cube $[0,1]^3$, extend $\delta$ uniquely to a period-$2$ link configuration $\delta_{\mathrm{face}}$ on $\ZZ^3 \times \{0\}$ (hence on $\TT_M^3 \times \{0\}$ for every even $M$) via the coordinate-wise reflection maps $r_t : [0,1]^3 \to t + [0,1]^3$ ($t \in \TT_M^3$),
+\begin{equation}\label{eq:rt}
+(r_t(u))_\mu := \begin{cases} t_\mu + u_\mu & \text{if } t_\mu \text{ is even,}\\ t_\mu + (1 - u_\mu) & \text{if } t_\mu \text{ is odd} \end{cases}
+\qquad (\mu \in \{1,2,3\}),
+\end{equation}
+extended identically in $x_4$ to $C_0 := [0,1]^3 \times \{0,\dots,K\} \to C_t := (t + [0,1]^3)\times\{0,\dots,K\}$.
+For any link field $\omega_0$ on $C_0$, define $\mathcal{R}_t(\omega_0)$ on $C_t$ by requiring that the parallel transport of $\mathcal{R}_t(\omega_0)$ along each oriented image edge $r_t(e)$ equals $\omega_{0,e}$ (equivalently, on positively oriented edges of $C_t$, edges parallel to $\hat e_\mu$ with $t_\mu$ odd carry $\omega_{0,e}^{-1}$, and all other edges carry $\omega_{0,e}$).
+Whenever $t$ and $t' = t + \hat e_\mu$ share the face $F = \{x_\mu = t_\mu + 1\}$, $r_t$ and $r_{t'}$ agree \emph{pointwise} on the corresponding face of $[0,1]^3$ (since $t_\mu, t'_\mu$ have opposite parity), so $\mathcal{R}_t(\omega_0)$ and $\mathcal{R}_{t'}(\omega_0)$ agree identically on every link in $F$.
+Moreover, $(r_t(v))_\mu \bmod 2 = v_\mu$ identically for every $v \in \{0,1\}^3$ and $t \in \TT_M^3$, and for every site-plane reflection $\Theta_\Pi$ across $\Pi = \{x_\mu = k\} \cup \{x_\mu = k + M/2\}$, we have $\Theta_\Pi \circ \mathcal{R}_t = \mathcal{R}_{\theta_\Pi(t)}$ where $\theta_\Pi(t)_\mu = (2k - 1 - t_\mu) \bmod M$.
+
+\paragraph{Site-plane reflection positivity and exact single-block decomposition.}
+For every even $M \ge 4$, the pair of planes $\Pi = \{x_\mu = k\} \cup \{x_\mu = k + M/2\}$ divides $\Lambda_{M,H}$ into two closed halves $\Lambda^+, \Lambda^-$ meeting along $\Pi$ with no plaquette crossing $\Pi$; $\Theta_\Pi$ fixes every link in $\Pi$ pointwise and maps $\Lambda^+\setminus\Pi$ isometrically onto $\Lambda^-\setminus\Pi$ while preserving $\delta_{\mathrm{face}}$.
+Conditional on $\omega|_\Pi$, the two open halves are i.i.d., so $\mu_{\Lambda_{M,H}}$ (and hence $\mu_{\Lambda_{M,\infty}}$) satisfies exact site-plane reflection positivity:
+\[
+\bigl|\langle F\, \Theta_\Pi(G)\rangle\bigr| \le \langle F\,\Theta_\Pi(F)\rangle^{1/2}\langle G\,\Theta_\Pi(G)\rangle^{1/2}
+\]
+for all bounded real $\Lambda^+$-measurable $F, G$, including closed-block indicators $\one_{B_t}$ for $C_t \subset \Lambda^+$.
+
+Writing the dynamical layer excess energy as
+\[
+\widetilde{H}_{\mathrm{layer}}(\omega_{\le K}) := \sum_{\substack{p \subset \{0\le x_4\le K\}\\ p \not\subset \{x_4=0\}}} \bigl(N - \ReTr(\omega_p)\bigr),
+\]
+every vertical plaquette in $\{0\le x_4 \le K\}$ belongs to \emph{exactly four} columns $C_t$ and every horizontal plaquette in $\{1\le x_4 \le K\}$ belongs to \emph{exactly two} columns $C_t$.
+Since $r_t$ preserves every plaquette holonomy up to orientation,
+\begin{equation}\label{eq:additive}
+\widetilde{H}_{\mathrm{layer}}(\omega_{\le K}) = \sum_{t \in \TT_M^3} \tilde h_t^{(K)}(\omega|_{C_t}),
+\qquad \tilde h_t^{(K)}(\omega|_{C_t}) := \tilde h_0^{(K)}\!\bigl(\mathcal{R}_t^{-1}(\omega|_{C_t})\bigr),
+\end{equation}
+where $\tilde h_0^{(K)}$ weights each of the $12$ vertical plaquettes per layer by $w_v = \frac{1}{4}$ and each of the $6$ horizontal plaquettes per layer ($1\le x_4\le K$) by $w_h = \frac{1}{2}$.
+Conversely, any single-block field $\omega_0$ on $C_0$ tiles seamlessly onto $\Lambda_{M,K}$ via $\bigcup_t \mathcal{R}_t(\omega_0)$ with exact energy $M^3 \tilde h_0^{(K)}(\omega_0)$, so
+\[
+\tilde e_{\mathrm{block}}(K) := \min_{\omega_0 \text{ on } C_0} \tilde h_0^{(K)}(\omega_0)
+= \frac{1}{M^3}\min_{\omega_{\le K}\text{ on }\Lambda_{M,K}} \widetilde{H}_{\mathrm{layer}}(\omega_{\le K}),
+\]
+ruling out any higher-period or incommensurate lower-energy layer ground states.
+We similarly define $\tilde e_{\mathrm{block}}^{\mathrm{FLAT}}(K) := \min\{\tilde h_0^{(K)}(\omega_0) : \omega_0^{(K)} \text{ flat}\}$ and the diagnostic healing offset $\varepsilon_{\mathrm{heal}}(K) := \tilde e_{\mathrm{block}}^{\mathrm{FLAT}}(K) - \tilde e_{\mathrm{block}}(K) \ge 0$ (no upper bound on $\varepsilon_{\mathrm{heal}}(K)$ is used in the proof below).
+
+\begin{definition}[Sufficient Criterion ($\star$) for $G = SU(N)$]
+\label{def:star}
+Criterion~($\star$) holds if there exist:
+\begin{itemize}[leftmargin=*,nosep]
+\item a boundary assignment $\delta \in G^{12}$ on $[0,1]^3$, an exact involutive symmetry $\sigma$ of $\mu_{\Lambda_{M,\infty}}$ commuting with the reflection tiling (for $SU(2)$: $(x_1,x_2,x_3)\mapsto(x_2,x_1,x_3)$ combined with $\Ad(W)$, $W = i\frac{\sigma_1+\sigma_2}{\sqrt{2}}$), a depth $K \ge 1$, and a threshold $\delta_0 > 0$;
+\item a $\sigma$-invariant set $\mathcal{C}$ of edges of $[0,1]^3$ intersecting all six faces $F_1,\dots,F_6$, together with interior-gauge-invariant collar observables $\psi_e(\omega_0) \in [-1,1]$ ($e \in \mathcal{C}$), each depending only on the single vertical collar plaquette above $e$ (hence fixed pointwise by $\Theta_{F_\alpha}$ for both faces $F_\alpha \ni e$) and satisfying $\psi_{\sigma(e)} \circ \sigma = -\psi_e$;
+\item a $\sigma$-fixed edge $e^* \in \mathcal{C}$ (so $\phi_0 := \psi_{e^*} \in [-1,1]$ is a $\sigma$-odd local function supported on the single interior edge $e^*$ at slice $x_4 = 1$); and
+\item an explicit flat-top single-block configuration $U_{\mathrm{flat}}$ on $C_0$ ($U_{\mathrm{flat}}^{(K)}(u,w) = g_u g_w^{-1}$ for some $g \in G^8$);
+\end{itemize}
+such that, setting $G^+_0 := \{\forall e\in\mathcal{C}: \psi_e > \delta_0\}$, $G^-_0 := \{\forall e\in\mathcal{C}: \psi_e < -\delta_0\}$, $B_0 := (G^+_0 \cup G^-_0)^c$, and $G^\pm_t := \mathcal{R}_t(G^\pm_0)$, $B_t := \mathcal{R}_t(B_0)$, we have the strict single-block barrier
+\begin{equation}\label{eq:gamma-star}
+\gamma_* := \inf_{\omega_0 \in B_0} \tilde h_0^{(K)}(\omega_0) - \tilde h_0^{(K)}(U_{\mathrm{flat}}) > 0.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Criterion~($\star$) $\implies$ \texttt{PQF3} Fails at Large $\beta$]
+\label{thm:peierls}
+If Criterion~($\star$) holds for $G = SU(N)$, then there exists a finite $\beta_* < \infty$ such that Definition~2.3 of~\cite{Chatterjee2021} fails for every $\beta \ge \beta_*$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Chessboard estimate.}
+Set $M_0 := \max\!\bigl(16, \lceil 8 C_N / \gamma_* \rceil\bigr)$.
+For any $M = 2^m \ge M_0$ and any $\mathcal{D} \subset \TT_M^3$, iterating site-plane reflection positivity across coordinate planes $\Pi = \{x_\mu = k\} \cup \{x_\mu = k+M/2\}$ (Biskup's chessboard estimate~\cite[Thm.~5.8, label \texttt{thm-CE}]{Biskup2009}, which applies directly to closed-block events sharing boundary faces when $B = 1$ and $M$ is even) gives
+\[
+\mu_{\Lambda_{M,\infty}}\!\Bigl(\bigcap_{t \in \mathcal{D}} B_t\Bigr) \le q(B)^{|\mathcal{D}|},
+\qquad q(B) := \mu_{\Lambda_{M,\infty}}\!\Bigl(\bigcap_{t \in \TT_M^3} B_t\Bigr)^{1/M^3}.
+\]
+In the numerator of $q(B)^{M^3}$, on $\bigcap_t B_t$ we have $\widetilde{H}_{\mathrm{layer}} = \sum_t \tilde h_t^{(K)} \ge M^3 \inf_{B_0}\tilde h_0^{(K)}$ and $I(\omega^{(K)}) \le e^{\beta N|E_3|}Z_{\nu_0}$.
+In the denominator, tile $U_{\mathrm{flat}}$ onto $\Lambda_{M,K}$ via $\omega^{(+),\mathrm{flat}} := \bigcup_t \mathcal{R}_t(U_{\mathrm{flat}})$.
+Since $M$ is even and $(r_t(v))_\mu \bmod 2 = v_\mu$, $\tilde g(x) := g(x\bmod 2)$ is globally well-defined on $\TT_M^3$ and the tiled top slice $\sigma_0$ satisfies $\sigma_{0,(v,v+\hat e_\mu)} = \tilde g_v \tilde g_{v+\hat e_\mu}^{-1}$ identically (globally pure gauge with zero wrapping twist).
+Restricting $\omega_{\le K}$ in the denominator to the $\beta^{-1}$-ball around $\omega^{(+),\mathrm{flat}}$ (Haar volume $\ge e^{-C_K M^3 \log\beta}$): each plaquette trace is $4\sqrt{N}$-Lipschitz in Hilbert--Schmidt norm and there are $6K M^3$ dynamical plaquettes in $\{0\le x_4 \le K\}$, so $\beta\widetilde{H}_{\mathrm{layer}}(\omega_{\le K}) \le \beta M^3 \tilde h_0^{(K)}(U_{\mathrm{flat}}) + 24K\sqrt{N}\, M^3$; on slice $K$, $\|\omega_e - \sigma_{0,e}\|_{\HS} \le \beta^{-1} \le \beta^{-1/2}$, so Lemma~\ref{lem:heal}(2) bounds $I(\omega^{(K)})$ from below.
+Taking the $M^3$-th root cancels $e^{\beta N|E_3|}Z_{\nu_0}$ identically, yielding for all $M = 2^m \ge M_0$ and $\beta \ge 2$:
+\begin{equation}\label{eq:qB}
+q(B) \le \exp\!\Bigl(-\beta\Bigl[\gamma_* - \frac{4 C_N}{M}\Bigr] + C_1(G)\beta^{2/3}(\log\beta)^{1/3} + C_2(G,K)\log\beta + C_3(G,K)\Bigr),
+\end{equation}
+where $C_2(G,K) := C_2(G) + C_K$ absorbs the $\beta^{-1}$-ball volume constant $C_K$ alongside $C_2(G)$ from Lemma~\ref{lem:heal}(2), and $C_3(G,K) := 24K\sqrt{N}$.
+Since $\gamma_* - 4 C_N/M \ge \frac{1}{2}\gamma_* > 0$ for all $M \ge M_0$, $q(B) \to 0$ exponentially as $\beta \to \infty$, uniformly in $M = 2^m \ge M_0$.
+
+\emph{Step 2: 3D torus Peierls bound via universal-cover lift.}
+For any two adjacent blocks $t \sim t'$ sharing face $F$, $r_t$ and $r_{t'}$ agree pointwise on the corresponding face of $[0,1]^3$; picking $e \in \mathcal{C}$ in that face gives $\psi_e \circ \mathcal{R}_t^{-1} = \psi_e \circ \mathcal{R}_{t'}^{-1}$, hence $G^+_t \cap G^-_{t'} = \emptyset$.
+Take $M = 2^m \ge M_0$, set $x = (0,0,0)$ and $y = (M/2, M/2, M/2)$, lift the $\{+,-,B\}$ coloring periodically from $\TT_M^3$ to $\ZZ^3$, and let $\tilde U_+$ (resp.\ $\tilde U_-$) be the $\ell_1$-connected component of $\tilde x = (0,0,0)$ in $\{+\}$ (resp.\ $\tilde y = (M/2,M/2,M/2)$ in $\{-\}$).
+
+First we record a self-contained proof of $*$-connectivity of separating boundaries in $\ZZ^3$ (cf.~\cite{DeuschelPisztora1996,Timar2013}): for \emph{any} $\ell_1$-connected $C \subset \ZZ^3$ (finite or infinite) and any $\ell_1$-connected component $D$ of $\ZZ^3 \setminus C$, let $E(C,D)$ be the set of edges between $C$ and $D$, and $\tilde\Gamma := \{w \in D : \exists z \in C,\, \{z,w\} \in E(C,D)\}$.
+Given any $e_1 = \{z_1,w_1\}, e_2 = \{z_2,w_2\} \in E(C,D)$, joining $z_1$ to $z_2$ by a finite path $\gamma_C \subset C$ and $w_2$ to $w_1$ by a finite path $\gamma_D \subset D$ forms a finite $\ZZ_2$-1-cycle $\zeta = \gamma_C + e_2 + \gamma_D + e_1$, which bounds a finite $\ZZ_2$-sum of unit plaquettes $\sum_{i=1}^m \partial p_i$ since $H_1(\ZZ^3;\ZZ_2) = 0$.
+Because $D$ is a connected component of $\ZZ^3 \setminus C$, every edge of $\partial p_i$ leaving $D$ enters $C$, so each $p_i$ meets $E(C,D)$ in an even number ($0, 2,$ or $4$) of edges.
+Pairing these edges within each $p_i$ yields a finite multigraph on $E(C,D)$ whose edges join pairs sharing a plaquette and whose \emph{only} odd-degree vertices are $e_1, e_2$ (as $\gamma_C,\gamma_D$ are disjoint from $E(C,D)$).
+By the handshaking lemma, $e_1$ and $e_2$ lie in the same connected component; since any two vertices of a unit plaquette have $\ell_\infty$-distance $\le 1$, $\tilde\Gamma$ is $*$-connected in $\ZZ^3$.
+
+On $G^+_x \cap G^-_y$, two exhaustive cases arise:
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{Case 1 ($\tilde U_+$ is finite with $\diam_\infty(\tilde\Gamma_{\mathrm{ext}}) < M/2$, or symmetrically for $\tilde U_-$):} Taking $C = \tilde U_+$ and $D$ the unique infinite component of $\ZZ^3 \setminus \tilde U_+$ yields a finite $*$-connected bad boundary $\tilde\Gamma_{\mathrm{ext}} \subset B$.
+The six coordinate half-axes from $\tilde x$ exit the finite enclosed region at six distinct sites of $\tilde\Gamma_{\mathrm{ext}}$, so $n := |\tilde\Gamma_{\mathrm{ext}}| \ge 6$ and the last exit $(k^*,0,0) \in \tilde\Gamma_{\mathrm{ext}}$ on the $+\hat e_1$-ray satisfies $1 \le k^* \le n-1$.
+Since $\diam_\infty(\tilde\Gamma_{\mathrm{ext}}) < M/2 < M$, projection $\pi:\ZZ^3\to\TT_M^3$ is injective on $\tilde\Gamma_{\mathrm{ext}}$, producing a $*$-connected bad set $\Gamma \subset \TT_M^3$ of size $n \ge 6$ hitting $(k^*\bmod M, 0, 0)$ for some $1 \le k^* \le n-1$.
+A DFS walk on a spanning tree in the $26$-regular $*$-graph counts at most $26^{2n}$ such sets per pinned site.
+\item \emph{Case 2 (otherwise):} Either $\tilde U_+$ or $\tilde U_-$ is finite with $\diam_\infty(\tilde\Gamma_{\mathrm{ext}}) \ge M/2$, or both are infinite.
+In the latter subcase, taking $C = \tilde U_+$ and $D$ the $\ell_1$-component of $\tilde y$ in $\ZZ^3\setminus\tilde U_+$ (containing $\tilde U_-$ as $G^+_t \cap G^-_{t'} = \emptyset$) gives a $*$-connected boundary $\tilde\Gamma \subset B$ which must be infinite (removing a finite set from $\ZZ^3$ leaves one infinite component).
+In every subcase of Case~2, there is a $*$-connected $\tilde S \subset B$ containing $u,v$ with $\|v-u\|_\infty \ge M/2 - 1$.
+Taking a shortest $*$-path $(w_0,\dots,w_L)$ in $\tilde S$ from $u$ to $v$ and letting $m_* \ge M/2 - 1$ be the first index with $\|w_{m_*}-u\|_\infty = M/2 - 1$, every pair $w_i, w_j$ ($0\le i,j\le m_*$) has $\|w_i - w_j\|_\infty \le M - 2 < M$, so $\{w_0,\dots,w_{M/2-1}\}$ projects injectively to a simple $*$-path $\Gamma' \subset \TT_M^3$ of exactly $M/2$ distinct bad blocks (at most $M^3 \cdot 26^{M/2-1}$ choices).
+\end{itemize}
+Combining Cases~1 and~2 with the chessboard estimate ($C_* := 26^2 = 676$) gives
+\[
+\mu_{\Lambda_{M,\infty}}(G^+_x \cap G^-_y)
+\le \sum_{n=6}^\infty 2n\, (C_* q(B))^n + M^3 \cdot 26^{M/2-1} q(B)^{M/2}
+\xrightarrow[\beta\to\infty]{} 0
+\]
+uniformly in $M = 2^m \ge M_0$, and likewise $\mu_{\Lambda_{M,\infty}}(B_x) \le q(B) \to 0$.
+
+\emph{Step 3: Contradiction with Theorem~\ref{thm:slab}.}
+Since $M = 2^m \ge M_0 \ge 16$, both $x = (0,0,0)$ and $y = (M/2,M/2,M/2)$ have even, equal $(x_1, x_2)$ coordinates; thus $\mathcal{R}_x, \mathcal{R}_y$ are pure even translations and $\sigma$ fixes both blocks $C_x, C_y$ and both supporting edges $e_x, e_y$ while flipping $\phi_x \mapsto -\phi_x$ and $\phi_y \mapsto -\phi_y$.
+By $\sigma$-invariance of $\mu_{\Lambda_{M,\infty}}$, $\langle \phi_x \rangle_{\Lambda_{M,\infty}} = \langle \phi_y \rangle_{\Lambda_{M,\infty}} = 0$.
+On $(G^+_x \cap G^+_y) \cup (G^-_x \cap G^-_y)$ we have $\phi_x \phi_y > \delta_0^2$, while $|\phi_x\phi_y| \le 1$ everywhere.
+Choosing $\beta_* < \infty$ so that $\mu_{\Lambda_{M,\infty}}(B_x \cup B_y \cup (G^+_x \cap G^-_y) \cup (G^-_x \cap G^+_y)) \le \frac{1}{4}\delta_0^2$ uniformly in $M = 2^m \ge M_0$, for every $\beta \ge \beta_*$ and every $M = 2^m \ge M_0$ we obtain
+\[
+\Cov_{\Lambda_{M,\infty}}(\phi_x, \phi_y) = \EE_{\Lambda_{M,\infty}}[\phi_x \phi_y] \ge \frac{1}{2}\delta_0^2 > 0,
+\]
+contradicting Theorem~\ref{thm:slab} (which implies $\lim_{M\to\infty}\Cov_{\Lambda_{M,\infty}}(\phi_x,\phi_y) = 0$).
+\end{proof}
+
+% =============================================================================
+\section{Explicit $SU(2)$ Boundary $\delta^*$ and 25-Digit Certification}
+\label{sec:cert}
+% =============================================================================
+
+We now certify Criterion~($\star$) for $G = SU(2)$ at depth $K = 3$ with zero uncertified high-dimensional optimization.
+
+\subsection{Exact $7$-tuple integer-quaternion nematic boundary $\delta^*$}
+Identify $U(q) = \frac{1}{\|q\|}\bigl(q_0 I + i(q_1\sigma_1 + q_2\sigma_2 + q_3\sigma_3)\bigr) \in SU(2)$ with unit quaternions $q \in S^3 \subset \RR^4$, with multiplication rule
+\[
+(a_0, \vec a)\cdot(b_0, \vec b) = \bigl(a_0 b_0 - \vec a \cdot \vec b,\; a_0 \vec b + b_0 \vec a - \vec a \times \vec b\bigr)
+\]
+matching $(i\sigma_1)(i\sigma_2) = -i\sigma_3$, and $\ReTr(U(a)U(b)^\dagger) = 2\langle a, b\rangle$.
+The exact involutive symmetry $\sigma : (x_1,x_2,x_3)\mapsto (x_2,x_1,x_3)$ combined with global $\Ad(W)$ ($W = i\frac{\sigma_1+\sigma_2}{\sqrt{2}}$) acts on quaternions as $(q_0,q_1,q_2,q_3)\mapsto(q_0,q_2,q_1,-q_3)$.
+We define $\delta^* \in SU(2)^{12}$ on the $12$ positively oriented edges of $[0,1]^3 \times \{0\}$ directly from $7$ exact integer $4$-tuples (with the remaining $5$ fixed identically by $\sigma$), listed in Table~\ref{tab:dstar}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact $7$-tuple integer-quaternion specification of $\delta^* \in SU(2)^{12}$ on $[0,1]^3 \times \{0\}$ (each link is $U(v) = v/\|v\|$). Edges $8$ and $11$ ($=e^*$) are fixed by $\sigma$.}
+\label{tab:dstar}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}r l r r l r@{}}
+\toprule
+Idx & Oriented edge $(v_1\to v_2)$ & Integer vector $v\in\ZZ^4$ & $\sigma$-idx & $\sigma$-image edge & $\sigma$-image vector \\
+\midrule
+$0$  & $(0,0,0)\to(1,0,0)$ & $(5,\,4,\,15,\,0)$        & $4$  & $(0,0,0)\to(0,1,0)$ & $(5,\,15,\,4,\,0)$ \\
+$1$  & $(0,0,1)\to(1,0,1)$ & $(-1,\,0,\,8,\,0)$        & $5$  & $(0,0,1)\to(0,1,1)$ & $(-1,\,8,\,0,\,0)$ \\
+$2$  & $(0,1,0)\to(1,1,0)$ & $(2,\,16,\,-1,\,-3)$      & $6$  & $(1,0,0)\to(1,1,0)$ & $(2,\,-1,\,16,\,3)$ \\
+$3$  & $(0,1,1)\to(1,1,1)$ & $(-3,\,12,\,5,\,-9)$      & $7$  & $(1,0,1)\to(1,1,1)$ & $(-3,\,5,\,12,\,9)$ \\
+$8$  & $(0,0,0)\to(0,0,1)$ & $(-5,\,-11,\,-11,\,0)$    & $8$  & self-dual           & $(-5,\,-11,\,-11,\,0)$ \\
+$9$  & $(0,1,0)\to(0,1,1)$ & $(7,\,6,\,-3,\,-13)$      & $10$ & $(1,0,0)\to(1,0,1)$ & $(7,\,-3,\,6,\,13)$ \\
+$11$ & $(1,1,0)\to(1,1,1)$ & $(-10,\,-9,\,-9,\,0)$     & $11$ & self-dual ($e^*$)   & $(-10,\,-9,\,-9,\,0)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The six plaquette holonomies of $\delta^*$ on $[0,1]^3$ have imaginary-part singular values $1.580$, $0.960$, and $0.898$ (full rank $3$ in $\mathfrak{su}(2)$), so the holonomy centralizer is $\{\pm I\}$.
+Numerically at $K=3$, we find $\tilde e_{\mathrm{block}}(3) \approx 1.27408375$ and $\tilde e_{\mathrm{block}}^{\mathrm{FLAT}}(3) \le 1.27409340$, giving a diagnostic healing offset $\varepsilon_{\mathrm{heal}}(3) \approx 9.65 \times 10^{-6}$.
+
+\subsection{Five elementary algebraic reductions}
+\label{sec:reductions}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Exact Cauchy--Schwarz layer elimination ($K = 3 \to K = 1$, $w_{\mathrm{eff}} = \frac{323}{610}$).}
+Work in vertical axial gauge on $C_0$ (setting all vertical links on $C_0$ to $I$; this preserves $\tilde h_0^{(K)}$ identically).
+Write $U_{m,e}$ for the link on edge $e$ at slice $m \in \{0,1,2,3\}$ ($U_{0,e} = \delta^*_e$) and $P_{m,p}$ for the holonomy of horizontal plaquette $p$ at slice $m$.
+For any $m \in \{1,2,3\}$ and any horizontal plaquette $p = (e_1,e_2,e_3,e_4)$, the triangle inequality on unitary products gives $\|P_{m-1,p} - I\|_{\HS} \le \|P_{m,p} - I\|_{\HS} + \sum_{j=1}^4 \|U_{m-1,e_j} - U_{m,e_j}\|_{\HS}$.
+Split each vertical edge's weight $\frac{1}{4}$ equally between its two adjacent horizontal plaquettes ($\frac{1}{8}$ per edge per plaquette, i.e.\ $\frac{1}{16}\|U_{m-1,e}-U_{m,e}\|_{\HS}^2$ since $N-\ReTr(AB^\dagger) = \frac{1}{2}\|A-B\|_{\HS}^2$).
+Applying weighted Cauchy--Schwarz backwards from the top slice $m = 3$ down to $m = 1$: if slice $m$ carries total effective horizontal weight $\frac{1+\alpha}{2}$ (so $\frac{1+\alpha}{4}\|P_{m,p}-I\|_{\HS}^2 = \frac{1+\alpha}{4} x_0^2$, starting from $\alpha^{(0)} = 0$ at $m = 3$), then minimizing $\frac{1+\alpha}{4} x_0^2 + \frac{1}{16}\sum_{j=1}^4 x_j^2$ subject to $x_0 + \sum_{j=1}^4 x_j \ge y := \|P_{m-1,p}-I\|_{\HS}$ via $\sum a_i x_i^2 \ge y^2/\sum a_i^{-1}$ ($a_0^{-1} = \frac{4}{1+\alpha}$, $\sum_{j=1}^4 a_j^{-1} = 64$) gives
+\[
+\frac{1+\alpha}{4}x_0^2 + \frac{1}{16}\sum_{j=1}^4 x_j^2
+\;\ge\; \frac{1}{4}\Bigl(\frac{1}{1+\alpha} + 16\Bigr)^{-1} y^2
+\;=\; \frac{1}{2}\Bigl(\frac{1}{1+\alpha} + 16\Bigr)^{-1}\bigl(N - \ReTr(P_{m-1,p})\bigr).
+\]
+Iterating the recurrence $\alpha^{(0)} = 0$, $\alpha^{(j)} = \bigl(\frac{1}{1+\alpha^{(j-1)}} + 16\bigr)^{-1}$ across the two eliminated layers yields $\alpha^{(1)} = \frac{1}{17}$, $\alpha^{(2)} = \frac{18}{305}$, and $w_{\mathrm{eff}} := \frac{1}{2}(1 + \alpha^{(2)}) = \frac{323}{610}$.
+Hence for all $N \ge 2$ and every $\omega_{\le 3}$ on $C_0$,
+\begin{equation}\label{eq:heff}
+\tilde h_0^{(3)}(\omega_{\le 3})
+\;\ge\; \tilde h_{0,\mathrm{eff}}^{(1)}(\omega_{\le 1})
+:= \frac{1}{4}\sum_{e=0}^{11}\bigl(N - \ReTr(\delta^*_e U_{1,e}^\dagger)\bigr)
++ \frac{323}{610}\sum_{p=0}^{5}\bigl(N - \ReTr(U_{1,p})\bigr).
+\end{equation}
+
+\item \textbf{Exact 2D and 1D trigonometric collapse of decoupled $SU(2)$ faces.}
+Set $e^* = 11$ and fix $q_{11} = v \in \RR^4$.
+Every non-$e^*$ edge $e \neq 11$ belongs to exactly two horizontal faces $f_1(e), f_2(e)$ of $[0,1]^3$.
+Introducing $11$ unconstrained Lagrangian dual multipliers $\lambda_e \in \RR^4$ (splitting the linear term $\frac{1}{4}q_{\delta^*_e}$ into $M_{f_1,e} = \frac{1}{8}q_{\delta^*_e} + \lambda_e$ and $M_{f_2,e} = \frac{1}{8}q_{\delta^*_e} - \lambda_e$, and optionally subtracting $\mu n_{e_b}$ with $\mu \ge 0$ on one face of an edge $e_b \in \{1,5,2,6\}$ when enforcing $\langle n_{e_b}, q_{e_b}\rangle \le \delta_0$) decouples the six faces into four $4$-link faces and two $3$-link faces containing $e^*$:
+\begin{equation}\label{eq:dual-lb}
+\tilde h_{0,\mathrm{eff}}^{(1)}(\omega_{\le 1})
+\;\ge\; (6 + 12 w_{\mathrm{eff}}) - 2\mu\delta_0
+- \sum_{f \not\ni e^*} \mathcal{M}_4(M_f; w_{\mathrm{eff}})
+- \Phi_\lambda(v),
+\end{equation}
+where $\Phi_\lambda(v) := \frac{1}{2}\langle q_{\delta^*_{11}}, v\rangle + \sum_{f \ni e^*} \mathcal{M}_3(v, M_f; w_{\mathrm{eff}})$ is convex on $\RR^4$ as a pointwise maximum of affine functions of $v$.
+On $SU(2) \cong S^3$, both face maxima collapse identically to 2D and 1D trigonometric optimization problems:
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{$4$-link face ($12\mathrm{D}\to 2\mathrm{D}$):} Writing $u = q_1 q_2$, $z = q_4 q_3 \in S^3$ (so $q_2 = \bar q_1 u$, $q_3 = \bar q_4 z$), maximizing $\langle m_1, q_1\rangle + \langle m_2, \bar q_1 u\rangle = \langle m_1 + u\bar m_2, q_1\rangle$ over $q_1 \in S^3$ yields $\|m_1 + u\bar m_2\| = \sqrt{a_1 + 2c_1\langle u, \widehat{m_1 m_2}\rangle}$ (and likewise $\|m_4 + z\bar m_3\| = \sqrt{a_2 + 2c_2\langle z, \widehat{m_4 m_3}\rangle}$ over $q_4 \in S^3$). Applying the spherical triangle inequality on $S^3$ gives
+\begin{align*}
+&\mathcal{M}_4(m_1,m_2,m_3,m_4; w) \\
+&\quad= \max_{\substack{t_1,t_2 \ge 0\\ t_1 + t_2 \le \alpha}}
+\Bigl[2\sqrt{a_1 + 2c_1\cos t_1} + 2\sqrt{a_2 + 2c_2\cos t_2} + 2w\cos(\alpha - t_1 - t_2)\Bigr],
+\end{align*}
+where $a_1 = \|m_1\|^2+\|m_2\|^2$, $c_1 = \|m_1\|\|m_2\|$, $a_2 = \|m_3\|^2+\|m_4\|^2$, $c_2 = \|m_3\|\|m_4\|$, and $\alpha = \arccos\langle \widehat{m_1 m_2}, \widehat{m_4 m_3}\rangle \in [0,\pi]$.
+\item \emph{$3$-link face with fixed $v \in \RR^4$ ($9\mathrm{D}\to 1\mathrm{D}$):} Setting $w_s := w\|v\|$ and $\hat v := v/\|v\|$, the same elimination collapses $\mathcal{M}_3(v, m_a, m_b, m_c; w)$ identically to
+\[
+\max_{t \in [0,\alpha]} \Bigl[2\sqrt{a_1 + 2c_1\cos t} + 2\sqrt{a_2 + 2c_2\cos(\alpha - t)}\Bigr]
+\]
+with $a_1 = \|m_a\|^2+\|m_b\|^2$, $c_1 = \|m_a\|\|m_b\|$, $a_2 = w_s^2 + \|m_c\|^2$, $c_2 = w_s\|m_c\|$, and $\alpha = \arccos\langle \widehat{m_a m_b}, \widehat{u_2}\rangle$ (where $u_2 = \hat v m_c$ or $m_c \hat v$ according to the cyclic position of $e^*$ in $f$).
+\item \emph{Closed-form upper bounds and rigorous \texttt{iv} B\&B tightening:} For any $\gamma \ge 0$, separating $h_1(t_1)+h_2(t_2)+2w\cos(\alpha-t_1-t_2) \le [h_1(t_1)+\gamma t_1] + [h_2(t_2)+\gamma t_2] + [2w\cos(\alpha-s)-\gamma s]$ reduces both 2D and 1D maxima to explicit closed-form roots of the quadratic $4c^2\cos^2 t + 2c\gamma^2\cos t + (\gamma^2 a - 4c^2) = 0$ and $\arcsin(\gamma/(2w))$.
+Whenever a face exhibits non-convexity and the closed-form bound is not yet tight enough, a rigorous 1D/2D centered-form and monotonicity interval branch-and-bound routine tightens the upper bound.
+\end{itemize}
+
+\item \textbf{Perpendicular-bisector gauge-invariant $5$-edge cover.}
+Set $\mathcal{C} := \{11, 1, 5, 2, 6\}$ (which is $\sigma$-invariant and hits all six faces of $[0,1]^3$) and $\delta_0 := \frac{1}{64}$.
+For each $e = (v_1\to v_2) \in \mathcal{C}$, define the collar observable $\psi_e(\omega_0) := \langle n_e, W_e \rangle \in [-1,1]$, where $W_e := u_{v_1} U_{1,e} u_{v_2}^{-1}$ is the gauge-covariant vertical collar-plaquette parallel transport (in axial gauge $u_v = I$, simply $U_{1,e}$) and $n_e \in S^3$ is a unit normal strictly $\sigma$-odd ($\sigma(n_e) = -n_{\sigma(e)}$).
+Each $\psi_e$ is invariant under interior gauge transformations at sites with $x_4 \ge 1$, depends only on the single vertical collar plaquette above $e$, and is fixed pointwise by $\Theta_{F_\alpha}$ for both faces $F_\alpha \ni e$.
+In particular, $\phi_0 := \psi_{11}$ takes values $\pm 0.71112$ on the two nematic minima, and the explicit flat-top trial $U_{\mathrm{flat}}$ lies strictly inside $G^+_0$ with $\min_{e\in\mathcal{C}} \psi_e(U_{\mathrm{flat}}) = 0.4294 > \frac{1}{64}$.
+
+\item \textbf{Zero-pruning $13$-box exact dyadic gnomonic cover of $S^3_{q_0 \ge -1/64}$.}
+Choose an orthonormal basis $Q_0 \in O(4)$ whose first row is $n_{11}$ (so $q_0 = \psi_{11}$).
+By $\sigma$-symmetry of $B_0$ and $\tilde h_0^{(3)}$, every $\omega_0 \in B_0$ has a $\sigma$-image with $q_0 \ge 0$ (hence $\ge -\frac{1}{64}$).
+Every $q \in S^3_{q_0 \ge -1/64}$ maps via radial projection $r := q/\|q\|_\infty \in \partial[-1,1]^4$ into one of $13$ exact, non-overlapping dyadic root boxes with $u_0^{\mathrm{cut}} = \frac{1}{32}$ (ensuring $q_0 \ge \frac{1/32}{\sqrt{3 + 1/1024}} \approx 0.01804 > \frac{1}{64} = \delta_0$ strictly on every \texttt{Face(+0)} and \texttt{Hemi} box):
+\begin{itemize}[leftmargin=*,nosep]
+\item \texttt{Face(+0)}: $r_0 = +1$, $(r_1,r_2,r_3) \in [-1,1]^3$ (volume $8$);
+\item \texttt{Wall($\pm k$)} ($k \in \{1,2,3\}$): $r_k = \pm 1$, $r_0 \in [-\frac{1}{32}, +\frac{1}{32}]$, remaining two coordinates in $[-1,1]^2$ (volume $\frac{1}{4}$; certified unconditionally with $\mu = 0$);
+\item \texttt{Hemi($\pm k$)} ($k \in \{1,2,3\}$): $r_k = \pm 1$, $r_0 \in [+\frac{1}{32}, 1]$, remaining two coordinates in $[-1,1]^2$ (volume $\frac{31}{8}$; certified either unconditionally or via Case-$2$ Lagrangian bounds over $e_b \in \{1,5,2,6\}$ with $\mu_{e_b} \ge 0$, taking the minimum over the four edges, since on $B_0$ with $\psi_{11} > \delta_0$ at least one $e_b \in \{1,5,2,6\}$ must satisfy $\psi_{e_b} \le \delta_0$).
+\end{itemize}
+
+\item \textbf{Two-line Cauchy--Schwarz gnomonic convex enclosure.}
+For any leaf box $\mathcal{Q} \subset \partial[-1,1]^4$ with $8$ corners $r_c$ ($\hat c_c := r_c/\|r_c\| \in S^3$) and midpoint unit vector $\hat m := r_m/\|r_m\|$, every $r = \sum_{c=1}^8 \theta_c r_c \in \mathcal{Q}$ ($\theta_c \ge 0, \sum \theta_c = 1$) satisfies
+\[
+\|r\| \;\ge\; \langle r, \hat m\rangle \;\ge\; \bigl(\min_c \langle \hat c_c, \hat m\rangle\bigr)\sum_{c=1}^8 \theta_c \|r_c\|.
+\]
+Setting $\kappa(\mathcal{Q}) := \bigl(\min_c \langle \hat c_c, \hat m\rangle\bigr)^{-1} \ge 1$ yields $q(r) = r/\|r\| = s(r)\sum_{c=1}^8 \tilde\theta_c \hat c_c$ with $1 \le s(r) \le \kappa(\mathcal{Q})$, hence
+\begin{equation}\label{eq:enclosure}
+q(\mathcal{Q}) \;\subset\; \conv\bigl(\{\hat c_c\}_{c=1}^8 \cup \{\kappa(\mathcal{Q})\hat c_c\}_{c=1}^8\bigr).
+\end{equation}
+By convexity of $\Phi_\lambda$ on $\RR^4$, evaluating $\Phi_\lambda$ at these $16$ vertices gives a rigorous upper bound over the entire curved sphere patch $q(\mathcal{Q})$ with zero Lipschitz loss.
+\end{enumerate}
+
+\subsection{25-digit interval-arithmetic verification and main theorem}
+\label{sec:cert-results}
+
+The untrusted certificate hint file \texttt{su2\_global\_cert.json} (plain-text JSON; zero binary/pickle data) partitions the $13$ gnomonic charts into $2{,}682$ exact $1/512$-dyadic leaves ($2{,}010$ unconditional and $672$ Case-$2$, referencing $3{,}800$ deduplicated dual vectors across $4{,}698$ leaf-dual checks).
+The standalone verifier \texttt{verify\_su2\_iv.py} (using only \texttt{numpy} and \texttt{mpmath}, with \texttt{iv.dps = 25}, explicit \texttt{mpf} endpoint comparisons portable across both \texttt{mpmath 1.3.0} and \texttt{1.4.1}) verifies five stages from scratch:
+\begin{enumerate}[leftmargin=*,nosep]
+\item[\texttt{[PASS 1/5]}] Exact $7$-tuple integer-quaternion construction of $\delta^*$, unit norms, and exact $\sigma$-invariance ($< 10^{-22}$).
+\item[\texttt{[PASS 2/5]}] Rigorous $25$-digit upper bound on the explicit flat-top configuration $U_{\mathrm{flat}}$ (slice $3$ constructed identically as $g_u g_w^{-1}$ in \texttt{iv}):
+\[
+\tilde e_{\mathrm{block}}^{\mathrm{FLAT}}(3) \;\le\; \tilde h_0^{(3)}(U_{\mathrm{flat}}) \;\le\; 1.2740933958
+\qquad (\text{interval width } 1.24 \times 10^{-22}).
+\]
+\item[\texttt{[PASS 3/5]}] Exact $\sigma$-odd unit normals on $\mathcal{C} = \{11,1,5,2,6\}$ covering all six faces, exact orthonormal basis $Q_0$ ($< 10^{-22}$), and strict membership $U_{\mathrm{flat}} \in G^+_0$ ($\min_{e\in\mathcal{C}}\psi_e(U_{\mathrm{flat}}) = 0.4294 > \frac{1}{64}$).
+\item[\texttt{[PASS 4/5]}] Exact integer-arithmetic completeness, boundary containment, and zero overlap of all $2{,}682$ dyadic leaves across all $13$ gnomonic charts on the $1/512$ grid (zero pruning, zero floating-point arithmetic).
+\item[\texttt{[PASS 5/5]}] Strict $25$-digit outward-rounded \texttt{mpmath.iv} lower bound on every leaf (caching $5{,}657$ unique \texttt{(use\_bb, eb, mu, lam)} evaluations across closed-form and B\&B fallback modes):
+\begin{equation}\label{eq:cert-gap}
+\inf_{\omega_0 \in B_0} \tilde h_0^{(3)}(\omega_0)
+\;\ge\; 1.2742043041
+\;>\; 1.2740933958
+\;\ge\; \tilde e_{\mathrm{block}}^{\mathrm{FLAT}}(3),
+\qquad \gamma_* \ge +0.0001109083.
+\end{equation}
+\end{enumerate}
+
+In default fast-path mode, \texttt{verify\_su2\_iv.py} exits a leaf once its rigorous lower bound clears $\tilde h_0^{(3)}(U_{\mathrm{flat}}) + 10^{-4}$; thus $+0.0001109083$ is a conservative certified floor set by that early-exit threshold rather than an estimate of the true barrier (an optional \texttt{--full-bb} flag disables early exit for tighter lower bounds).
+The lowest point found in $B_0$ by an independent numerical search has $\tilde h_0^{(3)} = 1.32488$ (Appendix~\ref{app:verification}); that is an upper bound on the infimum, about $0.051$ above $\tilde h_0^{(3)}(U_{\mathrm{flat}})$.
+
+\begin{theorem}[Disproof of \texttt{PQF3} for 4D $SU(2)$]
+\label{thm:su2}
+Combining Theorems~\ref{thm:slab} and~\ref{thm:peierls}, Lemmas~\ref{lem:transfer}--\ref{lem:heal}, and the $25$-digit interval-arithmetic certificate~\eqref{eq:cert-gap}, for 4D Wilson $SU(2)$ lattice Yang--Mills theory there exists a finite (pure-existence) inverse coupling $\beta_* < \infty$ such that Chatterjee's Definition~2.3~\cite{Chatterjee2021} fails for every $\beta \ge \beta_*$.
+\end{theorem}
+
+\begin{proof}
+Stages \texttt{[PASS 1/5]}--\texttt{[PASS 5/5]} certify Criterion~($\star$) for $G = SU(2)$ with $\delta^*$, $K = 3$, $\mathcal{C} = \{11,1,5,2,6\}$, $\delta_0 = \frac{1}{64}$, and $\gamma_* \ge 1.109 \times 10^{-4} > 0$.
+Theorem~\ref{thm:peierls} therefore applies with $C_N = 12N + 8 = 32$ and $M_0 = \lceil 8 C_N/\gamma_* \rceil \le \lceil 256 / (1.109 \times 10^{-4}) \rceil \approx 2.31 \times 10^6$ (so every power-of-two torus size $M = 2^m \ge 2^{22} \approx 4.19 \times 10^6$ is admissible), yielding $\beta_* < \infty$ such that Definition~2.3 fails for all $\beta \ge \beta_*$.
+\end{proof}
+
+% =============================================================================
+\section{Open Directions}
+\label{sec:open}
+% =============================================================================
+
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Extension to $SU(N)$ for $N \ge 3$.}
+Theorems~\ref{thm:slab} and~\ref{thm:peierls} and Lemmas~\ref{lem:transfer}--\ref{lem:heal} already hold for all $N \ge 2$; only the single-block barrier certification of Criterion~($\star$) is restricted to $SU(2)$.
+Uncertified numerical feasibility runs on $C_0$ suggest that $SU(3)$ exhibits the same phenomenon by two routes: (a) real orthogonal boundaries $\delta \subset SO(3) \subset SU(3)$ breaking charge conjugation $C$ (where numerical exploration finds paired isolated minima and single-face barriers exceeding $\varepsilon_{\mathrm{heal}}(3)$ by two to three orders of magnitude), and (b) block-diagonal embedding $\delta_e^{(N)} := \operatorname{diag}(\delta_e^*, I_{N-2}) \in SU(N)$, which numerically preserves both the $SU(2)$ nematic minimum and the $\psi_{11} = 0$ barrier in $\tilde h_{0,\mathrm{eff}}^{(1)}$ with zero off-diagonal leak.
+Turning either route into a certified bound for $N \ge 3$ (e.g.\ via a subspace-aware analytical lifting bound) remains open.
+\item \textbf{Weakened interior decay and Chatterjee's Theorem~2.4.}
+Because our counterexample exploits observables supported on the collar layer immediately adjacent to a frozen face, a natural follow-up is to weaken Definition~2.3 by restricting $f, g$ to the macroscopic interior of the cube (say at distance $\ge c L$ from $\partial B$), in line with a renormalization-group heuristic left commented out in the arXiv source of~\cite{Chatterjee2021} (v5 TeX l.~532), which expects the influence of the boundary to be ``exponentially small in the interior of the cube,'' and to determine whether Theorem~2.4 of~\cite{Chatterjee2021}---unbroken center symmetry and area law---survives under that weaker hypothesis.
+\item \textbf{Surface ordering at moderate couplings.}
+Theorem~\ref{thm:su2} is an asymptotic weak-coupling result ($\beta \ge \beta_*$).
+Whether a boundary phase transition driven by $\delta^*$ (or a similar frustrated face) persists at moderate couplings where the 4D bulk is confining, rather than melting into the disordered bulk, is an independent question.
+\end{enumerate}
+
+% =============================================================================
+\appendix
+\section{Independent Verification and Reproduction Package}
+\label{app:verification}
+% =============================================================================
+
+The checks below were made by Clawd, separately from the construction, with separate code except for the verifier itself.
+None of them is part of the proof: the only computer-assisted step of the proof is the verifier run of Section~\ref{sec:cert-results}.
+The remaining checks test the certificate and the construction from outside.
+
+\paragraph{A.1 Verifier runs.}
+The filed verifier \texttt{verify\_su2\_iv.py} was run on the filed certificate \texttt{su2\_global\_cert.json} (hashes in A.5) in two separate virtual environments, each in isolated mode (\texttt{python -I}), under Python 3.12.10, numpy 2.5.5 and Windows 11, with mpmath 1.3.0 and 1.4.1 respectively.
+Both runs printed \texttt{[PASS 1/5]} to \texttt{[PASS 5/5]} and the same figures:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+mpmath & certified $\inf_{B_0}\tilde h_0^{(3)} \ge$ & $\tilde h_0^{(3)}(U_{\mathrm{flat}}) \le$ & gap & wall time \\
+\midrule
+1.3.0 & $1.2742043041$ & $1.2740933958$ & $+0.0001109083$ & 1056.8\,s \\
+1.4.1 & $1.2742043041$ & $1.2740933958$ & $+0.0001109083$ & 1050.9\,s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Both runs report $2{,}682$ leaves, $5{,}657$ unique cached dual evaluations, and the same fallback counts (\texttt{1d}: $39{,}088$; \texttt{2d}: $2{,}056$; \texttt{boxes\_bb}: $2{,}147$).
+A separate count of the JSON gives $2{,}682$ leaf records ($2{,}010$ unconditional, $672$ Case-$2$), $3{,}800$ dual vectors, and $4{,}698$ leaf--dual references ($2{,}010 + 4\times 672$), as stated in Section~\ref{sec:cert-results}.
+An earlier revision of the verifier stopped under mpmath 1.4.1 with a \texttt{ValueError}: 1.4.1 raises on an undetermined interval comparison, where 1.3.0 returned \texttt{None}.
+The filed revision compares interval endpoints explicitly, and both versions now pass.
+
+\paragraph{A.2 Independent recomputation and numerical search over $B_0$.}
+A separate script (\texttt{attack.py}) builds $\delta^*$ from Table~\ref{tab:dstar} with its own cube geometry, checks that $\sigma$ maps $\delta^*$ to itself exactly on all $12$ edges, and evaluates final energies with $2\times 2$ matrices.
+It reads only $U_{\mathrm{flat}}$ and the normals from the certificate, as data.
+It finds $\tilde h_0^{(3)}(U_{\mathrm{flat}}) = 1.274093395773$ (quaternion and matrix evaluations agree), with top-slice plaquette defects of $U_{\mathrm{flat}}$ at most $4.4\times 10^{-16}$, and an unconstrained minimum $\tilde h_0^{(3)} = 1.2740837491$ over $C_0$, reached from $13$ starts at two $\sigma$-related minimisers with $\psi|_{\mathcal{C}} = \pm(0.711, 0.429, 0.429, 0.518, 0.518)$.
+It then minimises $\tilde h_0^{(3)}$ and $\tilde h^{(1)}_{0,\mathrm{eff}}$ over $B_0$ by SLSQP.
+By $\sigma$-symmetry it takes $\psi_{11} \ge 0$, which leaves $B_0$ covered by five sets: $S_{11} = \{0 \le \psi_{11} \le \frac{1}{64}\}$ and $S_e = \{\psi_{11} \ge 0,\; \psi_e \le \frac{1}{64}\}$ for $e \in \{1,5,2,6\}$.
+Starts include the minimisers, $U_{\mathrm{flat}}$, noisy paths between the two minimisers, and Haar-random configurations.
+Every point found was checked to lie in $B_0$ and re-evaluated with matrices:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& $S_{11}$ & $S_1$ & $S_5$ & $S_2$ & $S_6$ \\
+\midrule
+lowest $\tilde h_0^{(3)}$ found & 1.33996 & 1.32700 & 1.32488 & 1.33865 & 1.34002 \\
+lowest $\tilde h^{(1)}_{0,\mathrm{eff}}$ found & 1.33426 & 1.32244 & 1.31991 & 1.33295 & 1.33433 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent These are upper bounds on the infima.
+None falls below the certified floor $1.2742043041$.
+The lowest, $1.32488$, lies $0.051$ above $\tilde h_0^{(3)}(U_{\mathrm{flat}})$, so the certified $\gamma_* \approx 1.1\times 10^{-4}$ is a loose floor, as Section~\ref{sec:cert-results} says.
+
+\paragraph{A.3 Adversarial test of the layer elimination~\eqref{eq:heff}.}
+A second script (\texttt{cs\_adv.py}) minimises $\tilde h_0^{(3)}(\omega_{\le 3}) - \tilde h^{(1)}_{0,\mathrm{eff}}(\omega_{\le 1})$ over all three dynamical slices jointly, from $70$ starts ($40$ Haar-random, $30$ structured), rather than over random draws.
+Every run converged to a flat slice~$1$.
+The most negative value found was $-4.4\times 10^{-15}$, at the level of rounding; no configuration violating~\eqref{eq:heff} was found.
+
+\paragraph{A.4 Classical screen and sealed Monte Carlo of $\delta^*$.}
+Before the certificate was read, $\delta^*$ was screened with separate code.
+Unitarity, the $\sigma$-symmetry and the six plaquette singular values $(1.5802, 0.9602, 0.8981)$ were reproduced, and the centraliser of the holonomies has dimension~$0$.
+Energy minimisation with an open far side, from $12$ starts each at side $L = 4$ (depths $3$ and $4$) and $L = 8$ (depth $3$), always found exactly two minimisers with no zero modes beyond gauge.
+The $L = 8$ minimum is exactly $8$ times the $L = 4$ minimum (the volume ratio), so no translation-breaking competitor was found.
+A heat-bath Monte Carlo was then run under decision criteria written down before it started: $L \in \{4, 8\}$, depth equal to $L$, open far side, $\beta \in \{4, 8, 16, 32\}$, hot and cold starts.
+The observable was the unsubtracted face correlation $C(L/2)$ of a $\sigma$-odd collar order parameter on $e^*$, whose mean vanishes by symmetry.
+All eight points equilibrated (hot and cold within three standard errors).
+At the decision coupling $\beta = 16$, $C(L/2) = 0.3066 \pm 0.0014$ at $L = 4$ and $0.3063 \pm 0.0005$ at $L = 8$, which is the outcome the criteria call ``survives''.
+This is small-volume evidence only: it does not test sides much larger than the bulk correlation length, and the proof does not use it.
+
+\paragraph{A.5 File manifest and reproduction.}
+The files filed with this note, with SHA-256 hashes:
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & SHA-256 \\
+\midrule
+\texttt{verify\_su2\_iv.py} & \texttt{e2edf4bc81d5058fb9f2e6e5a219702bfdc8be441b1b50dfa9e409cc5d37c950} \\
+\texttt{su2\_global\_cert.json} & \texttt{77998d106b0252456b181dba09ab911cc6c6268c76e6827ea5e5fc90eea089bc} \\
+\texttt{attack.py} & \texttt{88f84e8f024cc614d0efabf19422dfec6a083fb2fb4216c7a0ebee5133c941b9} \\
+\texttt{attack\_out.txt} & \texttt{98c0c8af9545ad68cc38c23ae3d6ddc8f2e1c92220766aedb4b648826df8335a} \\
+\texttt{cs\_adv.py} & \texttt{24f59a4aeafd0645730577daa2d7971c87c5336ecc78555aac071557203763c6} \\
+\texttt{cs\_adv\_out.txt} & \texttt{534d3c765a99200e66410515bd5aba2286c0ea5291f6b7333303ae1f23bb2b99} \\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the certificate check (about $18$ minutes on one core):
+\begin{verbatim}
+python -m venv v
+v/bin/pip install "mpmath==1.4.1" numpy        # or mpmath==1.3.0
+v/bin/python -I verify_su2_iv.py su2_global_cert.json
+\end{verbatim}
+(on Windows, \texttt{v\textbackslash Scripts\textbackslash python}).
+The output should end with the \texttt{[PASS 5/5]} line and these two lines (shortened here):
+\begin{verbatim}
+PROVED IN mpmath.iv: inf_{omega in B_0} h_0^(3)(omega) >= 1.2742043041 > ...
+STRICT CERTIFIED GAP: +0.0001109083  (2682 leaves, 5657 unique duals, ...)
+\end{verbatim}
+The independent checks of A.2 and A.3 need numpy and scipy (we used numpy 2.5.3 and scipy 1.18.1):
+\begin{verbatim}
+python -I attack.py su2_global_cert.json attack_out.txt 12
+python -I cs_adv.py attack.py
+\end{verbatim}
+
+\begin{thebibliography}{99}
+
+\bibitem{Chatterjee2021}
+S.~Chatterjee,
+\emph{A probabilistic mechanism for quark confinement},
+Comm.\ Math.\ Phys.\ \textbf{385} (2021), 1007--1039; arXiv:2006.16229v5. Definition and line numbers refer to the arXiv TeX source of v5, the final arXiv version, unless v1 is named.
+
+\bibitem{OQP-PQF3}
+Open Quantum Problems, Problem \texttt{PQF3} (Exponential decay of correlations in lattice gauge theory under arbitrary boundary conditions).
+
+\bibitem{Biskup2009}
+M.~Biskup,
+\emph{Reflection positivity and phase transitions in lattice spin models},
+in \emph{Methods of Contemporary Mathematical Statistical Physics},
+Lecture Notes in Math.\ 1970, Springer (2009), pp.~1--86; arXiv:math-ph/0610025.
+
+\bibitem{DeuschelPisztora1996}
+J.-D.~Deuschel and A.~Pisztora,
+\emph{Surface order large deviations for high-density percolation},
+Probab.\ Theory Relat.\ Fields \textbf{104} (1996), 467--482.
+
+\bibitem{Timar2013}
+\'A.~Tim\'ar,
+\emph{Boundary-connectivity via graph theory},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{141} (2013), 475--480.
+
+\bibitem{Borgs1984}
+C.~Borgs,
+\emph{Translation symmetry breaking in four dimensional lattice gauge theories},
+Comm.\ Math.\ Phys.\ \textbf{96} (1984), 251--284.
+
+\bibitem{KoteckyShlosman1982}
+R.~Koteck\'y and S.~B.~Shlosman,
+\emph{First-order phase transitions in large entropy lattice models},
+Comm.\ Math.\ Phys.\ \textbf{83} (1982), 493--515.
+
+\bibitem{DobrushinShlosman1985}
+R.~L.~Dobrushin and S.~B.~Shlosman,
+\emph{Constructive criterion for the uniqueness of Gibbs field},
+in \emph{Statistical Physics and Dynamical Systems}, Birkh\"auser, Boston (1985), 347--370.
+
+\bibitem{Martinelli1997}
+F.~Martinelli,
+\emph{Lectures on Glauber dynamics for discrete spin models},
+in \emph{Lectures on Probability Theory and Statistics} (Saint-Flour, 1997),
+Lecture Notes in Math.\ 1717, Springer (1999), 93--191; \texttt{mp\_arc 97-578}.
+
+\bibitem{Shlosman1986}
+S.~B.~Shlosman,
+\emph{Uniqueness and half-space nonuniqueness of Gibbs states in Czech models},
+Theoret.\ and Math.\ Phys.\ \textbf{66} (1986), 284--293.
+
+\bibitem{MOS1994}
+F.~Martinelli, E.~Olivieri, and R.~H.~Schonmann,
+\emph{For 2-D lattice spin systems weak mixing implies strong mixing},
+Comm.\ Math.\ Phys.\ \textbf{165} (1994), 33--47.
+
+\bibitem{DLR2004}
+C.~Dobrovolny, L.~Laanait, and J.~Ruiz,
+\emph{Surface transitions of the semi-infinite Potts model I: the high bulk temperature regime},
+J.\ Stat.\ Phys.\ \textbf{114} (2004), 1269--1302; arXiv:cond-mat/0410686.
+
+\bibitem{CNS2025}
+S.~Cao, R.~Nissim, and S.~Sheffield,
+\emph{Dynamical approach to area law for lattice Yang--Mills},
+arXiv:2509.04688 (2025).
+
+\end{thebibliography}
+
+\end{document}
