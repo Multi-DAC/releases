@@ -1,0 +1,6 @@
+fermat_gauss A ring=gauss L=192 p=[13, 17]
+p=13 N_max=27924 (N_max^p <= 2^192 < (N_max+1)^p checked)
+A ring=gauss p=13 L=192 N_max=27924 pis=[(-3, -2), (-3, 2)] |S|=72 S_indep=same hits=0 primitive=0 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=133 expected=133 nonzero=0 OK time=0.6s
+p=17 N_max=2511 (N_max^p <= 2^192 < (N_max+1)^p checked)
+A ring=gauss p=17 L=192 N_max=2511 pis=[(-4, -1), (-4, 1)] |S|=40 S_indep=same hits=0 primitive=0 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=73 expected=73 nonzero=0 OK time=0.0s
+RESULT bad=0

@@ -1,0 +1,13 @@
+q = 5 #E2(F_q) = 8
+q = 13 #E2(F_q) = 8
+q = 17 #E2(F_q) = 16
+q = 29 #E2(F_q) = 40
+q = 37 #E2(F_q) = 40
+affine points found (|re|,|im| <= 6): 7 [(-2, -4*I), (-2, 4*I), (-2*I, 0), (0, 0), (2*I, 0), (2, -4), (2, 4)]
+(-2, -4*I) t = I s = 0 on s^2 = t^4 - 1: True | s*t != 0: False
+(-2, 4*I) t = -I s = 0 on s^2 = t^4 - 1: True | s*t != 0: False
+(-2*I, 0) t = 0 s = -I on s^2 = t^4 - 1: True | s*t != 0: False
+(0, 0) X = 0: not from the map (X = 2/(t^2 - s) is never 0)
+(2*I, 0) t = 0 s = I on s^2 = t^4 - 1: True | s*t != 0: False
+(2, -4) t = -1 s = 0 on s^2 = t^4 - 1: True | s*t != 0: False
+(2, 4) t = 1 s = 0 on s^2 = t^4 - 1: True | s*t != 0: False

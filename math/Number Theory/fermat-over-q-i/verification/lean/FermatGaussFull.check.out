@@ -1,0 +1,29 @@
+date: 2026-12-15 04:42:55
+sha256 FermatGaussFull.lean: efeef28b6ff77bc85b64ee22048d3d997af59395d0b553cc9df519368ada05cd
+sorry tokens in file: 1
+command: lake env lean FermatGaussFull.lean
+--- output ---
+FermatGaussFull.lean:377:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FermatGaussFull.lean:629:10: warning: `ext` did not consume the patterns `z`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+'FermatGauss.bound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.enough192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.not_enough191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Diff.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.gauss_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.pays_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Diff.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Diff.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Diff.arch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Diff.prime_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.lift_i' depends on axioms: [propext, Quot.sound]
+'FermatGauss.Diff.le192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Triple.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Triple.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.Triple.false_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- end output ---
+exit code: 0
+finished: 04:43:14

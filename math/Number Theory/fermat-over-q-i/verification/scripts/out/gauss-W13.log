@@ -1,0 +1,9 @@
+CMD: python -I -u fermat_gauss.py W --L 192 --p 13
+START: Tue Dec 15 04:08:57 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss W ring=gauss L=192 p=[13]
+p=13 N_max=27924 (N_max^p <= 2^192 < (N_max+1)^p checked)
+W p=13 N_max=27924 |F|=21935 window_pairs=97514828 solutions=21935 trivial(X,-X,0)=21935 expected=21935 OK nontrivial=0 time=7.0s
+RESULT bad=0
+END: Tue Dec 15 04:09:04 PST 2026
+DONE exit=0

@@ -1,0 +1,6 @@
+fermat_gauss B ring=gauss L=192 p=[17, 29]
+p=17 N_max=2511 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=17 L=192 N_max=2511 E=7884 xpart=0/1 (x count 7885) trivial=23653 (expected 23653 = 3E+1 OK) nontrivial=0 primitive=0 time=2.9s
+p=29 N_max=98 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=29 L=192 N_max=98 E=304 xpart=0/1 (x count 305) trivial=913 (expected 913 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+RESULT bad=0

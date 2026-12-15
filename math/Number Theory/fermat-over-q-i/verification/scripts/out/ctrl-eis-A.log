@@ -1,0 +1,57 @@
+CMD: python -I -u fermat_gauss.py A --ring eis --L 186 --p 13-113
+START: Tue Dec 15 04:08:38 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss A ring=eis L=186 p=[13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113]
+p=13 N_max=20278 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=13 L=186 N_max=20278 pis=[(-4, -3), (-1, 3)] |S|=90 S_indep=same hits=120 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=181 expected=181 nonzero=120 OK time=1.3s
+p=17 N_max=1966 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=17 L=186 N_max=1966 pis=[(17, 0)] |S|=12 S_indep=same hits=24 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=37 expected=37 nonzero=24 OK time=0.1s
+p=19 N_max=884 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=19 L=186 N_max=884 pis=[(-5, -3), (-2, 3)] |S|=36 S_indep=same hits=72 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=109 expected=109 nonzero=72 OK time=0.1s
+p=23 N_max=271 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=23 L=186 N_max=271 pis=[(23, 0)] |S|=12 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=29 N_max=85 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=29 L=186 N_max=85 pis=[(29, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=31 N_max=64 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=31 L=186 N_max=64 pis=[(-6, -5), (-1, 5)] |S|=18 S_indep=same hits=36 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=55 expected=55 nonzero=36 OK time=0.0s
+p=37 N_max=32 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=37 L=186 N_max=32 pis=[(-7, -4), (-3, 4)] |S|=18 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=41 N_max=23 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=41 L=186 N_max=23 pis=[(41, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=43 N_max=20 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=43 L=186 N_max=20 pis=[(-7, -6), (-1, 6)] |S|=18 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=47 N_max=15 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=47 L=186 N_max=15 pis=[(47, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=53 N_max=11 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=53 L=186 N_max=11 pis=[(53, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=59 N_max=8 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=59 L=186 N_max=8 pis=[(59, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=61 N_max=8 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=61 L=186 N_max=8 pis=[(-9, -5), (-4, 5)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=67 N_max=6 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=67 L=186 N_max=6 pis=[(-9, -7), (-2, 7)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=71 N_max=6 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=71 L=186 N_max=6 pis=[(71, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=73 N_max=5 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=73 L=186 N_max=5 pis=[(-9, -8), (-1, 8)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=79 N_max=5 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=79 L=186 N_max=5 pis=[(-10, -7), (-3, 7)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=83 N_max=4 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=83 L=186 N_max=4 pis=[(83, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=89 N_max=4 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=89 L=186 N_max=4 pis=[(89, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=97 N_max=3 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=97 L=186 N_max=3 pis=[(-11, -8), (-3, 8)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=101 N_max=3 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=101 L=186 N_max=3 pis=[(101, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=103 N_max=3 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=103 L=186 N_max=3 pis=[(-11, -9), (-2, 9)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=107 N_max=3 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=107 L=186 N_max=3 pis=[(107, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=109 N_max=3 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=109 L=186 N_max=3 pis=[(-12, -7), (-5, 7)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+p=113 N_max=3 (N_max^p <= 2^186 < (N_max+1)^p checked)
+A ring=eis p=113 L=186 N_max=3 pis=[(113, 0)] |S|=6 S_indep=same hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=19 expected=19 nonzero=12 OK time=0.0s
+RESULT bad=0
+END: Tue Dec 15 04:08:39 PST 2026
+DONE exit=0

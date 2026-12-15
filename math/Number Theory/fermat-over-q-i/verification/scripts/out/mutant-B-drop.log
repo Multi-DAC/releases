@@ -1,0 +1,11 @@
+CMD: python -I -u fermat_gauss.py B --ring gauss --L 192 --p 17,29 --mutant drop
+START: Tue Dec 15 04:09:04 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss B ring=gauss L=192 p=[17, 29]
+p=17 N_max=2511 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=17 L=192 N_max=2511 E=7884 xpart=0/1 (x count 7885) trivial=23651 (expected 23653 = 3E+1 MISMATCH) nontrivial=0 primitive=0 time=4.0s
+p=29 N_max=98 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=29 L=192 N_max=98 E=304 xpart=0/1 (x count 305) trivial=911 (expected 913 = 3E+1 MISMATCH) nontrivial=0 primitive=0 time=0.0s
+RESULT bad=2
+END: Tue Dec 15 04:09:08 PST 2026
+DONE exit=1

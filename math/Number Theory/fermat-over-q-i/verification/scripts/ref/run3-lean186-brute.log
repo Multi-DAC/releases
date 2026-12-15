@@ -1,0 +1,27 @@
+START 2026-12-15 02:19:45 pid=24212 cmd=python -I -u fermat_eis.py 17 113 --brute --logn 186
+     0s bound: N^p <= 2^186
+     5s p=17 |S|=12 hits=24 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 7146 elements, 14292 hits, primitive=12, same_primitive_set=True
+     6s p=19 |S|=36 hits=72 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 3216 elements, 6432 hits, primitive=12, same_primitive_set=True
+     7s p=23 |S|=12 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 978 elements, 1956 hits, primitive=12, same_primitive_set=True
+     7s p=29 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 312 elements, 624 hits, primitive=12, same_primitive_set=True
+     7s p=31 |S|=18 hits=36 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 240 elements, 480 hits, primitive=12, same_primitive_set=True
+     7s p=37 |S|=18 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 120 elements, 240 hits, primitive=12, same_primitive_set=True
+     7s p=41 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 84 elements, 168 hits, primitive=12, same_primitive_set=True
+     7s p=43 |S|=18 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 72 elements, 144 hits, primitive=12, same_primitive_set=True
+     7s p=47 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 54 elements, 108 hits, primitive=12, same_primitive_set=True
+     7s p=53 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 36 elements, 72 hits, primitive=12, same_primitive_set=True
+     7s p=59 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 30 elements, 60 hits, primitive=12, same_primitive_set=True
+     7s p=61 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 30 elements, 60 hits, primitive=12, same_primitive_set=True
+     7s p=67 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 18 elements, 36 hits, primitive=12, same_primitive_set=True
+     7s p=71 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 18 elements, 36 hits, primitive=12, same_primitive_set=True
+     7s p=73 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 18 elements, 36 hits, primitive=12, same_primitive_set=True
+     7s p=79 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 18 elements, 36 hits, primitive=12, same_primitive_set=True
+     7s p=83 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 18 elements, 36 hits, primitive=12, same_primitive_set=True
+     7s p=89 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 18 elements, 36 hits, primitive=12, same_primitive_set=True
+     7s p=97 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 12 elements, 24 hits, primitive=12, same_primitive_set=True
+     7s p=101 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 12 elements, 24 hits, primitive=12, same_primitive_set=True
+     7s p=103 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 12 elements, 24 hits, primitive=12, same_primitive_set=True
+     7s p=107 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 12 elements, 24 hits, primitive=12, same_primitive_set=True
+     7s p=109 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 12 elements, 24 hits, primitive=12, same_primitive_set=True
+     7s p=113 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0 | brute: 12 elements, 24 hits, primitive=12, same_primitive_set=True
+DONE exit=0 2026-12-15 02:19:51 total=7s

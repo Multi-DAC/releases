@@ -1,0 +1,15 @@
+CMD: python -I -u fermat_gauss.py B --ring eis --L 186 --p 17,19,23,29
+START: Tue Dec 15 04:08:33 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss B ring=eis L=186 p=[17, 19, 23, 29]
+p=17 N_max=1966 (N_max^p <= 2^186 < (N_max+1)^p checked)
+B ring=eis p=17 L=186 N_max=1966 E=7146 xpart=0/1 (x count 7147) trivial=21439 (expected 21439 = 3E+1 OK) nontrivial=14292 primitive=12 time=3.4s
+p=19 N_max=884 (N_max^p <= 2^186 < (N_max+1)^p checked)
+B ring=eis p=19 L=186 N_max=884 E=3216 xpart=0/1 (x count 3217) trivial=9649 (expected 9649 = 3E+1 OK) nontrivial=6432 primitive=12 time=0.7s
+p=23 N_max=271 (N_max^p <= 2^186 < (N_max+1)^p checked)
+B ring=eis p=23 L=186 N_max=271 E=978 xpart=0/1 (x count 979) trivial=2935 (expected 2935 = 3E+1 OK) nontrivial=1956 primitive=12 time=0.1s
+p=29 N_max=85 (N_max^p <= 2^186 < (N_max+1)^p checked)
+B ring=eis p=29 L=186 N_max=85 E=312 xpart=0/1 (x count 313) trivial=937 (expected 937 = 3E+1 OK) nontrivial=624 primitive=12 time=0.0s
+RESULT bad=0
+END: Tue Dec 15 04:08:37 PST 2026
+DONE exit=0

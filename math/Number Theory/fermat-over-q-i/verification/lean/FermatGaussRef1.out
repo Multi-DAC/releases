@@ -1,0 +1,41 @@
+FermatGaussRef1.lean:377:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FermatGaussRef1.lean:629:10: warning: `ext` did not consume the patterns `z`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+structure FermatGauss.Triple : Type
+number of parameters: 0
+fields:
+  FermatGauss.Triple.n : ℕ
+  FermatGauss.Triple.x : GaussianInt
+  FermatGauss.Triple.y : GaussianInt
+  FermatGauss.Triple.z : GaussianInt
+  FermatGauss.Triple.prime : Nat.Prime self.n
+  FermatGauss.Triple.five : 5 ≤ self.n
+  FermatGauss.Triple.x0 : self.x ≠ 0
+  FermatGauss.Triple.y0 : self.y ≠ 0
+  FermatGauss.Triple.z0 : self.z ≠ 0
+  FermatGauss.Triple.cxy : IsCoprime self.x self.y
+  FermatGauss.Triple.cyz : IsCoprime self.y self.z
+  FermatGauss.Triple.cxz : IsCoprime self.x self.z
+  FermatGauss.Triple.eqn : self.x ^ self.n + self.y ^ self.n = self.z ^ self.n
+constructor:
+  FermatGauss.Triple.mk (n : ℕ) (x y z : GaussianInt) (prime : Nat.Prime n) (five : 5 ≤ n) (x0 : x ≠ 0) (y0 : y ≠ 0)
+    (z0 : z ≠ 0) (cxy : IsCoprime x y) (cyz : IsCoprime y z) (cxz : IsCoprime x z) (eqn : x ^ n + y ^ n = z ^ n) :
+    FermatGauss.Triple
+FermatGauss.Triple.mk : (n : ℕ) →
+  (x y z : GaussianInt) →
+    Nat.Prime n →
+      5 ≤ n →
+        x ≠ 0 →
+          y ≠ 0 → z ≠ 0 → IsCoprime x y → IsCoprime y z → IsCoprime x z → x ^ n + y ^ n = z ^ n → FermatGauss.Triple
+FermatGauss.Triple.height_bound : ∀ (S : FermatGauss.Triple),
+  Zsqrtd.norm (S.x ^ S.n) ≤ 2 ^ 192 ∧ Zsqrtd.norm (S.y ^ S.n) ≤ 2 ^ 192 ∧ Zsqrtd.norm (S.z ^ S.n) ≤ 2 ^ 192
+'gref_flt_gauss_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.ctl2' depends on axioms: [propext]
+
+real	0m51.555s
+user	0m0.015s
+sys	0m0.015s
+exit 0

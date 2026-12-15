@@ -1,0 +1,9 @@
+CMD: python -I -u fermat_gauss.py B --ring gauss --L 192 --p 13 --xpart 0/3
+START: Tue Dec 15 04:09:14 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss B ring=gauss L=192 p=[13]
+p=13 N_max=27924 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=13 L=192 N_max=27924 E=87740 xpart=0/3 (x count 29247) trivial=146233 (expected 146233 OK) nontrivial=0 primitive=0 time=127.4s
+RESULT bad=0
+END: Tue Dec 15 04:11:21 PST 2026
+DONE exit=0

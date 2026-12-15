@@ -1,0 +1,25 @@
+FermatGaussRef2.lean:377:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FermatGaussRef2.lean:629:10: warning: `ext` did not consume the patterns `z`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+FermatGaussRef2.lean:1049:36: error: unsolved goals
+S : Triple
+h : 191 ≤ S.n
+hx : Zsqrtd.norm (S.x ^ S.n) ≤ 2 ^ 192
+hy : Zsqrtd.norm (S.y ^ S.n) ≤ 2 ^ 192
+hz : Zsqrtd.norm (S.z ^ S.n) ≤ 2 ^ 192
+c : GaussianInt
+hw : pi1 * c ≠ 0
+hle : Zsqrtd.norm (pi1 * c) ^ S.n ≤ 2 ^ 192
+c0 : c ≠ 0
+nc : 0 < Zsqrtd.norm c
+h2 : 2 ≤ Zsqrtd.norm (pi1 * c)
+h1 : 2 ^ 191 ≤ Zsqrtd.norm (pi1 * c) ^ S.n
+⊢ False
+
+real	0m47.836s
+user	0m0.000s
+sys	0m0.015s
+exit 1

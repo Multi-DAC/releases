@@ -1,0 +1,19 @@
+FermatGaussMutant.lean:35:34: error: Application type mismatch: The argument
+  ht
+has type
+  tax ≤ 1
+but is expected to have type
+  tax ≤ 2
+in the application
+  { nonneg := h.nonneg, val := h.one.val, rebate := h.rebate, tax_le := ht }
+FermatGaussMutant.lean:40:54: error: linarith failed to find a contradiction
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+X : PadicAlgCl p
+tax : ℝ
+h : Pays' X 0 tax
+a✝ : 0 - tax < 0 - 1
+⊢ False
+failed
+'FermatGauss.Input'.gain' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FermatGauss.bound'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

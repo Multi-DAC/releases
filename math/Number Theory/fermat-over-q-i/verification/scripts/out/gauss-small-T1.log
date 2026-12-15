@@ -1,0 +1,13 @@
+CMD: python -I -u fermat_gauss.py small --L 192 --p 13 --nmax 1000 --triple 677,313,157
+START: Tue Dec 15 04:08:48 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss small ring=gauss L=192 p=[13]
+p=13 N_max=27924 (N_max^p <= 2^192 < (N_max+1)^p checked)
+C p=13 N_max=1000 |F|=787 |all|=3148 triple=(677, 313, 157) parity=False
+   hom-check: 3148 elements x 6 maps, failures=0 OK
+C p=13 triple=(677, 313, 157) parity=False: bucket_pairs=3680 survivors=809 parity_cut=0 solutions=787 trivial(X,-X,0)=787 expected=787 OK nontrivial=0 | planted 0 reported 0 OK | setup 0.0s search 0.0s
+W p=13 N_max=1000 |F|=787 window_pairs=130320 solutions=787 trivial(X,-X,0)=787 expected=787 OK nontrivial=0 time=0.0s
+small p=13 N_max=1000 raw=787 C=787 W=787 identical=True
+RESULT bad=0
+END: Tue Dec 15 04:08:50 PST 2026
+DONE exit=0

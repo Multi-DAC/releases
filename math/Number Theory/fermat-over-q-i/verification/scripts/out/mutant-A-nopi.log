@@ -1,0 +1,15 @@
+CMD: python -I -u fermat_gauss.py A --ring gauss --L 192 --p 13,17,19,29 --mutant nopi
+START: Tue Dec 15 04:09:08 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss A ring=gauss L=192 p=[13, 17, 19, 29]
+p=13 N_max=27924 (N_max^p <= 2^192 < (N_max+1)^p checked)
+A ring=gauss p=13 L=192 N_max=27924 pis=[(-3, -2), (-3, 2)] |S|=8 S_indep=DIFFERENT(72 vs 8) hits=0 primitive=0 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=25 expected=25 nonzero=0 OK time=0.8s
+p=17 N_max=2511 (N_max^p <= 2^192 < (N_max+1)^p checked)
+A ring=gauss p=17 L=192 N_max=2511 pis=[(-4, -1), (-4, 1)] |S|=4 S_indep=DIFFERENT(40 vs 4) hits=0 primitive=0 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=13 expected=13 nonzero=0 OK time=0.1s
+p=19 N_max=1101 (N_max^p <= 2^192 < (N_max+1)^p checked)
+A ring=gauss p=19 L=192 N_max=1101 pis=[(19, 0)] |S|=4 S_indep=DIFFERENT(8 vs 4) hits=0 primitive=0 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=13 expected=13 nonzero=0 OK time=0.0s
+p=29 N_max=98 (N_max^p <= 2^192 < (N_max+1)^p checked)
+A ring=gauss p=29 L=192 N_max=98 pis=[(-5, -2), (-5, 2)] |S|=4 S_indep=DIFFERENT(12 vs 4) hits=0 primitive=0 primitive_all_units=True | mutant(no units in S): primitive=0 | zero-control: trivial=13 expected=13 nonzero=0 OK time=0.0s
+RESULT bad=4
+END: Tue Dec 15 04:09:09 PST 2026
+DONE exit=1

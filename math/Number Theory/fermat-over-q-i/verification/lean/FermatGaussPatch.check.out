@@ -1,0 +1,10 @@
+date: 2026-12-15 03:46:26
+sha256 FermatGaussPatch.lean: d7119ec59b583dd022293e7661a891662edba31bccb72643f22b4742d232a5ea
+sorry tokens in file: 0
+command: lake env lean FermatGaussPatch.lean
+--- output ---
+'FermatGauss.Input'.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatGauss.bound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- end output ---
+exit code: 0
+finished: 03:46:38

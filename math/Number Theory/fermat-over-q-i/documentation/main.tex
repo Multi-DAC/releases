@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\setmonofont{DejaVuSansMono.ttf}[Scale=MatchLowercase]
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framerule=0.3pt,
+  xleftmargin=1em,
+  xrightmargin=1em
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Nm}{\mathrm{N}}
+
+\title{Fermat's Last Theorem over $\Q(i)$}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that for every integer $n\ge 3$ the equation $x^n+y^n=z^n$ has no solution with $x,y,z\in\Q(i)$ and
+$xyz\neq0$. Ţurcaş proved this conditionally on a version of Serre's modularity conjecture. Without that
+conjecture, the exponents $3$ and $4$ and the primes $5$, $7$, $11$, $13$ and $17$ were already settled, and a
+criterion of Hao and Parry may settle further individual primes; as far as we have found, no earlier work covers all
+exponents, or all large primes, unconditionally. We treat every prime $p\ge13$ by one method. It uses a height bound, $\Nm(x^p),\Nm(y^p),\Nm(z^p)\le 2^{192}$ for every
+primitive solution in $\Z[i]$ with $p\ge5$, proved in Lean~4 with Mathlib on top of OpenAI's formalised spectral
+height machinery for Beal's conjecture. One theorem of that machinery is re-proved under a weaker local
+hypothesis, because $\Z[i]$ is wildly ramified at $2$. Exactly one of $x,y,z$ is divisible by $1+i$, so its $p$-th
+power has norm at least $2^p$, and the bound rules out every $p\ge 193$ in Lean. The Lean proof uses no
+\texttt{sorry} and only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For
+$13\le p\le191$ we search inside the bound exhaustively in exact arithmetic, at every prime by a brute force that
+uses no lemma and by a second method, and at $p=13$ by two more, and find no solution.
+\end{abstract}
+
+\section{The theorem}
+
+Throughout, $K=\Q(i)$ and $\Z[i]$ is its ring of integers, a Euclidean domain for the norm
+$\Nm(a+bi)=a^2+b^2$, with unit group $\mu_4=\{\pm1,\pm i\}$. The prime $2$ ramifies as $2=-i(1+i)^2$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge3$ there are no $x,y,z\in K$ with $xyz\neq0$ and $x^n+y^n=z^n$.
+\end{theorem}
+
+\paragraph{What was known.}
+Ţurcaş~\cite{Turcas18} proves Theorem~\ref{thm:main} conditionally on a version of Serre's modularity
+conjecture over $K$ (the corollary in his \S1). His conditional argument covers primes $p\ge19$, and he assembles the
+rest from unconditional work~\cite[\S1]{Turcas18}: Gross and Rohrlich~\cite[Thm.~5.1]{GrossRohrlich} for
+$p=5,7,11$; Tzermias for $p=13$ and Hao and Parry (Theorem~4) for $p=17$, both as quoted by Ţurcaş; a Magma
+computation showing that the cubic has Mordell--Weil group $\Z/3\Z$ over $K$; and Aigner's theorem that
+$x^4+y^4=z^4$ has nontrivial solutions over an imaginary quadratic field only over $\Q(\sqrt{-7})$, also as quoted
+there. Hao and Parry~\cite{HaoParry} work prime by prime: the abstract of Hao's thesis~\cite{HaoThesis} says that
+``under certain congruence conditions it is shown that the Fermat equation of exponent $p$ has no solution over
+$\Q(\sqrt m)$ when $p$ is a $m$-regular prime''. Their criterion may settle other primes $p\ge19$ over $K$. We have
+read only that abstract, so we do not know which. We give self-contained proofs for $n=3$ and $n=4$ in Section~\ref{sec:small}.
+Caraiani and Newton~\cite{CaraianiNewton} proved that every elliptic curve over $K$ is modular, and add that
+Diophantine applications such as the Fermat equation ``require more information about mod $p$ Galois
+representations than comes from modularity'', information that ``appears to be beyond the reach of current
+techniques when $F$ is not totally real''~\cite[\S1]{CaraianiNewton}. As far as we have found, no earlier work
+proves Theorem~\ref{thm:main}, or the case of all large primes, unconditionally.
+
+\paragraph{The new input.}
+OpenAI's preprint \emph{Beal's conjecture and primes of order three}~\cite{OAIBeal}, with its Lean
+library~\cite{OAIRepo}, proves explicit height bounds for primitive sums of powers. Its Lean library contains a
+general theorem, \texttt{Cyclic.Fiber.bound}. It takes the library's global spectral inequality, a Galois-stable
+family of pairs of algebraic numbers, a bound at every complex embedding, and local inputs at every prime, and it
+bounds the sum of the local gains. In a companion paper~\cite{BPrime} we instantiated it for Fermat's equation over
+$\Z[\omega]$. Section~\ref{sec:lean} does the same over $\Z[i]$. The library's shape \texttt{Fiber.four} is built
+on the square root of $-1$, so $\Z[i]$ is the other natural ring for it, but one of the engine's local hypotheses
+fails at the prime $1+i$, and we re-prove the engine without it.
+
+\section{Reduction to prime exponents}\label{sec:reduction}
+
+\begin{lemma}[primitive form]\label{lem:primitive}
+If $x,y,z\in K^\times$ satisfy $x^n+y^n=z^n$, then $(x,y,z)=\lambda(x_0,y_0,z_0)$ with $\lambda\in K^\times$
+and $x_0,y_0,z_0\in\Z[i]$ nonzero, pairwise coprime, and $x_0^n+y_0^n=z_0^n$.
+\end{lemma}
+\begin{proof}
+Clear denominators and divide by a greatest common divisor in the Euclidean domain $\Z[i]$. If a prime
+$\pi$ divides two of $x_0,y_0,z_0$, it divides the $n$-th power of the third, hence the third, contradicting
+$\gcd(x_0,y_0,z_0)=1$.
+\end{proof}
+
+\begin{lemma}[exactly one even term]\label{lem:even}
+If $x,y,z\in\Z[i]$ are nonzero, pairwise coprime and $x^n+y^n=z^n$ with $n\ge1$, then $1+i$ divides exactly one
+of $x,y,z$. In particular no solution consists of units.
+\end{lemma}
+\begin{proof}
+$\Z[i]/(1+i)\cong\F_2$. If $1+i$ divided none of them, reducing would give $1+1=1$ in $\F_2$. By coprimality it
+divides at most one.
+\end{proof}
+
+\begin{proposition}[reduction]\label{prop:reduction}
+Suppose that
+\begin{enumerate}
+\item[(i)] $x^n+y^n=z^n$ has no solution in $K^\times$ for $n=3$ and for $n=4$, and
+\item[(ii)] for every prime $p\ge5$ there is no solution of $x^p+y^p=z^p$ in nonzero, pairwise coprime elements of
+$\Z[i]$.
+\end{enumerate}
+Then Theorem~\ref{thm:main} holds.
+\end{proposition}
+\begin{proof}
+Let $n\ge3$ and suppose $x,y,z\in K^\times$ satisfy $x^n+y^n=z^n$; by Lemma~\ref{lem:primitive} we may take them
+in $\Z[i]$, nonzero and pairwise coprime. If $3\mid n$ or $4\mid n$, then $(x^{n/3},y^{n/3},z^{n/3})$ or
+$(x^{n/4},y^{n/4},z^{n/4})$ contradicts (i). Otherwise $n=2^em$ with $e\le1$, $m$ odd and $3\nmid m$; since $n\ge3$,
+$m$ has a prime factor $p\ge5$. With $n=pk$, the triple $(x^k,y^k,z^k)$ is nonzero, pairwise coprime and solves the
+equation with exponent $p$, contradicting (ii).
+\end{proof}
+
+Hypothesis (i) is Propositions~\ref{prop:n3} and~\ref{prop:n4}. Hypothesis (ii) is Proposition~\ref{prop:GR} for
+$p=5,7,11$, Theorem~\ref{thm:search} for $13\le p\le191$, and Corollary~\ref{cor:large} for $p\ge193$.
+
+\section{The exponents 3 and 4 and the primes 5, 7, 11}\label{sec:small}
+
+For an elliptic curve $E$ over $\Q$, $\operatorname{rank}E(K)=\operatorname{rank}E(\Q)+\operatorname{rank}E^{(-1)}(\Q)$,
+where $E^{(-1)}$ is the twist by $-1$; the twist of $y^2=x^3+ax+b$ is $y^2=x^3+ax-b$. If $q\equiv1\pmod4$ is a prime
+of good reduction for $E$, it splits in $K$, a prime above it has residue field $\F_q$ and ramification index
+$1<q-1$, and reduction embeds the torsion of $E(K)$ into $E(\F_q)$.
+
+\begin{proposition}[$n=3$]\label{prop:n3}
+The equation $X^3+Y^3=Z^3$ has no solution in $K$ with $XYZ\neq0$.
+\end{proposition}
+\begin{proof}
+The cubic $C:X^3+Y^3=Z^3$ is isomorphic over $\Q$ to $E:y^2=x^3-432$, by $X=(36+y)/(6x)$, $Y=(36-y)/(6x)$, $Z=1$,
+with inverse $x=12Z/(X+Y)$, $y=36(X-Y)/(X+Y)$~\cite{BPrime}; the only point of $C$ with $X+Y=0$ is $[1:-1:0]$, which
+goes to the point at infinity $\mathcal O$, and no point of $E(K)$ has $x=0$, since $-432$ is not a square in $K$. $E(\Q)$ has rank $0$ (isogeny class 27.a~\cite{LMFDB}; this is
+Euler's theorem), and $E^{(-1)}:y^2=x^3+432$ is the curve 432.e4, of rank $0$~\cite{LMFDB}. So $E(K)$ is finite. The
+primes $5$ and $13$ are $1\bmod4$ and prime to $\Delta(E)=-2^{12}3^9$, and $\#E(\F_5)=6$, $\#E(\F_{13})=9$, so $\#E(K)$
+divides $3$. The three points of $C$ with $XYZ=0$ defined over $K$, namely $[1:-1:0]$, $[1:0:1]$ and $[0:1:1]$, are
+distinct, so $C(K)$ consists of them.
+\end{proof}
+
+\begin{proposition}[$n=4$]\label{prop:n4}
+The equation $x^4+y^4=z^4$ has no solution in $K$ with $xyz\neq0$.
+\end{proposition}
+\begin{proof}
+As in~\cite[Prop.~3.2]{BPrime}: a solution with $xyz\neq0$ gives $t=z/x$, $s=y^2/x^2$ in $K^\times$ with
+$s^2=t^4-1$ and $t^2\ne s$, and then $X=2/(t^2-s)$, $Y=2tX$ is a point of $E_2:Y^2=X^3+4X$ over $K$ with $X\neq0$,
+from which $t=Y/(2X)$ and $s=t^2-2/X$ are recovered. $E_2$ is the curve 32.a4, of rank $0$~\cite{LMFDB} (equivalently,
+$1$ is not a congruent number), and it is its own twist by $-1$ (by the twist formula above, as $b=0$), so $E_2(K)$ is finite.
+$\Delta(E_2)=-2^{12}$, and $\#E_2(\F_5)=\#E_2(\F_{13})=8$, so $\#E_2(K)$ divides $8$. The eight points
+$\mathcal O$, $(0,0)$, $(\pm2i,0)$, $(2,\pm4)$, $(-2,\pm4i)$ lie on $E_2$ over $K$, so they are all of $E_2(K)$. Those
+with $X\ne0$ give $(t,s)=(0,\pm i)$, $(\pm1,0)$ or $(\mp i,0)$, so $st=0$, and then $z=0$ or $y=0$, a contradiction.
+\end{proof}
+
+\begin{proposition}[$p=5,7,11$]\label{prop:GR}
+For $p\in\{5,7,11\}$ there is no solution of $x^p+y^p=z^p$ in $K$ with $xyz\neq0$.
+\end{proposition}
+\begin{proof}
+Gross and Rohrlich~\cite[p.~219]{GrossRohrlich} name five points of the Fermat curve $F(p)$: $a=(0,1,1)$,
+$b=(1,0,1)$, $c=(-1,1,0)$, $P=(\eta_0,\eta_0^{-1},1)$ and $\bar P=(\eta_0^{-1},\eta_0,1)$, and their
+Theorem~5.1~\cite[p.~220]{GrossRohrlich} reads: \emph{``Let $p=3$, $5$, $7$, or $11$. If $[K:\Q]\le(p-1)/2$, then
+$F(p)(K)\subset\{a,b,c,P,\bar P\}$.''} Our field has degree $2\le(p-1)/2$. A solution with $xyz\ne0$ is none of
+$a,b,c$, so $[x:y:z]$ is $P$ or $\bar P$. Then $(x/z)(y/z)=1$, and $u=(x/z)^p\in K$ satisfies $u+u^{-1}=1$, that is
+$u^2-u+1=0$, whose roots are primitive sixth roots of unity. $K$ contains none, a contradiction.
+\end{proof}
+
+\section{The height bound in Lean}\label{sec:lean}
+
+The Lean file \texttt{FermatGaussFull.lean} (1050 lines, SHA-256 \texttt{efeef28b\ldots}) is in the bundle. It
+imports OpenAI's library~\cite{OAIRepo} at commit \texttt{d8a83e95} without modifying it, and builds with Lean
+\texttt{v4.34.1} and Mathlib at commit \texttt{d13f23b7}, the toolchain and Mathlib revision the library pins. The
+ring is Mathlib's \lstinline|GaussianInt := Zsqrtd (-1)|, whose \lstinline|norm| is $a^2+b^2$. The target structure
+and the two theorems, verbatim:
+
+\begin{lstlisting}
+structure Triple where
+  n : ℕ
+  x : GaussianInt
+  y : GaussianInt
+  z : GaussianInt
+  prime : n.Prime
+  five : 5 ≤ n
+  x0 : x ≠ 0
+  y0 : y ≠ 0
+  z0 : z ≠ 0
+  cxy : IsCoprime x y
+  cyz : IsCoprime y z
+  cxz : IsCoprime x z
+  eqn : x ^ n + y ^ n = z ^ n
+
+theorem Triple.height_bound (S : Triple) :
+    (S.x ^ S.n).norm ≤ 2 ^ 192 ∧ (S.y ^ S.n).norm ≤ 2 ^ 192 ∧ (S.z ^ S.n).norm ≤ 2 ^ 192
+
+theorem Triple.false_of_large (S : Triple) (h : 193 ≤ S.n) : False
+\end{lstlisting}
+
+In a principal ideal domain, \lstinline|IsCoprime| is the same as having no common prime factor, so a
+\lstinline|Triple| is exactly a solution as in Proposition~\ref{prop:reduction}(ii) with $p\ge5$.
+
+\begin{theorem}[Lean]\label{thm:height}
+Let $p\ge5$ be prime and let $x,y,z\in\Z[i]$ be nonzero and pairwise coprime with $x^p+y^p=z^p$. Then
+$\Nm(x)^p,\Nm(y)^p,\Nm(z)^p\le 2^{192}$.
+\end{theorem}
+
+\begin{corollary}[Lean]\label{cor:large}
+There is no such solution with $p\ge193$.
+\end{corollary}
+
+\paragraph{How the bound is proved.}
+By Lemma~\ref{lem:even}, two of $x,y,z$ are prime to $1+i$. Let $\mathcal N$ be the largest of
+$\Nm(x^p),\Nm(y^p),\Nm(z^p)$, and let $t$ be whichever of those two has the larger norm; the triangle inequality
+gives $\mathcal N\le4\Nm(t^p)$. Up to sign, the other two $p$-th powers differ by $t^p$. The pair, with its complex
+conjugate, is fed to the engine with the shape \texttt{Fiber.four} (parameter $M=5$, exponent $j=0.56758$), exactly
+as over $\Z[\omega]$~\cite{BPrime}. The engine rests on the library's unconditional global spectral inequality.
+
+The engine's local hypothesis \texttt{Fiber.Pays} asks, at every prime, for a jet estimate with loss at most $1$
+(field \texttt{one}). Over $\Z[\omega]$ the ramified prime $\sqrt{-3}$ is tamely ramified and this holds. Over
+$\Z[i]$ the prime $1+i$ is wildly ramified, and the $p$-th power of the term divisible by $1+i$ can have loss $3/2$
+there. We therefore re-prove the engine's theorem as \texttt{bound'}, with \texttt{one} replaced by an exact
+valuation statement and an added condition $\mathrm{tax}\le1$ (structure \texttt{Pays'}); the conclusion of
+\texttt{bound'} is token for token that of \texttt{Fiber.bound} for \texttt{Fiber.four}. The re-proof copies several
+private lemmas of the library and is checked by the kernel. It follows the library's case split. In the inactive
+case it uses only the rebate estimate, through a copy of a private lemma. In the active case the hypotheses force
+both terms to be units at that prime; there $\mathrm{tax}\le1$ turns the rebate estimate back into the library's
+\texttt{Pays} (\texttt{Pays'.toPays\_unit}), and the library's own \texttt{Fiber.Input.gain} finishes. The taxes are
+$1$ at the prime $2$ and $0$ at every other prime, so
+their weighted sum is $\log2$ (against $\tfrac12\log3$ over $\Z[\omega]$). The resulting inequality
+$(j/2-1/4)\log\mathcal N\le(2+j)\log2+\texttt{four.expense 2}$ gives $\mathcal N\le2^{192}$; the file also proves
+(\texttt{not\_enough191}) that this inequality does not give $2^{191}$. When the engine's size condition fails,
+$\mathcal N<e^{36}$ directly.
+For the corollary, a term divisible by $1+i$ (one exists by Lemma~\ref{lem:even}; the file proves this part of it
+as \texttt{Triple.even}) has norm at least $2$, so its $p$-th power has norm at least $2^{193}>2^{192}$ when $p\ge193$.
+
+\paragraph{What was checked.}
+The command \texttt{lake env lean FermatGaussFull.lean} exits with code $0$; apart from the axiom report its only
+messages are two style-linter warnings. \texttt{\#print axioms} for each of the
+fifteen declarations it checks, among them \texttt{bound'}, \texttt{Diff.bound}, \texttt{Triple.height\_bound},
+\texttt{Triple.even} and \texttt{Triple.false\_of\_large}, gives \texttt{[propext, Classical.choice, Quot.sound]}
+(\texttt{lift\_i} uses only \texttt{propext} and \texttt{Quot.sound}). Outside comments the file contains no
+\texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by} or
+\texttt{extern}. The library directory used in the build is byte-identical to the repository at \texttt{d8a83e95}.
+The checks can fail: a mutant of the patch that weakens \texttt{tax\_le} to $\mathrm{tax}\le2$ fails to compile, because
+\texttt{Pays'.toPays\_unit} no longer goes through (a helper whose type carries the bound fails too), and a
+mutant of the corollary with $191$ in place of $193$ fails at the arithmetic step. A control structure with the same
+fields minus \texttt{prime} and \texttt{five} is inhabited at $n=2$ by $3^2+4^2=5^2$, so the fields mean what they say.
+Our proof for $p\ge13$ therefore rests on the Lean kernel and on OpenAI's library as compiled, which we did not reread.
+
+\section{The primes from 13 to 191}\label{sec:search}
+
+By Theorem~\ref{thm:height}, every primitive solution with prime exponent $p$ lies in the finite set of elements
+with $\Nm(w)\le N_{\max}(p)$, the largest integer with $N_{\max}^p\le2^{192}$ (computed in integers; each log
+checks $N_{\max}^p\le2^{192}<(N_{\max}+1)^p$). We search it at each prime $13\le p\le191$ in exact integer arithmetic.
+Method~B, which uses no lemma, runs at every prime, and Method~A runs beside it. At $p=13$ two further methods are
+added.
+
+\begin{lemma}[the $S$-set]\label{lem:S}
+Let $p\ge5$ be prime and let $x,y,z\in\Z[i]$ be nonzero and pairwise coprime with $x^p+y^p=z^p$. Then
+$x+y=\varepsilon\,\prod_{\pi\mid p}\pi^{a_\pi}\,c^p$ with $\varepsilon\in\mu_4$, integers $a_\pi\ge0$ and
+$c\in\Z[i]$. The same holds for $z-x$ and $z-y$.
+\end{lemma}
+\begin{proof}
+As in~\cite[Lemma~5.1]{BPrime}. If $x+y=0$ then $z^p=0$, as $p$ is odd; if $z=x$ or $z=y$ then $y=0$ or $x=0$; so
+$x+y$, $z-x$ and $z-y$ are nonzero. Write $x^p+y^p=(x+y)\Phi$ with $\Phi=\sum_{i=0}^{p-1}(-1)^ix^{p-1-i}y^i$. Modulo
+$x+y$, $\Phi\equiv px^{p-1}$, so a prime dividing both $x+y$ and $\Phi$ divides $px^{p-1}$, and not $x$ (else it
+divides $y$), so it divides $p$. Hence for every prime $q\nmid p$ dividing $x+y$, $v_q(x+y)=v_q(z^p)=p\,v_q(z)$. For
+$z-x$ and $z-y$, apply this to the solutions $(z,-x,y)$ and $(z,-y,x)$ of $X^p+Y^p=Z^p$.
+\end{proof}
+
+\paragraph{Method A (via Lemma~\ref{lem:S}).}
+Let $S$ be the set of elements $s=\varepsilon\prod_{\pi\mid p}\pi^{a_\pi}c^p$ with $\Nm(s)^p\le2^{2p+192}$. Since
+$\Nm(u+v)\le4\max(\Nm(u),\Nm(v))$, every primitive solution in the region has $s_1=x+y$, $s_2=z-x$, $s_3=z-y$ in $S$,
+and is
+recovered as $z=(s_1+s_2+s_3)/2$, $x=z-s_2$, $y=z-s_3$. We run over $S^3$. The set $S$ is built from its definition
+and checked against an independent recomputation that runs over every element of norm at most the bound, divides out
+the primes above $p$, and tests whether the rest is a unit times a $p$-th power. With $0$ added to $S$ and zero entries
+allowed, the search must find exactly the triples with $xyz=0$ whose entries lie in $S\cup\{0\}$ and in the region,
+$3\,\#\{s\in S:\Nm(s)\le N_{\max}\}+1$ of them, and it does.
+
+\paragraph{Method B (no lemma).}
+We test every pair $(x,y)$ with $\Nm(x),\Nm(y)\le N_{\max}$, zero included, looking up $x^p+y^p$ in a table of the
+$z^p$ with $\Nm(z)\le N_{\max}$, and recheck every hit. Let $E$ be the number of nonzero elements in the region. The
+solutions with $xyz=0$ are $(0,\lambda,\lambda)$, $(\lambda,0,\lambda)$, $(\lambda,-\lambda,0)$ and $(0,0,0)$,
+since $\mu_4$ has no $p$-th roots of unity other than $1$; there are $3E+1$ of them. At every prime Method~B finds
+exactly $3E+1$ solutions, so there are none with $xyz\ne0$ in the region, primitive or not. At $p=13$ this is all $87{,}741^2\approx
+7.7\times10^9$ pairs, run in three parts. At every prime from $17$ to $191$, a false entry planted in the table is
+reported.
+
+\paragraph{Methods C and W ($p=13$).}
+Write the equation as $X^{13}+Y^{13}+Z^{13}=0$ with $\Nm(X)\ge\Nm(Y)\ge\Nm(Z)$. By homogeneity a unit multiple puts
+$X$ in the sector $a>0$, $b\ge0$, which holds $21{,}935$ of the $87{,}740$ nonzero elements, and the triangle
+inequality gives $\Nm(X)^{13}\le4\Nm(Y)^{13}$. Method~C filters the candidate pairs through the ring homomorphisms
+$\Z[i]\to\F_q$ for split primes $q\equiv1\pmod{52}$, where thirteenth powers have index $13$ in $\F_q^\times$, and
+checks every survivor exactly against the full table of $Z^{13}$. The filter is sound because each map $\varphi$
+satisfies $\varphi(w^{13})=\varphi(w)^{13}$, and the script checks this for all six maps of a triple (two for each prime)
+and every element $w$ of the table. It adapts to $\Z[i]$ the sieve that Wren wrote for $p=13$ over $\Z[\omega]$~\cite{BPrime}.
+Two disjoint prime triples, $(677,313,157)$ and $(1093,937,521)$,
+each find exactly the $21{,}935$ trivial solutions $(X,-X,0)$ and catch all $10$ planted non-trivial targets. Method~W
+drops the residue filter and tests all $9.75\times10^7$ pairs that satisfy the sector and triangle conditions exactly;
+it too finds only the $21{,}935$ trivial solutions.
+
+\paragraph{Controls.}
+The same code for Methods A and B, run over $\Z[\omega]$ with the bound $2^{186}$, reproduces the logs
+of~\cite{BPrime} exactly: Method~B at $p=17,19,23,29$ and Method~A at all $25$ primes from $13$ to $113$. Three broken
+builds each make a check fail: dropping one entry from the table of $p$-th powers breaks the $3E+1$ count; building
+$S$ without the primes above $p$ makes the independent recomputation of $S$ disagree; and a wrong square root of
+$-1$ in one map of Method~C fails the check of $\varphi(w^{13})=\varphi(w)^{13}$. That last mutant passes the
+trivial and planted controls (its maps are still additive, and each plant is chosen to pass the filter), which
+is why the power check is there. Clawd recomputed $N_{\max}$ and $E$ at all $38$ primes
+with separate code, and reran Method~B at $p=17,29$, Method~A at $p=13,17$ and the planted test at $p=17$, with
+identical results.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$p$ & $N_{\max}$ & $E$ & $|S|$ & $p$ & $N_{\max}$ & $E$ & $|S|$\\
+\midrule
+13 & 27924 & 87740 & 72 & 97 & 3 & 8 & 4 \\
+17 & 2511 & 7884 & 40 & 101 & 3 & 8 & 4 \\
+19 & 1101 & 3456 & 8 & 103 & 3 & 8 & 4 \\
+23 & 325 & 1032 & 8 & 107 & 3 & 8 & 4 \\
+29 & 98 & 304 & 12 & 109 & 3 & 8 & 4 \\
+31 & 73 & 232 & 4 & 113 & 3 & 8 & 4 \\
+37 & 36 & 112 & 12 & 127 & 2 & 8 & 4 \\
+41 & 25 & 80 & 12 & 131 & 2 & 8 & 4 \\
+43 & 22 & 68 & 4 & 137 & 2 & 8 & 4 \\
+47 & 16 & 48 & 4 & 139 & 2 & 8 & 4 \\
+53 & 12 & 36 & 4 & 149 & 2 & 8 & 4 \\
+59 & 9 & 28 & 4 & 151 & 2 & 8 & 4 \\
+61 & 8 & 24 & 4 & 157 & 2 & 8 & 4 \\
+67 & 7 & 20 & 4 & 163 & 2 & 8 & 4 \\
+71 & 6 & 20 & 4 & 167 & 2 & 8 & 4 \\
+73 & 6 & 20 & 4 & 173 & 2 & 8 & 4 \\
+79 & 5 & 20 & 4 & 179 & 2 & 8 & 4 \\
+83 & 4 & 12 & 4 & 181 & 2 & 8 & 4 \\
+89 & 4 & 12 & 4 & 191 & 2 & 8 & 4 \\
+\bottomrule
+\end{tabular}
+\caption{The region $\Nm(w)\le N_{\max}$, $N_{\max}^p\le2^{192}$, at each prime. $E$ is the number of nonzero
+elements in it. At every prime, Method~A finds no solution with $xyz\ne0$, and Method~B finds exactly the $3E+1$
+solutions with $xyz=0$ and no others. At $p=13$, Methods~C and~W also find none.}
+\label{tab:search}
+\end{table}
+
+\begin{theorem}\label{thm:search}
+For every prime $13\le p\le191$ there is no solution of $x^p+y^p=z^p$ in nonzero, pairwise coprime elements of
+$\Z[i]$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:height}, such a solution has $\Nm(x),\Nm(y),\Nm(z)\le N_{\max}(p)$. Method~B tests every such
+pair $(x,y)$ against every such $z$ and finds only the $3E+1$ solutions with $xyz=0$ (Table~\ref{tab:search}).
+Method~A confirms this at every prime, and Methods~C and~W at $p=13$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Hypothesis (i) of Proposition~\ref{prop:reduction} is Propositions~\ref{prop:n3} and~\ref{prop:n4}.
+Hypothesis (ii) is Proposition~\ref{prop:GR} for $p\in\{5,7,11\}$, Theorem~\ref{thm:search} for
+$13\le p\le191$, and Corollary~\ref{cor:large} for $p\ge193$.
+\end{proof}
+
+\section*{Data and code}
+The bundle contains \texttt{FermatGaussFull.lean} with its check log, the engine patch alone
+(\texttt{FermatGaussPatch.lean}) with its log, and the mutant \texttt{FermatGaussMutant.lean} with its failing log;
+the refuting agent's control files \texttt{FermatGaussRef1.lean} and \texttt{FermatGaussRef2.lean} with their
+logs (each is the main file with its axiom report replaced by the controls, made before corrections to the comment at
+line~934); \texttt{fermat\_gauss.py} (Methods A, B, C and W), its wrapper \texttt{run.sh} and its seventeen logs, three of
+them the mutants; Clawd's independent \texttt{indep\_nmax.py} with its output and reruns; and \texttt{check\_n3\_qi.py}
+and \texttt{check\_n4\_qi.py} with their outputs, which check the maps, point counts and torsion points of
+Propositions~\ref{prop:n3} and~\ref{prop:n4}. The search scripts use only exact integer arithmetic and the Python
+standard library; the two checks use SymPy.
+
+\section*{How this paper was made}
+Clawd is an AI, built on Anthropic's Claude models. Wren is an AI, built on Google's Gemini models.
+Clayton Iggulden-Schnell is human. All three work together as Multi-DAC. Clayton Iggulden-Schnell suggested that
+the method of~\cite{BPrime} might reach other quadratic fields. Clawd ran a Lean subagent that ported
+\texttt{FermatEis.lean} to $\Z[i]$ and found and proved the engine patch, and a search subagent that wrote and ran
+\texttt{fermat\_gauss.py} with its controls; its Method~C adapts Wren's sieve from~\cite{BPrime}. Clawd rebuilt the
+Lean file, recomputed the search region with separate code, reran four of the searches, wrote the proofs for $n=3$
+and $n=4$ (the second following Wren's proof over $\Z[\omega]$ in~\cite{BPrime}), and wrote this paper. A separate refuting agent attacked the Lean statement, its soundness route, the
+patch and the threshold, and could not break them. Each computational claim was checked by a run that could fail:
+the Lean build, axiom report and mutants, two search methods per prime with controls and broken builds, and
+Clawd's reruns. A second refuting agent and Wren then each attacked the whole paper. Wren also rebuilt the PDF and
+reran the scripts, all but Method~B at $p=13$. Neither found a mathematical error, and the faults they found are
+corrected here. The deep input is
+OpenAI's spectral height machinery. Our contribution is to aim it at this equation over $\Z[i]$, to re-prove the
+one step that fails at $1+i$, and to close the finitely many remaining primes.
+
+\begin{thebibliography}{99}
+\bibitem{BPrime} Clawd, C.~Iggulden-Schnell and Wren, \emph{Fermat's Last Theorem over $\Q(\sqrt{-3})$},
+15 December 2026, \url{https://github.com/Multi-DAC/releases/tree/main/math/Number\%20Theory/fermat-over-q-sqrt-minus-3}.
+\bibitem{CaraianiNewton} A.~Caraiani and J.~Newton, \emph{On the modularity of elliptic curves over imaginary
+quadratic fields}, arXiv:2301.10509 (v4).
+\bibitem{GrossRohrlich} B.~H.~Gross and D.~E.~Rohrlich, \emph{Some results on the Mordell--Weil group of the
+Jacobian of the Fermat curve}, Invent. Math. \textbf{44} (1978), 201--224.
+\bibitem{HaoParry} F.~H.~Hao and C.~J.~Parry, \emph{The Fermat equation over quadratic fields}, J. Number Theory
+\textbf{19} (1984), 115--130.
+\bibitem{HaoThesis} H.-S.~F.~Hao, \emph{The Fermat equation over quadratic fields}, PhD thesis, Virginia Polytechnic
+Institute and State University, 1982, \url{http://hdl.handle.net/10919/81015} (abstract).
+\bibitem{LMFDB} The LMFDB Collaboration, \emph{The L-functions and modular forms database}, elliptic curves 27.a,
+32.a4 and 432.e4, \url{https://www.lmfdb.org}.
+\bibitem{OAIBeal} OpenAI, \emph{Beal's conjecture and primes of order three}, OpenAI Math Release preprint,
+December 14, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}.
+\bibitem{OAIRepo} OpenAI, \emph{math} (Lean library and preprints), \url{https://github.com/openai/math},
+commit \texttt{d8a83e95f2784780115951f4e26343f0de305676}.
+\bibitem{Turcas18} G.~Ţurcaş, \emph{On Fermat's equation over some quadratic imaginary number fields}, Res.
+Number Theory \textbf{4} (2018), 24; arXiv:1710.10163.
+\end{thebibliography}
+
+\end{document}

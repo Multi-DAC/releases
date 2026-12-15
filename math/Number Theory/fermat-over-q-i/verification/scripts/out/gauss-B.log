@@ -1,0 +1,81 @@
+CMD: python -I -u fermat_gauss.py B --ring gauss --L 192 --p 17-191
+START: Tue Dec 15 04:08:39 PST 2026
+SHA256 fermat_gauss.py: 72926ccb4691093d2304beddd8de0550f989398f82635fedae7b232a0f7ac39d
+fermat_gauss B ring=gauss L=192 p=[17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191]
+p=17 N_max=2511 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=17 L=192 N_max=2511 E=7884 xpart=0/1 (x count 7885) trivial=23653 (expected 23653 = 3E+1 OK) nontrivial=0 primitive=0 time=3.3s
+p=19 N_max=1101 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=19 L=192 N_max=1101 E=3456 xpart=0/1 (x count 3457) trivial=10369 (expected 10369 = 3E+1 OK) nontrivial=0 primitive=0 time=0.7s
+p=23 N_max=325 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=23 L=192 N_max=325 E=1032 xpart=0/1 (x count 1033) trivial=3097 (expected 3097 = 3E+1 OK) nontrivial=0 primitive=0 time=0.1s
+p=29 N_max=98 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=29 L=192 N_max=98 E=304 xpart=0/1 (x count 305) trivial=913 (expected 913 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=31 N_max=73 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=31 L=192 N_max=73 E=232 xpart=0/1 (x count 233) trivial=697 (expected 697 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=37 N_max=36 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=37 L=192 N_max=36 E=112 xpart=0/1 (x count 113) trivial=337 (expected 337 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=41 N_max=25 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=41 L=192 N_max=25 E=80 xpart=0/1 (x count 81) trivial=241 (expected 241 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=43 N_max=22 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=43 L=192 N_max=22 E=68 xpart=0/1 (x count 69) trivial=205 (expected 205 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=47 N_max=16 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=47 L=192 N_max=16 E=48 xpart=0/1 (x count 49) trivial=145 (expected 145 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=53 N_max=12 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=53 L=192 N_max=12 E=36 xpart=0/1 (x count 37) trivial=109 (expected 109 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=59 N_max=9 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=59 L=192 N_max=9 E=28 xpart=0/1 (x count 29) trivial=85 (expected 85 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=61 N_max=8 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=61 L=192 N_max=8 E=24 xpart=0/1 (x count 25) trivial=73 (expected 73 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=67 N_max=7 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=67 L=192 N_max=7 E=20 xpart=0/1 (x count 21) trivial=61 (expected 61 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=71 N_max=6 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=71 L=192 N_max=6 E=20 xpart=0/1 (x count 21) trivial=61 (expected 61 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=73 N_max=6 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=73 L=192 N_max=6 E=20 xpart=0/1 (x count 21) trivial=61 (expected 61 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=79 N_max=5 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=79 L=192 N_max=5 E=20 xpart=0/1 (x count 21) trivial=61 (expected 61 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=83 N_max=4 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=83 L=192 N_max=4 E=12 xpart=0/1 (x count 13) trivial=37 (expected 37 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=89 N_max=4 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=89 L=192 N_max=4 E=12 xpart=0/1 (x count 13) trivial=37 (expected 37 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=97 N_max=3 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=97 L=192 N_max=3 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=101 N_max=3 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=101 L=192 N_max=3 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=103 N_max=3 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=103 L=192 N_max=3 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=107 N_max=3 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=107 L=192 N_max=3 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=109 N_max=3 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=109 L=192 N_max=3 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=113 N_max=3 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=113 L=192 N_max=3 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=127 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=127 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=131 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=131 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=137 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=137 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=139 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=139 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=149 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=149 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=151 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=151 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=157 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=157 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=163 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=163 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=167 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=167 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=173 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=173 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=179 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=179 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=181 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=181 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+p=191 N_max=2 (N_max^p <= 2^192 < (N_max+1)^p checked)
+B ring=gauss p=191 L=192 N_max=2 E=8 xpart=0/1 (x count 9) trivial=25 (expected 25 = 3E+1 OK) nontrivial=0 primitive=0 time=0.0s
+RESULT bad=0
+END: Tue Dec 15 04:08:44 PST 2026
+DONE exit=0
