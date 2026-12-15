@@ -1,0 +1,27 @@
+﻿=== 1. Exact single-block free-fermion crossing identity ===
+  PASS (m=1, 2h0=7, 2E0=5): dX=1, dY=1, det(C)=-20, SPD=True, mismatches=0, unique_a_by_energy=True (#E1=2, #E2=1)
+  PASS (m=2, 2h0=12, 2E0=8): dX=3, dY=2, det(C)=18150, SPD=True, mismatches=0, unique_a_by_energy=True (#E1=10, #E2=9)
+  PASS (m=2, 2h0=14, 2E0=10): dX=3, dY=2, det(C)=-4785066, SPD=True, mismatches=0, unique_a_by_energy=True (#E1=11, #E2=10)
+  PASS (m=3, 2h0=15, 2E0=7): dX=3, dY=1, det(C)=-5096, SPD=True, mismatches=0, unique_a_by_energy=True (#E1=10, #E2=9)
+
+=== 2. Exact finite-dimensional single-block witnesses ===
+  Minimal symmetric witness (sqrt(R_+/D)+sqrt(R_-/D) < 1):
+    2h0=2E0=166, m=8: dX=33,940, dY=71,483, D=2,426,133,020, R+=604,330,176, R-=564,109,504, sqrt(R+/D)+sqrt(R-/D)=0.981288
+  Benchmark witness at 2h0=2E0=180, m=8:
+    dX=67,696, dY=133,358, D=9,027,803,168, R+=1,552,922,644, R-=1,453,451,418, R+/D=0.172016, sqrt(R+/D)+sqrt(R-/D)=0.815992
+
+=== 3. Critical l_p exponent & B_4 weight boundary ===
+  p_* = 1 / log2(1 + 1/sqrt(2)) = 1.2960867330
+  1 - 1/sqrt(2) = 0.2928932188  (Theorem 1 B_4 boundary & Theorem 3 CS exponent)
+
+=== 4. Cut-by-cut laminar separation (all 7 cuts of {A,B,C,D}) ===
+  PASS: all 7 cuts satisfy rk_S(T_sq(d)) > rk_S(D(d)) for every d >= 2.
+    w1=[1, 1, 1, 1, 0, 2, 2], w2=[1, 1, 1, 1, 2, 0, 2], wD=[1, 1, 1, 1, 2, 2, 0]
+
+=== 5. Hyperbolic tripod H^2 gap g_F(1,1,1)/L = 3R/L in (3/2, sqrt(3)) ===
+  R=0.5: L=0.874437, 3R/L=1.715390 in (1.500000, 1.732051)
+  R=1.0: L=1.787744, 3R/L=1.678092 in (1.500000, 1.732051)
+  R=2.0: L=3.724204, 3R/L=1.611083 in (1.500000, 1.732051)
+  R=5.0: L=9.712348, 3R/L=1.544426 in (1.500000, 1.732051)
+
+ALL CHECKS PASSED.

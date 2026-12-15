@@ -1,0 +1,659 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\!\langle#2|}
+\newcommand{\norm}[1]{\|#1\|}
+
+\title{A Geometric Phase Transition in the Asymptotic Spectrum\\
+of Multipartite LOCC%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs.
+Verification code (\texttt{verify\_alpha\_locc.py}) and recorded outputs (\texttt{verify\_alpha\_locc.out}) are archived with this preprint.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the wire-metric geometry of the asymptotic spectrum $\Delta(\LOCC_k)$ of multipartite pure-state LOCC transformations exhibits distinct geometric phases as a function of the R\'enyi scaling order $\alpha \in [0,1)$.
+For every order-$\alpha$ spectral point $h \in \Delta_\alpha(\LOCC_k)$, multiplicativity, Nielsen majorization, and entanglement swapping induce a canonical wire pseudometric $d_h(u,v) \in [0,1]$ via $h(\ket{e_{uv}(d)}) = d^{(1-\alpha)d_h(u,v)}$.
+
+For $\alpha \in [1/2,1)$, using Jensen and Vrana's theorem that the $k$-partite LOCC preorder is a Strassen preorder~\cite{JensenVrana2020} together with Bug\'ar and Vrana's operator-geometric-mean functionals and subsemiring extension theorem~\cite[Corollary~3.24 and Corollary~5.5]{BugarVrana2025}, we show unconditionally that \emph{every} convex combination of bipartition cut metrics---in particular the four-point $\ell_1$ Hamming square $d_{\ell_1}$ ($d_{\mathrm{side}}=1/2$, $d_{\mathrm{diag}}=1$), and every finite $\ell_1$-embeddable metric after rescaling to total cut weight~$1$---is realized by a global spectral point $h \in \Delta_\alpha(\LOCC_k)$.
+In contrast, using a four-line coherent-erasure direct-sum inequality derived from local-projection monotonicity together with the shifted integral free-fermion crossing theorem~\cite{OpenAIEuclid2026,Khoruzhii2026} (Theorem~\ref{thm:crossing}), we prove that for every four-point $\ell_p$ square $d$ with $1 \le p < p_* := 1/\log_2(1+1/\sqrt{2}) \approx 1.2961$ (including $d_{\ell_1}$), there exists $\alpha_{\mathrm{spec}}(d) > 0$ such that for all $\alpha \in [0,\alpha_{\mathrm{spec}}(d))$ \emph{no} spectral point $h \in \Delta_\alpha(\LOCC_4)$ satisfies $d_h = d$.
+Likewise, for every non-Euclidean real normed plane $(V,\norm{\cdot})$ and every fixed scale floor $\sigma_0 > 0$, the same mechanism produces an eight-point witness $W \subset V$ and $\alpha_{V,\sigma_0} > 0$ such that no $h \in \Delta_\alpha(\LOCC_8)$ with $\alpha \in [0,\alpha_{V,\sigma_0})$ realizes $\sigma\cdot d_V|_W$ for any $\sigma \ge \sigma_0$.
+Consequently, given Theorem~\ref{thm:crossing}, the critical order $\alpha_c := \inf\{\alpha \in [0,1) : \exists\, h \in \Delta_\alpha(\LOCC_4)\text{ with }d_h = d_{\ell_1}\}$ satisfies $0 < \alpha_c \le 1/2$.
+
+For Bug\'ar and Vrana's explicit upper functionals $F^{\alpha,\GG}$ themselves, given Theorem~\ref{thm:crossing}, we show that for every four-party weight $\theta \in \mathcal{P}(B_4)$ satisfying $\theta(AC|BD) < (1-1/\sqrt{2})\min(\theta(AB|CD),\theta(AD|BC))$, the regularized logarithmic functional $\alpha \mapsto E^{\alpha,\GG}(\ket{e_{AC}(d_X)}\otimes\ket{e_{BD}(d_Y)})$ is identically constant on $[1/2,1)$ yet strictly smaller on $(0,\alpha_0(\theta))$ for finite $(d_X,d_Y)$, showing that the hypothesis $\alpha \ge 1/2$ in~\cite[Corollary~5.5]{BugarVrana2025} cannot be dropped for small $\alpha$ and proving a non-analytic transition somewhere in $[\alpha_0(\theta),1/2]$.
+We also give an explicit polynomial-overhead-free single-block crossing witness ($d_X = 67{,}696$, $d_Y = 133{,}358$, $R_\pm \le 1.553\times 10^9 < \frac14 d_X d_Y$), a three-line Cauchy--Schwarz norm-loss lower bound improving by a factor of~$2$ the cancellation exponent obtained from Bug\'ar--Vrana's $F^{1/2,\GG}$ via our coherent-erasure bound, a separation showing all laminar bipartition functionals fail on the four-party square, and a formulation of the hyperbolic-tripod problem for $\HH^2$.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+Strassen's theory of asymptotic spectra~\cite{Strassen1988} characterizes asymptotic conversion rates in preordered semirings via monotone, additive, multiplicative functionals (\emph{spectral points}).
+Over the complex numbers, Jensen and Vrana~\cite{JensenVrana2020} and Vrana~\cite{Vrana2020} extended this framework from stochastic LOCC (SLOCC / tensor restriction) to exact and strong-converse multipartite pure-state LOCC transformations.
+Every element $h \in \Delta(\LOCC_k)$ of the asymptotic spectrum of $k$-partite LOCC transformations has a unique scaling order $\alpha \in [0,1]$ such that $h(\sqrt{p}\,\ket{\psi}) = p^\alpha h(\ket{\psi})$ for all $p \ge 0$~\cite[Theorem~3]{JensenVrana2020}.
+Write $\Delta_\alpha(\LOCC_k)$ for the slice of spectral points of order $\alpha$.
+At $\alpha = 0$, $\Delta_0(\LOCC_k)$ recovers Strassen's asymptotic spectrum of complex order-$k$ tensors $\Delta(\CC, k)$; at $\alpha = 1$, $\Delta_1(\LOCC_k)$ collapses to the single squared-norm functional $\ket{\psi} \mapsto \norm{\psi}_2^2$ (with logarithmic derivatives encoding asymptotic Shannon/von Neumann entanglement entropies~\cite{Vrana2020}).
+
+Two major recent developments reveal radically different geometric pictures at opposite ends of $\alpha \in [0,1)$:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Operator geometric means for $\alpha \in [1/2,1)$~\cite{BugarVrana2025}.}
+Bug\'ar and Vrana constructed upper functionals $F^{\alpha,\GG}$ of order $\alpha \in (0,1)$ interpolating between all $2^{k-1}-1$ bipartite R\'enyi entanglement entropies via multivariate operator geometric means $\GG$ of Schur--Weyl observables.
+For $\alpha \in [1/2,1)$ they proved a matching lower functional (using the conjugate R\'enyi order $\alpha' = \alpha/(2\alpha-1) \in (1,\infty]$), establishing~\cite[Corollary~5.5]{BugarVrana2025} that $F^{\alpha,\GG}$ is exact, multiplicative, and additive on the subsemiring $S_0$ generated by flat-spectrum states (EPR pairs, GHZ states, stabilizer states, and AME states).
+Their proof of the lower bound breaks down at $\alpha = 1/2$, leaving the behavior of $F^{\alpha,\GG}$ and of $\Delta_\alpha(\LOCC_k)$ for $\alpha \in (0,1/2)$ open.
+
+\item \textbf{Euclidean rigidity at $\alpha = 0$~\cite{OpenAIEuclid2026}.}
+Using a shifted free-fermion crossing decomposition over $\ZZ$ (building on~\cite{Anthropic2026,Khoruzhii2026}, as presented in~\cite{OpenAIEuclid2026}), it was proved in~\cite{OpenAIEuclid2026} that every wire metric realized by a tensor spectral point $F \in \Delta(\CC,k)$ at $\alpha = 0$ satisfies strong nonpositive-curvature and Euclidean rigidity constraints: in particular, no non-Euclidean normed plane (such as $\ell_1^2$) embeds via wire distances into $\Delta(\CC,k)$.
+\end{enumerate}
+
+In this note we bridge these two regimes and prove that they belong to \emph{distinct geometric phases}---full cut-cone realizability throughout $[1/2,1)$ versus non-$\ell_1$ obstruction on a positive neighborhood $[0,\alpha_{\mathrm{spec}}(d_{\ell_1}))$---with a transition threshold $0 < \alpha_c \le 1/2$.
+
+\begin{mainthm}[Geometric Phase Transition in $\Delta_\alpha(\LOCC_k)$]\label{thm:main}
+For each $\alpha \in [0,1)$ and $h \in \Delta_\alpha(\LOCC_k)$, let $d_h(u,v) := \frac{1}{(1-\alpha)\log_2 d}\log_2 h(\ket{e_{uv}(d)}) \in [0,1]$ be its canonical wire pseudometric (Lemma~\ref{lem:wire-metric}).
+Let $d_{\ell_1}$ denote the four-point $\ell_1$ Hamming-square metric on $\{A,B,C,D\}$ ($d_{\mathrm{side}} = 1/2$, $d_{\mathrm{diag}} = 1$).
+Then:
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{High-$\alpha$ $\ell_1$ / cut-cone phase ($\alpha \in [1/2,1)$, unconditional):}
+For every $k \ge 4$ and every probability distribution $\theta \in \mathcal{P}(B_k)$ over bipartitions of $[k]$, the cut metric $d_\theta(u,v) = \sum_{b \in B_k} \theta(b)\,\one_{b\text{ separates }u,v}$ is realized as $d_h$ by a global spectral point $h \in \Delta_\alpha(\LOCC_k)$ (Proposition~\ref{prop:high-alpha}, combining~\cite[Section~II]{JensenVrana2020} and~\cite[Corollaries~3.24 and~5.5]{BugarVrana2025}).
+In particular, $d_{\ell_1}$ is realized in $\Delta_\alpha(\LOCC_4)$, and every finite $\ell_1$-embeddable metric is realized after rescaling to total cut weight~$1$ in $\Delta_\alpha(\LOCC_k)$, for all $\alpha \in [1/2,1)$.
+
+\item \textbf{Low-$\alpha$ non-$\ell_1$ phase (given Theorem~\ref{thm:crossing}):}
+For every four-point $\ell_p$ square $d$ with $1 \le p < p_* := 1/\log_2(1+1/\sqrt{2}) \approx 1.2961$ (including $d_{\ell_1}$), there exists $\alpha_{\mathrm{spec}}(d) > 0$ such that for every $\alpha \in [0,\alpha_{\mathrm{spec}}(d))$, \emph{no} spectral point $h \in \Delta_\alpha(\LOCC_4)$ satisfies $d_h = d$ (Theorem~\ref{thm:universal-obstruction}).
+(At $\alpha = 0$ this recovers the parallelogram-law obstruction of~\cite{OpenAIEuclid2026}; the new content is its persistence on a positive interval $(0,\alpha_{\mathrm{spec}}(d))$ of the LOCC spectrum.)
+More generally, for every non-Euclidean real normed plane $(V,\norm{\cdot})$ and every fixed scale floor $\sigma_0 > 0$, there is an eight-point witness $W \subset V$ and $\alpha_{V,\sigma_0} > 0$ such that no $h \in \Delta_\alpha(\LOCC_8)$ with $\alpha \in [0,\alpha_{V,\sigma_0})$ realizes $\sigma \cdot d_V|_W$ for any $\sigma \ge \sigma_0$ (Theorem~\ref{thm:normed-plane}).
+
+\item \textbf{Critical order (given Theorem~\ref{thm:crossing}):}
+Defining the realizable set $R_{\ell_1} := \{\alpha \in [0,1) : \exists\, h \in \Delta_\alpha(\LOCC_4)\text{ with }d_h = d_{\ell_1}\}$ and $\alpha_c := \inf R_{\ell_1}$, we have $[1/2,1) \subseteq R_{\ell_1}$, $[0,\alpha_{\mathrm{spec}}(d_{\ell_1})) \cap R_{\ell_1} = \emptyset$, and
+\[
+  0 < \alpha_c \le \frac12.
+\]
+(We do not assert that $R_{\ell_1}$ is an interval or that $\alpha_c \in R_{\ell_1}$.)
+
+\item \textbf{Non-analytic transition in Bug\'ar--Vrana's $F^{\alpha,\GG}$ (given Theorem~\ref{thm:crossing}):}
+For every four-party operator geometric mean $\GG$ with weights $\theta \in \mathcal{P}(B_4)$ satisfying
+\begin{equation}\label{eq:theta-admissible}
+  \theta(AC|BD) \;<\; \Bigl(1 - \frac{1}{\sqrt{2}}\Bigr)\min\bigl(\theta(AB|CD),\,\theta(AD|BC)\bigr),
+\end{equation}
+there exist finite dimensions $(d_X,d_Y)$ and $\alpha_0(\theta) > 0$ such that for $\ket{\Phi} = \ket{e_{AC}(d_X)}\otimes\ket{e_{BD}(d_Y)}$, the regularized logarithmic upper functional $\alpha \mapsto E^{\alpha,\GG}(\ket{\Phi})$ is identically constant on $[1/2,1)$ and strictly smaller on $(0,\alpha_0(\theta))$ (Theorem~\ref{thm:bv-breakdown}).
+\end{enumerate}
+\end{mainthm}
+
+\paragraph{Organization.}
+Section~\ref{sec:prelim} recalls the LOCC upper-functional axioms, establishes the wire pseudometric lemma, and proves the coherent-erasure direct-sum lemma.
+Section~\ref{sec:phase} proves Proposition~\ref{prop:high-alpha} (high-$\alpha$ $\ell_1$ realizability), Theorem~\ref{thm:bv-breakdown} (breakdown of Bug\'ar--Vrana below $\alpha=1/2$), and Theorems~\ref{thm:universal-obstruction}--\ref{thm:normed-plane} (universal spectral obstructions).
+Section~\ref{sec:explicit} presents an explicit polynomial-overhead-free single-block crossing witness ($2h_0 = 2E_0 = 180$, $m=8$) verified in exact integer arithmetic.
+Section~\ref{sec:companions} collects three companion results: a three-line Cauchy--Schwarz crossing norm-loss bound improving by~$2\times$ the cancellation exponent derived from Bug\'ar--Vrana's $F^{1/2,\GG}$ via~\eqref{eq:bv-ratio} (Theorem~\ref{thm:cs-norm}), a separation showing all laminar functionals in~\cite{BoteroEtAl2026} fail on the four-party square (Proposition~\ref{prop:laminar}), and remarks on PEPS/TTNS superpositions and the hyperbolic tripod in $\HH^2$ (Section~\ref{sec:open}).
+
+%======================================================================
+\section{LOCC Upper Functionals, Wire Metrics, and Coherent Erasure}\label{sec:prelim}
+%======================================================================
+
+Let $\mathcal{H} = \mathcal{H}_1 \otimes \dots \otimes \mathcal{H}_k$ denote a finite-dimensional $k$-partite complex Hilbert space.
+For $u \ne v \in [k]$ and $d \ge 1$, let
+\[
+  \ket{e_{uv}(d)} := \frac{1}{\sqrt{d}} \sum_{i=1}^d \ket{i}_u \ket{i}_v \otimes \bigotimes_{w \notin \{u,v\}} \ket{0}_w
+\]
+denote the unit-norm maximally entangled state of Schmidt rank $d$ between parties $u$ and $v$, and let $\ket{E_{uv}(d)} := \sqrt{d}\,\ket{e_{uv}(d)}$ be the corresponding unnormalized identity wire.
+
+\begin{definition}[Order-$\alpha$ upper functional~\cite{BugarVrana2025}]\label{def:upper}
+For $\alpha \in (0,1]$, a functional $g$ on $k$-partite Hilbert-space vectors with $g(\ket{1})=1$ is an \emph{upper functional of order $\alpha$} if for all $p > 0$, vectors $\ket{\psi},\ket{\varphi}$, and local orthogonal projections $\Pi \in \mathcal{B}(\mathcal{H}_j)$ ($j \in [k]$):
+\begin{enumerate}[label=(U\arabic*)]
+\item\label{ax:scale} $g(\sqrt{p}\,\ket{\psi}) = p^\alpha g(\ket{\psi})$;
+\item\label{ax:submult} $g(\ket{\psi} \otimes \ket{\varphi}) \le g(\ket{\psi})\,g(\ket{\varphi})$;
+\item\label{ax:subadd} $g(\ket{\psi} \oplus \ket{\varphi}) \le g(\ket{\psi}) + g(\ket{\varphi})$;
+\item\label{ax:proj} $g(\ket{\psi})^{1/\alpha} \ge g(\Pi\ket{\psi})^{1/\alpha} + g((I-\Pi)\ket{\psi})^{1/\alpha}$.
+\end{enumerate}
+\end{definition}
+
+By~\cite[Theorem~3]{JensenVrana2020} and~\cite[Section~4]{BugarVrana2025}, every spectral point $h \in \Delta_\alpha(\LOCC_k)$ of order $\alpha \in (0,1]$ satisfies \ref{ax:scale}--\ref{ax:proj} with equality in \ref{ax:submult} and \ref{ax:subadd}, and is invariant under local isometries.
+Moreover, \ref{ax:scale} and \ref{ax:proj} imply monotonicity under arbitrary local contractions:
+
+\begin{lemma}[Local contraction bound]\label{lem:contraction}
+Let $g$ be an upper functional of order $\alpha \in (0,1]$ invariant under local isometries.
+For any linear maps $M_j : \mathcal{H}_j \to \mathcal{K}_j$ ($j \in [k]$) and any $\ket{\psi} \in \mathcal{H}_1 \otimes \dots \otimes \mathcal{H}_k$,
+\[
+  g\bigl((M_1 \otimes \dots \otimes M_k)\ket{\psi}\bigr)
+  \;\le\; \Bigl(\prod_{j=1}^k \norm{M_j}_\infty^{2\alpha}\Bigr)\, g(\ket{\psi}).
+\]
+\end{lemma}
+\begin{proof}
+If any $M_j = 0$ the bound is trivial.
+Otherwise set $L_j := M_j/\norm{M_j}_\infty$, so $\norm{L_j}_\infty = 1$ and $I - L_j^* L_j \ge 0$.
+The Naimark dilation $V_j(\ket{v}) := (L_j\ket{v})\otimes\ket{0} + (\sqrt{I-L_j^*L_j}\,\ket{v})\otimes\ket{1}$ is a local isometry on party $j$.
+Projecting the ancilla onto $\ket{0}$ via $\Pi_j = I \otimes \ketbra{0}{0}$ and applying local-isometry invariance and~\ref{ax:proj} yields $g((L_j \otimes I_{\bar j})\ket{\psi})^{1/\alpha} \le g(V_j\ket{\psi})^{1/\alpha} = g(\ket{\psi})^{1/\alpha}$.
+Iterating over $j = 1,\dots,k$ and rescaling by $\prod_j \norm{M_j}_\infty$ using~\ref{ax:scale} gives the claim.
+\end{proof}
+
+\begin{lemma}[Canonical wire pseudometric on $\Delta_\alpha(\LOCC_k)$]\label{lem:wire-metric}
+Let $\alpha \in [0,1)$ and $h \in \Delta_\alpha(\LOCC_k)$.
+For every pair $u \ne v \in [k]$, there exists a unique constant $d_h(u,v) \in [0,1]$, independent of $d \ge 2$, such that
+\[
+  h(\ket{e_{uv}(d)}) = d^{(1-\alpha)d_h(u,v)} \qquad \text{for all integers } d \ge 1.
+\]
+Setting $d_h(u,u) := 0$, the function $d_h : [k]\times[k] \to [0,1]$ is a symmetric pseudometric on $[k]$.
+\end{lemma}
+\begin{proof}
+Define $f(d) := h(\ket{e_{uv}(d)})$.
+Since $\ket{e_{uv}(d_1 d_2)} \cong \ket{e_{uv}(d_1)} \otimes \ket{e_{uv}(d_2)}$, multiplicativity of $h$ gives $f(d_1 d_2) = f(d_1)f(d_2)$.
+For $d_1 \le d_2$, Nielsen's majorization theorem gives $\ket{e_{uv}(d_1)} \preccurlyeq_{\LOCC} \ket{e_{uv}(d_2)}$, hence $1 = f(1) \le f(d_1) \le f(d_2)$.
+A positive, nondecreasing, completely multiplicative function on $\NN$ is a pure power: for any integers $d_1, d_2 \ge 2$ and $m \ge 1$, letting $n = \lfloor m \log_{d_2} d_1 \rfloor$ gives $d_2^n \le d_1^m < d_2^{n+1}$, hence $f(d_2)^n \le f(d_1)^m \le f(d_2)^{n+1}$, so $\frac{\log f(d_1)}{\log d_1} = \frac{\log f(d_2)}{\log d_2} =: \beta_{uv} \ge 0$.
+Furthermore, measuring $k-2$ parties of the unit-norm $k$-party GHZ state $\frac{1}{\sqrt{d}}\langle d\rangle$ in the Fourier basis converts it to $\ket{e_{uv}(d)}$ by LOCC, so $f(d) \le h(\frac{1}{\sqrt{d}}\langle d\rangle) = d^{-\alpha} h(\langle d\rangle) = d^{1-\alpha}$; thus $d_h(u,v) := \beta_{uv}/(1-\alpha) \in [0,1]$.
+Symmetry is immediate.
+For distinct $u,v,w$, entanglement swapping by a Bell measurement on party $w$ with local Pauli corrections converts $\ket{e_{uw}(d)}\otimes\ket{e_{wv}(d)} \succcurlyeq_{\LOCC} \ket{e_{uv}(d)}$ deterministically; applying $h$ and taking $\frac{1}{(1-\alpha)\log_2 d}\log_2$ gives $d_h(u,v) \le d_h(u,w) + d_h(w,v)$.
+\end{proof}
+
+We now prove our main structural tool: ordinary vector addition inside a fixed Hilbert space is controlled by the tensor direct sum up to the explicit factor $2^\alpha$, using \emph{only} local-projection monotonicity~\ref{ax:proj}.
+
+\begin{lemma}[Coherent-erasure direct-sum inequality]\label{lem:coherent-erasure}
+Let $g$ be any upper functional of order $\alpha \in (0,1]$ on $k$-partite Hilbert spaces ($k \ge 2$) that is invariant under local unitaries.
+For any two vectors $\ket{\Psi_+}, \ket{\Psi_-}$ in the same space $\mathcal{H} = \mathcal{H}_1 \otimes \dots \otimes \mathcal{H}_k$,
+\begin{equation}\label{eq:coherent-erasure}
+  g(\ket{\Psi_+} + \ket{\Psi_-})
+  \;\le\; 2^\alpha\, g(\ket{\Psi_+} \oplus \ket{\Psi_-})
+  \;\le\; 2^\alpha\bigl(g(\ket{\Psi_+}) + g(\ket{\Psi_-})\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify the $k$-party tensor direct sum $\ket{\Psi_+} \oplus \ket{\Psi_-}$ inside $\bigotimes_{j=1}^k (\mathcal{H}_j \otimes \CC^2)$ with
+\[
+  \ket{\Psi^{(k)}} := \ket{\Psi_+}\otimes\ket{0}^{\otimes k} + \ket{\Psi_-}\otimes\ket{1}^{\otimes k}.
+\]
+For $m = k, k-1, \dots, 2$, define $\ket{\Psi^{(m)}} := \ket{\Psi_+}\otimes\ket{0}^{\otimes m} + \ket{\Psi_-}\otimes\ket{1}^{\otimes m}$ with the $m$ flag qubits held by parties $k-m+1,\dots,k$.
+On the first remaining flag party $j = k-m+1$, let $\Pi_j = I \otimes \ketbra{+}{+}_j$ where $\ket{\pm} = \frac{1}{\sqrt{2}}(\ket{0} \pm \ket{1})$.
+Then
+\begin{align*}
+  \Pi_j \ket{\Psi^{(m)}} &= \frac{1}{\sqrt{2}}\,\ket{+}_j \otimes \ket{\Psi^{(m-1)}},\\
+  (I - \Pi_j)\ket{\Psi^{(m)}} &= \frac{1}{\sqrt{2}}\,\ket{-}_j \otimes \bigl(\ket{\Psi_+}\otimes\ket{0}^{\otimes (m-1)} - \ket{\Psi_-}\otimes\ket{1}^{\otimes (m-1)}\bigr).
+\end{align*}
+Applying a local unitary on party $j$ mapping $\ket{-}_j \mapsto \ket{+}_j$ together with the local phase flip $Z_{j+1}$ on party $j+1$'s flag qubit ($\ket{0} \mapsto \ket{0}$, $\ket{1} \mapsto -\ket{1}$) transforms $(I-\Pi_j)\ket{\Psi^{(m)}}$ into $\Pi_j\ket{\Psi^{(m)}}$.
+By local-unitary invariance, \ref{ax:scale}, and \ref{ax:proj},
+\[
+  g(\ket{\Psi^{(m)}})^{1/\alpha}
+  \;\ge\; 2 \cdot g\Bigl(\frac{1}{\sqrt{2}}\ket{\Psi^{(m-1)}}\Bigr)^{1/\alpha}
+  \;=\; 2 \cdot \Bigl(2^{-\alpha} g(\ket{\Psi^{(m-1)}})\Bigr)^{1/\alpha}
+  \;=\; g(\ket{\Psi^{(m-1)}})^{1/\alpha},
+\]
+so $g(\ket{\Psi^{(m)}}) \ge g(\ket{\Psi^{(m-1)}})$ with \emph{zero} norm loss.
+By induction, $g(\ket{\Psi_+}\oplus\ket{\Psi_-}) = g(\ket{\Psi^{(k)}}) \ge g(\ket{\Psi^{(1)}})$, where $\ket{\Psi^{(1)}} = \ket{\Psi_+}\otimes\ket{0}_k + \ket{\Psi_-}\otimes\ket{1}_k$.
+Finally, projecting party $k$'s flag qubit onto $\ket{+}_k$ gives $\Pi_k\ket{\Psi^{(1)}} = \frac{1}{\sqrt{2}}\ket{+}_k \otimes (\ket{\Psi_+}+\ket{\Psi_-})$, and~\ref{ax:scale}--\ref{ax:proj} yield
+\[
+  g(\ket{\Psi^{(1)}})^{1/\alpha}
+  \;\ge\; g(\Pi_k\ket{\Psi^{(1)}})^{1/\alpha}
+  \;=\; \frac12\, g(\ket{\Psi_+}+\ket{\Psi_-})^{1/\alpha},
+\]
+so $g(\ket{\Psi_+}+\ket{\Psi_-}) \le 2^\alpha g(\ket{\Psi_+}\oplus\ket{\Psi_-})$.
+The second inequality in~\eqref{eq:coherent-erasure} is~\ref{ax:subadd}.
+\end{proof}
+
+\begin{remark}
+The prefactor $2^\alpha$ in~\eqref{eq:coherent-erasure} is attained at $\alpha = 1$ (where $h(\ket{\psi}) = \norm{\psi}_2^2$, and $\ket{\Psi_+} = \ket{\Psi_-} = \ket{1}$ gives $h(2\ket{1}) = 4 = 2^1 h(\ket{1}\oplus\ket{1})$) and satisfies $2^\alpha \to 1$ as $\alpha \to 0^+$, continuously recovering Strassen's ordinary subadditivity $F(T_+ + T_-) \le F(T_+) + F(T_-)$ at $\alpha = 0$.
+\end{remark}
+
+%======================================================================
+\section{Proof of the Geometric Phase Transition}\label{sec:phase}
+%======================================================================
+
+\subsection{The High-$\alpha$ Phase ($\alpha \in [1/2,1)$): Realizability of the $\ell_1$ Cut Cone}
+
+Let $B_k$ be the set of $2^{k-1}-1$ nontrivial bipartitions $b = \{S,[k]\setminus S\}$ of $[k]$.
+For any $\alpha \in (0,1)$ and any multivariate operator geometric mean $\GG$ with weights $\theta \in \mathcal{P}(B_k)$ (in the sense of~\cite[Definition~2.1]{BugarVrana2025}), Bug\'ar and Vrana construct the observables
+\[
+  A^{(b)}_{\mathcal{H},n} := \Bigl.\sum_{\lambda\vdash n} 2^{n H(\lambda/n)} P^{\mathcal{H}_S}_\lambda \otimes P^{\mathcal{H}_{[k]\setminus S}}_\lambda\Bigr|_{\mathrm{Sym}^n(\mathcal{H})},
+  \qquad
+  A_{\mathcal{H},n} := \GG\Bigl(\bigl((A^{(b)}_{\mathcal{H},n})^{\frac{1-\alpha}{\alpha}}\bigr)_{b \in B_k}\Bigr)^{\frac{\alpha}{1-\alpha}},
+\]
+and prove~\cite[Propositions~4.4, 4.7, 4.8 and Theorem~4.5]{BugarVrana2025} that for \emph{all} $\alpha \in (0,1)$,
+\begin{equation}\label{eq:bv-def}
+  E^{\alpha,\GG}(\ket{\psi}) := \lim_{n\to\infty}\frac{1}{n}\frac{\alpha}{1-\alpha}\log_2 \bra{\psi}^{\otimes n} A_{\mathcal{H},n}^{\frac{1-\alpha}{\alpha}} \ket{\psi}^{\otimes n},
+  \qquad
+  F^{\alpha,\GG}(\ket{\psi}) := 2^{(1-\alpha)E^{\alpha,\GG}(\ket{\psi})}
+\end{equation}
+defines an order-$\alpha$ upper functional satisfying~\ref{ax:scale}--\ref{ax:proj} and local-isometry invariance, as well as the upper bound~\cite[Proposition~5.1 and Lemma~4.6]{BugarVrana2025}
+\begin{equation}\label{eq:bv-upper}
+  F^{\alpha,\GG}(\ket{\psi}) \;\le\; \prod_{b \in B_k} F^{\alpha,A^{(b)}}(\ket{\psi})^{\theta(b)}
+  \;=\; \prod_{b \in B_k} \Bigl(\Tr\bigl((\Tr_S\ketbra{\psi}{\psi})^\alpha\bigr)\Bigr)^{\theta(b)}
+  \qquad \text{for all } \alpha \in (0,1).
+\end{equation}
+
+\begin{proposition}[High-$\alpha$ cut-cone realizability]\label{prop:high-alpha}
+Let $k \ge 4$, $\alpha \in [1/2,1)$, and $\theta \in \mathcal{P}(B_k)$.
+Then there exists a global spectral point $h \in \Delta_\alpha(\LOCC_k)$ whose wire pseudometric is the cut metric
+\[
+  d_h(u,v) = d_\theta(u,v) := \sum_{b \in B_k} \theta(b)\,\one_{b\text{ separates }u,v}.
+\]
+In particular, for $k=4$ and $\theta(AB|CD) = \theta(AD|BC) = 1/2$, $d_h$ is the four-point $\ell_1$ Hamming square $d_{\ell_1}$ ($d_{\mathrm{side}} = 1/2$, $d_{\mathrm{diag}} = 1$).
+Moreover, every finite $\ell_1$-embeddable metric space $(X,d)$ on $k$ points embeds isometrically (after rescaling to total cut weight~$1$) as $([k], d_h)$ for some $h \in \Delta_\alpha(\LOCC_k)$.
+\end{proposition}
+\begin{proof}
+By Jensen and Vrana~\cite[Section~II]{JensenVrana2020}, the $k$-partite LOCC preordered semiring $(S,\preccurlyeq_{\LOCC})$ is a semiring with a Strassen preorder (the map $d \mapsto \ket{\mathrm{GHZ}_d}$ is an order-embedding of $\NN$, and for any nonzero $\ket{\psi},\ket{\phi}$ there exists $d \in \NN$ with $\ket{\mathrm{GHZ}_d}\otimes\ket{\psi} \succcurlyeq_{\LOCC} \ket{\phi}$ via quantum teleportation and local projection; cf.~\cite[Section~2.2]{BugarVrana2025}), so the abstract subsemiring-extension results of~\cite[Section~3]{BugarVrana2025} apply unconditionally to $S$.
+Choose an operator geometric mean $\GG$ with weights $\theta$: nested binary Kubo--Ando geometric means~\cite[Remark~2.2]{BugarVrana2025} supply one for every $\theta \in \mathcal{P}(B_k)$ (and for the two-cut weight $\theta(AB|CD)=\theta(AD|BC)=1/2$, a single binary operator geometric mean $\#_{1/2}$ suffices).
+Because $\alpha \in [1/2,1)$, Bug\'ar and Vrana~\cite[Proposition~5.4]{BugarVrana2025} construct a lower functional $f := F_{\alpha,\theta}$ (superadditive under $\oplus$ and supermultiplicative under $\otimes$) satisfying $f \le g := F^{\alpha,\GG}$ everywhere on the $k$-party LOCC semiring $S$.
+Define the coincidence locus
+\[
+  S_0 := \{\ket{\psi} \in S : f(\ket{\psi}) = g(\ket{\psi})\}.
+\]
+As noted in~\cite[Remark~3.8]{BugarVrana2025}, $S_0$ is automatically a subsemiring of $S$ and $g|_{S_0}$ is $S_0$-spectral (both additive and multiplicative on $S_0$): indeed, if $x,y \in S_0$, then
+\[
+  g(x) + g(y) = f(x) + f(y) \le f(x \oplus y) \le g(x \oplus y) \le g(x) + g(y)
+\]
+and
+\[
+  g(x)g(y) = f(x)f(y) \le f(x \otimes y) \le g(x \otimes y) \le g(x)g(y),
+\]
+so equality holds throughout and $x \oplus y, x \otimes y \in S_0$.
+(Note that direct sums of flat-spectrum states such as $\ket{e_{AB}(2)} \oplus \ket{e_{BC}(2)}$ need not have flat marginals, so $g$ need not equal $\prod_b (\rk_b)^{(1-\alpha)\theta(b)}$ on them; rather, the squeeze between $f$ and $g$ forces $g$ to be strictly smaller than that product and exactly additive on $S_0$.)
+By~\cite[Corollary~5.5]{BugarVrana2025}, every vector $\ket{\psi}$ whose marginals $\Tr_S\ketbra{\psi}{\psi}$ are all proportional to projections belongs to $S_0$ and satisfies
+\begin{equation}\label{eq:bv-flat}
+  F^{\alpha,\GG}(\ket{\psi}) = \norm{\psi}_2^{2\alpha} \prod_{b=\{S,[k]\setminus S\} \in B_k} \bigl(\rk\Tr_S\ketbra{\psi}{\psi}\bigr)^{(1-\alpha)\theta(b)}.
+\end{equation}
+In particular, $S_0$ simultaneously contains all scalars $\sqrt{p}\,\ket{1}$ ($p > 0$) and all $\binom{k}{2}$ families of EPR wires $\ket{e_{uv}(d)}$ ($u \ne v \in [k]$, $d \ge 1$).
+By~\cite[Remark~3.8 and Corollary~3.24 (with $F = \emptyset$)]{BugarVrana2025} applied to the $S_0$-spectral upper functional $g = F^{\alpha,\GG}$ (or equivalently, by Zuiddam's subsemiring extension theorem~\cite[Corollary~2.18]{Zuiddam2018} / \cite[Corollary~3.25]{BugarVrana2025} applied to $g|_{S_0} \in \Delta(S_0,\preccurlyeq_{\LOCC})$), there exists a single global spectral point $h \in \Delta(\LOCC_k)$ with $h|_{S_0} = F^{\alpha,\GG}|_{S_0}$ (and with~\cite[Corollary~3.24]{BugarVrana2025}, $h \le F^{\alpha,\GG}$ everywhere).
+
+Every scalar vector $\sqrt{p}\,\ket{1}$ ($p > 0$) has all marginals proportional to rank-$1$ projections, so $\sqrt{p}\,\ket{1} \in S_0$ and $h(\sqrt{p}\,\ket{1}) = F^{\alpha,\GG}(\sqrt{p}\,\ket{1}) = p^\alpha$; hence $h \in \Delta_\alpha(\LOCC_k)$.
+Likewise, for every $u \ne v \in [k]$ and $d \ge 1$, every marginal of $\ket{e_{uv}(d)}$ is either $\frac{1}{d}I_d$ (if $b$ separates $u,v$) or rank-$1$ (otherwise), so $\ket{e_{uv}(d)} \in S_0$ and~\eqref{eq:bv-flat} gives
+\[
+  h(\ket{e_{uv}(d)}) = F^{\alpha,\GG}(\ket{e_{uv}(d)}) = \prod_{b \in B_k} d^{(1-\alpha)\theta(b)\one_{b\text{ separates }u,v}} = d^{(1-\alpha)d_\theta(u,v)}.
+\]
+Thus $d_h = d_\theta$.
+Setting $k=4$ and $\theta(AB|CD) = \theta(AD|BC) = 1/2$ gives $d_h(A,B)=d_h(B,C)=d_h(C,D)=d_h(D,A)=1/2$ and $d_h(A,C)=d_h(B,D)=1$.
+Finally, every finite metric space $(X,d)$ embedding isometrically into $\ell_1$ is a nonnegative linear combination of cut metrics $d = \sum_{b \in B_k} c_b \one_b$ ($c_b \ge 0$); rescaling by $(\sum_b c_b)^{-1}$ yields a probability vector $\theta \in \mathcal{P}(B_k)$ realized by $h \in \Delta_\alpha(\LOCC_k)$.
+\end{proof}
+
+\subsection{Non-Analytic Breakdown of Bug\'ar--Vrana's $F^{\alpha,\GG}$ Below $\alpha = 1/2$}
+
+We recall the shifted crossing theorem of~\cite{OpenAIEuclid2026} (see also Section~\ref{sec:explicit} for an explicit single-block version).
+
+\begin{theorem}[Shifted crossing~\cite{OpenAIEuclid2026,Khoruzhii2026}]\label{thm:crossing}
+Let $t, u > 0$, $S = t^2 + u^2$, and $-S < \delta < S$.
+There exist sequences of positive integers $d_X, d_Y$ with $\log_2 d_X = nt + o(n)$ and $\log_2 d_Y = nu + o(n)$, and four-party tensors $T_+, T_- \in \CC^{d_X}_A \otimes \CC^{d_Y}_B \otimes \CC^{d_X}_C \otimes \CC^{d_Y}_D$ with integer entries, such that
+\[
+  \ket{E_{AC}(d_X)} \otimes \ket{E_{BD}(d_Y)} = \ket{T_+} + \ket{T_-},
+\]
+with flattening ranks $R_+ := \rk_{AB|CD}(T_+) \le 2^{n\sqrt{S+\delta}+o(n)}$ and $R_- := \rk_{AD|BC}(T_-) \le 2^{n\sqrt{S-\delta}+o(n)}$.
+\end{theorem}
+
+\begin{theorem}[Breakdown of Bug\'ar--Vrana below $\alpha = 1/2$]\label{thm:bv-breakdown}
+Let $b_1 = (AB|CD)$, $b_2 = (AD|BC)$, $b_3 = (AC|BD)$ be the three $2|2$ bipartitions of $\{A,B,C,D\}$, and let $\GG$ be any operator geometric mean on $B_4$ with weights $\theta \in \mathcal{P}(B_4)$ satisfying~\eqref{eq:theta-admissible}, i.e.\ $\theta(b_3) < (1 - 1/\sqrt{2})\min(\theta(b_1),\theta(b_2))$.
+Then there exist finite dimensions $(d_X,d_Y)$ and a threshold $\alpha_0(\theta) > 0$ such that for $\ket{\Phi} := \ket{e_{AC}(d_X)} \otimes \ket{e_{BD}(d_Y)}$:
+\begin{enumerate}[label=(\alph*)]
+\item For all $\alpha \in [1/2,1)$, $E^{\alpha,\GG}(\ket{\Phi})$ is constant and equals $\sum_{b \in B_4} \theta(b)\log_2 \rk_b(\Phi)$.
+\item For all $\alpha \in (0,\alpha_0(\theta))$,
+\[
+  F^{\alpha,\GG}(\ket{\Phi}) \;<\; \prod_{b \in B_4} F^{\alpha,A^{(b)}}(\ket{\Phi})^{\theta(b)}
+  \;=\; \prod_{b \in B_4} \bigl(\rk_b(\Phi)\bigr)^{(1-\alpha)\theta(b)},
+\]
+so $E^{\alpha,\GG}(\ket{\Phi}) < \sum_{b \in B_4}\theta(b)\log_2\rk_b(\Phi)$.
+\end{enumerate}
+In particular, $\alpha \mapsto E^{\alpha,\GG}(\ket{\Phi})$ undergoes a non-analytic phase transition somewhere in $[\alpha_0(\theta),1/2]$, showing that the hypothesis $\alpha \ge 1/2$ in~\cite[Corollary~5.5]{BugarVrana2025} cannot be dropped for small $\alpha$.
+\end{theorem}
+\begin{proof}
+Part (a) is~\cite[Corollary~5.5]{BugarVrana2025} (valid for any weight $\theta \in \mathcal{P}(B_4)$, including weights supported on a proper subset of $B_4$ via~\cite[Propositions~4.7--4.8]{BugarVrana2025}), since every marginal of $\ket{\Phi}$ is proportional to a projection, with ranks $\rk_A(\Phi) = \rk_C(\Phi) = d_X$, $\rk_B(\Phi) = \rk_D(\Phi) = d_Y$, $\rk_{b_1}(\Phi) = \rk_{b_2}(\Phi) = d_X d_Y$, and $\rk_{b_3}(\Phi) = 1$.
+
+For (b), apply Theorem~\ref{thm:crossing} with $t = u = 1$ and $\delta = 0$ (so $S = 2$ and $\log_2 d_X = \log_2 d_Y = n + o(n)$), and normalize by $(d_X d_Y)^{-1/2}$ to obtain $\ket{\Phi} = \ket{\Psi_+} + \ket{\Psi_-}$ in $\mathcal{H} = \CC^{d_X}_A \otimes \CC^{d_Y}_B \otimes \CC^{d_X}_C \otimes \CC^{d_Y}_D$ with $\rk_{b_1}(\Psi_+) = R_+ \le 2^{\sqrt{2}\,n + o(n)}$ and $\rk_{b_2}(\Psi_-) = R_- \le 2^{\sqrt{2}\,n + o(n)}$.
+(By the Sharp Common Crossing Exponent Corollary of~\cite{OpenAIEuclid2026}, the common rate $\sqrt{t^2+u^2} = \sqrt{2}$ is optimal over every field, so the weight boundary $1 - 1/\sqrt{2}$ in~\eqref{eq:theta-admissible} cannot be enlarged via any lower-rank crossing decomposition.)
+Set $D := d_X d_Y$ and $P := \prod_{b \in B_4} \rk_b(\Phi)^{\theta(b)}$.
+
+For any unnormalized vector $\ket{\Psi} \in \mathcal{H}$ and any bipartition $b = \{S,[4]\setminus S\}$, H\"older's inequality for $\alpha \in (0,1)$ gives
+\[
+  F^{\alpha,A^{(b)}}(\ket{\Psi})
+  = \Tr\bigl((\Tr_S\ketbra{\Psi}{\Psi})^\alpha\bigr)
+  = \norm{\Psi}_2^{2\alpha} \Tr\Bigl(\bigl(\Tr_S(\ketbra{\Psi}{\Psi}/\norm{\Psi}_2^2)\bigr)^\alpha\Bigr)
+  \le \norm{\Psi}_2^{2\alpha}\,\bigl(\rk_b(\Psi)\bigr)^{1-\alpha}.
+\]
+Inside $\mathcal{H}$, every vector satisfies $\rk_A \le d_X = \rk_A(\Phi)$, $\rk_B \le d_Y = \rk_B(\Phi)$, $\rk_C \le d_X = \rk_C(\Phi)$, $\rk_D \le d_Y = \rk_D(\Phi)$, $\rk_{b_1} \le D$, $\rk_{b_2} \le D$, and $\rk_{b_3} \le \min(d_X^2,d_Y^2) \le D$.
+Combining this with~\eqref{eq:bv-upper} (which holds for \emph{all} $\alpha \in (0,1)$!) gives
+\begin{align*}
+  \frac{F^{\alpha,\GG}(\ket{\Psi_+})}{P^{1-\alpha}}
+  &\;\le\; \norm{\Psi_+}_2^{2\alpha} \Bigl(\frac{R_+}{D}\Bigr)^{(1-\alpha)\theta(b_1)} D^{(1-\alpha)\theta(b_3)},\\
+  \frac{F^{\alpha,\GG}(\ket{\Psi_-})}{P^{1-\alpha}}
+  &\;\le\; \norm{\Psi_-}_2^{2\alpha} \Bigl(\frac{R_-}{D}\Bigr)^{(1-\alpha)\theta(b_2)} D^{(1-\alpha)\theta(b_3)}.
+\end{align*}
+As $n \to \infty$,
+\[
+  \frac{1}{n}\log_2\left[\Bigl(\frac{R_+}{D}\Bigr)^{\theta(b_1)} D^{\theta(b_3)}\right]
+  \;\to\; -(2-\sqrt{2})\theta(b_1) + 2\theta(b_3) \;<\; 0
+\]
+by hypothesis~\eqref{eq:theta-admissible}, and symmetrically $-(2-\sqrt{2})\theta(b_2) + 2\theta(b_3) < 0$.
+Hence we may fix a \emph{single finite} $n$ (and thus fixed finite $d_X, d_Y, R_\pm, \norm{\Psi_\pm}_2$) such that
+\begin{equation}\label{eq:alpha0-gap}
+  \Bigl(\frac{R_+}{D}\Bigr)^{\theta(b_1)} D^{\theta(b_3)}
+  \;+\;
+  \Bigl(\frac{R_-}{D}\Bigr)^{\theta(b_2)} D^{\theta(b_3)} \;<\; 1.
+\end{equation}
+Since $F^{\alpha,\GG}$ is an order-$\alpha$ upper functional for all $\alpha \in (0,1)$~\cite[Theorem~4.5]{BugarVrana2025}, Lemma~\ref{lem:coherent-erasure} applies unconditionally at every $\alpha \in (0,1)$, yielding
+\begin{equation}\label{eq:bv-ratio}
+  \frac{F^{\alpha,\GG}(\ket{\Phi})}{P^{1-\alpha}}
+  \;\le\; 2^\alpha\left[
+    \norm{\Psi_+}_2^{2\alpha} \Bigl(\frac{R_+}{D}\Bigr)^{(1-\alpha)\theta(b_1)} D^{(1-\alpha)\theta(b_3)}
+    \;+\;
+    \norm{\Psi_-}_2^{2\alpha} \Bigl(\frac{R_-}{D}\Bigr)^{(1-\alpha)\theta(b_2)} D^{(1-\alpha)\theta(b_3)}
+  \right].
+\end{equation}
+With $(d_X,d_Y,R_\pm,\norm{\Psi_\pm}_2)$ fixed, the right-hand side of~\eqref{eq:bv-ratio} is continuous in $\alpha \in [0,1)$ and strictly less than $1$ at $\alpha = 0$ by~\eqref{eq:alpha0-gap}.
+Therefore there exists $\alpha_0(\theta) > 0$ such that $F^{\alpha,\GG}(\ket{\Phi}) < P^{1-\alpha}$ for all $\alpha \in (0,\alpha_0(\theta))$.
+\end{proof}
+
+\subsection{Universal Obstructions in $\Delta_\alpha(\LOCC_4)$ and $\Delta_\alpha(\LOCC_8)$}
+
+We now lift the obstruction from Bug\'ar and Vrana's specific construction $F^{\alpha,\GG}$ to \emph{every} element of the asymptotic spectrum $\Delta_\alpha(\LOCC_k)$.
+
+\begin{theorem}[Universal $\alpha$-LOCC spectral obstruction on four-point $\ell_p$ squares]\label{thm:universal-obstruction}
+Let $d$ be any four-point metric on $\{A,B,C,D\}$ satisfying
+\begin{equation}\label{eq:4pt-obstruct}
+  \max\Bigl\{
+    d(A,B) + d(C,D) + \sqrt{2}\,d(B,C),\;
+    d(A,D) + d(B,C) + \sqrt{2}\,d(C,D)
+  \Bigr\}
+  \;<\; d(A,C) + d(B,D).
+\end{equation}
+In particular, let $d$ be the four-point $\ell_p$ square ($d_{\mathrm{side}} = s > 0$, $d_{\mathrm{diag}} = 2^{1/p}s$) with
+\[
+  1 \;\le\; p \;<\; p_* := \frac{1}{\log_2(1 + 1/\sqrt{2})} \;\approx\; 1.2960867330,
+\]
+including the $\ell_1$ Hamming square ($p=1$, $s=1/2$).
+Then there exists $\alpha_{\mathrm{spec}}(d) > 0$ such that for every $\alpha \in [0,\alpha_{\mathrm{spec}}(d))$, \emph{no} spectral point $h \in \Delta_\alpha(\LOCC_4)$ satisfies $d_h = d$.
+\end{theorem}
+\begin{proof}
+For $\alpha = 0$, $\Delta_0(\LOCC_4) = \Delta(\CC,4)$ is Strassen's asymptotic spectrum of complex $4$-tensors, where local linear maps act directly by restriction monotonicity ($h(\ket{\Psi_+}) \le h(\ket{\Omega_+})$) and ordinary vector addition satisfies $h(\ket{\Psi_+}+\ket{\Psi_-}) \le h(\ket{\Psi_+}) + h(\ket{\Psi_-})$, yielding $1 \le Q_+ + Q_-$ directly (recovering the $\alpha=0$ obstruction of~\cite{OpenAIEuclid2026}).
+We now treat $\alpha \in (0,1)$, where $h$ satisfies~\ref{ax:scale}--\ref{ax:proj}.
+
+Let $\ket{\Phi} = \ket{e_{AC}(d_X)} \otimes \ket{e_{BD}(d_Y)} = \ket{\Psi_+} + \ket{\Psi_-}$ be a fixed crossing decomposition from Theorem~\ref{thm:crossing} with $t=u=1$, $\delta=0$ (so $d_X = 2^{n+o(n)}$, $d_Y = 2^{n+o(n)}$, $R_\pm = 2^{\sqrt{2}\,n + o(n)}$, where the $\sqrt{2}$ exponent is sharp by the Sharp Common Crossing Exponent Corollary of~\cite{OpenAIEuclid2026}, making $p_* = 1/\log_2(1+1/\sqrt{2})$ optimal for this four-terminal crossing mechanism).
+Write the Schmidt decomposition of $\ket{\Psi_+}$ across $AB|CD$ as
+\begin{gather*}
+  \ket{\Psi_+} = \sum_{r=1}^{R_+} \ket{\alpha_r}_{AB} \otimes \ket{\beta_r}_{CD},\\
+  \ket{\alpha_r}_{AB} = \sum_{i=1}^{d_X}\sum_{b=1}^{d_Y} (\alpha_r)_{i,b}\ket{i}_A\ket{b}_B,
+  \qquad
+  \ket{\beta_r}_{CD} = \sum_{c=1}^{d_X}\sum_{j=1}^{d_Y} (\beta_r)_{c,j}\ket{c}_C\ket{j}_D.
+\end{gather*}
+Consider the three-wire state $\ket{\Omega_+} := \ket{e_{AB}(d_X)} \otimes \ket{e_{BC}(R_+)} \otimes \ket{e_{CD}(d_Y)}$.
+Define linear maps $M_B : \CC^{d_X} \otimes \CC^{R_+} \to \CC^{d_Y}$ and $M_C : \CC^{R_+} \otimes \CC^{d_Y} \to \CC^{d_X}$ by
+\[
+  M_B(\ket{i}\otimes\ket{r}) := \sum_{b=1}^{d_Y} (\alpha_r)_{i,b}\ket{b},
+  \qquad
+  M_C(\ket{r}\otimes\ket{j}) := \sum_{c=1}^{d_X} (\beta_r)_{c,j}\ket{c}.
+\]
+Direct expansion gives
+\[
+  (I_A \otimes M_B \otimes M_C \otimes I_D)\ket{\Omega_+} = (d_X R_+ d_Y)^{-1/2}\ket{\Psi_+}.
+\]
+Set $K_+ := \sqrt{d_X R_+ d_Y}\,\norm{M_B}_\infty \norm{M_C}_\infty < \infty$, which depends \emph{only} on the fixed vector $\ket{\Psi_+}$.
+By Lemma~\ref{lem:contraction} and~\ref{ax:scale}, every $h \in \Delta_\alpha(\LOCC_4)$ satisfies
+\[
+  h(\ket{\Psi_+}) \;\le\; K_+^{2\alpha}\, h(\ket{\Omega_+})
+  \;=\; K_+^{2\alpha}\, d_X^{(1-\alpha)d_h(A,B)}\, R_+^{(1-\alpha)d_h(B,C)}\, d_Y^{(1-\alpha)d_h(C,D)}.
+\]
+Symmetrically, writing $\ket{\Psi_-} = \sum_{r=1}^{R_-} \ket{\gamma_r}_{AD} \otimes \ket{\delta_r}_{BC}$ and applying local maps at $D$ and $C$ to $\ket{\Omega_-} := \ket{e_{AD}(d_X)} \otimes \ket{e_{DC}(R_-)} \otimes \ket{e_{CB}(d_Y)}$ yields a finite constant $K_-$, independent of $h$ and $\alpha$, such that
+\[
+  h(\ket{\Psi_-}) \;\le\; K_-^{2\alpha}\, d_X^{(1-\alpha)d_h(A,D)}\, R_-^{(1-\alpha)d_h(C,D)}\, d_Y^{(1-\alpha)d_h(B,C)}.
+\]
+Meanwhile $h(\ket{\Phi}) = d_X^{(1-\alpha)d_h(A,C)}\, d_Y^{(1-\alpha)d_h(B,D)}$.
+Applying Lemma~\ref{lem:coherent-erasure} to $h$ and dividing by $h(\ket{\Phi})$ gives
+\begin{equation}\label{eq:universal-master}
+  1 \;\le\; 2^\alpha\bigl(K_+^{2\alpha}\, Q_+^{1-\alpha} + K_-^{2\alpha}\, Q_-^{1-\alpha}\bigr),
+\end{equation}
+where
+\[
+  Q_+ := \frac{d_X^{d_h(A,B)}\, R_+^{d_h(B,C)}\, d_Y^{d_h(C,D)}}{d_X^{d_h(A,C)}\, d_Y^{d_h(B,D)}},
+  \qquad
+  Q_- := \frac{d_X^{d_h(A,D)}\, R_-^{d_h(C,D)}\, d_Y^{d_h(B,C)}}{d_X^{d_h(A,C)}\, d_Y^{d_h(B,D)}}.
+\]
+As $n \to \infty$,
+\[
+  \frac{1}{n}\log_2 Q_+ \to d(A,B) + d(C,D) + \sqrt{2}\,d(B,C) - d(A,C) - d(B,D),
+\]
+\[
+  \frac{1}{n}\log_2 Q_- \to d(A,D) + d(B,C) + \sqrt{2}\,d(C,D) - d(A,C) - d(B,D).
+\]
+Whenever both limits are strictly negative---which is precisely hypothesis~\eqref{eq:4pt-obstruct}---there exists a single fixed finite $n$ for which $Q_+ + Q_- < 1$.
+For the $\ell_p$ square ($d_{\mathrm{side}} = s$, $d_{\mathrm{diag}} = 2^{1/p}s$),~\eqref{eq:4pt-obstruct} becomes $(2 + \sqrt{2})s < 2\cdot 2^{1/p}s \iff 1 + 1/\sqrt{2} < 2^{1/p} \iff p < 1/\log_2(1 + 1/\sqrt{2}) = p_*$.
+Fixing such an $n$ fixes $Q_\pm, K_\pm$ independently of $h$ and $\alpha$; the right-hand side of~\eqref{eq:universal-master} is continuous in $\alpha \in [0,1)$ and equals $Q_+ + Q_- < 1$ at $\alpha = 0$, hence is strictly less than $1$ for all $\alpha \in [0,\alpha_{\mathrm{spec}}(d))$ for a strictly positive $\alpha_{\mathrm{spec}}(d) > 0$.
+\end{proof}
+
+\begin{theorem}[Non-Euclidean normed planes in $\Delta_\alpha(\LOCC_8)$]\label{thm:normed-plane}
+Let $(V, \norm{\cdot})$ be any non-Euclidean real normed plane, and fix a scale $\sigma_0 > 0$.
+Then there exist an eight-point configuration $W \subset V$ and a threshold $\alpha_{V,\sigma_0} > 0$ such that for all $\alpha \in [0,\alpha_{V,\sigma_0})$ and all $\sigma \ge \sigma_0$, no spectral point $h \in \Delta_\alpha(\LOCC_8)$ satisfies $d_h(u,v) = \sigma\norm{u-v}$ on $W$.
+\end{theorem}
+\begin{proof}
+By the proof of the Norm Rigidity Lemma in~\cite{OpenAIEuclid2026}, because $\norm{\cdot}$ violates the parallelogram law, there exist unit vectors $x,y \in V$ (smooth points with dual derivatives $f,g$), parameters $t,u > 0$, $-S < \delta < S$ ($S = t^2+u^2$), unit vectors $z_\pm$, and $\epsilon \in (0,1)$ such that placing four terminals $X_\pm = \pm x$, $Y_\pm = \pm y$ and four auxiliary centers $P_\pm = \pm \epsilon z_+$, $Q_\pm = \pm \epsilon z_-$ makes both exponential savings
+\[
+  \Delta_+ := 2(t+u) - \bigl(2t\norm{x-\epsilon z_+} + 2u\norm{y-\epsilon z_+} + 2\epsilon\sqrt{S+\delta}\bigr) > 0,
+\]
+\[
+  \Delta_- := 2(t+u) - \bigl(2t\norm{x-\epsilon z_-} + 2u\norm{y+\epsilon z_-} + 2\epsilon\sqrt{S-\delta}\bigr) > 0
+\]
+strictly positive.
+Take a crossing decomposition $\ket{\Phi} = \ket{\Psi_+} + \ket{\Psi_-}$ from Theorem~\ref{thm:crossing} for these $(t,u,\delta)$ and define the five-wire state on $\{X_\pm,Y_\pm,P_\pm\}$:
+\[
+  \ket{\Omega_+^{\mathrm{aux}}} := \ket{e_{X_+ P_+}(d_X)} \otimes \ket{e_{Y_+ P_+}(d_Y)} \otimes \ket{e_{P_+ P_-}(R_+)} \otimes \ket{e_{X_- P_-}(d_X)} \otimes \ket{e_{Y_- P_-}(d_Y)}.
+\]
+Writing $\ket{\Psi_+} = \sum_{r=1}^{R_+} \ket{\alpha_r}_{X_+ Y_+} \otimes \ket{\beta_r}_{X_- Y_-}$ as tensors $A_+ \in \CC^{d_X}\otimes\CC^{d_Y}\otimes\CC^{R_+}$ and $B_+ \in \CC^{d_X}\otimes\CC^{d_Y}\otimes\CC^{R_+}$, rank-$1$ linear contractions $L_{P_+}(\ket{i,j,r}) = (\alpha_r)_{i,j}/\norm{A_+}_2$ at $P_+$ and $L_{P_-}(\ket{i',j',r}) = (\beta_r)_{i',j'}/\norm{B_+}_2$ at $P_-$ map $\ket{\Omega_+^{\mathrm{aux}}}$ to $K_+^{-1}\ket{\Psi_+}\otimes\ket{0}_{P_+ P_- Q_+ Q_-}$ with $K_+ = d_X d_Y \sqrt{R_+}\norm{A_+}_2\norm{B_+}_2$.
+For $\alpha = 0$ the statement holds by~\cite{OpenAIEuclid2026} via restriction monotonicity and subadditivity ($1 \le Q_+^\sigma + Q_-^\sigma$).
+For $\alpha \in (0,1)$, applying the symmetric construction at $Q_\pm$ for $\ket{\Psi_-}$ and invoking Lemmas~\ref{lem:contraction} and~\ref{lem:coherent-erasure} yields
+\[
+  1 \;\le\; 2^\alpha\bigl(K_+^{2\alpha}\, Q_+^{(1-\alpha)\sigma} + K_-^{2\alpha}\, Q_-^{(1-\alpha)\sigma}\bigr),
+\]
+where $\frac{1}{n}\log_2 Q_\pm \to -\Delta_\pm < 0$.
+First choose a single fixed finite $n$ so that $Q_+ < 1$, $Q_- < 1$, and $Q_+^{\sigma_0} + Q_-^{\sigma_0} < 1$; this fixes the finite constants $K_+, K_- \ge 1$ independently of $h$, $\alpha$, and $\sigma$.
+For all $\sigma \ge \sigma_0$ we have $Q_\pm^{(1-\alpha)\sigma} \le Q_\pm^{(1-\alpha)\sigma_0}$, so the right-hand side is bounded above by $2^\alpha\bigl(K_+^{2\alpha} Q_+^{(1-\alpha)\sigma_0} + K_-^{2\alpha} Q_-^{(1-\alpha)\sigma_0}\bigr)$, which is continuous in $\alpha \in [0,1)$ and equals $Q_+^{\sigma_0} + Q_-^{\sigma_0} < 1$ at $\alpha = 0$.
+Hence there exists $\alpha_{V,\sigma_0} > 0$ such that the bound is strictly less than $1$ for all $\alpha \in [0,\alpha_{V,\sigma_0})$ and all $\sigma \ge \sigma_0$.
+\end{proof}
+
+\begin{remark}[Quantifier discipline on $\sigma_0$ and $K_\pm$]
+In the free-fermion crossing construction~\cite{OpenAIEuclid2026}, the integer coefficients of $T_\pm$ involve binomial factors up to $2^{O(n^2)}$, so $\log K_\pm$ can grow superlinearly in $n$.
+Fixing a single finite $n$ cleanly absorbs $K_\pm$ as $\alpha \to 0^+$ for any fixed metric $d$ or fixed scale floor $\sigma_0 > 0$, while leaving open whether $\alpha_{V,\sigma}$ stays uniformly bounded away from $0$ as $\sigma \to 0^+$.
+\end{remark}
+
+%======================================================================
+\section{An Explicit Single-Block Finite-Dimensional Witness}\label{sec:explicit}
+%======================================================================
+
+The asymptotic proof of Theorem~\ref{thm:crossing} in~\cite{OpenAIEuclid2026} sums over all mode-counts $m$ and energies $h, h' \le H$ with a polynomial overhead $(L+1)\operatorname{poly}(H+1)$ in the flattening ranks.
+Over $\CC$ (or $\mathbb{Q}$), restricting to a \emph{single} fixed particle-number and energy sector removes all polynomial overhead and yields concrete, directly verifiable finite-dimensional witnesses.
+
+\begin{proposition}[Polynomial-overhead-free single-block crossing witness]\label{prop:single-block}
+In the free-fermion exterior algebra of~\cite[Appendix]{OpenAIEuclid2026}, fix integers $m \ge 1$, $h_0, E_0 \in \frac12\NN$ with $2h_0 \equiv m \pmod 2$, and set $L := 2h_0 - 1$.
+Let $\mathcal{I}_{m,h_0} := \{I \subset \ZZ_{\ge 0} : |I| = m,\; \sum_{i\in I}(i+\tfrac12) = h_0\}$ (cardinality $d_X$) and $\mathcal{E}_{E_0} := \{\alpha \subset \ZZ_{\ge 0} : \sum_{i\in\alpha}(i+\tfrac12) = E_0\}$ (cardinality $d_Y$).
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item The pairing matrix $C_{IJ} = (-1)^{\binom{m}{2} + \sum_{i\in I}i} \det\bigl[\binom{i+j}{i}\bigr]_{i\in I,\,j\in J}$ ($I,J \in \mathcal{I}_{m,h_0}$) is up to a global sign symmetric positive definite, hence invertible over $\mathbb{Q}$.
+\item Extracting $[z^{-1}w^0]$ from $(z-w)^L\bigl(Y_I(z)Y_J(w) - (-1)^{m^2}Y_J(w)Y_I(z)\bigr) = C_{IJ}\sum_{s\in\ZZ} z^{-s-1}w^s\,\Id$ on $\mathcal{E}_{E_0}$ and applying $C^{-1}$ on the $I$-index yields an exact decomposition $\ket{E_{AC}(d_X)}\otimes\ket{E_{BD}(d_Y)} = \ket{T_+} + \ket{T_-}$ whose intermediate state $\gamma$ uniquely determines the binomial index $a$ via $h(\gamma) = E_0 + h_0 - a$ (for $T_+$) and $h(\gamma) = E_0 - h_0 + a$ (for $T_-$).
+\item Consequently, the flattening ranks satisfy the overhead-free bounds
+\[
+  R_+ \;\le\; \sum_{a=0}^{2h_0-1} \#\mathcal{E}_{E_0 + h_0 - a},
+  \qquad
+  R_- \;\le\; \sum_{a=0}^{2h_0-1} \#\mathcal{E}_{E_0 - h_0 + a}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Vandermonde's identity and Cauchy--Binet, $\det\bigl[\binom{i+j}{i}\bigr]_{i\in I,\,j\in J} = (P^{[m]}(P^{[m]})^{\mathsf T})_{IJ}$, where $P^{[m]}$ is the matrix of $m\times m$ minors of the lower-triangular Pascal matrix $P_{i\ell} = \binom{i}{\ell}$.
+Because $P^{[m]}$ is unit lower triangular in lexicographic order on all $m$-element subsets, its rows indexed by $\mathcal{I}_{m,h_0}$ are linearly independent; hence the restricted Gram matrix is strictly positive definite.
+Since $\sum_{i\in I} i = h_0 - m/2$ is constant on $\mathcal{I}_{m,h_0}$, $C$ itself is $\pm$ symmetric positive definite, proving~(i).
+In the $a$-th binomial term of $(z-w)^L$, $[w^{-a}]Y_J$ shifts energy by $h_0 - a$ and $[z^{-1-L+a}]Y_I$ shifts energy by $-1-L+a+h_0 = -h_0+a$.
+Because the input state $\beta \in \mathcal{E}_{E_0}$ has fixed energy $E_0$, the intermediate state energy uniquely determines $a$ in both terms, eliminating the factor $L+1$ and giving~(ii)--(iii).
+\end{proof}
+
+\paragraph{Computational verification.}
+The standalone script \texttt{verify\_alpha\_locc.py} verifies the SPD pairing matrix, exact operator identity, and unique energy-to-$a$ map of Proposition~\ref{prop:single-block} directly over $\ZZ$ (zero mismatches) across four small sectors $(m,2h_0,2E_0) \in \{(1,7,5), (2,12,8), (2,14,10), (3,15,7)\}$.
+At larger dimensions, exact integer dynamic programming evaluates the cardinalities $d_X, d_Y$ and the analytical rank upper bounds of Proposition~\ref{prop:single-block}(iii) (without explicitly constructing the $d_X d_Y \approx 9\times 10^9$-dimensional operators) and locates the minimal symmetric witnesses satisfying $\sqrt{R_+/(d_X d_Y)} + \sqrt{R_-/(d_X d_Y)} < 1$ (required for Theorem~\ref{thm:bv-breakdown} at $\theta(b_1)=\theta(b_2)=1/2$ and Theorem~\ref{thm:universal-obstruction} on $d_{\ell_1}$):
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$2h_0 = 2E_0$ & $m$ & $d_X$ & $d_Y$ & $D = d_X d_Y$ & $R_+$ (bound) & $R_-$ (bound) & $\sqrt{R_+/D} + \sqrt{R_-/D}$ \\
+\midrule
+$166$ & $8$ & $33{,}940$ & $71{,}483$ & $2{,}426{,}133{,}020$ & $604{,}330{,}176$ & $564{,}109{,}504$ & $0.981288 < 1$ \\
+$180$ & $8$ & $67{,}696$ & $133{,}358$ & $9{,}027{,}803{,}168$ & $1{,}552{,}922{,}644$ & $1{,}453{,}451{,}418$ & $0.815992 < 1$ \\
+\bottomrule
+\end{tabular}
+\caption{Explicit single-block witnesses from Proposition~\ref{prop:single-block} satisfying~\eqref{eq:alpha0-gap} at $\theta(b_1)=\theta(b_2)=1/2$. The global sign $(-1)^{\binom{m}{2}+h_0-m/2}$ of $C$ is $+1$ at $2h_0=180, m=8$ and $-1$ at $2h_0=166, m=8$. Because $\norm{\Psi_\pm}_2$ are not evaluated explicitly at these dimensions, these witnesses certify the $\alpha=0$ inequality~\eqref{eq:alpha0-gap} without giving an explicit numerical lower bound on $\alpha_0$.}
+\label{tab:witnesses}
+\end{table}
+
+%======================================================================
+\section{Companion Results and Open Problems}\label{sec:companions}
+%======================================================================
+
+\subsection{A Three-Line Cauchy--Schwarz Norm-Loss Bound for Crossing Decompositions}
+
+Any low-rank crossing decomposition $\ket{\Phi} = \ket{\Psi_+} + \ket{\Psi_-}$ must suffer exponential cancellation (a ``sign problem''): defining the asymptotic norm-growth exponent $\gamma := \liminf_{n\to\infty}\frac{1}{n}\log_2(\norm{\Psi_+}_2 + \norm{\Psi_-}_2)$ for unit-norm $\ket{\Phi}$, $\gamma$ must be strictly positive whenever $\rho < t+u$.
+Applying Bug\'ar--Vrana's $F^{\alpha,\GG}$ at $\alpha = 1/2$ and $\theta(b_1)=\theta(b_2)=1/2$ via~\eqref{eq:bv-ratio} yields the corollary $\norm{\Psi_+}_2 + \norm{\Psi_-}_2 \ge \Omega\bigl((D/\max(R_+,R_-))^{1/4}\bigr)$, i.e.\ $\gamma \ge (t+u-\rho)/4$.
+A three-line Cauchy--Schwarz argument on singular values improves the exponent obtained from $F^{1/2,\GG}$ via~\eqref{eq:bv-ratio} by an exact factor of~$2$:
+
+\begin{theorem}[Universal crossing norm-loss bound]\label{thm:cs-norm}
+Let $\ket{\Phi} = \ket{e_{AC}(d_X)}\otimes\ket{e_{BD}(d_Y)} = \ket{\Psi_+} + \ket{\Psi_-}$ with $D = d_X d_Y$, $R_+ = \rk_{AB|CD}(\Psi_+)$, and $R_- = \rk_{AD|BC}(\Psi_-)$.
+Then
+\begin{equation}\label{eq:cs-norm}
+  \sqrt{\frac{R_+}{D}}\,\norm{\Psi_+}_2 \;+\; \sqrt{\frac{R_-}{D}}\,\norm{\Psi_-}_2 \;\ge\; 1.
+\end{equation}
+In particular, if $d_X = 2^{nt+o(n)}$, $d_Y = 2^{nu+o(n)}$, and $\max(R_+,R_-) \le 2^{n\rho + o(n)}$ with $\rho < t+u$, then
+\[
+  \norm{\Psi_+}_2 + \norm{\Psi_-}_2 \;\ge\; 2^{n\frac{t+u-\rho}{2} - o(n)}.
+\]
+At $t=u=1$ and the sharp crossing rate $\rho = \sqrt{2}$ (optimal over every field by the Sharp Common Crossing Exponent Corollary of~\cite{OpenAIEuclid2026}), the cancellation exponent is at least $1 - 1/\sqrt{2} \approx 0.2929$.
+\end{theorem}
+\begin{proof}
+Viewing $\ket{\Phi}$ as a matrix across the cut $AB|CD$, all $D$ singular values equal $D^{-1/2}$, so the projection of $\ket{\Phi}$ onto any rank-$R_+$ matrix $M_+$ satisfies $|\langle\Phi, M_+\rangle_{\mathrm{HS}}| \le \sqrt{R_+/D}\,\norm{M_+}_{\mathrm{HS}}$ by Cauchy--Schwarz on singular values.
+Hence $|\braket{\Phi}{\Psi_+}| \le \sqrt{R_+/D}\,\norm{\Psi_+}_2$, and identically across $AD|BC$, $|\braket{\Phi}{\Psi_-}| \le \sqrt{R_-/D}\,\norm{\Psi_-}_2$.
+Summing gives $1 = \braket{\Phi}{\Phi} = \braket{\Phi}{\Psi_+} + \braket{\Phi}{\Psi_-} \le \sqrt{R_+/D}\,\norm{\Psi_+}_2 + \sqrt{R_-/D}\,\norm{\Psi_-}_2$.
+\end{proof}
+
+\subsection{Cut-by-Cut and Laminar Separation on Four Parties}
+
+In~\cite{BoteroEtAl2026}, laminar families of bipartitions (pairwise non-crossing cuts) are used to construct commuting spectral and quantum functionals on multipartite tensors.
+On four parties $\{A,B,C,D\}$, the three $2|2$ cuts $b_1=(AB|CD)$, $b_2=(AD|BC)$, $b_3=(AC|BD)$ pairwise cross, so every laminar probability distribution $\theta \in \mathcal{P}_{\mathrm{lam}}^4$ assigns positive weight to at most one $2|2$ cut.
+
+\begin{proposition}[Failure of flattening products and laminar functionals on the square]\label{prop:laminar}
+Define the four-party tensors
+\begin{gather*}
+  U_1(d) := E_{AB}(d)E_{CD}(d), \qquad U_2(d) := E_{AD}(d)E_{BC}(d), \\
+  T_{\mathrm{sq}}(d) := U_1(d) \oplus U_2(d), \qquad D(d) := E_{AC}(d)E_{BD}(d).
+\end{gather*}
+Then for every integer $d \ge 2$:
+\begin{enumerate}[label=(\roman*)]
+\item For every bipartition $b \in B_4$, $\rk_b(T_{\mathrm{sq}}(d)) > \rk_b(D(d))$; hence every flattening-rank product $F_\theta = \prod_{b \in B_4} \rk_b^{\theta(b)}$ ($\theta \in \mathcal{P}(B_4)$) yields only the trivial asymptotic conversion rate bound $\ge 1$ for $T_{\mathrm{sq}}(d) \to D(d)$.
+\item For every laminar distribution $\theta \in \mathcal{P}_{\mathrm{lam}}^4$ and every restriction-monotone functional $F$ that agrees with $\prod_{b\in B_4}\rk_b^{\theta(b)}$ on EPR-product tensors---in particular every laminar upper quantum functional $F^\theta$, lower quantum functional $F_\theta$, and laminar spectral point $h \in \Delta(\CC,4)$ sandwiched between them in~\cite{BoteroEtAl2026}---one has $F(T_{\mathrm{sq}}(d)) \ge F(D(d))$, again yielding only the trivial asymptotic rate bound $\ge 1$.
+\item By contrast, the Euclidean unit-square spectral point $F_{\mathrm{sq}} \in \Delta(\CC,4)$ given by the Euclidean Prices Theorem of~\cite{OpenAIEuclid2026} certifies the strictly sharper asymptotic rate bound $\le 1/\sqrt{2} + O(1/\log_2 d) \to 1/\sqrt{2}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Evaluating all $7$ bipartitions of $\{A,B,C,D\}$ (verified in \texttt{verify\_alpha\_locc.py}) yields:
+\begin{itemize}[nosep]
+\item On each of the four $1|3$ cuts: $\rk_b(U_1) = \rk_b(U_2) = \rk_b(D) = d$, and $\rk_b(T_{\mathrm{sq}}) = 2d > d$.
+\item On $b_1 = (AB|CD)$: $(\rk_{b_1}(U_1), \rk_{b_1}(U_2), \rk_{b_1}(D)) = (1, d^2, d^2)$, and $\rk_{b_1}(T_{\mathrm{sq}}) = d^2 + 1 > d^2$.
+\item On $b_2 = (AD|BC)$: $(\rk_{b_2}(U_1), \rk_{b_2}(U_2), \rk_{b_2}(D)) = (d^2, 1, d^2)$, and $\rk_{b_2}(T_{\mathrm{sq}}) = d^2 + 1 > d^2$.
+\item On $b_3 = (AC|BD)$: $(\rk_{b_3}(U_1), \rk_{b_3}(U_2), \rk_{b_3}(D)) = (d^2, d^2, 1)$, and $\rk_{b_3}(T_{\mathrm{sq}}) = 2d^2 > 1$.
+\end{itemize}
+This immediately yields~(i), since $F_\theta(T_{\mathrm{sq}}(d)) > F_\theta(D(d))$ for every $\theta \in \mathcal{P}(B_4)$.
+
+For~(ii), let $s_1 := \sum_{j \in \{A,B,C,D\}} \theta(\{j\})$ denote the total weight on the four $1|3$ cuts.
+Because $U_1(d)$, $U_2(d)$, and $D(d)$ are EPR-product tensors (flat spectrum on every bipartition), $F(U_1) = d^{w_1}$, $F(U_2) = d^{w_2}$, and $F(D) = d^{w_D}$ with
+\begin{align*}
+  w_1 &= s_1 + 2\theta(b_2) + 2\theta(b_3), &
+  w_2 &= s_1 + 2\theta(b_1) + 2\theta(b_3), &
+  w_D &= s_1 + 2\theta(b_1) + 2\theta(b_2).
+\end{align*}
+Since $\theta \in \mathcal{P}_{\mathrm{lam}}^4$ assigns positive weight to at most one of the pairwise crossing cuts $b_1, b_2, b_3$, we always have $\max(w_1, w_2) \ge w_D$ (if $\theta(b_1)=\theta(b_2)=0$ then $w_1=w_2 \ge w_D$; if $\theta(b_1)>0$ then $w_2=w_D$; if $\theta(b_2)>0$ then $w_1=w_D$).
+By restriction monotonicity ($T_{\mathrm{sq}}(d) = U_1(d)\oplus U_2(d) \ge U_1(d), U_2(d)$), it follows that $F(T_{\mathrm{sq}}(d)) \ge \max(F(U_1(d)), F(U_2(d))) = d^{\max(w_1,w_2)} \ge d^{w_D} = F(D(d))$ (and if $F$ is additive, $F(T_{\mathrm{sq}}(d)) = d^{w_1} + d^{w_2} > F(D(d))$ strictly).
+
+For~(iii), placing $\{A,B,C,D\}$ at the four corners of a unit square $S \subset \RR^2$ (mean width $W(S) = 2$, wire distances $d_{\mathrm{side}} = \sigma = 1/2$ and $d_{\mathrm{diag}} = \sqrt{2}\,\sigma = 1/\sqrt{2}$), the Euclidean Prices Theorem of~\cite{OpenAIEuclid2026} yields a spectral point $F_{\mathrm{sq}} = F_S \in \Delta(\CC,4)$ satisfying $F_{\mathrm{sq}}(T_{\mathrm{sq}}(d)) = 2 d^{2\sigma}$ and $F_{\mathrm{sq}}(D(d)) = d^{2\sqrt{2}\sigma}$, giving the asymptotic rate bound $\frac{2\sigma\log_2 d + 1}{2\sqrt{2}\sigma\log_2 d} = \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}\log_2 d} \to 1/\sqrt{2}$.
+\end{proof}
+
+\begin{remark}[PEPS vs.\ superpositions of arbitrary-topology tree tensor networks]
+By the One-Cut-Per-Summand Lemma of~\cite{OpenAIPTG2026} (which shows that a single planar wire-grid tensor cannot be approximated or decomposed via tree-like cuts without paying the grid-width penalty), an analogous remark applies directly to quantum many-body states: an $L \times L$ 2D Bell-pair grid PEPS cannot be written as a subexponential sum of arbitrary-topology MPS or tree tensor network states (TTNS) of subexponential bond dimension, even when each summand is allowed a distinct tree topology.
+\end{remark}
+
+\subsection{Open Problems: Exact Critical Exponent and Hyperbolic Space $\HH^2$}\label{sec:open}
+
+\begin{openproblem}[Exact value of $\alpha_c$]\label{op:alphac}
+The Main Theorem proves $0 < \alpha_c \le 1/2$ for the realizability of $d_{\ell_1}$ in $\Delta_\alpha(\LOCC_4)$.
+Is $\alpha_c = 1/2$ exactly---matching the exact breakdown point of Bug\'ar--Vrana's conjugate exponent $\alpha' = \alpha/(2\alpha-1)$---or does $d_{\ell_1}$ survive down to some intermediate $\alpha_c \in (0,1/2)$?
+Similarly, for fixed $\theta(b_1)=\theta(b_2)=1/2$, does $\alpha \mapsto E^{\alpha,\GG}(\ket{\Phi})$ break away from $\log_2(d_X d_Y)$ right at $\alpha = 1/2$?
+\end{openproblem}
+
+\begin{openproblem}[Hyperbolic space $\HH^2$ and the four-point hyperbolic tripod]\label{op:hyperbolic}
+Does the hyperbolic plane $\HH^2$ embed via wire distances into the $\alpha = 0$ tensor asymptotic spectrum $\Delta(\CC,k)$?
+Unlike $\ell_1^2$, $\HH^2$ passes every currently known spectral obstruction: shifted crossing (Theorem~\ref{thm:crossing}) holds everywhere on $\HH^2$, Busemann convexity holds, and hyperbolic Crofton half-perimeter is submodular on intersecting sets.
+Moreover, every four-point hyperbolic square has $d_{\mathrm{diag}}/s \in (1,\sqrt{2})$ and already embeds isometrically into Euclidean $\RR^3$ as a disphenoid.
+The minimal non-Euclidean finite test in $\HH^2$ is the \emph{four-point hyperbolic tripod} $\{O, A, B, C\}$ with $d(O,i) = R$ and $d(i,j) = L = \operatorname{arccosh}(1 + \tfrac32\sinh^2 R)$, which satisfies $\sqrt{3}\,R < L < 2R$ and cannot embed into any Hilbert space.
+By the geodesic star-extension characterization of~\cite{OpenAIEuclid2026}, realizing $\{O,A,B,C\}$ in $\Delta(\CC,4)$ is equivalent to finding a symmetric three-party spectral point $F \in \Delta(\CC,3)$ with normalized tripod exponent
+\[
+  \frac{g_F(1,1,1)}{L} = \frac{3R}{L} \;\in\; \Bigl(\frac32,\,\sqrt{3}\Bigr),
+\]
+strictly between the metric-tripod point $F_{\mathrm{CVZ}}$ (ratio $3/2$) and the Euclidean-plane point $F_\triangle$ (ratio $\sqrt{3}$, where generic $q\times q\times q$ tensors reach $q^{2/\sqrt{3}}$).
+\end{openproblem}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Anthropic2026}
+Anthropic, \emph{Crossing decompositions for four-party tensors}, cited in~\cite{OpenAIEuclid2026}.
+
+\bibitem{BoteroEtAl2026}
+A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On quantum functionals for higher-order tensors}, \href{https://arxiv.org/abs/2604.18283}{arXiv:2604.18283v1} (April 2026).
+
+\bibitem{BugarVrana2025}
+D.~Bug\'ar and P.~Vrana, \emph{Interpolating between R\'enyi entanglement entropies for arbitrary bipartitions via operator geometric means}, Ann.\ Henri Poincar\'e \textbf{26} (2025), \href{https://arxiv.org/abs/2208.14438}{arXiv:2208.14438v2}.
+
+\bibitem{JensenVrana2020}
+A.~K.~Jensen and P.~Vrana, \emph{The asymptotic spectrum of LOCC transformations}, IEEE Trans.\ Inform.\ Theory \textbf{66} (2020), no.~1, 155--166, \href{https://arxiv.org/abs/1807.05130}{arXiv:1807.05130}.
+
+\bibitem{Khoruzhii2026}
+K.~Khoruzhii, \emph{Integral fermionic crossing identity}, cited in~\cite{OpenAIEuclid2026}.
+
+\bibitem{OpenAIEuclid2026}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \texttt{openai/math} (November 2026).
+
+\bibitem{OpenAIPTG2026}
+OpenAI, \emph{Paths, trees, and grids in the asymptotic spectrum of tensors}, \texttt{openai/math} (2026).
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\bibitem{Vrana2020}
+P.~Vrana, \emph{A family of multipartite entanglement measures}, \href{https://arxiv.org/abs/2008.11108}{arXiv:2008.11108} (2020).
+
+\bibitem{Zuiddam2018}
+J.~Zuiddam, \emph{Algebraic complexity, asymptotic spectra and entanglement polytopes}, Ph.D.\ thesis, University of Amsterdam (2018).
+
+\end{thebibliography}
+
+\end{document}
