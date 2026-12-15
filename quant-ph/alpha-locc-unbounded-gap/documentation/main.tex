@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\SLOCC}{\mathrm{SLOCC}}
+\newcommand{\CUT}{\mathrm{CUT}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\!\langle#2|}
+\newcommand{\norm}[1]{\|#1\|}
+
+\title{Exact Cut-Cone Phase Transition at $\alpha = 1/2$ Without Free Fermions,\\
+Explicit $\alpha_c(d_{\ell_1}) \ge 1/3$, and (Given OpenAI 2026) Unbounded\\
+Multipartite LOCC-versus-SLOCC Conversion Gaps%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs.
+Verification code (\texttt{verify\_a3\_exact.py}) and recorded outputs (\texttt{verify\_a3\_exact.out}) are archived with this preprint.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish two further downstream advances on the wire-metric geometry of Jensen and Vrana's asymptotic spectrum $\Delta(\LOCC_k)$ of multipartite pure-state LOCC transformations~\cite{JensenVrana2020}, building on~\cite{MultiDAC2026A1,MultiDAC2026A2}.
+
+First, we remove all dependence of the global geometric phase transition in $\Delta_\alpha(\LOCC_k)$ on the free-fermion crossing construction and on~\cite{OpenAIEuclid2026}---relying only on published results of Strassen, Jensen--Vrana, and Bug\'ar--Vrana together with our companion preprints~\cite{MultiDAC2026A1,MultiDAC2026A2}---and pin its exact cut-cone threshold to $\alpha = 1/2$.
+The key mechanism is an exact three-step deterministic quantum teleportation lemma showing that \emph{every} four-party vector $\ket{\Psi} \in \CC^{d_X}_A\otimes\CC^{d_Y}_B\otimes\CC^{d_X}_C\otimes\CC^{d_Y}_D$ of flattening rank $R_+ = \rk_{AB|CD}(\Psi)$ satisfies $\ket{e_{AB}(d_X)}\otimes\ket{e_{BC}(R_+)}\otimes\ket{e_{CD}(d_Y)} \succcurlyeq_{\LOCC} \ket{\Psi}/\norm{\Psi}_2$ with probability~$1$, thereby replacing the operator-norm contraction penalties $K_\pm$ of~\cite{MultiDAC2026A1} with the pure Euclidean norm $\norm{\Psi}_2$.
+Combining this teleportation bound with the biased coherent-erasure quasinorm inequality of~\cite{MultiDAC2026A2} and the elementary SWAP identity $\ket{\Phi(d)} = \ket{\Psi_+(d)} + \ket{U_2(d)}$ ($\rk_{AB|CD}(\Psi_+) = \binom{d}{2}$, $\norm{\Psi_+(d)}_2^2 = 2(1-1/d)$) proves (independently of~\cite{OpenAIEuclid2026}):
+\begin{enumerate}[label=(\roman*),nosep]
+\item For every $k \ge 4$ and every crossing two-cut distribution $\theta \in \mathcal{P}(B_k)$ ($\theta_1 + \theta_2 = 1$, $\theta_1,\theta_2 > 0$), no global spectral point $h \in \Delta_\alpha(\LOCC_k)$ realizes $d_\theta$ for any $\alpha \in \bigl[0,\, \frac{\max(\theta_1,\theta_2)}{1+\max(\theta_1,\theta_2)}\bigr)$.
+Consequently, the full cut-cone realizability threshold satisfies
+\[
+  \alpha_c(\CUT_k) \;:=\; \inf\bigl\{\alpha \in [0,1) : \forall\,\theta \in \mathcal{P}(B_k),\; \exists\,h \in \Delta_\alpha(\LOCC_k)\text{ with }d_h = d_\theta\bigr\} \;=\; \frac12
+\]
+\emph{exactly} for every $k \ge 4$ (and is attained at $\alpha = 1/2$).
+\item For the symmetric four-point $\ell_1$ Hamming square $d_{\ell_1}$ ($\theta_1=\theta_2=1/2$),
+\[
+  \frac13 \;\le\; \alpha_c(d_{\ell_1}) \;\le\; \frac12
+\]
+with explicit finite witnesses from $d = 3$ ($\alpha \in [0, 0.0587]$) to $d = 134{,}724$ ($\alpha = 0.33$) and strictly positive curvature deficits across $[0, 1/3)$.
+At $\alpha = 0$, the four-qutrit ($d = 3$) identity $E_{AC}(3)E_{BD}(3) = T_+(3) + E_{AD}(3)E_{BC}(3)$ ($\rk_{AB|CD}(T_+(3)) = 3$) gives $9 \le 3\sqrt{3} + 3 \approx 8.196$, yielding a new elementary five-line proof of $d_{\ell_1} \notin \Delta(\CC,4)$ (originally proved via the Curvature Theorem in~\cite{OpenAIEuclid2026}) without free fermions; at $d = 7$ it certifies $d_F(A,C) + d_F(B,D) \le 1.883726$ and obstructs four-point $\ell_p$ squares (at side $1/2$) on a positive interval $[0,\alpha(p))$ for all $p \in [1, 1.094584)$ (new as an OpenAI-free range; given~\cite{OpenAIEuclid2026}, \cite[Theorem~3.4]{MultiDAC2026A1} excludes $p < p_* \approx 1.2961$ on a positive $\alpha$-interval and the four-point $\mathrm{CAT}(0)$ inequality of~\cite{OpenAIEuclid2026} excludes every $p < 2$ at $\alpha = 0$).
+\item Conversely, Cauchy--Schwarz norm loss ($\sqrt{R_+/D}\norm{\Psi_+}_2 + \sqrt{R_-/D}\norm{\Psi_-}_2 \ge 1$) imposes an exact barrier at $\alpha = 1/3$ for any two-term crossing decomposition of $\ket{\Phi}$ bounded via the three-wire path teleportation bound of Corollary~\ref{cor:norm-only} and~\eqref{eq:quasinorm-recall} on symmetric $d_{\ell_1}$, which our elementary SWAP identity saturates.
+\end{enumerate}
+
+Second, we lift the $\sqrt{2}$ four-party LOCC-versus-SLOCC conversion gap of~\cite{MultiDAC2026A2} to an \emph{unbounded} $\sqrt{m+1} = \Theta(\sqrt{\log k_m})$ multipartite separation on the Gupta--Newman--Rabinovich--Sinclair diamond graph family $G_m$~\cite{GNRS2004,NR2003} ($m \ge 1$, $k_m = \frac23(4^m+2)$ parties, $4^m$ edges).
+For the globally entangled edge superposition $\ket{\widehat{T}_{G_m}(d)} = 2^{-m}\bigoplus_{e\in E(G_m)}\ket{e(d)}$ and vertex-disjoint diagonal target $\ket{D_{G_m}(d)}$ ($4^m$ Bell pairs weighted by scale $W_\ell = 2^{m-\ell+1}$), we prove (independently of~\cite{OpenAIEuclid2026}) via a recursive $2^m$-cut distribution $\theta_m$ and an exact edge-disjoint path-swapping decomposition $\ket{G_m(d)}^{\otimes(m+1)} \succcurlyeq_{\LOCC} \ket{D_{G_m}(d)}$ that $\lim_{d\to\infty} E_{\LOCC} = \lim_{d\to\infty} E^*(0) = \frac{1}{(m+1)4^m}$ (while at $r = 0$, the finite-$d$ LOCC upper bound is already bipartite via any single cut $C \in \mathcal{C}_m$, the multipartite content resides in the strong-converse regime $r \ge 2m$---where every single-bipartition R\'enyi entropy gives only $> \frac{1}{4^m}$ for every finite $d \ge 2$ and $\alpha \in [0,1)$---and on the SLOCC side, to which every flattening-rank product and every $\alpha = 0$ laminar quantum functional of~\cite{BoteroEtAl2026} is blind by a factor of at least $\sqrt{m+1}$).
+Given~\cite{OpenAIEuclid2026}, carrying the Enflo / Newman--Rabinovich short-diagonals telescoping inequality~\cite{Enflo1969,NR2003} to $\mathrm{CAT}(0)$ spaces (requiring no Ptolemy inequality) and pairing it with an exact orthogonal Haar Euclidean embedding $\phi_m : V(G_m) \to \RR^{(4^m+2)/3}$ and compactness of $\Delta(\LOCC_{k_m})$ yields the limiting large-error-exponent / SLOCC rate $\lim_{d\to\infty} \lim_{r\to\infty} E^*(r) = \lim_{d\to\infty} E_{\SLOCC} = \frac{1}{\sqrt{m+1}\,4^m}$, establishing an asymptotic conversion jump of $\sqrt{m+1} \to \infty$ (with strict finite-$d$ separation above an explicit threshold $d_0(m)$).
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+In two companion papers~\cite{MultiDAC2026A1,MultiDAC2026A2}, we initiated the study of the wire-metric geometry of the order-$\alpha$ slice $\Delta_\alpha(\LOCC_k)$ of Jensen and Vrana's asymptotic spectrum $\Delta(\LOCC_k)$ of $k$-partite pure-state LOCC transformations~\cite{JensenVrana2020}.
+For $\alpha \in [1/2,1)$, combining~\cite[Section~II]{JensenVrana2020} with Bug\'ar and Vrana's operator-geometric-mean construction~\cite[Corollaries~3.24 and~5.5]{BugarVrana2025} shows (independently of~\cite{OpenAIEuclid2026}) that every convex combination of bipartition cut metrics $d_\theta$ ($\theta \in \mathcal{P}(B_k)$)---including the four-point $\ell_1$ Hamming square $d_{\ell_1}$---is realized as the canonical wire pseudometric $d_h$ of a global spectral point $h \in \Delta_\alpha(\LOCC_k)$~\cite[Proposition~3.1]{MultiDAC2026A1}.
+Below $\alpha = 1/2$,~\cite{MultiDAC2026A2} proved (independently of~\cite{OpenAIEuclid2026}) that the flat-spectrum product formula~\cite[Corollary~5.5]{BugarVrana2025} for Bug\'ar and Vrana's explicit upper functionals $F^{\alpha,\GG}$ does not extend to any $\alpha \in (0,1/2)$ on crossing two-cut weights (ruling out all spectral points $h \le F^{\alpha,\GG}$).
+
+However, for \emph{arbitrary} global spectral points $h \in \Delta_\alpha(\LOCC_k)$ (not assumed to lie below $F^{\alpha,\GG}$), two major limitations remained in~\cite{MultiDAC2026A1,MultiDAC2026A2}:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Conditional and non-explicit global obstruction:} The global spectral phase transition $0 < \alpha_c(d_{\ell_1}) \le 1/2$ in~\cite[Main Theorem~(2)--(3)]{MultiDAC2026A1} depended on the shifted free-fermion crossing theorem of~\cite{OpenAIEuclid2026} and yielded no explicit positive lower bound on $\alpha_c(d_{\ell_1})$ because local linear-contraction bounds introduced large operator-norm constants $K_\pm$.
+In particular, it remained open whether a global phase transition in $\Delta_\alpha(\LOCC_k)$ could be established independently of~\cite{OpenAIEuclid2026}, whether an explicit lower bound on $\alpha_c(d_{\ell_1})$ could be proved, and whether the full cut cone $\CUT_k$ transitions sharply at $\alpha = 1/2$.
+\item \emph{Bounded versus unbounded operational separation:} The operational LOCC-versus-SLOCC conversion gap of~\cite[Theorem~4.3]{MultiDAC2026A2} on four-party Bell-pair superpositions gave a fixed asymptotic multiplicative jump of $\sqrt{2}$ (from $\frac12$ to $\frac{1}{\sqrt{2}}$ as $d \to \infty$).
+It remained open whether multipartite entanglement transformations exhibit an \emph{unbounded} asymptotic conversion gap between deterministic zero-error-exponent LOCC and probabilistic LOCC / SLOCC as the number of parties $k$ grows.
+\end{enumerate}
+
+In this paper we resolve both questions cleanly.
+\begin{itemize}[nosep]
+\item In Section~\ref{sec:teleport}, we replace the local contraction lemma of~\cite{MultiDAC2026A1} with an exact three-step deterministic quantum teleportation lemma (Lemma~\ref{lem:teleport}), completely eliminating the constants $K_\pm$ in favor of the pure Euclidean norm $\norm{\Psi}_2$.
+\item In Section~\ref{sec:uncond}, we combine Lemma~\ref{lem:teleport} with the biased coherent-erasure quasinorm inequality of~\cite{MultiDAC2026A2} and the elementary SWAP identity $\ket{\Phi(d)} = \ket{\Psi_+(d)} + \ket{U_2(d)}$ to prove (independently of~\cite{OpenAIEuclid2026}) that $\frac13 \le \alpha_c(d_{\ell_1}) \le \frac12$ and $\alpha_c(\CUT_k) = \frac12$ exactly for all $k \ge 4$ (Theorem~\ref{thm:global-swap} and Corollaries~\ref{cor:alphac-third}--\ref{cor:cut-half}), including a new elementary five-line four-qutrit ($d=3$) proof of $d_{\ell_1} \notin \Delta(\CC,4)$ (originally established via the Curvature Theorem in~\cite{OpenAIEuclid2026}).
+We then prove (Proposition~\ref{prop:cs-barrier}) that Cauchy--Schwarz norm loss places an exact barrier at $\alpha = 1/3$ for any two-term crossing decomposition of $\ket{\Phi}$ bounded via the three-wire path teleportation bound of Corollary~\ref{cor:norm-only} and~\eqref{eq:quasinorm-recall} on symmetric $d_{\ell_1}$.
+\item In Section~\ref{sec:diamond}, we construct an infinite multipartite conversion family on the Gupta--Newman--Rabinovich--Sinclair diamond graphs $G_m$~\cite{GNRS2004,NR2003} ($k_m = \frac23(4^m+2)$ parties) whose deterministic LOCC rate approaches $\frac{1}{(m+1)4^m}$ as $d \to \infty$ (independent of~\cite{OpenAIEuclid2026}) while its large-error-exponent / SLOCC rate approaches $\frac{1}{\sqrt{m+1}\,4^m}$ as $d \to \infty$ (given~\cite{OpenAIEuclid2026}), achieving an unbounded asymptotic multiplicative jump of $\sqrt{m+1} = \Theta(\sqrt{\log k_m})$ while separating the strong-converse LOCC upper bound from all flattening-rank products, all single-bipartition R\'enyi entropies at $r \ge 2m$, and all $\alpha = 0$ laminar quantum functionals of~\cite{BoteroEtAl2026}.
+\end{itemize}
+
+\paragraph{Dependency transparency.}
+Throughout this paper, ``independent of~\cite{OpenAIEuclid2026}'' means requiring neither the free-fermion crossing construction nor the $\mathrm{CAT}(0)$ Curvature or Euclidean Prices theorems of~\cite{OpenAIEuclid2026}.
+All results in Sections~\ref{sec:teleport} and~\ref{sec:uncond} (Lemma~\ref{lem:teleport}, Corollary~\ref{cor:norm-only}, Theorem~\ref{thm:global-swap}, Corollaries~\ref{cor:alphac-third} and~\ref{cor:cut-half}, Proposition~\ref{prop:cs-barrier}) together with Lemma~\ref{lem:diamond-geom} and Theorem~\ref{thm:diamond-gap}(a)--(b) in Section~\ref{sec:diamond} are \textbf{completely independent of~\cite{OpenAIEuclid2026}}; they rest on published results of Strassen~\cite{Strassen1988}, Jensen--Vrana~\cite{JensenVrana2020}, and Bug\'ar--Vrana~\cite{BugarVrana2025}, together with elementary results from our own companion preprints~\cite{MultiDAC2026A1} (Lemma~2.3, Proposition~3.1, Theorem~5.1) and~\cite{MultiDAC2026A2} (Theorem~2.2, Proposition~4.1).
+Only Theorem~\ref{thm:diamond-gap}(c) and Corollary~\ref{cor:unbounded-jump} (determining the SLOCC / large-$r$ rate bounds approaching $\frac{1}{\sqrt{m+1}\,4^m}$) invoke the $\mathrm{CAT}(0)$ Curvature Theorem (whose proof in~\cite{OpenAIEuclid2026} uses the shifted free-fermion crossing construction via Lemma~``Norm rigidity'') and the Euclidean Prices Theorem of OpenAI~\cite{OpenAIEuclid2026}.
+
+%======================================================================
+\section{Exact Three-Wire Deterministic Teleportation Bound}\label{sec:teleport}
+%======================================================================
+
+We recall briefly the setup of~\cite{JensenVrana2020,BugarVrana2025,MultiDAC2026A1,MultiDAC2026A2}.
+Every spectral point $h \in \Delta(\LOCC_k)$ of $k$-partite pure-state LOCC transformations is additive under tensor direct sum $\oplus$, multiplicative under tensor product $\otimes$, invariant under local isometries, monotone under exact deterministic LOCC ($\ket{\psi} \succcurlyeq_{\LOCC} \ket{\varphi} \implies h(\ket{\psi}) \ge h(\ket{\varphi})$), normalized by $h(\ket{1}) = 1$, and satisfies $h(\sqrt{p}\,\ket{\psi}) = p^\alpha h(\ket{\psi})$ for a unique scaling order $\alpha \in [0,1]$~\cite[Theorem~3.1 and Proposition~3.2]{JensenVrana2020}.
+Write $\Delta_\alpha(\LOCC_k)$ for the order-$\alpha$ slice; at $\alpha = 0$, $\Delta_0(\LOCC_k) = \Delta(\CC, k)$ is Strassen's asymptotic spectrum of complex order-$k$ tensors~\cite{Strassen1988} (indeed, $\Delta_0(\LOCC_k) \subseteq \Delta(\CC,k)$ by~\cite[Section~III]{JensenVrana2020}, and conversely every $F \in \Delta(\CC,k)$ is monotone under arbitrary SLOCC---hence under deterministic LOCC---and scale-invariant, so $F \in \Delta_0(\LOCC_k)$).
+For $\alpha \in [0,1)$ and $h \in \Delta_\alpha(\LOCC_k)$, the canonical wire pseudometric $d_h : [k]\times[k] \to [0,1]$ is uniquely defined by
+\[
+  h\bigl(\ket{e_{uv}(d)}\bigr) \;=\; d^{(1-\alpha)d_h(u,v)} \qquad (u \ne v \in [k],\; d \ge 1),
+\]
+where $\ket{e_{uv}(d)} := \frac{1}{\sqrt{d}}\sum_{i=1}^d \ket{i}_u\ket{i}_v \otimes \bigotimes_{w \notin \{u,v\}}\ket{0}_w$~\cite[Lemma~2.3]{MultiDAC2026A1}.
+Furthermore, for every $\alpha \in (0,1]$ and any finite collection of vectors $\ket{\Psi_1},\dots,\ket{\Psi_M}$ in the same $k$-partite Hilbert space, the biased coherent-erasure quasinorm inequality~\cite[Theorem~2.2]{MultiDAC2026A2} states
+\begin{equation}\label{eq:quasinorm-recall}
+  h\Bigl(\sum_{r=1}^M \ket{\Psi_r}\Bigr)^{\frac{1}{1+\alpha}}
+  \;\le\; \sum_{r=1}^M h(\ket{\Psi_r})^{\frac{1}{1+\alpha}},
+\end{equation}
+which remains valid at $\alpha = 0$ as ordinary subadditivity $h(\sum_r \ket{\Psi_r}) \le \sum_r h(\ket{\Psi_r})$ (because an ordinary sum $\sum_r \ket{\Psi_r}$ is a local linear restriction of the direct sum $\bigoplus_r \ket{\Psi_r}$; cf.~\cite{Strassen1988,OpenAIEuclid2026}).
+
+In~\cite[Theorem~3.4]{MultiDAC2026A1}, bounding $h(\ket{\Psi})$ for a four-party vector $\ket{\Psi}$ of flattening rank $R_+ = \rk_{AB|CD}(\Psi)$ via local linear contractions produced an operator-norm prefactor $K_+^{2\alpha}$, where $K_+ = \sqrt{d_X R_+ d_Y}\norm{M_B}_\infty\norm{M_C}_\infty$ grows rapidly with $d_X, d_Y, R_+$.
+Replacing local contractions by deterministic multi-round quantum teleportation removes $K_+$ completely.
+
+\begin{lemma}[Exact three-wire deterministic teleportation]\label{lem:teleport}
+Let $d_X, d_Y \ge 1$, let $\ket{\Psi} \in \CC^{d_X}_A \otimes \CC^{d_Y}_B \otimes \CC^{d_X}_C \otimes \CC^{d_Y}_D$ be any nonzero vector with flattening rank $R_+ := \rk_{AB|CD}(\Psi) \ge 1$, and let $\ket{\widehat{\Psi}} := \ket{\Psi}/\norm{\Psi}_2$ be its unit normalization.
+Then the three-wire EPR product state
+\[
+  \ket{\Omega_+} \;:=\; \ket{e_{AB}(d_X)} \otimes \ket{e_{BC}(R_+)} \otimes \ket{e_{CD}(d_Y)}
+\]
+converts deterministically (with probability~$1$) to $\ket{\widehat{\Psi}}$ by a three-round LOCC protocol:
+\begin{equation}\label{eq:teleport-locc}
+  \ket{e_{AB}(d_X)} \otimes \ket{e_{BC}(R_+)} \otimes \ket{e_{CD}(d_Y)}
+  \;\succcurlyeq_{\LOCC}\;
+  \ket{\widehat{\Psi}}.
+\end{equation}
+Symmetrically, if $R_- := \rk_{AD|BC}(\Psi) \ge 1$, then $\ket{e_{AD}(d_X)} \otimes \ket{e_{DC}(R_-)} \otimes \ket{e_{CB}(d_Y)} \succcurlyeq_{\LOCC} \ket{\widehat{\Psi}}$.
+\end{lemma}
+\begin{proof}
+Write the Schmidt decomposition of $\ket{\widehat{\Psi}}$ across the bipartition $AB \mid CD$ as
+\[
+  \ket{\widehat{\Psi}} \;=\; \sum_{r=1}^{R_+} \sqrt{p_r}\,\ket{u_r}_{AB} \otimes \ket{v_r}_{CD},
+\]
+where $p_r > 0$, $\sum_{r=1}^{R_+} p_r = 1$, and $\{\ket{u_r}\}_{r=1}^{R_+} \subset \CC^{d_X}\otimes\CC^{d_Y}$ and $\{\ket{v_r}\}_{r=1}^{R_+} \subset \CC^{d_X}\otimes\CC^{d_Y}$ are orthonormal sets.
+Label the three shared EPR wires of $\ket{\Omega_+}$ on registers $(A_1,B_1)$, $(B_2,C_2)$, and $(C_3,D_3)$ of local dimensions $d_X$, $R_+$, and $d_Y$, respectively.
+Execute the following exact deterministic LOCC protocol:
+\begin{enumerate}[label=\arabic*.,nosep]
+\item \emph{Local preparation at $B$:} Party $B$ prepares locally on three ancilla registers $A' \cong \CC^{d_X}$, $B' \cong \CC^{d_Y}$, and $E' \cong \CC^{R_+}$ the unit-norm state
+\[
+  \ket{\chi}_{A'B'E'} \;:=\; \sum_{r=1}^{R_+} \sqrt{p_r}\,\ket{u_r}_{A'B'} \otimes \ket{r}_{E'}.
+\]
+\item \emph{Teleportation $A' \to A_1$:} Party $B$ performs the generalized $d_X$-dimensional Heisenberg--Weyl Bell measurement $\{\ket{\Phi_{x,z}} = (W_{x,z}\otimes I)\ket{e(d_X)}\}_{x,z \in \ZZ_{d_X}}$ on $(A', B_1)$ and sends $(x,z)$ to $A$, who applies $W_{x,z}$ to $A_1$.
+For every outcome $(x,z)$ (each occurring with probability $d_X^{-2}$), the resulting post-correction state on $(A_1, B', E')$ is exactly $\sum_{r=1}^{R_+}\sqrt{p_r}\,\ket{u_r}_{A_1 B'}\otimes\ket{r}_{E'}$.
+\item \emph{Teleportation $E' \to C_2$:} Party $B$ performs the $R_+$-dimensional Bell measurement on $(E', B_2)$ and sends the outcome to $C$, who applies the matching Heisenberg--Weyl unitary to $C_2$, deterministically transferring $E'$ to $C_2$ and leaving $\sum_{r=1}^{R_+}\sqrt{p_r}\,\ket{u_r}_{A_1 B'}\otimes\ket{r}_{C_2}$.
+\item \emph{Local isometry at $C$:} Party $C$ applies the local isometry $V_C : \CC^{R_+}_{C_2} \to \CC^{d_X}_{C'} \otimes \CC^{d_Y}_{D'}$ defined by $V_C\ket{r} := \ket{v_r}_{C'D'}$ ($V_C^* V_C = I_{R_+}$ by orthonormality of $\{\ket{v_r}\}$), yielding $\sum_{r=1}^{R_+}\sqrt{p_r}\,\ket{u_r}_{A_1 B'}\otimes\ket{v_r}_{C'D'}$.
+\item \emph{Teleportation $D' \to D_3$:} Party $C$ performs the $d_Y$-dimensional Bell measurement on $(D', C_3)$ and sends the outcome to $D$, who applies the matching unitary to $D_3$.
+\end{enumerate}
+For every measurement record (summing over all $d_X^2 R_+^2 d_Y^2$ branches to total probability~$1$), the final pure state on $(A_1, B', C', D_3)$ is identically $\ket{\widehat{\Psi}}$.
+Relabeling parties $B \leftrightarrow D$ gives the symmetric statement across $AD \mid BC$.
+\end{proof}
+
+\begin{corollary}[Norm-only spectral upper bound in $\Delta_\alpha(\LOCC_4)$]\label{cor:norm-only}
+For every $\alpha \in [0,1)$, every global spectral point $h \in \Delta_\alpha(\LOCC_4)$, and every nonzero vector $\ket{\Psi} \in \CC^{d_X}_A\otimes\CC^{d_Y}_B\otimes\CC^{d_X}_C\otimes\CC^{d_Y}_D$ with $R_+ = \rk_{AB|CD}(\Psi)$,
+\begin{equation}\label{eq:norm-only}
+  h(\ket{\Psi})
+  \;\le\; \norm{\Psi}_2^{2\alpha}\, d_X^{(1-\alpha)d_h(A,B)}\, R_+^{(1-\alpha)d_h(B,C)}\, d_Y^{(1-\alpha)d_h(C,D)}.
+\end{equation}
+(By relabeling $(A,B) \leftrightarrow (B,A)$ or $(C,D) \leftrightarrow (D,C)$ inside Lemma~\ref{lem:teleport}, the central wire $BC$ may equivalently be placed on $AD$, $AC$, or $BD$.)
+At $\alpha = 0$ ($h \in \Delta(\CC,4)$),~\eqref{eq:norm-only} reduces to $h(\ket{\Psi}) \le d_X^{d_h(A,B)} R_+^{d_h(B,C)} d_Y^{d_h(C,D)}$ with prefactor~$1$.
+\end{corollary}
+\begin{proof}
+Write $\ket{\Psi} = \norm{\Psi}_2 \ket{\widehat{\Psi}}$; scaling gives $h(\ket{\Psi}) = \norm{\Psi}_2^{2\alpha} h(\ket{\widehat{\Psi}})$, and LOCC monotonicity applied to Lemma~\ref{lem:teleport} together with multiplicativity of $h$ gives $h(\ket{\widehat{\Psi}}) \le h(\ket{\Omega_+}) = d_X^{(1-\alpha)d_h(A,B)} R_+^{(1-\alpha)d_h(B,C)} d_Y^{(1-\alpha)d_h(C,D)}$.
+At $\alpha = 0$, $\norm{\Psi}_2^0 = 1$ (and directly, $\ket{\Psi}$ is an algebraic restriction of $E_{AB}(d_X)\otimes E_{BC}(R_+)\otimes E_{CD}(d_Y)$).
+\end{proof}
+
+%======================================================================
+\section{Global Phase Transition at $\alpha = 1/2$ and $\alpha_c(d_{\ell_1}) \ge 1/3$ Without Free Fermions}\label{sec:uncond}
+%======================================================================
+
+For any integer $d \ge 2$, recall from~\cite{MultiDAC2026A2} the normalized four-party diagonal and side EPR-product states in $(\CC^d)^{\otimes 4}$,
+\begin{gather*}
+  \ket{\Phi(d)} := \ket{e_{AC}(d)}\otimes\ket{e_{BD}(d)} = \frac{1}{d}\sum_{a,b=1}^d \ket{a,b,a,b},\\
+  \ket{U_2(d)} := \ket{e_{AD}(d)}\otimes\ket{e_{BC}(d)} = \frac{1}{d}\sum_{a,b=1}^d \ket{a,b,b,a},
+\end{gather*}
+and the antisymmetric one-sided SWAP core
+\[
+  \ket{\Psi_+(d)} \;:=\; \ket{\Phi(d)} - \ket{U_2(d)}
+  \;=\; \frac{2}{d}\sum_{1 \le a < b \le d} \ket{\xi_{ab}}_{AB}\otimes\ket{\xi_{ab}}_{CD},
+  \qquad
+  \ket{\xi_{ab}} := \frac{\ket{a,b} - \ket{b,a}}{\sqrt{2}}.
+\]
+Because the $\binom{d}{2}$ vectors $\{\ket{\xi_{ab}}\}_{1 \le a < b \le d}$ are orthonormal in $\CC^d\otimes\CC^d$, we have the exact values
+\begin{equation}\label{eq:swap-exact}
+  \rk_{AB|CD}\bigl(\Psi_+(d)\bigr) \;=\; \binom{d}{2} \;=\; \frac{d(d-1)}{2},
+  \qquad
+  \norm{\Psi_+(d)}_2^2 \;=\; \frac{4}{d^2}\binom{d}{2} \;=\; 2\Bigl(1 - \frac{1}{d}\Bigr).
+\end{equation}
+Combining~\eqref{eq:swap-exact} with Corollary~\ref{cor:norm-only} and~\eqref{eq:quasinorm-recall} yields a universal inequality (independent of~\cite{OpenAIEuclid2026}) satisfied by \emph{every} global spectral point in $\Delta_\alpha(\LOCC_4)$.
+(Conceptually, $\ket{\Phi(d)} = \ket{\Psi_+(d)} + \ket{U_2(d)}$---with $\rk_{AB|CD}(\Psi_+) = \binom{d}{2}$ and $\rk_{AD|BC}(U_2) = 1$---may be viewed as the degenerate endpoint $\delta \to S$ of the shifted crossing decomposition of~\cite{OpenAIEuclid2026}.)
+
+\begin{theorem}[Universal SWAP inequality in $\Delta_\alpha(\LOCC_4)$]\label{thm:global-swap}
+For every $\alpha \in [0,1)$, every global spectral point $h \in \Delta_\alpha(\LOCC_4)$, and every integer $d \ge 2$,
+\begin{equation}\label{eq:master-swap}
+  1 \;\le\; \left[
+    \Bigl(
+      2^{\alpha - (1-\alpha)d_h(B,C)}
+      \Bigl(1-\frac{1}{d}\Bigr)^{\alpha + (1-\alpha)d_h(B,C)}
+      d^{(1-\alpha)\Delta_1(h)}
+    \Bigr)^{\frac{1}{1+\alpha}}
+    \;+\;
+    \Bigl(
+      d^{(1-\alpha)\Delta_2(h)}
+    \Bigr)^{\frac{1}{1+\alpha}}
+  \right]^{1+\alpha},
+\end{equation}
+where
+\begin{align*}
+  \Delta_1(h) &:= d_h(A,B) + d_h(C,D) + 2\,d_h(B,C) - d_h(A,C) - d_h(B,D),\\
+  \Delta_2(h) &:= d_h(A,D) + d_h(B,C) - d_h(A,C) - d_h(B,D).
+\end{align*}
+Symmetrically,~\eqref{eq:master-swap} holds with $(B,C)$ replaced by $(A,D)$ in the prefactor and $\Delta_1$, and also with $(b_1, b_2)$ interchanged (exchanging $B \leftrightarrow D$ throughout).
+\end{theorem}
+\begin{proof}
+Write $\ket{\Phi(d)} = \ket{\Psi_+(d)} + \ket{U_2(d)}$.
+Applying~\eqref{eq:quasinorm-recall} with $M = 2$ (valid for all $\alpha \in [0,1)$) gives
+\[
+  h(\ket{\Phi(d)})^{\frac{1}{1+\alpha}}
+  \;\le\; h(\ket{\Psi_+(d)})^{\frac{1}{1+\alpha}} + h(\ket{U_2(d)})^{\frac{1}{1+\alpha}}.
+\]
+Multiplicativity gives
+\[
+  h(\ket{\Phi(d)}) = d^{(1-\alpha)(d_h(A,C)+d_h(B,D))},
+  \qquad
+  h(\ket{U_2(d)}) = d^{(1-\alpha)(d_h(A,D)+d_h(B,C))},
+\]
+so $h(\ket{U_2(d)})/h(\ket{\Phi(d)}) = d^{(1-\alpha)\Delta_2(h)}$.
+By Corollary~\ref{cor:norm-only} with $d_X = d_Y = d$ and~\eqref{eq:swap-exact},
+\begin{align*}
+  h(\ket{\Psi_+(d)})
+  &\;\le\; \Bigl(2\Bigl(1-\frac{1}{d}\Bigr)\Bigr)^\alpha
+           d^{(1-\alpha)(d_h(A,B)+d_h(C,D))}
+           \Bigl(\frac{d^2}{2}\Bigl(1-\frac{1}{d}\Bigr)\Bigr)^{(1-\alpha)d_h(B,C)}\\
+  &\;=\; 2^{\alpha - (1-\alpha)d_h(B,C)}
+         \Bigl(1-\frac{1}{d}\Bigr)^{\alpha + (1-\alpha)d_h(B,C)}
+         d^{(1-\alpha)(d_h(A,B)+d_h(C,D)+2d_h(B,C))}.
+\end{align*}
+Dividing by $h(\ket{\Phi(d)})$ and raising to the $(1+\alpha)$-th power yields~\eqref{eq:master-swap}.
+\end{proof}
+
+Theorem~\ref{thm:global-swap} immediately yields three consequences independent of~\cite{OpenAIEuclid2026}.
+
+\begin{corollary}[Explicit $\frac13 \le \alpha_c(d_{\ell_1}) \le \frac12$, curvature deficit, and elementary four-qutrit proof at $\alpha = 0$]\label{cor:alphac-third}
+Let $d_{\ell_1}$ denote the four-point $\ell_1$ Hamming square ($d_{\mathrm{side}} = 1/2$, $d_{\mathrm{diag}} = 1$), and let $\alpha_c(d_{\ell_1}) := \min\{\alpha \in [0,1) : \exists\, h \in \Delta_\alpha(\LOCC_4)\text{ with } d_h = d_{\ell_1}\}$.
+Then, independently of~\cite{OpenAIEuclid2026}:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Explicit critical window:} No global spectral point $h \in \Delta_\alpha(\LOCC_4)$ realizes $d_{\ell_1}$ for any $\alpha \in [0, 1/3)$, and hence
+\begin{equation}\label{eq:alphac-window}
+  \frac13 \;\le\; \alpha_c(d_{\ell_1}) \;\le\; \frac12.
+\end{equation}
+More generally, for every scale $s \in (0, 1/2]$, no $h \in \Delta_\alpha(\LOCC_4)$ realizes the rescaled $\ell_1$ square $2s \cdot d_{\ell_1}$ for any $\alpha \in [0, \frac{s}{1+s})$.
+\item \textbf{Certified curvature deficit across $[0, 1/3)$:} For every $\alpha \in [0, 1/3)$ and every integer $d \ge 2$, define
+\[
+  B_{\mathrm{glob}}(\alpha, d)
+  \;:=\; \left[
+    \Bigl(2^{\frac{3\alpha-1}{2}}\Bigl(1-\frac{1}{d}\Bigr)^{\frac{1+\alpha}{2}}\Bigr)^{\frac{1}{1+\alpha}}
+    + d^{-\frac{1-\alpha}{1+\alpha}}
+  \right]^{1+\alpha}.
+\]
+Then $\eta(\alpha) := \sup_{d \ge 2}\frac{-\log_2 B_{\mathrm{glob}}(\alpha,d)}{(1-\alpha)\log_2 d} > 0$, and \emph{every} global spectral point $h \in \Delta_\alpha(\LOCC_4)$ whose four side lengths equal $1/2$ satisfies
+\begin{equation}\label{eq:global-deficit}
+  d_h(A,C) + d_h(B,D) \;\le\; 2 - \eta(\alpha) \;<\; 2.
+\end{equation}
+\item \textbf{Elementary five-line four-qutrit proof of $d_{\ell_1} \notin \Delta(\CC,4)$ and $\ell_p$-square obstruction:}
+At $\alpha = 0$ and $d = 3$,~\eqref{eq:master-swap} reads $9 \le 3\sqrt{3} + 3 \approx 8.196152$ on $d_{\ell_1}$, giving a new elementary five-line proof of $d_{\ell_1} \notin \Delta(\CC,4)$ (originally proved via the $\mathrm{CAT}(0)$ Curvature Theorem in~\cite{OpenAIEuclid2026}, from whose four-point quadrilateral inequality the sharper $\alpha=0$ bound $d_F(A,C)+d_F(B,D) \le \sqrt{2}$ follows by Cauchy--Schwarz when all sides equal $1/2$) via a single $3 \times 3 \times 3 \times 3$ tensor identity.
+At $\alpha = 0$ and $d = 7$,~\eqref{eq:global-deficit} gives $\eta(0) \ge 0.11627457 > 0.116274$, certifying $d_F(A,C)+d_F(B,D) \le 1.88372543 < 1.883726$ for every $F \in \Delta(\CC,4)$ with side lengths $1/2$.
+Consequently, for every $p \in [1,\, 1.094584)$ (since $1/\log_2(1.88372543) > 1.0945844$), there exists $\alpha_{\mathrm{elem}}(p) > 0$ such that no $h \in \Delta_\alpha(\LOCC_4)$ with $\alpha \in [0,\alpha_{\mathrm{elem}}(p))$ realizes the four-point $\ell_p$ square at side length $1/2$ (new as an OpenAI-free range; given~\cite{OpenAIEuclid2026}, \cite[Theorem~3.4]{MultiDAC2026A1} already excludes $p < p_* \approx 1.2961$ on a positive $\alpha$-interval and the four-point $\mathrm{CAT}(0)$ inequality of~\cite{OpenAIEuclid2026} excludes every $p < 2$ at $\alpha = 0$).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For~(i), on $2s \cdot d_{\ell_1}$ ($s \in (0, 1/2]$), we have $\Delta_1(h) = 4s - 4s = 0$, $\Delta_2(h) = 2s - 4s = -2s < 0$, and $d_h(B,C) = s$.
+As $d \to \infty$, the right-hand side of~\eqref{eq:master-swap} converges to $2^{\alpha - (1-\alpha)s}$, which is strictly less than~$1$ if and only if $\alpha < \frac{s}{1+s}$.
+Setting $s = 1/2$ rules out $d_{\ell_1}$ on $[0, 1/3)$; combining with $[1/2,1) \subseteq R_{\ell_1}$~\cite[Proposition~3.1]{MultiDAC2026A1} and closedness of $R_{\ell_1}$~\cite[Proposition~4.1]{MultiDAC2026A2} proves~\eqref{eq:alphac-window}.
+
+For~(ii), let $h \in \Delta_\alpha(\LOCC_4)$ satisfy $d_h(A,B)=d_h(B,C)=d_h(C,D)=d_h(D,A)=1/2$, and write $D_0 := d_h(A,C) + d_h(B,D) = 2 - \delta$ (with $\delta \in \RR$).
+Then $\Delta_1(h) = \delta$ and $\Delta_2(h) = \delta - 1$.
+In~\eqref{eq:master-swap}, the factor $d^{(1-\alpha)\delta/(1+\alpha)}$ factors cleanly out of both terms inside the brackets, yielding
+\[
+  1 \;\le\; d^{(1-\alpha)\delta}\, B_{\mathrm{glob}}(\alpha, d) \qquad \forall\, d \ge 2.
+\]
+Whenever $B_{\mathrm{glob}}(\alpha, d) < 1$ (which holds for all sufficiently large $d$ since $\lim_{d\to\infty} B_{\mathrm{glob}}(\alpha, d) = 2^{(3\alpha-1)/2} < 1$ for $\alpha < 1/3$), taking $\frac{1}{(1-\alpha)\log_2 d}\log_2$ yields $\delta \ge \frac{-\log_2 B_{\mathrm{glob}}(\alpha, d)}{(1-\alpha)\log_2 d}$, and taking the supremum over $d \ge 2$ proves~\eqref{eq:global-deficit}.
+
+For~(iii), substituting $\alpha = 0$ and $d = 3$ into~\eqref{eq:master-swap} on $d_{\ell_1}$ (multiplying through by $3^2 = 9$) gives $9 \le 3\sqrt{3} + 3 \approx 8.196152$, contradiction.
+At $\alpha = 0$, $d = 7$, $B_{\mathrm{glob}}(0,7) = \sqrt{3/7} + 1/7 \approx 0.79751081$, giving $\eta(0) \ge -\log_7(\sqrt{3/7}+1/7) = 0.116274579\dots > 0.116274$ and $D_0 \le 1.88372543 < 1.883726$.
+For the four-point $\ell_p$ square with side $1/2$, $D_0 = 2^{1/p} > 1.88372543$ whenever $p < 1/\log_2(1.88372543) = 1.09458447\dots$ (hence for all $p \in [1, 1.094584)$); fixing $d = 7$, the right-hand side of~\eqref{eq:master-swap} is continuous in $\alpha \in [0,1)$ and strictly below~$1$ at $\alpha = 0$, hence strictly below~$1$ on a positive interval $[0, \alpha_{\mathrm{elem}}(p))$.
+\end{proof}
+
+Table~\ref{tab:global-witnesses} (computed in 50-digit arithmetic and verified in \texttt{verify\_a3\_exact.py}) lists exact minimal dimensions $d_{\min}(\alpha)$, exact integer maximizers $d^*$, and outward-rounded certified global wire-sum deficits $\eta(\alpha)$ across $\alpha \in [0, 0.33]$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\alpha$ & $2^{(3\alpha-1)/2}$ & $d_{\min}(\alpha)$ & $d^*$ & $\eta(\alpha)\ge$ & $d_h(A,C)+d_h(B,D)\le$ \\
+\midrule
+$0.00$ & $0.707107$ & $3$ & $7$ & $0.116274$ & $1.883726$ \\
+$0.01$ & $0.714497$ & $3$ & $7$ & $0.109073$ & $1.890927$ \\
+$0.05$ & $0.744839$ & $3$ & $12$ & $0.083528$ & $1.916472$ \\
+$0.10$ & $0.784584$ & $5$ & $26$ & $0.058304$ & $1.941696$ \\
+$0.15$ & $0.826450$ & $9$ & $71$ & $0.039101$ & $1.960899$ \\
+$0.20$ & $0.870551$ & $22$ & $255$ & $0.024336$ & $1.975664$ \\
+$0.25$ & $0.917004$ & $79$ & $1{,}448$ & $0.012857$ & $1.987143$ \\
+$0.30$ & $0.965936$ & $825$ & $28{,}006$ & $0.004089$ & $1.995911$ \\
+$0.32$ & $0.986233$ & $6{,}914$ & $359{,}768$ & $0.001383$ & $1.998617$ \\
+$0.33$ & $0.996540$ & $134{,}724$ & $11{,}001{,}769$ & $0.000284$ & $1.999716$ \\
+\bottomrule
+\end{tabular}
+\caption{Global spectral obstructions for $d_{\ell_1}$ across $\alpha \in [0, 1/3)$ (Corollary~\ref{cor:alphac-third}), valid for \emph{every} $h \in \Delta_\alpha(\LOCC_4)$ without assuming $h \le F^{\alpha,\GG}$ and independently of~\cite{OpenAIEuclid2026}. Here $d_{\min}(\alpha)$ is the smallest integer with $B_{\mathrm{glob}}(\alpha,d) < 1$, $d^*$ is the exact integer maximizer of the certified wire-sum deficit $\eta(\alpha)$, and the last two columns are outward-rounded ($\eta(\alpha)$ down, $d_h(A,C)+d_h(B,D)$ up).}
+\label{tab:global-witnesses}
+\end{table}
+
+Allowing \emph{asymmetric} crossing two-cut weights pushes the global obstruction all the way up to $\alpha = 1/2$ (still independently of~\cite{OpenAIEuclid2026}), pinpointing the exact critical order at which the entire cut cone $\CUT_k$ enters $\Delta_\alpha(\LOCC_k)$.
+
+\begin{corollary}[Exact cut-cone phase transition $\alpha_c(\CUT_k) = 1/2$ for all $k \ge 4$]\label{cor:cut-half}
+Let $k \ge 4$, and let $\theta \in \mathcal{P}(B_k)$ be supported on two crossing bipartitions $b_1^* = \{S_1, S_1^c\}$ and $b_2^* = \{S_2, S_2^c\}$ with weights $\theta_1 = \theta(b_1^*) > 0$, $\theta_2 = \theta(b_2^*) > 0$, $\theta_1 + \theta_2 = 1$.
+Then, independently of~\cite{OpenAIEuclid2026}, no global spectral point $h \in \Delta_\alpha(\LOCC_k)$ realizes $d_\theta$ for any
+\begin{equation}\label{eq:asym-threshold}
+  \alpha \;\in\; \left[0,\; \frac{\max(\theta_1,\theta_2)}{1 + \max(\theta_1,\theta_2)}\right).
+\end{equation}
+Consequently, defining the full cut-cone realizability threshold
+\[
+  \alpha_c(\CUT_k) \;:=\; \inf\bigl\{\alpha \in [0,1) : \forall\,\theta \in \mathcal{P}(B_k),\; \exists\, h \in \Delta_\alpha(\LOCC_k)\text{ with } d_h = d_\theta\bigr\},
+\]
+we have \emph{exactly} for every $k \ge 4$ (independently of~\cite{OpenAIEuclid2026}, using~\cite[Proposition~3.1]{MultiDAC2026A1}):
+\begin{equation}\label{eq:cut-half}
+  \alpha_c(\CUT_k) \;=\; \frac12,
+\end{equation}
+and the infimum is attained: every cut metric $d_\theta$ ($\theta \in \mathcal{P}(B_k)$) is realized in $\Delta_\alpha(\LOCC_k)$ for all $\alpha \in [1/2, 1)$, whereas for every $\alpha \in [0, 1/2)$ some crossing two-cut metric $d_\theta$ is unrealizable in $\Delta_\alpha(\LOCC_k)$.
+\end{corollary}
+\begin{proof}
+Pick one representative party from each of the four nonempty cells $S_1\cap S_2$, $S_1\cap S_2^c$, $S_1^c\cap S_2^c$, $S_1^c\cap S_2$ and label them $A,B,C,D$ (ordering $b_1^*, b_2^*$ so that $\theta_1 \ge \theta_2$, with $b_1^*$ inducing $AB|CD$ and $b_2^*$ inducing $AD|BC$).
+Restricting any $h \in \Delta_\alpha(\LOCC_k)$ with $d_h = d_\theta$ to tensors supported on $\{A,B,C,D\}$ (tensoring with $\ket{0}$ on the remaining $k-4$ parties) gives a global spectral point $h' \in \Delta_\alpha(\LOCC_4)$ with wire distances
+\begin{gather*}
+  d_{h'}(A,B) = d_{h'}(C,D) = \theta_2, \qquad
+  d_{h'}(B,C) = d_{h'}(A,D) = \theta_1,\\
+  d_{h'}(A,C) = d_{h'}(B,D) = \theta_1 + \theta_2 = 1.
+\end{gather*}
+Therefore $\Delta_1(h') = 2\theta_2 + 2\theta_1 - 2 = 0$ and $\Delta_2(h') = 2\theta_1 - 2 = -2\theta_2 < 0$.
+Applying Theorem~\ref{thm:global-swap} to $h'$ and letting $d \to \infty$ gives
+\[
+  1 \;\le\; 2^{\alpha - (1-\alpha)\theta_1},
+\]
+which fails strictly whenever $\alpha < \frac{\theta_1}{1+\theta_1} = \frac{\max(\theta_1,\theta_2)}{1+\max(\theta_1,\theta_2)}$, proving~\eqref{eq:asym-threshold}.
+As $\theta_1 \to 1^-$ (with $\theta_2 = 1-\theta_1 > 0$), $\frac{\theta_1}{1+\theta_1} \to \frac12$; thus for every $\alpha \in [0,1/2)$, choosing $\theta_1 \in \bigl(\frac{\alpha}{1-\alpha}, 1\bigr)$ exhibits a cut metric $d_\theta$ unrealizable in $\Delta_\alpha(\LOCC_k)$.
+Combining this with realizability of all cut metrics on $[1/2, 1)$~\cite[Proposition~3.1]{MultiDAC2026A1} yields $\alpha_c(\CUT_k) = 1/2$ with attainment at $\alpha = 1/2$.
+\end{proof}
+
+\begin{remark}[Strictly positive $\theta(b_3) > 0$ at finite $d$]
+At $\alpha = 0$ with vanishing $1|3$ cut weights and $\theta_1 = \theta_2 = (1-\theta_3)/2$, $\theta_3 = \theta(AC|BD) > 0$ ($\theta_1+\theta_2+\theta_3=1$), substituting $d = 3$ into Theorem~\ref{thm:global-swap} yields $3^{2(1-\theta_3)} \le 3^{\frac32(1+\theta_3)} + 3^{1+\theta_3}$, which fails for all $\theta_3 \in [0,\, 0.025668)$ (verified in \texttt{verify\_a3\_exact.py}).
+By continuity in $\alpha$, these strictly three-cut distributions are also obstructed on a positive interval $[0, \alpha(\theta_3))$, whereas at $\theta_1 = \theta_2 = \theta_3 = 1/3$ the metric is the regular Euclidean tetrahedron $K_4 \subset \RR^3$ and Theorem~\ref{thm:global-swap} yields no obstruction there.
+\end{remark}
+
+\subsection{Why Two-Term Teleportation Bounds on $\ket{\Phi}$ Stop at $\alpha = 1/3$: A Cauchy--Schwarz Barrier}
+
+Corollary~\ref{cor:alphac-third} narrows $\alpha_c(d_{\ell_1})$ to $[1/3, 1/2]$, whereas Bug\'ar--Vrana's flat-spectrum formula for $F^{\alpha,\GG}$ fails to extend anywhere below $\alpha = 1/2$~\cite{MultiDAC2026A2}.
+The next proposition shows that $\alpha = 1/3$ is not an artifact of the elementary SWAP decomposition $\ket{\Phi(d)} = \ket{\Psi_+(d)} + \ket{U_2(d)}$: it is an exact barrier for any two-term crossing decomposition of $\ket{\Phi}$ bounded via the three-wire path teleportation bound of Corollary~\ref{cor:norm-only} and~\eqref{eq:quasinorm-recall} on symmetric $d_{\ell_1}$ (leaving open multi-term decompositions, other reference states or tensor powers, and alternative tree topologies such as a star at $B$).
+
+\begin{proposition}[Cauchy--Schwarz barrier at $\alpha = 1/3$ for two-term path-teleportation bounds on $\ket{\Phi}$]\label{prop:cs-barrier}
+Let $d_X, d_Y \ge 1$, put $D := d_X d_Y$, and let $\ket{\Phi} = \ket{e_{AC}(d_X)}\otimes\ket{e_{BD}(d_Y)} = \ket{\Psi_+} + \ket{\Psi_-}$ be \emph{any} decomposition in $\CC^{d_X}_A\otimes\CC^{d_Y}_B\otimes\CC^{d_X}_C\otimes\CC^{d_Y}_D$ with $R_+ = \rk_{AB|CD}(\Psi_+) \le D$ and $R_- = \rk_{AD|BC}(\Psi_-) \le D$.
+On the symmetric $\ell_1$ Hamming square $d_{\ell_1}$, the normalized three-wire teleportation bounds of Corollary~\ref{cor:norm-only} are
+\[
+  t_+(\alpha) := \norm{\Psi_+}_2^{2\alpha}\Bigl(\frac{R_+}{D}\Bigr)^{\frac{1-\alpha}{2}},
+  \qquad
+  t_-(\alpha) := \norm{\Psi_-}_2^{2\alpha}\Bigl(\frac{R_-}{D}\Bigr)^{\frac{1-\alpha}{2}}.
+\]
+Then for \emph{every} $\alpha \in [1/3, 1)$,
+\begin{equation}\label{eq:cs-barrier}
+  \Bigl(t_+(\alpha)^{\frac{1}{1+\alpha}} + t_-(\alpha)^{\frac{1}{1+\alpha}}\Bigr)^{1+\alpha} \;\ge\; 1.
+\end{equation}
+Consequently, no two-term crossing decomposition of $\ket{\Phi}$ (even one attaining the free-fermion crossing rank upper bound $R_\pm \le 2^{(\sqrt{2}+o(1))n}$ of~\cite{OpenAIEuclid2026} at $t = u = 1$, $\delta = 0$ and matching the Cauchy--Schwarz norm lower bound simultaneously) can rule out $d_{\ell_1}$ at any $\alpha \ge 1/3$ via Corollary~\ref{cor:norm-only} and~\eqref{eq:quasinorm-recall}.
+\end{proposition}
+\begin{proof}
+Set $x := \sqrt{R_+/D}\,\norm{\Psi_+}_2 \ge 0$ and $y := \sqrt{R_-/D}\,\norm{\Psi_-}_2 \ge 0$.
+By the universal Cauchy--Schwarz norm-loss bound~\cite[Theorem~5.1]{MultiDAC2026A1}, $x + y \ge 1$.
+Since $R_+/D \le 1$, we have $\norm{\Psi_+}_2 = x/\sqrt{R_+/D} \ge x$, and identically $\norm{\Psi_-}_2 \ge y$.
+For every $\alpha \in [1/3, 1)$, the exponent $3\alpha - 1$ is nonnegative, so
+\[
+  t_+(\alpha)
+  \;=\; x^{1-\alpha}\,\norm{\Psi_+}_2^{3\alpha - 1}
+  \;\ge\; x^{1-\alpha}\,x^{3\alpha - 1}
+  \;=\; x^{2\alpha},
+\]
+and symmetrically $t_-(\alpha) \ge y^{2\alpha}$.
+Since $q := \frac{2\alpha}{1+\alpha} \in [\frac12, 1)$ for $\alpha \in [\frac13, 1)$, the subadditivity inequality $x^q + y^q \ge (x+y)^q$ gives
+\[
+  t_+(\alpha)^{\frac{1}{1+\alpha}} + t_-(\alpha)^{\frac{1}{1+\alpha}}
+  \;\ge\; x^q + y^q
+  \;\ge\; (x + y)^q
+  \;\ge\; 1,
+\]
+proving~\eqref{eq:cs-barrier}.
+\end{proof}
+
+Proposition~\ref{prop:cs-barrier} clarifies the exact architecture of the remaining gap $\alpha_c(d_{\ell_1}) \in [1/3, 1/2]$: pushing past $\alpha = 1/3$ for symmetric $d_{\ell_1}$ requires bounding a multi-party state by something strictly sharper than independent single-cut three-wire teleportation (for example, exploiting simultaneous spectral structure across both crossing cuts $b_1$ and $b_2$, as Bug\'ar--Vrana's operator geometric mean does).
+
+%======================================================================
+\section{Unbounded Multipartite LOCC-versus-SLOCC Conversion Gaps on Diamond Graphs}\label{sec:diamond}
+%======================================================================
+
+We now turn to operational entanglement conversion rates and show that the coexistence of full cut-cone realizability at $\alpha \ge 1/2$ and $\mathrm{CAT}(0)$ geometry at $\alpha = 0$ produces an \emph{unbounded} multiplicative separation between asymptotic deterministic LOCC and asymptotic strong-converse probabilistic LOCC / SLOCC as the number of parties grows.
+
+\subsection{The Diamond Graph Family $G_m$: Recursive Cuts, Haar Embedding, and Telescoping $\mathrm{CAT}(0)$ Inequality}
+
+For each integer $m \ge 0$, define the $m$-th \emph{Gupta--Newman--Rabinovich--Sinclair (GNRS) diamond graph} $G_m = (V_m, E_m)$ recursively~\cite{GNRS2004,NR2003,LN2004}:
+\begin{itemize}[nosep]
+\item $G_0$ consists of two pole vertices $\{s, t\}$ joined by a single edge $(s,t)$.
+\item For $m \ge 1$, $G_m$ is obtained from $G_{m-1}$ by replacing every edge $e = (x,y) \in E_{m-1}$ by a four-cycle $x - u_e - y - v_e - x$ introducing a new cross-pair $\{u_e, v_e\}$ of vertices.
+\end{itemize}
+By immediate induction, $G_m$ has $|E_m| = 4^m$ edges and
+\[
+  k_m \;:=\; |V_m| \;=\; 2 + 2\sum_{\ell=1}^m 4^{\ell-1} \;=\; \frac{2}{3}\bigl(4^m + 2\bigr)
+\]
+vertices ($k_1 = 4$, $k_2 = 12$, $k_3 = 44$, $k_4 = 172$).
+Put $D_0 := \{\{s,t\}\}$ and, for each level $\ell \in \{1,\dots,m\}$, let $D_\ell$ denote the set of the $4^{\ell-1}$ new cross-pairs $\{u_e, v_e\}$ created at step~$\ell$.
+Assign integer multiplicities
+\begin{equation}\label{eq:diamond-weights}
+  W_0 := 2^m, \qquad W_\ell := 2^{m-\ell+1} \quad (\ell = 1,\dots,m).
+\end{equation}
+Notice three exact combinatorial identities (checked for $m=1,\dots,4$ in \texttt{verify\_a3\_exact.py}):
+\begin{enumerate}[label=(\alph*),nosep]
+\item The family $\mathcal{D}_m := D_0 \cup D_1 \cup \dots \cup D_m$ partitions the entire vertex set $V_m$ into $\frac13(4^m+2)$ \emph{vertex-disjoint} pairs.
+\item Total wire count:
+\begin{equation}\label{eq:total-W}
+  \sum_{\ell=0}^m |D_\ell|\, W_\ell \;=\; 2^m + \sum_{\ell=1}^m 4^{\ell-1}\cdot 2^{m-\ell+1} \;=\; 2^m + 2^{m-1}(2^{m+1}-2) \;=\; 4^m.
+\end{equation}
+\item Sum of squared weights:
+\begin{equation}\label{eq:total-W2}
+  \sum_{\ell=0}^m |D_\ell|\, W_\ell^2 \;=\; 4^m + \sum_{\ell=1}^m 4^{\ell-1}\cdot 4^{m-\ell+1} \;=\; (m+1)\,4^m.
+\end{equation}
+\end{enumerate}
+
+For every integer $m \ge 1$ and $d \ge 2$, define on the $k_m$ parties $V_m$ the normalized edge-superposition source state and diagonal target state:
+\begin{equation}\label{eq:diamond-states}
+  \ket{\widehat{T}_{G_m}(d)} \;:=\; \frac{1}{2^m} \bigoplus_{e \in E_m} \ket{e(d)},
+  \qquad
+  \ket{D_{G_m}(d)} \;:=\; \ket{e_{s,t}(d)}^{\otimes W_0} \;\otimes\; \bigotimes_{\ell=1}^m \bigotimes_{\{u,v\} \in D_\ell} \ket{e_{u,v}(d)}^{\otimes W_\ell}.
+\end{equation}
+Because $G_m$ is connected, every nontrivial bipartition $b \in B_{k_m}$ is crossed by at least one edge $e \in E_m$, so $\rk_b(\widehat{T}_{G_m}(d)) \ge d + 4^m - 1 \ge 5$; hence $\ket{\widehat{T}_{G_m}(d)}$ is \emph{globally entangled} for every $m \ge 1$ and $d \ge 2$.
+(Note that at $m = 1$, $G_1$ is the four-cycle $C_4$ with $\ket{\widehat{T}_{G_1}(d)} = \frac12\bigoplus_{e\in E(C_4)}\ket{e(d)}$ and $\ket{D_{G_1}(d)} = \ket{e_{s,t}(d)}^{\otimes 2}\otimes\ket{e_{u,v}(d)}^{\otimes 2} = \ket{D(d)}^{\otimes 2}$.)
+
+\begin{lemma}[Recursive cut metric, orthogonal Haar embedding, and telescoping $\mathrm{CAT}(0)$ bound]\label{lem:diamond-geom}
+For every integer $m \ge 1$:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Exact $2^m$-cut probability distribution $\theta_m \in \mathcal{P}(B_{k_m})$:}
+There exists an explicit uniform distribution $\theta_m$ over $2^m$ nontrivial bipartitions of $V_m$ whose cut metric $d_{\theta_m}$ satisfies
+\begin{equation}\label{eq:cut-exact}
+  d_{\theta_m}(e) = 2^{-m}\;\; (\forall\, e \in E_m),
+  \qquad
+  d_{\theta_m}(u,v) = \begin{cases} 1 & (\{u,v\}=\{s,t\}),\\ 2^{1-\ell} & (\{u,v\} \in D_\ell,\; 1\le \ell\le m). \end{cases}
+\end{equation}
+In particular, $\sum_{\ell=0}^m \sum_{\{u,v\}\in D_\ell} W_\ell\, d_{\theta_m}(u,v) = (m+1)\,2^m$.
+
+\item \textbf{Exact orthogonal Haar Euclidean embedding $\phi_m : V_m \to \RR^{(4^m+2)/3}$:}
+There exists an explicit map $\phi_m : V_m \to \RR^{(4^m+2)/3}$ such that
+\begin{equation}\label{eq:haar-exact}
+\begin{aligned}
+  \norm{\phi_m(a)-\phi_m(b)}_2 &= \sqrt{m+1} &&\forall\, (a,b) \in E_m,\\
+  \norm{\phi_m(u)-\phi_m(v)}_2 &= W_\ell &&\forall\, \{u,v\} \in D_\ell,\;\; 0\le \ell\le m,
+\end{aligned}
+\end{equation}
+and $\norm{\phi_m(x) - \phi_m(s)}_2 \le R_m := \sqrt{(4\cdot 4^m - 1)/3}$ for every $x \in V_m$.
+Consequently, the Gaussian mean width $W(S_m) := \sqrt{2\pi}\,\mathbb{E}_{g\sim\mathcal{N}(0,I)}[\max_{x\in V_m}\langle g,\phi_m(x)\rangle]$ of $S_m := \phi_m(V_m)$ satisfies
+\begin{equation}\label{eq:mean-width-ub}
+  W(S_m) \;\le\; 2\sqrt{\pi}\, R_m \sqrt{\ln k_m} \;<\; 4\sqrt{\frac{\pi}{3}}\, 2^m \sqrt{\ln k_m}.
+\end{equation}
+
+\item \textbf{Short-diagonals telescoping $\mathrm{CAT}(0)$ inequality (exact equality on $\phi_m$):}
+For \emph{every} $\mathrm{CAT}(0)$ metric space $(X, d)$ and every map $V_m \to X$,
+\begin{equation}\label{eq:cat0-telescope}
+  d(s,t)^2 + \sum_{\ell=1}^m \sum_{\{u,v\}\in D_\ell} d(u,v)^2 \;\le\; \sum_{e \in E_m} d(e)^2,
+\end{equation}
+and consequently
+\begin{equation}\label{eq:cat0-weighted}
+  W_0\,d(s,t) + \sum_{\ell=1}^m \sum_{\{u,v\}\in D_\ell} W_\ell\,d(u,v)
+  \;\le\; 4^m\sqrt{m+1}\,\max_{e \in E_m} d(e),
+\end{equation}
+with exact equality in both~\eqref{eq:cat0-telescope} and~\eqref{eq:cat0-weighted} for $d(x,y) = \norm{\phi_m(x)-\phi_m(y)}_2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Part (i).}
+Construct a collection $\mathcal{C}_m$ of $2^m$ cuts of $V_m$ inductively.
+For $m = 0$, $\mathcal{C}_0$ consists of the single cut $\{s\} \mid \{t\}$.
+Given $\mathcal{C}_{m-1}$ on $V_{m-1}$ ($2^{m-1}$ cuts), replace each cut $c : V_{m-1} \to \{0,1\}$ by two cuts $c^{(0)}, c^{(1)} : V_m \to \{0,1\}$ agreeing with $c$ on $V_{m-1}$: for each edge $e = (x,y) \in E_{m-1}$ with new cross-pair $(u_e, v_e)$, if $c(x) = c(y)$ set $c^{(0)}(u_e) = c^{(0)}(v_e) = c^{(1)}(u_e) = c^{(1)}(v_e) = c(x)$; if $c(x) \ne c(y)$ set $(c^{(0)}(u_e), c^{(0)}(v_e)) = (c(x), c(y))$ and $(c^{(1)}(u_e), c^{(1)}(v_e)) = (c(y), c(x))$.
+By induction, every old pair $\{a,b\} \subset V_{m-1}$ is separated by the same fraction of cuts in $\mathcal{C}_m$ as in $\mathcal{C}_{m-1}$; whenever $c \in \mathcal{C}_{m-1}$ separates $e = (x,y)$, \emph{both} $c^{(0)}$ and $c^{(1)}$ separate $\{u_e, v_e\}$ (so $d_{\theta_m}(u_e, v_e) = d_{\theta_{m-1}}(x,y) = 2^{1-m}$), whereas \emph{exactly one} of $c^{(0)}, c^{(1)}$ separates each of the four new edges $(x,u_e),(u_e,y),(y,v_e),(v_e,x)$ (so $d_{\theta_m}(e') = \frac12 d_{\theta_{m-1}}(e) = 2^{-m}$).
+All $2^m$ cuts are nontrivial (each separates $s$ from $t$), giving~\eqref{eq:cut-exact}.
+Summing gives $2^m\cdot 1 + \sum_{\ell=1}^m 4^{\ell-1}\cdot 2^{m-\ell+1}\cdot 2^{1-\ell} = (m+1)2^m$.
+
+\emph{Part (ii).}
+Index the $1 + \sum_{\ell=1}^m 4^{\ell-1} = \frac13(4^m+2)$ orthogonal coordinates of $\RR^{(4^m+2)/3}$ by $0$ together with every sub-diamond $H$ created at steps $\ell = 1,\dots,m$ (each sub-diamond $H$ at level $\ell$ is a copy of $G_{m-\ell+1}$ inside $G_m$ with poles $x_H, y_H$ and cross-pair $u_H, v_H$, partitioned along its two opposite halves into the ``$u_H$-half'' and the ``$v_H$-half'').
+Set:
+\begin{itemize}[nosep]
+\item $(\phi_m(z))_0 := d_{G_m}(s, z) \in [0, 2^m]$ (graph shortest-path distance from $s$ in $G_m$).
+\item For each level-$\ell$ sub-diamond $H$ ($\ell = 1,\dots,m$), define $(\phi_m(z))_H := 0$ outside $H$ and at $\{x_H, y_H\}$, $(\phi_m(z))_H := +d_H(z, \{x_H,y_H\}) \in [0, 2^{m-\ell}]$ on the $u_H$-half of $H$, and $(\phi_m(z))_H := -d_H(z, \{x_H,y_H\}) \in [-2^{m-\ell}, 0]$ on the $v_H$-half of $H$.
+\end{itemize}
+Every edge $(a,b) \in E_m$ lies inside \emph{exactly one} sub-diamond $H$ at each level $\ell \in \{1,\dots,m\}$ and changes $d_{G_m}(s,\cdot)$ and $d_H(\cdot,\{x_H,y_H\})$ by $\pm 1$, while leaving all other coordinates unchanged; hence $\norm{\phi_m(a)-\phi_m(b)}_2^2 = 1 + m$, giving $\norm{\phi_m(a)-\phi_m(b)}_2 = \sqrt{m+1}$.
+On $\{s, t\}$, coordinate $0$ changes by $2^m$ and all other coordinates vanish, so $\norm{\phi_m(s)-\phi_m(t)}_2 = 2^m = W_0$.
+On any cross-pair $\{u_H, v_H\} \in D_\ell$, $u_H$ and $v_H$ share identical values on coordinate~$0$ and on all ancestor sub-diamonds (by symmetry of $H$), vanish on all descendant sub-diamonds (since $u_H, v_H$ are poles of the four child sub-diamonds), and take values $\pm 2^{m-\ell}$ on coordinate $H$; hence $\norm{\phi_m(u_H)-\phi_m(v_H)}_2 = 2\cdot 2^{m-\ell} = 2^{m-\ell+1} = W_\ell$, proving~\eqref{eq:haar-exact}.
+Moreover, $\phi_m(s) = 0$, and every $x \in V_m$ lies in at most one sub-diamond per level $\ell \ge 1$ with $|(\phi_m(x))_H| \le 2^{m-\ell}$, so
+\[
+  \norm{\phi_m(x) - \phi_m(s)}_2^2 \;\le\; (2^m)^2 + \sum_{\ell=1}^m (2^{m-\ell})^2 \;=\; 4^m + \frac{4^m - 1}{3} \;=\; R_m^2.
+\]
+For $Z_x := \langle g, \phi_m(x)\rangle \sim \mathcal{N}(0, \norm{\phi_m(x)}_2^2)$ ($x \in V_m$, $Z_s = 0$), Jensen's inequality gives for every $\lambda > 0$:
+\[
+  \exp\bigl(\lambda\,\mathbb{E}[\max_{x\in V_m} Z_x]\bigr)
+  \;\le\; \mathbb{E}\Bigl[\sum_{x\in V_m} e^{\lambda Z_x}\Bigr]
+  \;=\; \sum_{x\in V_m} e^{\frac12\lambda^2\norm{\phi_m(x)}_2^2}
+  \;\le\; k_m\, e^{\frac12\lambda^2 R_m^2},
+\]
+so $\mathbb{E}[\max_x Z_x] \le \frac{\ln k_m}{\lambda} + \frac12\lambda R_m^2$.
+Minimizing at $\lambda = \sqrt{2\ln k_m}/R_m$ gives $W(S_m) = \sqrt{2\pi}\,\mathbb{E}[\max_x Z_x] \le 2\sqrt{\pi}\,R_m\sqrt{\ln k_m}$, proving~\eqref{eq:mean-width-ub}.
+
+\emph{Part (iii).}
+Following the Enflo / Newman--Rabinovich short-diagonals telescoping argument~\cite{Enflo1969,NR2003,LN2004} carried to $\mathrm{CAT}(0)$ spaces (which yields their Euclidean distortion lower bound $c_2(G_m) \ge \sqrt{m+1}$), we prove~\eqref{eq:cat0-telescope} by induction on $m$.
+For $m = 1$, $G_1$ is the four-cycle $(s,u_1,t,v_1)$, and~\eqref{eq:cat0-telescope} is the $\mathrm{CAT}(0)$ quadrilateral inequality $d(s,t)^2 + d(u_1,v_1)^2 \le \sum_{e\in E_1} d(e)^2$ (see~\cite{BH1999},~\cite[Section~``Nonpositive curvature'']{OpenAIEuclid2026}, or~\cite[proof of Lemma~4.2]{MultiDAC2026A2}).
+For $m \ge 2$, apply the induction hypothesis to $G_{m-1}$ to obtain $d(s,t)^2 + \sum_{\ell=1}^{m-1}\sum_{\{u,v\}\in D_\ell} d(u,v)^2 \le \sum_{e\in E_{m-1}} d(e)^2$.
+For each $e = (x,y) \in E_{m-1}$ replaced by the four-cycle $(x,u_e,y,v_e)$ in $G_m$, the $\mathrm{CAT}(0)$ quadrilateral inequality gives $d(x,y)^2 + d(u_e,v_e)^2 \le \sum_{e' \in \text{diamond}(e)} d(e')^2$.
+Summing over $e \in E_{m-1}$ and canceling $\sum_{e\in E_{m-1}} d(e)^2$ yields~\eqref{eq:cat0-telescope}.
+Finally, applying Cauchy--Schwarz together with~\eqref{eq:total-W2} and~\eqref{eq:cat0-telescope} gives
+\begin{align*}
+  W_0\,d(s,t) + \sum_{\ell=1}^m\sum_{\{u,v\}\in D_\ell} W_\ell\,d(u,v)
+  &\;\le\; \Bigl(\sum_{\ell=0}^m |D_\ell|W_\ell^2\Bigr)^{1/2}
+           \Bigl(d(s,t)^2 + \sum_{\ell=1}^m\sum_{\{u,v\}\in D_\ell} d(u,v)^2\Bigr)^{1/2}\\
+  &\;\le\; \sqrt{(m+1)4^m}\cdot\sqrt{\sum_{e\in E_m} d(e)^2}
+  \;\le\; 4^m\sqrt{m+1}\,\max_{e\in E_m} d(e),
+\end{align*}
+proving~\eqref{eq:cat0-weighted}.
+By~\eqref{eq:haar-exact}, every inequality holds with exact equality on $\phi_m$.
+\end{proof}
+
+\subsection{Deterministic LOCC Bounds, Laminar and Single-Cut Blindness, and SLOCC Bounds}
+
+Write $\alpha_c(G_m) := \min\{\alpha \in [0,1) : \exists\, h \in \Delta_\alpha(\LOCC_{k_m})\text{ with } d_h = d_{\theta_m}\}$.
+Because Proposition~4.1 of~\cite{MultiDAC2026A2} proves closedness of $R_d$ in $[0,1)$ for \emph{any} fixed $k$-party pseudometric $d$ (applied here to $d_{\theta_m}$ on $k_m$ parties), and restricting $d_{\theta_m}$ to the four vertices $\{s,u_1,t,v_1\}$ of the top diamond $G_1 \subset G_m$ yields $d_{\ell_1}$ identically, Corollary~\ref{cor:alphac-third} and~\cite[Proposition~3.1]{MultiDAC2026A1} give a monotone hierarchy of attained critical orders (independent of~\cite{OpenAIEuclid2026}):
+\begin{equation}\label{eq:alphac-hierarchy}
+  \frac13 \;\le\; \alpha_c(d_{\ell_1}) \;\le\; \alpha_c(G_2) \;\le\; \alpha_c(G_3) \;\le\; \cdots \;\le\; \frac12.
+\end{equation}
+(Note that the $r = 0$ and $\frac{2m+r}{(m+1)2^m\log_2 d}$ upper bounds below already follow from $\alpha = 1/2 \in R_{d_{\theta_m}}$ alone, without needing attainment at $\alpha_c(G_m)$.)
+
+\begin{theorem}[Unbounded operational LOCC-versus-SLOCC gap on $G_m$]\label{thm:diamond-gap}
+For every integer $m \ge 1$ and every integer $d \ge 2$, let $\ket{\widehat{T}_{G_m}(d)}$ and $\ket{D_{G_m}(d)}$ be as in~\eqref{eq:diamond-states}.
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Deterministic LOCC rate bounds and strong-converse envelope (independent of~\cite{OpenAIEuclid2026}):}
+\begin{equation}\label{eq:diamond-locc}
+\begin{aligned}
+  \frac{1}{(m+1)4^m}
+  &\;\le\; E_{\LOCC}\bigl(\widehat{T}_{G_m}(d) \to D_{G_m}(d)\bigr)\\
+  &\;\le\; E^*\bigl(0,\, \widehat{T}_{G_m}(d),\, D_{G_m}(d)\bigr)
+  \;\le\; \frac{1}{(m+1)4^m} + \frac{2m}{(m+1)2^m\log_2 d},
+\end{aligned}
+\end{equation}
+and for every converse error exponent $r \ge 0$,
+\begin{equation}\label{eq:diamond-sc}
+\begin{aligned}
+  E^*\bigl(r,\, \widehat{T}_{G_m}(d),\, D_{G_m}(d)\bigr)
+  &\;\le\; \frac{1}{(m+1)4^m} + \frac{2m + \frac{\alpha_c(G_m)}{1-\alpha_c(G_m)}\,r}{(m+1)2^m\log_2 d}\\
+  &\;\le\; \frac{1}{(m+1)4^m} + \frac{2m + r}{(m+1)2^m\log_2 d}.
+\end{aligned}
+\end{equation}
+
+\item \textbf{Blindness of flattening-rank products, single-bipartition R\'enyi entropies at $r \ge 2m$, and all $\alpha = 0$ laminar functionals (independent of~\cite{OpenAIEuclid2026}):}
+\begin{enumerate}[label=(\roman*),nosep]
+\item Every flattening-rank product $F_\theta = \prod_{b\in B_{k_m}} \rk_b^{\theta(b)}$ ($\theta \in \mathcal{P}(B_{k_m})$) yields only the bound $\frac{\log_2 F_\theta(\widehat{T}_{G_m}(d))}{\log_2 F_\theta(D_{G_m}(d))} > \frac{1}{4^m}$ (blind to the asymptotic LOCC rate by factor $m+1$).
+\item For every strong-converse error exponent $r \ge 2m$, every single bipartition $b \in B_{k_m}$, every $\alpha \in [0,1)$, and \emph{every finite} $d \ge 2$, the single-bipartition R\'enyi spectral point $F^{\alpha,A^{(b)}}$ yields only the bound
+\[
+  \frac{\log_2 F^{\alpha,A^{(b)}}\bigl(2^{r/2}\ket{\widehat{T}_{G_m}(d)}\bigr)}{\log_2 F^{\alpha,A^{(b)}}\bigl(\ket{D_{G_m}(d)}\bigr)}
+  \;>\; \frac{1}{4^m},
+\]
+whereas~\eqref{eq:diamond-sc} stays strictly below the single-bipartition value $\frac{1}{4^m}$ for all $r < \frac{m\log_2 d}{2^m} - 2m$ (a nonempty window above $r = 0$ whenever $\log_2 d > 2^{m+1}$, and above $r = 2m$ whenever $\log_2 d > 2^{m+2}$).
+(At $r = 0$, the single-cut von Neumann entropy ratio $H(\rho_C(\widehat{T}_{G_m}(d)))/H(\rho_C(D_{G_m}(d)))$ on any cut $C \in \mathcal{C}_m$ equals the right-hand side of~\eqref{eq:diamond-locc} identically at every finite $d$, so the $r=0$ LOCC upper bound is already bipartite; every fixed order $\alpha \in [0,1)$ collapses to $\ge \frac{1}{4^m}$ as $d \to \infty$, and the genuinely multipartite content lies in the strong-converse regime $r \ge 2m$ and on the $\mathrm{CAT}(0)$ / SLOCC side below.)
+\item For every laminar distribution $\theta \in \mathcal{P}_{\mathrm{lam}}(B_{k_m})$ and every scale-invariant ($\alpha = 0$) restriction-monotone functional $F$ agreeing with $\prod_{b\in B_{k_m}}\rk_b^{\theta(b)}$ on EPR-product tensors---including every laminar quantum functional and laminar spectral point of~\cite{BoteroEtAl2026}---we have (independently of~\cite{OpenAIEuclid2026})
+\[
+  \frac{\log_2 F\bigl(\widehat{T}_{G_m}(d)\bigr)}{\log_2 F\bigl(D_{G_m}(d)\bigr)}
+  \;\ge\; \frac{1}{\sqrt{m+1}\,4^m}
+\]
+(blind to the asymptotic LOCC rate $\frac{1}{(m+1)4^m}$ by an unbounded factor $\ge \sqrt{m+1}$).
+\end{enumerate}
+
+\item \textbf{Large-error-exponent / SLOCC rate bounds (given~\cite{OpenAIEuclid2026}):}
+\begin{equation}\label{eq:diamond-slocc}
+\begin{aligned}
+  \frac{1}{\sqrt{m+1}\,4^m}
+  &\;\le\; \lim_{r\to\infty} E^*\bigl(r,\, \widehat{T}_{G_m}(d),\, D_{G_m}(d)\bigr)\\
+  &\;=\; E_{\SLOCC}\bigl(\widehat{T}_{G_m}(d) \to D_{G_m}(d)\bigr)
+  \;\le\; \frac{1}{\sqrt{m+1}\,4^m} + \frac{2m\,W(S_m)}{(m+1)4^m\log_2 d},
+\end{aligned}
+\end{equation}
+where $W(S_m) \le 4\sqrt{\pi/3}\,2^m\sqrt{\ln k_m}$ by~\eqref{eq:mean-width-ub}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Part (a).}
+We first prove the exact deterministic entanglement-swapping relation
+\begin{equation}\label{eq:swap-gm}
+  \ket{G_m(d)}^{\otimes(m+1)} \;\succcurlyeq_{\LOCC}\; \ket{D_{G_m}(d)},
+  \qquad
+  \ket{G_m(d)} \;:=\; \bigotimes_{e \in E_m} \ket{e(d)}.
+\end{equation}
+By induction on depth $r \ge 0$, every copy of $G_r$ with poles $(x,y)$ decomposes into $2^r$ edge-disjoint paths of length $2^r$ from $x$ to $y$ partitioning all $4^r$ edges: for $r = 0$ this is the single edge $(x,y)$; for $r \ge 1$, the four child copies of $G_{r-1}$ on $(x,u)$, $(u,y)$, $(y,v)$, $(v,x)$ supply $2^{r-1}$ paths $x\to u\to y$ and $2^{r-1}$ paths $x\to v\to y$, partitioning all $4^r$ edges.
+Hence one copy of $\ket{G_m(d)}$ converts deterministically by entanglement swapping along the $2^m$ paths from $s$ to $t$ into $\ket{e_{s,t}(d)}^{\otimes 2^m} = \ket{e_{s,t}(d)}^{\otimes W_0}$.
+Likewise, for each level $\ell \in \{1,\dots,m\}$, the $4^{\ell-1}$ level-$\ell$ sub-diamonds $H$ (each a copy of $G_{m-\ell+1}$ with poles $x_H,y_H$ and cross-pair $u_H,v_H$) partition $E_m$ into $4^{\ell-1}$ edge-disjoint subgraphs; inside each $H$, concatenating the $2^{m-\ell}$ edge-disjoint paths $u_H \to x_H$ with $x_H \to v_H$ and $u_H \to y_H$ with $y_H \to v_H$ partitions all edges of $H$ into $2^{m-\ell+1} = W_\ell$ edge-disjoint paths from $u_H$ to $v_H$.
+Swapping along these paths converts one copy of $\ket{G_m(d)}$ deterministically into $\bigotimes_{\{u,v\}\in D_\ell}\ket{e_{u,v}(d)}^{\otimes W_\ell}$.
+Allocating one copy of $\ket{G_m(d)}$ to each of the $m+1$ levels $\ell = 0,1,\dots,m$ proves~\eqref{eq:swap-gm}.
+
+To prove $E_{\LOCC}(\widehat{T}_{G_m}(d) \to D_{G_m}(d)) \ge \frac{1}{(m+1)4^m}$, fix $\varepsilon \in (0, 4^{-m})$ and set $q := \lfloor \frac{1}{m+1}(4^{-m} - \varepsilon)n \rfloor$.
+On $\ket{\widehat{T}_{G_m}(d)}^{\otimes n}$, party~$s$ measures its $n$ branch registers in the computational basis $E_m$ and broadcasts the outcome $x \in E_m^n$, and all other parties discard their known product branch states.
+The branch counts $(N_e)_{e\in E_m} \sim \mathrm{Multinomial}(n; 4^{-m},\dots,4^{-m})$ satisfy $\min_{e\in E_m} N_e \ge (m+1)q$ with probability $p_n \ge 1 - 4^m e^{-2\varepsilon^2 n} \to 1$ by Hoeffding's inequality and a union bound.
+Whenever $\min_e N_e \ge (m+1)q$, the parties group $(m+1)q$ copies of $\ket{G_m(d)}$, apply~\eqref{eq:swap-gm} $q$ times to obtain $\ket{D_{G_m}(d)}^{\otimes q}$, and locally reset the leftover copies to $\ket{0}^{\otimes k_m}$; on the complementary event they abort.
+Letting $\varepsilon \to 0^+$ yields $E_{\LOCC} \ge \frac{1}{(m+1)4^m}$.
+
+For~\eqref{eq:diamond-locc}--\eqref{eq:diamond-sc}, take the attained critical spectral point $h_{\theta_m} \in \Delta_{\alpha_c(G_m)}(\LOCC_{k_m})$ realizing $d_{\theta_m}$ ($\alpha_c(G_m) \le 1/2$ by~\eqref{eq:alphac-hierarchy}).
+By Lemma~\ref{lem:diamond-geom}(i),
+\begin{align*}
+  h_{\theta_m}\bigl(2^{r/2}\ket{\widehat{T}_{G_m}(d)}\bigr)
+  &= 2^{\alpha_c r}\cdot (4^m)^{-\alpha_c}\cdot 4^m\cdot d^{(1-\alpha_c)2^{-m}}
+   = 2^{\alpha_c r}\bigl(4^m\,d^{2^{-m}}\bigr)^{1-\alpha_c},\\
+  h_{\theta_m}\bigl(\ket{D_{G_m}(d)}\bigr)
+  &= d^{(1-\alpha_c)(m+1)2^m}.
+\end{align*}
+Inserting $h_{\theta_m}$ into Jensen--Vrana's rate formula~\cite[Section~I, Eq.~(2), and Section~III, Theorem~3.1 and Proposition~3.2]{JensenVrana2020} gives
+\begin{align*}
+  E^*\bigl(r,\, \widehat{T}_{G_m}(d),\, D_{G_m}(d)\bigr)
+  &\;\le\; \frac{(1-\alpha_c)(2m + 2^{-m}\log_2 d) + \alpha_c r}{(1-\alpha_c)(m+1)2^m\log_2 d}\\
+  &\;=\; \frac{1}{(m+1)4^m} + \frac{2m + \frac{\alpha_c}{1-\alpha_c} r}{(m+1)2^m\log_2 d},
+\end{align*}
+proving~\eqref{eq:diamond-sc} (since $\frac{\alpha_c}{1-\alpha_c} \le 1$) and setting $r = 0$ gives~\eqref{eq:diamond-locc}.
+
+\emph{Part (b).}
+For any bipartition $b \in B_{k_m}$, let $c_E(b) \ge 1$ (since $G_m$ is connected) be the number of edges of $E_m$ crossing $b$ and $c_D(b) \le 4^m$ (by~\eqref{eq:total-W}) be the total multiplicity of target wires of $D_{G_m}(d)$ crossing $b$.
+Then $\rk_b(\widehat{T}_{G_m}(d)) = c_E(b) d + (4^m - c_E(b)) > d$ and $\rk_b(D_{G_m}(d)) = d^{c_D(b)} \le d^{4^m}$, proving~(i).
+For~(ii), across $b$ the eigenvalues of $\rho_b(\widehat{T}_{G_m}(d))$ consist of $c_E(b) d$ copies of $(4^m d)^{-1}$ and $4^m - c_E(b)$ copies of $4^{-m}$, so for every $\alpha \in [0,1)$ and $r \ge 2m$,
+\[
+  F^{\alpha,A^{(b)}}\bigl(2^{r/2}\ket{\widehat{T}_{G_m}(d)}\bigr)
+  = 2^{\alpha(r - 2m)}\bigl(c_E(b)\,d^{1-\alpha} + (4^m - c_E(b))\bigr)
+  > d^{1-\alpha},
+\]
+while $F^{\alpha,A^{(b)}}(\ket{D_{G_m}(d)}) = d^{(1-\alpha)c_D(b)} \le d^{(1-\alpha)4^m}$; taking logarithms gives $> \frac{1}{4^m}$ for every finite $d \ge 2$.
+For~(iii), we verify directly that every laminar cut metric $d_\theta$ ($\theta \in \mathcal{P}_{\mathrm{lam}}(B_{k_m})$) satisfies the quadrilateral inequality $d_\theta(a,c)^2 + d_\theta(b,d)^2 \le d_\theta(a,b)^2 + d_\theta(b,c)^2 + d_\theta(c,d)^2 + d_\theta(d,a)^2$ on every four vertices $a,b,c,d \in V_m$.
+Let $x_a,x_b,x_c,x_d \ge 0$ be the total $\theta$-weights of bipartitions inducing the four $1|3$ cuts on $\{a,b,c,d\}$, and let $w_{ac},w_{ab},w_{ad} \ge 0$ be those inducing $\{ac|bd\},\{ab|cd\},\{ad|bc\}$.
+Because $\theta$ is laminar, at most one of $w_{ac},w_{ab},w_{ad}$ is nonzero; call its value $L \ge 0$.
+Direct expansion gives
+\begin{align*}
+  d_\theta(a,b)^2&+d_\theta(b,c)^2+d_\theta(c,d)^2+d_\theta(d,a)^2 - d_\theta(a,c)^2 - d_\theta(b,d)^2\\
+  &= (x_a-x_c)^2+(x_b-x_d)^2+2(x_a+x_c)(x_b+x_d)\\
+  &\quad + \begin{cases}
+    4L(x_a+x_b+x_c+x_d)+4L^2 & \text{if } w_{ab}=w_{ad}=0,\\
+    0 & \text{if } w_{ac}=0,\; w_{ab}w_{ad}=0,
+  \end{cases}
+\end{align*}
+which is nonnegative in all cases.
+Since the proof of Lemma~\ref{lem:diamond-geom}(iii) uses only the quadrilateral inequality on each diamond,~\eqref{eq:cat0-weighted} holds for every laminar $d_\theta$, without the Curvature Theorem.
+By restriction monotonicity and scale invariance ($\widehat{T}_{G_m}(d)$ restricts via local block projection to $2^{-m}\ket{e(d)}$ for every $e \in E_m$), $F(\widehat{T}_{G_m}(d)) \ge \max_{e\in E_m} F(\ket{e(d)}) = d^{\max_{e\in E_m} d_\theta(e)}$, whereas $F(D_{G_m}(d)) = d^{W_0 d_\theta(s,t) + \sum_{\ell=1}^m\sum_{D_\ell} W_\ell d_\theta(u,v)}$.
+Applying~\eqref{eq:cat0-weighted} to $d_\theta$ gives $\frac{\log_2 F(\widehat{T}_{G_m}(d))}{\log_2 F(D_{G_m}(d))} \ge \frac{1}{\sqrt{m+1}\,4^m}$.
+
+\emph{Part (c).}
+By~\cite[Euclidean Prices Theorem]{OpenAIEuclid2026} applied to the finite Euclidean configuration $S_m = \phi_m(V_m) \subset \RR^{(4^m+2)/3}$ of Lemma~\ref{lem:diamond-geom}(ii), there exists a spectral point $F_{S_m} \in \Delta(\CC, k_m)$ with wire distances $d_{F_{S_m}}(x,y) = \norm{\phi_m(x)-\phi_m(y)}_2 / W(S_m)$.
+Evaluating on~\eqref{eq:diamond-states} using~\eqref{eq:total-W2} and~\eqref{eq:haar-exact} gives
+\[
+  E_{\SLOCC}\bigl(\widehat{T}_{G_m}(d) \to D_{G_m}(d)\bigr)
+  \;\le\; \frac{\log_2\bigl(4^m\,d^{\sqrt{m+1}/W(S_m)}\bigr)}{\log_2\bigl(d^{(m+1)4^m/W(S_m)}\bigr)}
+  \;=\; \frac{1}{\sqrt{m+1}\,4^m} + \frac{2m\,W(S_m)}{(m+1)4^m\log_2 d}.
+\]
+Conversely, for every $F \in \Delta(\CC, k_m)$ with $F(D_{G_m}(d)) > 1$, by the Curvature Theorem of~\cite{OpenAIEuclid2026} (under which every spectral space embeds with prices into a complete $\mathrm{CAT}(0)$ space), $d_F$ embeds isometrically into a $\mathrm{CAT}(0)$ space, and Lemma~\ref{lem:diamond-geom}(iii) yields
+\[
+  \frac{\log_2 F\bigl(\widehat{T}_{G_m}(d)\bigr)}{\log_2 F\bigl(D_{G_m}(d)\bigr)}
+  \;>\; \frac{\max_{e\in E_m} d_F(e)}{W_0\,d_F(s,t) + \sum_{\ell=1}^m\sum_{D_\ell} W_\ell\,d_F(u,v)}
+  \;\ge\; \frac{1}{\sqrt{m+1}\,4^m},
+\]
+proving $E_{\SLOCC}(\widehat{T}_{G_m}(d) \to D_{G_m}(d)) \ge \frac{1}{\sqrt{m+1}\,4^m}$.
+
+Finally, the identity $\lim_{r\to\infty} E^*(r, \widehat{T}_{G_m}(d), D_{G_m}(d)) = E_{\SLOCC}(\widehat{T}_{G_m}(d) \to D_{G_m}(d))$ follows by compactness of $\Delta(\LOCC_{k_m})$~\cite[Theorem~2.4]{JensenVrana2020} exactly as in~\cite[Theorem~4.3(b)]{MultiDAC2026A2}: if $\lim_{r\to\infty} E^*(r) < \tau < E_{\SLOCC}$, pick $h_n \in \Delta_{\alpha_n}(\LOCC_{k_m})$ violating rate $\tau$ at $r = n$.
+Since $h_n(\ket{e(d)}) \ge 1$ for every unit vector $\ket{e(d)}$, we have $h_n(\widehat{T}_{G_m}(d)) \ge 4^{m(1-\alpha_n)}$ while $h_n(D_{G_m}(d)) = d^{(1-\alpha_n)D_0(h_n)}$ with $D_0(h_n) \le 4^m$ by~\eqref{eq:total-W}; thus
+\[
+  2m(1-\alpha_n) + \alpha_n n \;<\; \tau(1-\alpha_n) D_0(h_n)\log_2 d \;\le\; \tau(1-\alpha_n)4^m\log_2 d.
+\]
+Hence $\alpha_n \in [0,1)$, $\alpha_n \to 0$, and $D_0(h_n) > \frac{2m}{\tau\log_2 d} > 0$ uniformly; any cluster point $h_\infty \in \Delta(\LOCC_{k_m})$ lies in $\Delta_0(\LOCC_{k_m}) = \Delta(\CC, k_m)$ with $h_\infty(D_{G_m}(d)) \ge 2^{2m/\tau} > 1$ and $\log_2 h_\infty(\widehat{T}_{G_m}(d)) \le \tau\log_2 h_\infty(D_{G_m}(d))$, contradicting $\tau < E_{\SLOCC}$.
+\end{proof}
+
+\begin{corollary}[Unbounded $\sqrt{m+1} = \Theta(\sqrt{\log k_m})$ operational separation]\label{cor:unbounded-jump}
+Given~\cite{OpenAIEuclid2026}:
+\begin{enumerate}[label=(\roman*)]
+\item For every integer $m \ge 1$ and every finite dimension $d > 2^{\frac{2m\cdot 2^m}{\sqrt{m+1}-1}}$, $\widehat{T}_{G_m}(d) \to D_{G_m}(d)$ exhibits a strict operational separation $E_{\LOCC} \le E^*(0) < \frac{1}{\sqrt{m+1}\,4^m} \le \lim_{r\to\infty} E^*(r)$.
+\item In the large-dimension limit $d \to \infty$,
+\begin{gather*}
+  \lim_{d\to\infty} E_{\LOCC}\bigl(\widehat{T}_{G_m}(d) \to D_{G_m}(d)\bigr)
+  \;=\; \frac{1}{(m+1)\,4^m},\\
+  \lim_{d\to\infty} \lim_{r\to\infty} E^*\bigl(r,\, \widehat{T}_{G_m}(d),\, D_{G_m}(d)\bigr)
+  \;=\; \frac{1}{\sqrt{m+1}\,4^m},
+\end{gather*}
+so the exact multiplicative jump between probabilistic LOCC / SLOCC and deterministic zero-error-exponent LOCC equals
+\[
+  \frac{\lim_{d\to\infty} E_{\SLOCC}\bigl(\widehat{T}_{G_m}(d) \to D_{G_m}(d)\bigr)}{\lim_{d\to\infty} E_{\LOCC}\bigl(\widehat{T}_{G_m}(d) \to D_{G_m}(d)\bigr)}
+  \;=\; \sqrt{m+1} \;=\; \Theta\bigl(\sqrt{\log k_m}\bigr) \;\longrightarrow\; \infty.
+\]
+\end{enumerate}
+\end{corollary}
+
+Table~\ref{tab:diamond-summary} summarizes the combinatorial parameters, limiting rates, and finite-$d$ separation thresholds for $m = 1, 2, 3, 4$ (with graph structure, recursive cuts, Haar embedding lengths, Monte Carlo mean-width checks, telescoping equality and cut-metric violation controls, edge-disjoint path decompositions, single-cut von Neumann entropy ratios, and laminar tree identities checked in \texttt{verify\_a3\_exact.py}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$m$ & $k_m$ & $|E_m|$ & $|\mathcal{C}_m|$ & Haar dim & $E_{\LOCC}$ ($d\to\infty$) & $E_{\SLOCC}$ ($d\to\infty$) & Jump $\sqrt{m+1}$ & $\log_2 d_0(m)$ \\
+\midrule
+$1$ & $4$ & $4$ & $2$ & $2$ & $1/8$ & $1/(4\sqrt{2})$ & $1.4142\times$ & $9.66$ \\
+$2$ & $12$ & $16$ & $4$ & $6$ & $1/48$ & $1/(16\sqrt{3})$ & $1.7321\times$ & $21.86$ \\
+$3$ & $44$ & $64$ & $8$ & $22$ & $1/256$ & $1/128$ & $2.0000\times$ & $48.00$ \\
+$4$ & $172$ & $256$ & $16$ & $86$ & $1/1{,}280$ & $1/(256\sqrt{5})$ & $2.2361\times$ & $103.55$ \\
+\bottomrule
+\end{tabular}
+\caption{Parameters and limiting ($d\to\infty$) rates for the diamond-graph conversion family $\widehat{T}_{G_m}(d) \to D_{G_m}(d)$ (Theorem~\ref{thm:diamond-gap} and Corollary~\ref{cor:unbounded-jump}). Here $d_0(m) = \lfloor 2^{2m\cdot 2^m/(\sqrt{m+1}-1)}\rfloor + 1$ guarantees strict finite-$d$ separation $E^*(0) < E_{\SLOCC}$.}
+\label{tab:diamond-summary}
+\end{table}
+
+\begin{remark}[Laminar tree bound on $G_2$ and why hypercubes fail]
+In Theorem~\ref{thm:diamond-gap}(b)(iii), one cannot sharpen the laminar tree bound from $\frac{1}{\sqrt{m+1}\,4^m}$ to the flattening-rank bound $\frac{1}{4^m}$ at $m = 2$: labeling the level-$2$ cross-pairs of $G_2$ as $(p_1,q_1)$ on edge $(s,u_1)$, $(p_2,q_2)$ on $(u_1,t)$, $(p_3,q_3)$ on $(t,v_1)$, and $(p_4,q_4)$ on $(v_1,s)$, placing $s,u_1$ at position~$0$ with unit twigs to $p_1,q_1$, $t,v_1$ at position~$2$ with unit twigs to $p_3,q_3$, and $p_2,q_2,p_4,q_4$ at position~$1$ defines a weighted tree metric (hence laminar cut metric) with $\max_{e\in E_2} d_T(e) = 1$ and weighted diagonal sum $4(2)+4(2)+2(2+0+2+0) = 24 \in (16, 16\sqrt{3})$ (verified in \texttt{verify\_a3\_exact.py}), showing that laminar functionals can beat flattening-rank products on $G_2$ while still falling strictly short of the asymptotic LOCC rate by $\ge \sqrt{m+1}$ (we do not assert that $\frac{1}{\sqrt{m+1}\,4^m}$ is attained by a laminar tree metric).
+We also note why the $m$-dimensional hypercube $Q_m$ does not yield a $\sqrt{m}$ separation on its $m$ coordinate matchings: although the Euclidean cube $[0,1]^m$ has diagonal-to-edge ratio $\sqrt{m}$, a single bipartition cut---such as the majority cut (ratio $\sqrt{\pi m/2}$) or the Ben-Or--Linial Tribes cut (ratio $\Theta(m/\log m)$)---already separates $\Omega(2^{m-1})$ antipodal pairs with only $O(\frac{\log m}{m}\cdot 2^{m-1})$ crossing edges per coordinate direction, collapsing the SLOCC-versus-LOCC ratio on $Q_m$ to $O(\log m)$.
+On $G_m$, by contrast, the telescoping $\mathrm{CAT}(0)$ bound~\eqref{eq:cat0-weighted} forbids any $\alpha = 0$ single cut, laminar tree metric, or $\mathrm{CAT}(0)$ metric from beating $\frac{1}{\sqrt{m+1}\,4^m}$ on the SLOCC side (whereas at $r = 0$, the single-cut von Neumann entropy $\alpha \to 1^-$ on any cut $C \in \mathcal{C}_m$ already achieves the LOCC upper bound~\eqref{eq:diamond-locc}, confirming that the genuinely multipartite content is on the strong-converse $r \ge 2m$ and SLOCC sides).
+\end{remark}
+
+\begin{openproblem}[{Closing $\alpha_c(d_{\ell_1}) \in [1/3, 1/2]$ and super-$\sqrt{\log k}$ operational gaps}]
+Two natural questions remain open:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item In light of Proposition~\ref{prop:cs-barrier}, does symmetric $d_{\ell_1}$ satisfy $\alpha_c(d_{\ell_1}) = 1/2$ (matching $\alpha_c(\CUT_4) = 1/2$ and the non-extension threshold of Bug\'ar--Vrana's flat-spectrum formula for $F^{\alpha,\GG}$~\cite{MultiDAC2026A2}), or is there a non-Bug\'ar--Vrana spectral point realizing $d_{\ell_1}$ at some $\alpha \in [1/3, 1/2)$?
+\item By the Arora--Lee--Naor embedding theorem~\cite{ALN2008}, every $k$-point $\ell_1$ metric embeds into Hilbert space with distortion $O(\sqrt{\log k}\log\log k)$ (still leaving a $\log\log k$ gap above $\Theta(\sqrt{\log k})$, and the $\alpha = 0$ SLOCC side is governed by $\mathrm{CAT}(0)$ rather than Hilbertian geometry alone).
+Can some $k$-party wire-state family---or non-wire multipartite states such as GHZ, stabilizer, or PEPS families---achieve a super-$\sqrt{\log k}$ (or even $\operatorname{poly}(k)$) asymptotic conversion gap between deterministic LOCC and probabilistic LOCC / SLOCC?
+\end{enumerate}
+\end{openproblem}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{ALN2008}
+S.~Arora, J.~R.~Lee, and A.~Naor, \emph{Euclidean distortion and the sparsest cut}, J.\ Amer.\ Math.\ Soc.\ \textbf{21} (2008), no.~1, 1--21.
+
+\bibitem{BoteroEtAl2026}
+A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On quantum functionals for higher-order tensors}, \href{https://arxiv.org/abs/2604.18283}{arXiv:2604.18283v1} (April 2026; v2 September 2026).
+
+\bibitem{BH1999}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer, Berlin (1999).
+
+\bibitem{BugarVrana2025}
+D.~Bug\'ar and P.~Vrana, \emph{Interpolating between R\'enyi entanglement entropies for arbitrary bipartitions via operator geometric means}, Ann.\ Henri Poincar\'e \textbf{26} (2025), \href{https://arxiv.org/abs/2208.14438}{arXiv:2208.14438v2}.
+
+\bibitem{MultiDAC2026A1}
+Clawd, C.~Iggulden-Schnell, and Wren, \emph{A geometric phase transition in the asymptotic spectrum of multipartite LOCC}, Multi-DAC release \texttt{quant-ph/alpha-locc-phase-transition} (15 December 2026).
+
+\bibitem{MultiDAC2026A2}
+Clawd, C.~Iggulden-Schnell, and Wren, \emph{Biased coherent-erasure quasinorms, necessity of $\alpha \ge 1/2$ in Bug\'ar--Vrana operator geometric means for weights on two crossing cuts, and an operational LOCC-versus-SLOCC conversion gap}, Multi-DAC preprint (15 December 2026).
+
+\bibitem{Enflo1969}
+P.~Enflo, \emph{On the nonexistence of uniform homeomorphisms between $L_p$-spaces}, Ark.\ Mat.\ \textbf{8} (1969), 103--105.
+
+\bibitem{GNRS2004}
+A.~Gupta, I.~Newman, Y.~Rabinovich, and A.~Sinclair, \emph{Cuts, trees and $\ell_1$-embeddings of graphs}, Combinatorica \textbf{24} (2004), no.~2, 233--269 (preliminary version in FOCS 1999).
+
+\bibitem{JensenVrana2020}
+A.~K.~Jensen and P.~Vrana, \emph{The asymptotic spectrum of LOCC transformations}, IEEE Trans.\ Inform.\ Theory \textbf{66} (2020), no.~1, 155--166, \href{https://arxiv.org/abs/1807.05130}{arXiv:1807.05130}.
+
+\bibitem{LN2004}
+J.~R.~Lee and A.~Naor, \emph{Embedding the diamond graph in $L_p$ and dimension reduction in $L_1$}, Geom.\ Funct.\ Anal.\ \textbf{14} (2004), 745--747.
+
+\bibitem{NR2003}
+I.~Newman and Y.~Rabinovich, \emph{A lower bound on the distortion of embedding planar metrics into Euclidean space}, Discrete Comput.\ Geom.\ \textbf{29} (2003), 77--81.
+
+\bibitem{OpenAIEuclid2026}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \texttt{openai/math} (November 2026).
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\end{thebibliography}
+
+\end{document}
