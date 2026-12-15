@@ -1,0 +1,705 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\SLOCC}{\mathrm{SLOCC}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\!\langle#2|}
+\newcommand{\norm}[1]{\|#1\|}
+
+\title{Biased Coherent-Erasure Quasinorms, Necessity of $\alpha \ge 1/2$ in Bug\'ar--Vrana\\
+Operator Geometric Means for Weights on Two Crossing Cuts,\\
+and an Operational LOCC-versus-SLOCC Conversion Gap%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs.
+Verification code (\texttt{verify\_a2\_exact.py}) and recorded outputs (\texttt{verify\_a2\_exact.out}) are archived with this preprint.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three downstream consequences of the geometric phase transition in the asymptotic spectrum $\Delta(\LOCC_k)$ of multipartite pure-state LOCC transformations~\cite{MultiDAC2026A1}.
+
+First, we strengthen the coherent-erasure direct-sum inequality for arbitrary local-isometry-invariant order-$\alpha$ LOCC upper functionals $g$ ($\alpha \in (0,1]$, $k \ge 2$) by replacing the symmetric measurement on the final flag qubit with an optimized biased projection.
+This yields both a generalized parallelogram inequality $g(\ket{\Psi_+}+\ket{\Psi_-})^{1/\alpha} + g(\ket{\Psi_+}-\ket{\Psi_-})^{1/\alpha} \le 2\bigl(g(\ket{\Psi_+})+g(\ket{\Psi_-})\bigr)^{1/\alpha}$ (reducing with exact equality to the Hilbert-space parallelogram identity at $\alpha=1$) and the subadditive quasinorm law
+\[
+  g\Bigl(\sum_{r=1}^M \ket{\Psi_r}\Bigr)^{\frac{1}{1+\alpha}}
+  \;\le\; \sum_{r=1}^M g(\ket{\Psi_r})^{\frac{1}{1+\alpha}},
+\]
+which strictly strengthens the $2^\alpha$ bound of~\cite[Lemma~2.4]{MultiDAC2026A1}, interpolates continuously between Strassen's subadditivity ($\alpha=0$) and the Euclidean triangle inequality ($\alpha=1$), and carries zero multiplicative penalty on asymptotically negligible summands.
+
+Second, combining this quasinorm law with the elementary SWAP decompositions $\ket{\Phi(d)} = \ket{\Psi_+} + \ket{U_2(d)}$ and $\ket{\Phi(d)} = \ket{\Psi_0} + \ket{U_1(d)} + \ket{U_2(d)}$ of $\ket{\Phi(d)} = \ket{e_{AC}(d)}\otimes\ket{e_{BD}(d)}$---requiring \emph{no} free-fermion crossing construction and independent of~\cite{OpenAIEuclid2026}---we prove that the flat-spectrum product formula of Bug\'ar and Vrana~\cite[Corollary~5.5]{BugarVrana2025} (proved for $\alpha \in [1/2,1)$) does \emph{not} extend to any $\alpha \in (0,1/2)$ whenever $\theta \in \mathcal{P}(B_4)$ is supported on the two crossing $2|2$ cuts $b_1=(AB|CD)$ and $b_2=(AD|BC)$ with $\theta(b_1),\theta(b_2)>0$ (and more generally fails to extend on $(0,\alpha_*(\theta))$ for mixed $1|3$ and $2|2$ weights with $\theta(b_3)=0$, extending directly to crossing bipartitions on any $k \ge 4$ parties).
+For $\theta(b_1)=\theta(b_2)=1/2$, we obtain explicit finite witnesses down to $d=3$ ($\alpha=0.01$), prove strict inequality for the \emph{regularized} functional $\widetilde{E}^{\alpha,\GG}(\ket{\Phi(2)}) < 2$ on the four-qubit state $\ket{\Phi(2)}$ at every $\alpha \in (0,1/2)$, and show (using~\cite[Lemma~2.3]{MultiDAC2026A1}) that \emph{no} global spectral point $h \in \Delta_\alpha(\LOCC_4)$ dominated by $F^{\alpha,\GG}$ realizes $d_\theta$ for any $\alpha \in (0,1/2)$.
+This establishes the necessity of $\alpha \ge 1/2$ in~\cite[Corollary~5.5]{BugarVrana2025} and settles the second half of Open Problem~5.4 of~\cite{MultiDAC2026A1} for the regularization $\widetilde{E}^{\alpha,\GG}(\ket{\Phi(2)})$ (Corollary~\ref{cor:bv-regularized}(ii)) and for $E^{\alpha,\GG}(\ket{\Phi(d)})$ as $d \to \infty$ (independently of~\cite{OpenAIEuclid2026}); for $E^{\alpha,\GG}(\ket{\Phi(d)})$ at a fixed finite $d$, strict inequality remains open beyond $(0,\alpha(d))$.
+
+Third, we show by compactness of $\Delta(\LOCC_4)$ (using~\cite[Proposition~3.1]{MultiDAC2026A1}) that the $\ell_1$-realizable set $R_{\ell_1}$ is closed in $[0,1)$, so the critical order $\alpha_c = \min R_{\ell_1} \in R_{\ell_1}$ is attained.
+Passing to operational conversion rates via Jensen--Vrana duality~\cite{JensenVrana2020}, we study the globally entangled four-party Bell-pair superposition $\ket{\widehat{T}_{\mathrm{sq}}(d)} = \frac{1}{\sqrt{2}}\bigl((\ket{e_{AB}(d)}\otimes\ket{e_{CD}(d)}) \oplus (\ket{e_{AD}(d)}\otimes\ket{e_{BC}(d)})\bigr) \to \ket{D(d)} = \ket{e_{AC}(d)}\otimes\ket{e_{BD}(d)}$.
+Independently of~\cite{OpenAIEuclid2026}, its asymptotic zero-error-exponent LOCC conversion rate satisfies $\frac12 \le E_{\LOCC} \le E^*(0) \le \frac12 + \frac{1}{2\log_2 d}$ (the $r=0$ upper bound also matching the single-cut $AB|CD$ von Neumann entropy ratio), and for every converse error exponent $r \ge 0$, $E^*(r) \le \frac12 + \frac{1 + \frac{\alpha_c}{1-\alpha_c}\,r}{2\log_2 d} \le \frac12 + \frac{1+r}{2\log_2 d}$ (so achieving any rate $\tau > \frac12 + \frac{1}{2\log_2 d}$ via multi-round asymptotic LOCC requires $r \ge (2\tau-1)\log_2 d - 1$, and whenever $\alpha_c > 0$, $r \ge \frac{1-\alpha_c}{\alpha_c}((2\tau-1)\log_2 d - 1)$).
+Conversely, combining the $\mathrm{CAT}(0)$ Curvature and Euclidean Prices theorems of~\cite{OpenAIEuclid2026} with Ptolemy's inequality in $\mathrm{CAT}(0)$ spaces~\cite{FLS2007} and compactness of $\Delta(\LOCC_4)$, we prove that the large-error-exponent / SLOCC rate satisfies $\frac{1}{\sqrt{2}} \le \lim_{r\to\infty} E^*(r) = E_{\SLOCC} \le \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}\log_2 d}$.
+Thus $\widehat{T}_{\mathrm{sq}}(d) \to D(d)$ exhibits a strict operational LOCC-versus-SLOCC conversion gap for every $d \ge 6$ (jumping by an exact factor of $\sqrt{2}$, from $\frac12$ to $\frac{1}{\sqrt{2}}$, as $d \to \infty$): while the $r=0$ LOCC upper bound is already bipartite, the multipartite content lies in the strong-converse envelope ($r \ge 1$) and the $1/\sqrt{2}$ SLOCC side, to which all fixed-order single-bipartition R\'enyi entropies ($\alpha \in [0,1)$ as $d \to \infty$, and across all $\alpha \in [0,1)$ at every $d \ge 2$ for $r \ge 1$) and all $\alpha=0$ laminar quantum functionals~\cite{BoteroEtAl2026} are blind.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+In our companion work~\cite{MultiDAC2026A1}, we showed that the wire-metric geometry of the order-$\alpha$ slice $\Delta_\alpha(\LOCC_k)$ of Jensen and Vrana's asymptotic spectrum of $k$-partite pure-state LOCC transformations~\cite{JensenVrana2020} splits into two distinct phases as a function of the R\'enyi scaling order $\alpha \in [0,1)$:
+for $\alpha \in [1/2,1)$, every convex combination of bipartition cut metrics---including the four-point $\ell_1$ Hamming square $d_{\ell_1}$---is realized by a global spectral point $h \in \Delta_\alpha(\LOCC_k)$ (via~\cite[Section~II]{JensenVrana2020} and~\cite[Corollaries~3.24 and~5.5]{BugarVrana2025}), whereas near $\alpha = 0$, the coherent-erasure direct-sum inequality $g(\ket{\Psi_+}+\ket{\Psi_-}) \le 2^\alpha(g(\ket{\Psi_+})+g(\ket{\Psi_-}))$ combined with the shifted free-fermion crossing theorem~\cite{OpenAIEuclid2026,Khoruzhii2026} obstructs $d_{\ell_1}$ on a positive interval $[0,\alpha_{\mathrm{spec}}(d_{\ell_1}))$ and prevents Bug\'ar and Vrana's flat-spectrum product formula~\cite[Corollary~5.5]{BugarVrana2025} for $F^{\alpha,\GG}$ from extending to a small neighborhood $(0,\alpha_0(\theta))$.
+
+That work left open three immediate structural and operational questions:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Necessity of $\alpha \ge 1/2$ in Bug\'ar--Vrana's formula:} Does the flat-spectrum product formula of~\cite[Corollary~5.5]{BugarVrana2025} fail to extend to \emph{every} $\alpha < 1/2$---the exact point where Bug\'ar and Vrana's conjugate exponent $\alpha' = \alpha/(2\alpha-1)$ diverges---or only on an implicit small interval $(0,\alpha_0(\theta))$? And can this non-extension be proved independently of the free-fermion crossing machinery of~\cite{OpenAIEuclid2026}?
+\item \emph{Attainment of $\alpha_c$:} Is the critical order $\alpha_c = \inf R_{\ell_1} \in (0,1/2]$ actually attained in $R_{\ell_1}$?
+\item \emph{Operational entanglement-conversion consequences:} What concrete operational separation between asymptotic deterministic/zero-error-exponent LOCC ($r=0$) and strong-converse probabilistic LOCC / SLOCC ($r \to \infty$) follows from the coexistence of $\ell_1$ cut-cone spectral points at $\alpha \in [1/2,1)$ and $\mathrm{CAT}(0)$/Euclidean rigidity at $\alpha = 0$?
+\end{enumerate}
+
+In this paper we answer all three questions.
+Our starting point is a strengthened biased coherent-erasure inequality (Section~\ref{sec:quasinorm}) obtained by biasing the measurement on the final flag qubit.
+Because the resulting quasinorm law $g(\sum_r \ket{\Psi_r})^{\frac{1}{1+\alpha}} \le \sum_r g(\ket{\Psi_r})^{\frac{1}{1+\alpha}}$ eliminates the prefactor $2^\alpha$ whenever auxiliary summands are asymptotically negligible, an elementary algebraic decomposition using only the SWAP operator $\FF$ on $\CC^d \otimes \CC^d$ suffices to show that Bug\'ar--Vrana's flat-spectrum formula for $F^{\alpha,\GG}$ does not extend to any $\alpha \in (0,1/2)$ for crossing-cut weights supported on $\{b_1, b_2\}$ (Section~\ref{sec:bv-exact}).
+In Section~\ref{sec:operational}, we prove that $R_{\ell_1}$ is closed in $[0,1)$ (so $\alpha_c \in R_{\ell_1}$) and translate the $\ell_1$-versus-$\mathrm{CAT}(0)$ geometric transition directly into a strict finite-$d$ operational conversion gap ($d \ge 6$), approaching an exact $\frac12$ vs.\ $\frac{1}{\sqrt{2}}$ separation as $d \to \infty$, for four-party Bell-pair superpositions.
+
+\paragraph{Dependency transparency.}
+All results except Theorem~\ref{thm:operational}(b) and Corollary~\ref{cor:gap} are \textbf{completely independent of~\cite{OpenAIEuclid2026}} (and of any free-fermion crossing construction).
+Specifically, Theorems~\ref{thm:parallelogram}, \ref{thm:quasinorm}, \ref{thm:bv-exact}, Corollary~\ref{cor:bv-regularized}(ii), and Corollary~\ref{cor:kparty-bv} rest solely on published results of Jensen--Vrana~\cite{JensenVrana2020} and Bug\'ar--Vrana~\cite{BugarVrana2025}; Corollary~\ref{cor:bv-regularized}(i), Proposition~\ref{prop:closed} (attainment of $\alpha_c$), and Theorem~\ref{thm:operational}(a) (the finite-$d$ LOCC rate bounds approaching $\frac12$ and the strong-converse error-exponent lower bound) additionally use the elementary Lemma~2.3 and Proposition~3.1 of our companion preprint~\cite{MultiDAC2026A1}.
+Only Theorem~\ref{thm:operational}(b) and Corollary~\ref{cor:gap} on the $r \to \infty$ / SLOCC rate approaching $\frac{1}{\sqrt{2}}$ invoke the $\mathrm{CAT}(0)$ Curvature Theorem and Euclidean Prices Theorem of OpenAI~\cite{OpenAIEuclid2026} (combined with Foertsch--Lytchak--Schroeder~\cite{FLS2007}).
+
+%======================================================================
+\section{Biased Coherent-Erasure Quasinorms and Generalized Parallelogram Law}\label{sec:quasinorm}
+%======================================================================
+
+Recall~\cite[Section~4]{BugarVrana2025} that for $\alpha \in (0,1]$ and $k \ge 2$, a functional $g$ on finite-dimensional $k$-partite complex Hilbert-space vectors with $g(0)=0$ and $g(\ket{1})=1$ is an \emph{order-$\alpha$ upper functional} if for all $p > 0$, vectors $\ket{\psi},\ket{\varphi}$, and local orthogonal projections $\Pi \in \mathcal{B}(\mathcal{H}_j)$ ($j \in [k]$):
+\begin{enumerate}[label=(U\arabic*),nosep]
+\item\label{ax:scale} $g(\sqrt{p}\,\ket{\psi}) = p^\alpha g(\ket{\psi})$;
+\item\label{ax:submult} $g(\ket{\psi} \otimes \ket{\varphi}) \le g(\ket{\psi})\,g(\ket{\varphi})$;
+\item\label{ax:subadd} $g(\ket{\psi} \oplus \ket{\varphi}) \le g(\ket{\psi}) + g(\ket{\varphi})$;
+\item\label{ax:proj} $g(\ket{\psi})^{1/\alpha} \ge g(\Pi\ket{\psi})^{1/\alpha} + g((I-\Pi)\ket{\psi})^{1/\alpha}$.
+\end{enumerate}
+Every Bug\'ar--Vrana observable functional $F^{\alpha,\GG}$~\cite[Theorem~4.5]{BugarVrana2025} and every spectral point $h \in \Delta_\alpha(\LOCC_k)$ ($\alpha \in (0,1]$)~\cite[Theorem~3.1]{JensenVrana2020} is a local-isometry-invariant order-$\alpha$ upper functional.
+
+In~\cite[Lemma~2.4]{MultiDAC2026A1}, projecting the final flag qubit onto $\ket{+} = \frac{1}{\sqrt{2}}(\ket{0}+\ket{1})$ gave $g(\ket{\Psi_+}+\ket{\Psi_-}) \le 2^\alpha(g(\ket{\Psi_+})+g(\ket{\Psi_-}))$.
+Retaining the complementary projection $(I-\Pi_p)$ and biasing the projection angle $\ket{\phi_p} = \sqrt{p}\ket{0} + \sqrt{1-p}\ket{1}$ yields two strictly stronger inequalities.
+
+\begin{theorem}[Generalized parallelogram inequality]\label{thm:parallelogram}
+Let $g$ be an order-$\alpha$ upper functional ($\alpha \in (0,1]$) on $k$-partite Hilbert spaces ($k \ge 2$) that is invariant under local isometries.
+Then for any two vectors $\ket{\Psi_+}, \ket{\Psi_-}$ in the same space $\mathcal{H} = \mathcal{H}_1 \otimes \dots \otimes \mathcal{H}_k$ and every $p \in (0,1)$,
+\begin{equation}\label{eq:biased-parallelogram}
+  g(\ket{\Psi_+}+\ket{\Psi_-})^{1/\alpha}
+  + g\bigl(\sqrt{\tfrac{1-p}{p}}\,\ket{\Psi_+} - \sqrt{\tfrac{p}{1-p}}\,\ket{\Psi_-}\bigr)^{1/\alpha}
+  \le \bigl(p^{-\alpha} g(\ket{\Psi_+}) + (1-p)^{-\alpha} g(\ket{\Psi_-})\bigr)^{1/\alpha}.
+\end{equation}
+In particular, setting $p = 1/2$ yields
+\begin{equation}\label{eq:parallelogram}
+  g(\ket{\Psi_+} + \ket{\Psi_-})^{1/\alpha}
+  \;+\; g(\ket{\Psi_+} - \ket{\Psi_-})^{1/\alpha}
+  \;\le\; 2\,\bigl(g(\ket{\Psi_+}) + g(\ket{\Psi_-})\bigr)^{1/\alpha}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $\ket{\widetilde{\Psi}_+} := p^{-1/2}\ket{\Psi_+}$ and $\ket{\widetilde{\Psi}_-} := (1-p)^{-1/2}\ket{\Psi_-}$.
+Identify the $k$-party tensor direct sum $\ket{\widetilde{\Psi}_+} \oplus \ket{\widetilde{\Psi}_-}$ inside $\bigotimes_{j=1}^k (\mathcal{H}_j \otimes \CC^2)$ with
+\[
+  \ket{\widetilde{\Psi}^{(k)}} := \ket{\widetilde{\Psi}_+}\otimes\ket{0}^{\otimes k} + \ket{\widetilde{\Psi}_-}\otimes\ket{1}^{\otimes k}.
+\]
+For $m = k, k-1, \dots, 2$, define $\ket{\widetilde{\Psi}^{(m)}} := \ket{\widetilde{\Psi}_+}\otimes\ket{0}^{\otimes m} + \ket{\widetilde{\Psi}_-}\otimes\ket{1}^{\otimes m}$ with the $m$ flag qubits held by parties $k-m+1,\dots,k$.
+On the first remaining flag party $j = k-m+1$, let $\Pi_j = I \otimes \ketbra{+}{+}_j$ with $\ket{\pm} = \frac{1}{\sqrt{2}}(\ket{0}\pm\ket{1})$.
+Then
+\begin{align*}
+  \Pi_j\ket{\widetilde{\Psi}^{(m)}} &= \frac{1}{\sqrt{2}}\,\ket{+}_j \otimes \ket{\widetilde{\Psi}^{(m-1)}},\\
+  (I-\Pi_j)\ket{\widetilde{\Psi}^{(m)}} &= \frac{1}{\sqrt{2}}\,\ket{-}_j \otimes \bigl(\ket{\widetilde{\Psi}_+}\otimes\ket{0}^{\otimes(m-1)} - \ket{\widetilde{\Psi}_-}\otimes\ket{1}^{\otimes(m-1)}\bigr).
+\end{align*}
+Since $m \ge 2$, party $j+1$ holds a flag qubit; applying a local unitary on party $j$ mapping $\ket{-}_j \mapsto \ket{+}_j$ together with the local phase gate $Z_{j+1}$ ($\ket{0}\mapsto\ket{0}$, $\ket{1}\mapsto -\ket{1}$) on party $j+1$'s flag qubit maps $(I-\Pi_j)\ket{\widetilde{\Psi}^{(m)}}$ unitarily to $\Pi_j\ket{\widetilde{\Psi}^{(m)}}$.
+By local-isometry invariance, \ref{ax:scale}, and \ref{ax:proj},
+\[
+  g(\ket{\widetilde{\Psi}^{(m)}})^{1/\alpha}
+  \;\ge\; 2\cdot g\Bigl(\frac{1}{\sqrt{2}}\ket{\widetilde{\Psi}^{(m-1)}}\Bigr)^{1/\alpha}
+  \;=\; 2\cdot\bigl(2^{-\alpha} g(\ket{\widetilde{\Psi}^{(m-1)}})\bigr)^{1/\alpha}
+  \;=\; g(\ket{\widetilde{\Psi}^{(m-1)}})^{1/\alpha},
+\]
+so $g(\ket{\widetilde{\Psi}^{(m)}}) \ge g(\ket{\widetilde{\Psi}^{(m-1)}})$.
+By induction, $g(\ket{\widetilde{\Psi}_+}\oplus\ket{\widetilde{\Psi}_-}) \ge g(\ket{\widetilde{\Psi}^{(1)}})$, where $\ket{\widetilde{\Psi}^{(1)}} = p^{-1/2}\ket{\Psi_+}\otimes\ket{0}_k + (1-p)^{-1/2}\ket{\Psi_-}\otimes\ket{1}_k$.
+
+On party $k$'s final flag qubit, define the orthonormal basis
+\[
+  \ket{\phi_p}_k := \sqrt{p}\,\ket{0}_k + \sqrt{1-p}\,\ket{1}_k,
+  \qquad
+  \ket{\phi_p^\perp}_k := \sqrt{1-p}\,\ket{0}_k - \sqrt{p}\,\ket{1}_k,
+\]
+and let $\Pi_p := I \otimes \ketbra{\phi_p}{\phi_p}_k$.
+Direct evaluation gives
+\begin{align*}
+  \Pi_p \ket{\widetilde{\Psi}^{(1)}} &= \ket{\phi_p}_k \otimes (\ket{\Psi_+} + \ket{\Psi_-}),\\
+  (I-\Pi_p)\ket{\widetilde{\Psi}^{(1)}} &= \ket{\phi_p^\perp}_k \otimes \Bigl(\sqrt{\frac{1-p}{p}}\,\ket{\Psi_+} - \sqrt{\frac{p}{1-p}}\,\ket{\Psi_-}\Bigr).
+\end{align*}
+Applying~\ref{ax:proj} and local-isometry invariance (discarding the product ancillas $\ket{\phi_p}_k, \ket{\phi_p^\perp}_k$) gives
+\[
+  g(\ket{\Psi_+}+\ket{\Psi_-})^{1/\alpha}
+  + g\Bigl(\sqrt{\frac{1-p}{p}}\,\ket{\Psi_+} - \sqrt{\frac{p}{1-p}}\,\ket{\Psi_-}\Bigr)^{1/\alpha}
+  \;\le\; g(\ket{\widetilde{\Psi}^{(1)}})^{1/\alpha}
+  \;\le\; g(\ket{\widetilde{\Psi}_+}\oplus\ket{\widetilde{\Psi}_-})^{1/\alpha}.
+\]
+By~\ref{ax:subadd} and~\ref{ax:scale}, $g(\ket{\widetilde{\Psi}_+}\oplus\ket{\widetilde{\Psi}_-}) \le p^{-\alpha} g(\ket{\Psi_+}) + (1-p)^{-\alpha} g(\ket{\Psi_-})$, proving~\eqref{eq:biased-parallelogram}.
+Setting $p = 1/2$ gives $(2^\alpha)^{1/\alpha} = 2$ and yields~\eqref{eq:parallelogram}.
+\end{proof}
+
+\begin{theorem}[Biased coherent-erasure quasinorm inequality]\label{thm:quasinorm}
+Under the hypotheses of Theorem~\ref{thm:parallelogram}, for any finite collection $\ket{\Psi_1},\dots,\ket{\Psi_M} \in \mathcal{H}_1 \otimes \dots \otimes \mathcal{H}_k$,
+\begin{equation}\label{eq:quasinorm}
+  g\Bigl(\sum_{r=1}^M \ket{\Psi_r}\Bigr)^{\frac{1}{1+\alpha}}
+  \;\le\; \sum_{r=1}^M g(\ket{\Psi_r})^{\frac{1}{1+\alpha}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We first treat $M = 2$, writing $A := g(\ket{\Psi_1})$ and $B := g(\ket{\Psi_2})$.
+Dropping the second nonnegative term on the left-hand side of~\eqref{eq:biased-parallelogram} gives
+\[
+  g(\ket{\Psi_1}+\ket{\Psi_2}) \;\le\; p^{-\alpha} A + (1-p)^{-\alpha} B \qquad \forall\, p \in (0,1).
+\]
+If $A = 0$, letting $p \to 0^+$ yields $g(\ket{\Psi_1}+\ket{\Psi_2}) \le B$; if $B = 0$, letting $p \to 1^-$ yields $g(\ket{\Psi_1}+\ket{\Psi_2}) \le A$.
+If $A, B > 0$, choosing the unique minimizer
+\[
+  p \;=\; \frac{A^{\frac{1}{1+\alpha}}}{A^{\frac{1}{1+\alpha}} + B^{\frac{1}{1+\alpha}}} \;\in\; (0,1)
+\]
+gives
+\[
+  p^{-\alpha} A + (1-p)^{-\alpha} B
+  \;=\; \bigl(A^{\frac{1}{1+\alpha}} + B^{\frac{1}{1+\alpha}}\bigr)^\alpha \bigl(A^{\frac{1}{1+\alpha}} + B^{\frac{1}{1+\alpha}}\bigr)
+  \;=\; \bigl(A^{\frac{1}{1+\alpha}} + B^{\frac{1}{1+\alpha}}\bigr)^{1+\alpha},
+\]
+proving~\eqref{eq:quasinorm} for $M=2$.
+The case $M \ge 3$ follows immediately by induction on $M$.
+\end{proof}
+
+\begin{remark}[Endpoint sharpness and comparison with bipartite functionals]
+At $\alpha = 1$, where the unique spectral point is $g(\ket{\psi}) = \norm{\psi}_2^2$,~\eqref{eq:parallelogram} becomes the exact Hilbert-space parallelogram identity $\norm{\Psi_++\Psi_-}_2^2 + \norm{\Psi_+-\Psi_-}_2^2 = 2(\norm{\Psi_+}_2^2 + \norm{\Psi_-}_2^2)$ (equality for \emph{all} vectors), and~\eqref{eq:quasinorm} becomes the exact Hilbert-space triangle inequality $\norm{\sum_r \Psi_r}_2 \le \sum_r \norm{\Psi_r}_2$ (equality for all parallel nonnegative multiples).
+As $\alpha \to 0^+$,~\eqref{eq:quasinorm} recovers Strassen's ordinary subadditivity $g(\sum_r \Psi_r) \le \sum_r g(\Psi_r)$ and~\eqref{eq:parallelogram} yields $\max(g(\Psi_++\Psi_-), g(\Psi_+-\Psi_-)) \le g(\Psi_+)+g(\Psi_-)$.
+For intermediate $\alpha \in (0,1)$, we do not assert that the exponent $\frac{1}{1+\alpha}$ is sharp: indeed, on bipartite R\'enyi functionals $g(\ket{\psi}) = \Tr(\rho_A^\alpha)$, the optimal subadditivity exponent is $\min(1, \frac{1}{2\alpha}) > \frac{1}{1+\alpha}$ (Schatten $2\alpha$-norm for $\alpha \ge 1/2$, and $p$-triangle inequality for $\alpha \le 1/2$).
+Whether any multipartite ($k \ge 3$) upper functional saturates $\frac{1}{1+\alpha}$ for $\alpha \in (0,1)$ remains open; crucially for Section~\ref{sec:bv-exact},~\eqref{eq:quasinorm} holds universally from~\ref{ax:scale}--\ref{ax:proj} alone and yields $g(\ket{\Psi_+}+\ket{\Psi_-}) \le (1 + o(1)) g(\ket{\Psi_+})$ whenever $g(\ket{\Psi_-})/g(\ket{\Psi_+}) \to 0$, strictly improving the $2^\alpha$ factor of~\cite[Lemma~2.4]{MultiDAC2026A1}.
+\end{remark}
+
+%======================================================================
+\section{Necessity of $\alpha \ge 1/2$ in Bug\'ar--Vrana's Formula for Weights on Two Crossing Cuts}\label{sec:bv-exact}
+%======================================================================
+
+Let $B_4$ denote the seven nontrivial bipartitions of $\{A,B,C,D\}$: the four $1|3$ cuts and the three pairwise crossing $2|2$ cuts
+\[
+  b_1 := (AB|CD), \qquad b_2 := (AD|BC), \qquad b_3 := (AC|BD).
+\]
+For any $\alpha \in (0,1)$ and any multivariate operator geometric mean $\GG$ with weights $\theta \in \mathcal{P}(B_4)$, Bug\'ar and Vrana's order-$\alpha$ upper functional $F^{\alpha,\GG} = 2^{(1-\alpha)E^{\alpha,\GG}}$~\cite[Theorem~4.5 and Example~4.10]{BugarVrana2025} satisfies the bipartite product upper bound~\cite[Proposition~5.1 and Lemma~4.6]{BugarVrana2025}
+\begin{equation}\label{eq:bv-prod}
+  F^{\alpha,\GG}(\ket{\psi}) \;\le\; \prod_{b = \{S, S^c\} \in B_4} F^{\alpha,A^{(b)}}(\ket{\psi})^{\theta(b)},
+  \qquad
+  F^{\alpha,A^{(b)}}(\ket{\psi}) \;=\; \Tr\bigl((\Tr_S\ketbra{\psi}{\psi})^\alpha\bigr)
+\end{equation}
+for \emph{every} $\alpha \in (0,1)$ and \emph{every} (possibly unnormalized) vector $\ket{\psi}$.
+For $\alpha \in [1/2,1)$,~\cite[Corollary~5.5]{BugarVrana2025} proves that equality holds in~\eqref{eq:bv-prod} on every flat-spectrum state $\ket{\psi}$ (one whose marginals $\Tr_S\ketbra{\psi}{\psi}$ are all proportional to projections), giving
+\begin{equation}\label{eq:bv-cor55}
+  F^{\alpha,\GG}(\ket{\psi}) \;=\; \norm{\psi}_2^{2\alpha} \prod_{b \in B_4} \bigl(\rk_b(\psi)\bigr)^{(1-\alpha)\theta(b)}
+  \qquad (\alpha \in [1/2,1)).
+\end{equation}
+
+In~\cite[Theorem~3.3]{MultiDAC2026A1}, we showed (given~\cite{OpenAIEuclid2026}) that~\eqref{eq:bv-cor55} does not extend to a small interval $(0,\alpha_0(\theta))$ for $\theta$ satisfying the admissibility condition $\theta(b_3) < (1 - 1/\sqrt{2})\min(\theta(b_1),\theta(b_2))$, leaving open whether non-extension persists all the way up to $\alpha = 1/2$ (\cite[Open Problem~5.4]{MultiDAC2026A1}).
+We now show, independently of~\cite{OpenAIEuclid2026}, that for weights supported on $\{b_1, b_2\}$ the formula~\eqref{eq:bv-cor55} fails to extend to \emph{every} $\alpha \in (0,1/2)$ (via finite-dimensional witnesses $\ket{\Phi(d)}$ as $d$ grows, and on the fixed four-qubit state $\ket{\Phi(2)}$ for the regularized functional $\widetilde{E}^{\alpha,\GG}$, while noting that at fixed $d$ our single-copy bound yields strict inequality on $(0,\alpha(d))$ with $\alpha(d) \to 1/2^-$ as $d \to \infty$), using only two elementary decompositions of $\ket{\Phi(d)} := \ket{e_{AC}(d)}\otimes\ket{e_{BD}(d)}$ inside $(\CC^d)^{\otimes 4}$.
+
+\subsection{Exact Spectra of the One-Sided and Two-Sided SWAP Decompositions}
+
+For any integer $d \ge 2$, define the three normalized flat-spectrum EPR-product states in $\CC^d_A \otimes \CC^d_B \otimes \CC^d_C \otimes \CC^d_D$:
+\begin{gather*}
+  \ket{\Phi(d)} := \ket{e_{AC}(d)}\otimes\ket{e_{BD}(d)} = \frac{1}{d}\sum_{a,b=1}^d \ket{a,b,a,b},\\
+  \ket{U_1(d)} := \ket{e_{AB}(d)}\otimes\ket{e_{CD}(d)} = \frac{1}{d}\sum_{a,b=1}^d \ket{a,a,b,b},\\
+  \ket{U_2(d)} := \ket{e_{AD}(d)}\otimes\ket{e_{BC}(d)} = \frac{1}{d}\sum_{a,b=1}^d \ket{a,b,b,a},
+\end{gather*}
+and set
+\[
+  \ket{\Psi_+(d)} := \ket{\Phi(d)} - \ket{U_2(d)},
+  \qquad
+  \ket{\Psi_0(d)} := \ket{\Phi(d)} - \ket{U_1(d)} - \ket{U_2(d)},
+\]
+so that $\ket{\Phi(d)} = \ket{\Psi_+(d)} + \ket{U_2(d)} = \ket{\Psi_0(d)} + \ket{U_1(d)} + \ket{U_2(d)}$.
+
+\begin{lemma}[Exact bipartite spectra of $\ket{\Psi_+(d)}$ and $\ket{\Psi_0(d)}$]\label{lem:swap-spectra}
+For every integer $d \ge 2$ and every $\alpha \in (0,1)$:
+\begin{enumerate}[label=(\roman*)]
+\item For $\ket{\Psi_+(d)} = \ket{\Phi(d)} - \ket{U_2(d)}$, the reduced density operators have exact $\alpha$-traces:
+\begin{align}
+  F^{\alpha,A^{(b_1)}}(\ket{\Psi_+(d)}) &= 2^{2\alpha - 1}\Bigl(1 - \frac{1}{d}\Bigr) d^{2(1-\alpha)}, \label{eq:psiplus-b1}\\
+  F^{\alpha,A^{(b_2)}}(\ket{\Psi_+(d)}) &= (d^2 - 1)\, d^{-2\alpha} + \Bigl(1 - \frac{1}{d}\Bigr)^{2\alpha}, \label{eq:psiplus-b2}\\
+  F^{\alpha,A^{(j)}}(\ket{\Psi_+(d)}) &= 2^\alpha\Bigl(1 - \frac{1}{d}\Bigr)^\alpha d^{1-\alpha} \qquad (j \in \{A,B,C,D\}). \label{eq:psiplus-13}
+\end{align}
+\item For $\ket{\Psi_0(d)} = \ket{\Phi(d)} - \ket{U_1(d)} - \ket{U_2(d)}$, the reduced density operators have exact $\alpha$-traces:
+\begin{align}
+  F^{\alpha,A^{(b_1)}}(\ket{\Psi_0(d)}) = F^{\alpha,A^{(b_2)}}(\ket{\Psi_0(d)}) &= 2^{2\alpha - 1}\Bigl(1 - \frac{1}{d}\Bigr) d^{2(1-\alpha)} + 1, \label{eq:psi0-b12}\\
+  F^{\alpha,A^{(j)}}(\ket{\Psi_0(d)}) &= \Bigl(3 - \frac{2}{d}\Bigr)^\alpha d^{1-\alpha} \qquad (j \in \{A,B,C,D\}). \label{eq:psi0-13}
+\end{align}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\FF : \CC^d \otimes \CC^d \to \CC^d \otimes \CC^d$ be the SWAP operator $\FF\ket{a,b} = \ket{b,a}$, let $P_{\mathrm{asym}} = \frac{1}{2}(I - \FF)$ be the orthogonal projector onto $\Lambda^2(\CC^d)$ (rank $\binom{d}{2} = \frac{d(d-1)}{2}$), and let $\ket{e} := \frac{1}{\sqrt{d}}\sum_{a=1}^d \ket{a,a} \in \mathrm{Sym}^2(\CC^d)$ be the unit maximally entangled vector (so $\FF\ket{e} = +\ket{e}$ and $P_{\mathrm{asym}}\ket{e} = 0$).
+
+\emph{Part (i).}
+Viewing $\ket{\Psi_+(d)}$ as an operator $\CC^d_C\otimes\CC^d_D \to \CC^d_A\otimes\CC^d_B$ across $b_1 = (AB|CD)$, we have
+\[
+  M_+^{(b_1)} \;=\; \frac{1}{d}(I - \FF) \;=\; \frac{2}{d}\,P_{\mathrm{asym}},
+\]
+so $\rho_{AB}(\Psi_+) = M_+^{(b_1)}(M_+^{(b_1)})^* = \frac{4}{d^2}P_{\mathrm{asym}}$, whose nonzero eigenvalues are $\frac{4}{d^2}$ with multiplicity $\frac{d(d-1)}{2}$, giving~\eqref{eq:psiplus-b1}.
+Across $b_2 = (AD|BC)$, $\ket{\Phi(d)} = \frac{1}{d}\sum_{a,b}\ket{a,b}_{AD}\ket{b,a}_{BC}$ corresponds to $\frac{1}{d}\FF$ and $\ket{U_2(d)} = \ket{e}_{AD}\otimes\ket{e}_{BC}$ corresponds to $\ketbra{e}{e}$, so
+\[
+  M_+^{(b_2)} \;=\; \frac{1}{d}\FF - \ketbra{e}{e}.
+\]
+Because $\FF$ is Hermitian unitary and $\FF\ket{e} = \ket{e}$, $M_+^{(b_2)}$ is Hermitian with eigenvalue $\frac{1}{d} - 1 = -\frac{d-1}{d}$ on $\CC\ket{e}$ (multiplicity~$1$) and eigenvalues $\pm\frac{1}{d}$ on $\ket{e}^\perp$ (multiplicity $d^2-1$).
+Squaring gives the eigenvalues of $\rho_{AD}(\Psi_+)$ and proves~\eqref{eq:psiplus-b2}.
+For $j = A$, direct Kronecker-delta contraction gives
+\[
+  \bigl(\rho_A(\Psi_+)\bigr)_{a,a'}
+  = \frac{1}{d^2}\sum_{b,c,e=1}^d (\delta_{ac}\delta_{be} - \delta_{ae}\delta_{bc})(\delta_{a'c}\delta_{be} - \delta_{a'e}\delta_{bc})
+  = \frac{2d - 2}{d^2}\,\delta_{aa'} = \frac{2(1 - 1/d)}{d}\,\delta_{aa'},
+\]
+and the same calculation holds for $B,C,D$ by symmetry, giving~\eqref{eq:psiplus-13}.
+
+\emph{Part (ii).}
+Across $b_1 = (AB|CD)$, $\ket{U_1(d)} = \ket{e}_{AB}\otimes\ket{e}_{CD}$ corresponds to $\ketbra{e}{e}$, so
+\[
+  M_0^{(b_1)} \;=\; \frac{2}{d}P_{\mathrm{asym}} - \ketbra{e}{e}.
+\]
+Because $P_{\mathrm{asym}}\ket{e} = 0$, the two Hermitian summands have orthogonal ranges; thus $\rho_{AB}(\Psi_0) = \frac{4}{d^2}P_{\mathrm{asym}} + \ketbra{e}{e}$ has $\frac{d(d-1)}{2}$ eigenvalues equal to $\frac{4}{d^2}$ and one eigenvalue equal to~$1$, giving~\eqref{eq:psi0-b12} for $b_1$.
+Swapping parties $B \leftrightarrow D$ fixes $\ket{\Phi(d)}$ and exchanges $\ket{U_1(d)} \leftrightarrow \ket{U_2(d)}$, hence fixes $\ket{\Psi_0(d)}$ and proves $F^{\alpha,A^{(b_2)}}(\ket{\Psi_0(d)}) = F^{\alpha,A^{(b_1)}}(\ket{\Psi_0(d)})$.
+Finally, direct index contraction gives
+\begin{align*}
+  \bigl(\rho_A(\Psi_0)\bigr)_{a,a'}
+  &= \frac{1}{d^2}\sum_{b,c,e=1}^d (\delta_{ac}\delta_{be} - \delta_{ab}\delta_{ce} - \delta_{ae}\delta_{bc})(\delta_{a'c}\delta_{be} - \delta_{a'b}\delta_{ce} - \delta_{a'e}\delta_{bc})\\
+  &= \frac{3d - 2 - 2 + 2}{d^2}\,\delta_{aa'} \;=\; \frac{3 - 2/d}{d}\,\delta_{aa'},
+\end{align*}
+and identically for $B,C,D$, proving~\eqref{eq:psi0-13}.
+\end{proof}
+
+\subsection{Non-Extension Below $\alpha = 1/2$ for Crossing-Cut Weights}
+
+Let $\theta \in \mathcal{P}(B_4)$ satisfy $\theta(b_3) = 0$ and $\theta(b_1),\theta(b_2) > 0$, and write $s_1 := \sum_{j\in\{A,B,C,D\}}\theta(\{j\})$, $\theta_1 := \theta(b_1)$, $\theta_2 := \theta(b_2)$ (so $s_1 + \theta_1 + \theta_2 = 1$).
+For $\ket{\Phi(d)}$, the flat-spectrum product value in~\eqref{eq:bv-cor55} is
+\[
+  P_\theta(d)^{1-\alpha} \;:=\; \prod_{b \in B_4} \bigl(\rk_b(\Phi(d))\bigr)^{(1-\alpha)\theta(b)} \;=\; d^{(1-\alpha)(s_1 + 2\theta_1 + 2\theta_2)} \;=\; d^{(1-\alpha)(2 - s_1)}.
+\]
+Define the explicit finite-$d$ ratio upper bounds (for $\theta_1 \ge \theta_2$; otherwise swap $b_1 \leftrightarrow b_2$):
+\begin{align}
+  B_1(\alpha, d; \theta) &:= \Bigl(A_1(\alpha,d;\theta)^{\frac{1}{1+\alpha}} + d^{-\frac{2(1-\alpha)\theta_2}{1+\alpha}}\Bigr)^{1+\alpha}, \label{eq:B1-def}\\
+  B_2(\alpha, d; \theta) &:= \Bigl(A_2(\alpha,d;\theta)^{\frac{1}{1+\alpha}} + d^{-\frac{2(1-\alpha)\theta_1}{1+\alpha}} + d^{-\frac{2(1-\alpha)\theta_2}{1+\alpha}}\Bigr)^{1+\alpha}, \label{eq:B2-def}
+\end{align}
+where
+\begin{align*}
+  A_1(\alpha,d;\theta) &:= \Bigl(2^\alpha\bigl(1-\tfrac{1}{d}\bigr)^\alpha\Bigr)^{s_1}
+    \Bigl(2^{2\alpha-1}\bigl(1-\tfrac{1}{d}\bigr)\Bigr)^{\theta_1}
+    \Bigl(1 - d^{-2} + \bigl(1-\tfrac{1}{d}\bigr)^{2\alpha} d^{-2(1-\alpha)}\Bigr)^{\theta_2},\\
+  A_2(\alpha,d;\theta) &:= \Bigl(3 - \tfrac{2}{d}\Bigr)^{\alpha s_1}
+    \Bigl(2^{2\alpha-1}\bigl(1-\tfrac{1}{d}\bigr) + d^{-2(1-\alpha)}\Bigr)^{\theta_1+\theta_2}.
+\end{align*}
+
+\begin{theorem}[Non-extension of Bug\'ar--Vrana's formula below $\alpha = 1/2$]\label{thm:bv-exact}
+Let $\GG$ be any four-party operator geometric mean with weights $\theta \in \mathcal{P}(B_4)$ satisfying $\theta(b_3) = 0$ and $\theta_1 = \theta(b_1) > 0$, $\theta_2 = \theta(b_2) > 0$, and put $s_1 = 1 - \theta_1 - \theta_2$.
+Then for every $\alpha \in (0,1)$ and every integer $d \ge 2$,
+\begin{equation}\label{eq:bv-explicit-bound}
+  \frac{F^{\alpha,\GG}(\ket{\Phi(d)})}{P_\theta(d)^{1-\alpha}}
+  \;\le\; \min\bigl(B_1(\alpha,d;\theta),\, B_2(\alpha,d;\theta)\bigr)
+\end{equation}
+(where $B_1$ is evaluated with $\theta_1,\theta_2$ ordered so $\theta_1 \ge \theta_2$).
+Consequently, setting
+\begin{equation}\label{eq:alpha-star}
+  \alpha_*(\theta) \;:=\; \max\left(
+    \frac{\max(\theta_1,\theta_2)}{s_1 + 2\max(\theta_1,\theta_2)},\;\;
+    \frac{\theta_1 + \theta_2}{s_1 \log_2 3 + 2(\theta_1 + \theta_2)}
+  \right) \;\in\; \Bigl(0,\,\frac12\Bigr],
+\end{equation}
+we have for every $\alpha \in (0, \alpha_*(\theta))$:
+\begin{equation}\label{eq:bv-limsup}
+  \limsup_{d \to \infty} \frac{F^{\alpha,\GG}(\ket{\Phi(d)})}{P_\theta(d)^{1-\alpha}}
+  \;\le\; \min\Bigl(2^{\alpha s_1 + (2\alpha-1)\max(\theta_1,\theta_2)},\;\; 3^{\alpha s_1} 2^{(2\alpha-1)(\theta_1+\theta_2)}\Bigr) \;<\; 1.
+\end{equation}
+In particular, whenever $s_1 = \theta(b_3) = 0$ (i.e.\ $\theta_1 + \theta_2 = 1$ with $\theta_1,\theta_2 > 0$, including the $\ell_1$ cut weight $\theta_1 = \theta_2 = 1/2$), we have $\alpha_*(\theta) = 1/2$ \emph{exactly}: the hypothesis $\alpha \ge 1/2$ in~\cite[Corollary~5.5]{BugarVrana2025} is necessary (the flat-spectrum product formula~\eqref{eq:bv-cor55} does not extend to any $\alpha \in (0,1/2)$), and $\limsup_{d\to\infty} F^{\alpha,\GG}(\ket{\Phi(d)}) / d^{2(1-\alpha)} \le 2^{2\alpha-1} < 1$ for every $\alpha \in (0,1/2)$.
+\end{theorem}
+\begin{proof}
+Since $F^{\alpha,\GG}$ is a local-isometry-invariant order-$\alpha$ upper functional for all $\alpha \in (0,1)$~\cite[Theorem~4.5]{BugarVrana2025}, Theorem~\ref{thm:quasinorm} applies directly to $\ket{\Phi(d)} = \ket{\Psi_+(d)} + \ket{U_2(d)}$ (with $M=2$, or symmetrically $\ket{\Phi(d)} = (\ket{\Phi(d)}-\ket{U_1(d)}) + \ket{U_1(d)}$ if $\theta_2 > \theta_1$) and to $\ket{\Phi(d)} = \ket{\Psi_0(d)} + \ket{U_1(d)} + \ket{U_2(d)}$ (with $M=3$).
+On the flat-spectrum states $\ket{U_1(d)}$ and $\ket{U_2(d)}$,~\eqref{eq:bv-prod} yields
+\[
+  \frac{F^{\alpha,\GG}(\ket{U_1(d)})}{P_\theta(d)^{1-\alpha}} \;\le\; d^{-2(1-\alpha)\theta_1},
+  \qquad
+  \frac{F^{\alpha,\GG}(\ket{U_2(d)})}{P_\theta(d)^{1-\alpha}} \;\le\; d^{-2(1-\alpha)\theta_2},
+\]
+since $\rk_{b_1}(U_1) = 1$ while $\rk_{b_1}(\Phi) = d^2$ (and all other cuts in $B_4\setminus\{b_3\}$ have identical ranks on $U_1$ and $\Phi$), and symmetrically for $U_2$ on $b_2$.
+Combining~\eqref{eq:bv-prod} with Lemma~\ref{lem:swap-spectra} yields
+\[
+  \frac{F^{\alpha,\GG}(\ket{\Psi_+(d)})}{P_\theta(d)^{1-\alpha}} \;\le\; A_1(\alpha,d;\theta),
+  \qquad
+  \frac{F^{\alpha,\GG}(\ket{\Psi_0(d)})}{P_\theta(d)^{1-\alpha}} \;\le\; A_2(\alpha,d;\theta),
+\]
+and inserting these into Theorem~\ref{thm:quasinorm} gives~\eqref{eq:bv-explicit-bound}.
+Because $\theta_1,\theta_2 > 0$ and $1-\alpha > 0$, every term $d^{-2(1-\alpha)\theta_i/(1+\alpha)}$ vanishes as $d \to \infty$, while $A_1(\alpha,d;\theta) \to 2^{\alpha s_1 + (2\alpha-1)\max(\theta_1,\theta_2)}$ and $A_2(\alpha,d;\theta) \to 3^{\alpha s_1} 2^{(2\alpha-1)(\theta_1+\theta_2)}$.
+These two limits are strictly less than~$1$ precisely when $\alpha < \frac{\max(\theta_1,\theta_2)}{s_1+2\max(\theta_1,\theta_2)}$ and $\alpha < \frac{\theta_1+\theta_2}{s_1\log_2 3 + 2(\theta_1+\theta_2)}$, respectively, yielding~\eqref{eq:alpha-star}--\eqref{eq:bv-limsup}.
+When $s_1 = 0$, both fractions in~\eqref{eq:alpha-star} equal~$1/2$, and $2^{2\alpha-1} < 1$ for every $\alpha \in (0,1/2)$.
+\end{proof}
+
+\begin{corollary}[Regularized four-qubit breakdown and dominated spectral points]\label{cor:bv-regularized}
+Let $\theta \in \mathcal{P}(B_4)$ satisfy $\theta(b_1)+\theta(b_2)=1$ with $\theta(b_1),\theta(b_2) > 0$, let $\GG$ be any operator geometric mean with weights $\theta$, and let $\widetilde{F}^{\alpha,\GG}(x) = \max\{h(x) : h \in \Delta(\LOCC_4),\, h \le F^{\alpha,\GG}\}$ be the regularization of $F^{\alpha,\GG}$~\cite[Theorem~3.23]{BugarVrana2025}.
+Then for \emph{every} $\alpha \in (0,1/2)$:
+\begin{enumerate}[label=(\roman*)]
+\item Setting $\delta_\theta(\alpha) := \sup_{d \ge 2} \frac{-\log_2 \min(B_1(\alpha,d;\theta),\, B_2(\alpha,d;\theta))}{(1-\alpha)\log_2 d}$, we have $\delta_\theta(\alpha) > 0$, and every global spectral point $h \in \Delta_\alpha(\LOCC_4)$ satisfying $h \le F^{\alpha,\GG}$ obeys
+\[
+  d_h(A,C) + d_h(B,D) \;\le\; 2 - \delta_\theta(\alpha) \;<\; 2.
+\]
+In particular, no spectral point $h \in \Delta_\alpha(\LOCC_4)$ dominated by $F^{\alpha,\GG}$ realizes the cut metric $d_\theta$ for any $\alpha \in (0,1/2)$.
+\item On the four-qubit state $\ket{\Phi(2)} = \ket{e_{AC}(2)}\otimes\ket{e_{BD}(2)}$, choosing any integer $k \ge 1$ with $B := \min(B_1(\alpha,2^k;\theta), B_2(\alpha,2^k;\theta)) < 1$ yields
+\[
+  \widetilde{E}^{\alpha,\GG}(\ket{\Phi(2)}) \;:=\; \frac{\log_2 \widetilde{F}^{\alpha,\GG}(\ket{\Phi(2)})}{1-\alpha}
+  \;\le\; 2 - \frac{-\log_2 B}{(1-\alpha)k} \;<\; 2.
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For~(i), Theorem~\ref{thm:bv-exact} guarantees some integer $d \ge 2$ with $\min(B_1,B_2) < 1$, so $\delta_\theta(\alpha) > 0$.
+For any $h \in \Delta_\alpha(\LOCC_4)$ with $h \le F^{\alpha,\GG}$ and any $d \ge 2$, multiplicativity and Lemma~2.3 of~\cite{MultiDAC2026A1} give
+\[
+  d^{(1-\alpha)(d_h(A,C)+d_h(B,D))} = h(\ket{\Phi(d)}) \le F^{\alpha,\GG}(\ket{\Phi(d)}) \le \min(B_1,B_2)\,d^{2(1-\alpha)};
+\]
+taking $\frac{1}{(1-\alpha)\log_2 d}\log_2$ and taking the supremum over $d \ge 2$ gives~(i).
+For~(ii), since $\ket{\Phi(2)}^{\otimes km} = \ket{\Phi(2^k)}^{\otimes m}$ and $F^{\alpha,\GG}$ is submultiplicative, for every $m \ge 1$ we have
+\[
+  F^{\alpha,\GG}\bigl(\ket{\Phi(2)}^{\otimes km}\bigr) \;\le\; \bigl(F^{\alpha,\GG}(\ket{\Phi(2^k)})\bigr)^m \;\le\; \bigl(B\cdot 2^{2k(1-\alpha)}\bigr)^m.
+\]
+By~\cite[Proposition~3.15]{BugarVrana2025}, $\widetilde{F}^{\alpha,\GG}(\ket{\Phi(2)}) \le \lim_{m\to\infty} F^{\alpha,\GG}(\ket{\Phi(2)}^{\otimes km})^{\frac{1}{km}} \le B^{1/k}\cdot 4^{1-\alpha}$, giving~(ii).
+\end{proof}
+
+\begin{corollary}[Extension to crossing bipartitions on arbitrary $k \ge 4$ parties]\label{cor:kparty-bv}
+Let $k \ge 4$, and let $\theta \in \mathcal{P}(B_k)$ be supported on bipartitions containing two crossing bipartitions $b_1^* = \{S_1,S_1^c\}$ and $b_2^* = \{S_2,S_2^c\}$.
+Pick one representative party from each of the four nonempty cells $S_1\cap S_2$, $S_1\cap S_2^c$, $S_1^c\cap S_2^c$, $S_1^c\cap S_2$ (identifying them with $A,B,C,D$), and let $w_1,w_2,w_3$ be the total $\theta$-weights of bipartitions in $B_k$ inducing $b_1,b_2,b_3$ on $\{A,B,C,D\}$, respectively.
+Put $\tilde{s}_1 := 1 - w_1 - w_2 - w_3$ (the combined weight of bipartitions inducing either a $1|3$ cut or the trivial partition on $\{A,B,C,D\}$).
+Whenever $w_3 = 0$, Theorem~\ref{thm:bv-exact} applies verbatim with $(s_1,\theta_1,\theta_2)$ replaced by $(\tilde{s}_1, w_1, w_2)$ and $P_\theta(d) := \prod_{e\in B_k}\rk_e(\Phi(d))^{\theta(e)}$ denoting the actual rank product on the embedded state $\ket{\Phi(d)}$ (embedding $\ket{\Phi(d)}$ on $\{A,B,C,D\}$ and $\ket{0}$ on the remaining $k-4$ parties), showing that the flat-spectrum product formula~\eqref{eq:bv-cor55} of~\cite[Corollary~5.5]{BugarVrana2025} does not extend to any $\alpha \in (0,\alpha_*)$ with
+\[
+  \alpha_* \;=\; \max\left(\frac{\max(w_1,w_2)}{\tilde{s}_1 + 2\max(w_1,w_2)},\;\; \frac{w_1+w_2}{\tilde{s}_1\log_2 3 + 2(w_1+w_2)}\right);
+\]
+in particular $\alpha_* = 1/2$ whenever $w_1 + w_2 = 1$ (with $w_1, w_2 > 0$).
+\end{corollary}
+\begin{proof}
+Every bipartition $e \in B_k$ that places all four of $\{A,B,C,D\}$ on the same side leaves the embedded states unentangled across $e$, so $F^{\alpha,A^{(e)}}(\ket{\psi}) = \norm{\psi}_2^{2\alpha}$.
+Hence on $\Phi(d)$, $U_1(d)$, and $U_2(d)$ such bipartitions contribute $1$, whereas on $\Psi_+(d)$ and $\Psi_0(d)$ they contribute $\norm{\Psi_+(d)}_2^{2\alpha} = (2(1-1/d))^\alpha$ and $\norm{\Psi_0(d)}_2^{2\alpha} = (3-2/d)^\alpha$, respectively---matching the exact $1|3$-cut ratios of Lemma~\ref{lem:swap-spectra}.
+Thus all bipartitions outside $w_1,w_2,w_3$ combine into the single exponent $\tilde{s}_1 = 1 - w_1 - w_2$ when $w_3 = 0$, and the proof of Theorem~\ref{thm:bv-exact} carries over verbatim.
+\end{proof}
+
+\paragraph{Explicit finite witnesses and certified deficits.}
+Table~\ref{tab:bv-witnesses} (computed and verified in \texttt{verify\_a2\_exact.py}, which also checks all exact integer Gram matrices of Lemma~\ref{lem:swap-spectra} for $d=2,\dots,5$) tabulates the minimal integer dimensions $d_{\min}(\alpha)$ witnessing strict inequality $F^{\alpha,\GG}(\ket{\Phi(d)}) < d^{2(1-\alpha)}$ and the outward-rounded certified deficits $\delta(\alpha)$ of Corollary~\ref{cor:bv-regularized} for $\theta(b_1)=\theta(b_2)=1/2$ across $\alpha \in [0.01, 0.49]$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\alpha$ & $d_{\min}^{(1)}$ (1-sid) & $2^{\alpha-1/2}$ & $d_{\min}^{(2)}$ (2-sid) & $2^{2\alpha-1}$ & $d_{\mathrm{wit}}$ (2-sid) & $\delta(\alpha)\ge$ & $\widetilde{E}^{\alpha,\GG}(\ket{\Phi(2)})\le$ \\
+\midrule
+$0.01$ & $3$ & $0.71203$ & $4$ & $0.50698$ & $16$ & $0.178889$ & $1.821111$ \\
+$0.05$ & $3$ & $0.73204$ & $5$ & $0.53589$ & $23$ & $0.152436$ & $1.849550$ \\
+$0.10$ & $5$ & $0.75786$ & $7$ & $0.57435$ & $39$ & $0.123267$ & $1.877275$ \\
+$0.20$ & $13$ & $0.81225$ & $16$ & $0.65975$ & $178$ & $0.076704$ & $1.923812$ \\
+$0.25$ & $27$ & $0.84090$ & $31$ & $0.70711$ & $495$ & $0.058251$ & $1.941755$ \\
+$0.30$ & $66$ & $0.87055$ & $73$ & $0.75786$ & $1{,}705$ & $0.042335$ & $1.957710$ \\
+$0.35$ & $215$ & $0.90125$ & $234$ & $0.81225$ & $8{,}573$ & $0.028608$ & $1.971394$ \\
+$0.40$ & $1{,}165$ & $0.93303$ & $1{,}235$ & $0.87055$ & $84{,}383$ & $0.016884$ & $1.983135$ \\
+$0.45$ & $19{,}418$ & $0.96594$ & $20{,}037$ & $0.93303$ & $3{,}142{,}834$ & $0.007159$ & $1.992848$ \\
+$0.48$ & $601{,}050$ & $0.98623$ & $609{,}099$ & $0.97265$ & $211{,}856{,}245$ & $0.002422$ & $1.997579$ \\
+$0.49$ & $6{,}562{,}942$ & $0.99309$ & $6{,}607{,}643$ & $0.98623$ & $3{,}482{,}178{,}919$ & $0.001091$ & $1.998909$ \\
+\bottomrule
+\end{tabular}
+\caption{Explicit finite-$d$ witnesses of strict inequality $F^{\alpha,\GG}(\ket{\Phi(d)}) < d^{2(1-\alpha)}$ at $\theta(b_1)=\theta(b_2)=1/2$ (Theorem~\ref{thm:bv-exact} and Corollary~\ref{cor:bv-regularized}). Columns $d_{\min}^{(1)}$ and $d_{\min}^{(2)}$ give the smallest integer $d$ where $B_1(\alpha,d)<1$ and $B_2(\alpha,d)<1$; $d_{\mathrm{wit}}$ is an evaluated witness dimension certifying the lower bound on $\delta(\alpha)$ in Corollary~\ref{cor:bv-regularized}(i) (rounded down); the last column gives the certified upper bound on $\widetilde{E}^{\alpha,\GG}(\ket{\Phi(2)})$ from powers of~$2$ (rounded up).}
+\label{tab:bv-witnesses}
+\end{table}
+
+\begin{remark}[Higher-party $m$-wire antisymmetrizers]
+The SWAP decomposition generalizes to $m$ parallel wires on $2m$ parties via $I_{d^m} = m!\,P_{\mathrm{asym}}^{(m)} - \sum_{\pi \in S_m\setminus\{e\}}\operatorname{sgn}(\pi) U_\pi$.
+For $m = 3$ (six parties $A_1A_2A_3 \mid B_1B_2B_3$), the antisymmetric core $\ket{\Psi_+^{(3)}(d)}$ has exact rank $\binom{d}{3}$ across $b_0 = (A_1A_2A_3|B_1B_2B_3)$ (asymptotic ratio $(3!)^{2\alpha-1} = 6^{2\alpha-1} < 1$ for all $\alpha < 1/2$) and rank $d\binom{d}{2}$ across every $3|3$ crossing cut $b_{33} = (A_1A_2B_3|A_3B_1B_2)$ (also strictly below~$1$ for $\alpha < 1/2$, verified in \texttt{verify\_a2\_exact.py} at $d=4,5$).
+\end{remark}
+
+%======================================================================
+\section{Attainment of $\alpha_c$ and the Operational LOCC-versus-SLOCC Conversion Gap}\label{sec:operational}
+%======================================================================
+
+We now turn to the global spectrum $\Delta(\LOCC_4)$ and its operational consequences for multipartite entanglement transformations.
+
+\subsection{Closedness of $R_{\ell_1}$ and Attainment of the Critical Order $\alpha_c$}
+
+Recall from~\cite{MultiDAC2026A1} the $\ell_1$-realizable set $R_{\ell_1} := \{\alpha \in [0,1) : \exists\, h \in \Delta_\alpha(\LOCC_4)\text{ with } d_h = d_{\ell_1}\}$ and $\alpha_c := \inf R_{\ell_1}$, where $d_{\ell_1}$ is the four-point Hamming square ($d_{\mathrm{side}} = 1/2$, $d_{\mathrm{diag}} = 1$).
+In~\cite[Main Theorem~(3)]{MultiDAC2026A1}, it was left open whether $\alpha_c \in R_{\ell_1}$.
+
+\begin{proposition}[Closedness of $R_{\ell_1}$ and attainment of $\alpha_c$]\label{prop:closed}
+For any fixed pseudometric $d$ on $[k]$, the realizable set $R_d := \{\alpha \in [0,1) : \exists\, h \in \Delta_\alpha(\LOCC_k)\text{ with } d_h = d\}$ is closed in $[0,1)$.
+In particular, $R_{\ell_1}$ is closed in $[0,1)$, and the critical order $\alpha_c = \min R_{\ell_1} \in R_{\ell_1}$ is attained by a global spectral point $h_{\alpha_c} \in \Delta_{\alpha_c}(\LOCC_4)$ with $d_{h_{\alpha_c}} = d_{\ell_1}$.
+\end{proposition}
+\begin{proof}
+Let $(\alpha_m)_{m \ge 1}$ be a sequence in $R_d$ converging to $\alpha_* \in [0,1)$, with witnesses $h_m \in \Delta_{\alpha_m}(\LOCC_k)$ satisfying $d_{h_m} = d$.
+By~\cite[Section~II, Theorem~2.4 and Theorem~2.16]{JensenVrana2020}, the asymptotic spectrum $\Delta(\LOCC_k)$ equipped with the weak topology generated by the evaluation maps $h \mapsto h(\ket{\psi})$ ($\ket{\psi} \in \mathcal{S}_k$) is a compact Hausdorff space.
+Therefore the sequence $(h_m)_{m \ge 1}$ has at least one cluster point $h_* \in \Delta(\LOCC_k)$.
+For any $\ket{\psi} \in \mathcal{S}_k$ whose sequence of evaluations $(h_m(\ket{\psi}))$ converges in $\RR$, continuity of $h \mapsto h(\ket{\psi})$ forces $h_*(\ket{\psi}) = \lim_{m\to\infty} h_m(\ket{\psi})$.
+In particular:
+\begin{itemize}[nosep]
+\item For every $p > 0$, $h_*(\sqrt{p}\,\ket{1}) = \lim_{m\to\infty} p^{\alpha_m} = p^{\alpha_*}$, so $h_* \in \Delta_{\alpha_*}(\LOCC_k)$.
+\item For every $u \ne v \in [k]$, $h_*(\ket{e_{uv}(2)}) = \lim_{m\to\infty} 2^{(1-\alpha_m)d(u,v)} = 2^{(1-\alpha_*)d(u,v)}$.
+\end{itemize}
+Since $\alpha_* < 1$, dividing $\log_2 h_*(\ket{e_{uv}(2)})$ by $1 - \alpha_* > 0$ gives $d_{h_*}(u,v) = d(u,v)$ for all $u,v \in [k]$.
+Thus $\alpha_* \in R_d$, proving $R_d$ is closed in $[0,1)$.
+Since $[1/2,1) \subseteq R_{\ell_1}$ (independently of~\cite{OpenAIEuclid2026}, by~\cite[Proposition~3.1]{MultiDAC2026A1}), $R_{\ell_1}$ is nonempty and $\alpha_c = \inf R_{\ell_1} \in [0,1/2] \subset [0,1)$ belongs to $R_{\ell_1}$.
+\end{proof}
+
+\subsection{Operational LOCC-versus-SLOCC Gap on Four-Party Bell Superpositions}
+
+For any integer $d \ge 2$, define the normalized four-party Bell-pair superposition and diagonal target state
+\[
+  \ket{\widehat{T}_{\mathrm{sq}}(d)} \;:=\; \frac{1}{\sqrt{2}}\Bigl(\ket{U_1(d)} \oplus \ket{U_2(d)}\Bigr),
+  \qquad
+  \ket{D(d)} \;:=\; \ket{\Phi(d)} \;=\; \ket{e_{AC}(d)} \otimes \ket{e_{BD}(d)}.
+\]
+Every nontrivial marginal of $\ket{\widehat{T}_{\mathrm{sq}}(d)}$ is mixed (its flattening ranks across the four $1|3$ cuts and $b_1, b_2, b_3$ are $2d, d^2+1, d^2+1, 2d^2$, all $\ge 4$), so $\ket{\widehat{T}_{\mathrm{sq}}(d)}$ is \emph{globally entangled} for every $d \ge 2$.
+By Jensen and Vrana~\cite[Section~I, Eq.~(2), and Section~III, Theorem~3.1 and Proposition~3.2]{JensenVrana2020}, for every converse error exponent $r \ge 0$, the optimal asymptotic extraction rate $E^*(r, \widehat{T}_{\mathrm{sq}}(d), D(d))$---defined as the supremum of rates $\tau \ge 0$ for which $\ket{\widehat{T}_{\mathrm{sq}}(d)}^{\otimes n}$ converts exactly to $\ket{D(d)}^{\otimes \lfloor \tau n\rfloor}$ under multi-round LOCC with success probability $\ge 2^{-nr - o(n)}$---is given by
+\begin{equation}\label{eq:jv-rate}
+  E^*\bigl(r,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  \;=\; \sup\Bigl\{\tau \ge 0 : \forall\, h \in \Delta(\LOCC_4),\;\; h\bigl(2^{r/2}\ket{\widehat{T}_{\mathrm{sq}}(d)}\bigr) \ge h(\ket{D(d)})^\tau\Bigr\}.
+\end{equation}
+Let $E_{\LOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d)) \le E^*(0, \widehat{T}_{\mathrm{sq}}(d), D(d))$ denote the optimal exact asymptotic LOCC conversion rate with success probability approaching~$1$, and let
+\[
+  E_{\SLOCC}\bigl(\widehat{T}_{\mathrm{sq}}(d) \to D(d)\bigr)
+  \;:=\; \inf_{\substack{F \in \Delta(\CC,4)\\ F(D(d)) > 1}} \frac{\log_2 F\bigl(\widehat{T}_{\mathrm{sq}}(d)\bigr)}{\log_2 F\bigl(D(d)\bigr)}
+\]
+denote the Strassen asymptotic SLOCC conversion rate~\cite{Strassen1988}.
+
+We first record a three-line metric inequality for $\mathrm{CAT}(0)$ spaces.
+
+\begin{lemma}[$\mathrm{CAT}(0)$ diagonal-sum bound]\label{lem:cat0-diag}
+Let $(X, d)$ be any $\mathrm{CAT}(0)$ metric space and let $A,B,C,D \in X$. Then
+\begin{equation}\label{eq:cat0-diag}
+  \bigl(d(A,C) + d(B,D)\bigr)^2 \;\le\; \bigl(d(A,B) + d(C,D)\bigr)^2 + \bigl(d(A,D) + d(B,C)\bigr)^2,
+\end{equation}
+and consequently $\max\bigl(d(A,B)+d(C,D),\, d(A,D)+d(B,C)\bigr) \ge \frac{1}{\sqrt{2}}\bigl(d(A,C) + d(B,D)\bigr)$.
+\end{lemma}
+\begin{proof}
+Every four points in a $\mathrm{CAT}(0)$ space satisfy both the quadrilateral inequality
+\[
+  d(A,C)^2 + d(B,D)^2 \;\le\; d(A,B)^2 + d(B,C)^2 + d(C,D)^2 + d(D,A)^2
+\]
+(which follows from the $\mathrm{CAT}(0)$ squared midpoint inequality applied to the midpoint $m$ of $AC$ with $z=B,D$ together with $d(B,D)^2 \le 2d(B,m)^2 + 2d(m,D)^2$; see also~\cite[Section~``Nonpositive curvature'']{OpenAIEuclid2026}) and Ptolemy's inequality
+\[
+  d(A,C)\,d(B,D) \;\le\; d(A,B)\,d(C,D) + d(A,D)\,d(B,C)
+\]
+(classical for $\mathrm{CAT}(0)$ spaces by four-point subembedding into $\RR^2$~\cite[p.~164]{BH1999}; see also Foertsch, Lytchak, and Schroeder~\cite[Theorem~1.3]{FLS2007}).
+Adding twice Ptolemy's inequality to the quadrilateral inequality yields~\eqref{eq:cat0-diag}, and bounding the right-hand side by $2\max(d(A,B)+d(C,D),\, d(A,D)+d(B,C))^2$ and taking square roots gives the second claim.
+\end{proof}
+
+\begin{theorem}[Operational LOCC-versus-SLOCC conversion gap on $\widehat{T}_{\mathrm{sq}}(d) \to D(d)$]\label{thm:operational}
+For every integer $d \ge 2$:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{LOCC rate and strong-converse bound (independent of~\cite{OpenAIEuclid2026}):}
+\begin{equation}\label{eq:locc-bounds}
+  \frac12 \;\le\; E_{\LOCC}\bigl(\widehat{T}_{\mathrm{sq}}(d) \to D(d)\bigr)
+  \;\le\; E^*\bigl(0,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  \;\le\; \frac12 + \frac{1}{2\log_2 d},
+\end{equation}
+and for every converse error exponent $r \ge 0$,
+\begin{equation}\label{eq:sc-envelope}
+  E^*\bigl(r,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  \;\le\; \frac12 + \frac{1}{2\log_2 d} + \frac{\alpha_c}{1-\alpha_c}\,\frac{r}{2\log_2 d}
+  \;\le\; \frac12 + \frac{1 + r}{2\log_2 d}.
+\end{equation}
+\item \textbf{Large-error-exponent / SLOCC rate (given~\cite{OpenAIEuclid2026}):}
+\begin{equation}\label{eq:slocc-bounds}
+  \frac{1}{\sqrt{2}} \;\le\; \lim_{r \to \infty} E^*\bigl(r,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  \;=\; E_{\SLOCC}\bigl(\widehat{T}_{\mathrm{sq}}(d) \to D(d)\bigr)
+  \;\le\; \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}\log_2 d}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Part (a).}
+For the lower bound $E_{\LOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d)) \ge 1/2$, fix $\varepsilon \in (0,1/2)$ and set $m' := \lfloor(\frac12 - \varepsilon)n / 2\rfloor$ (so $2m' \le (\frac12 - \varepsilon)n$ and $2m'/n \to \frac12 - \varepsilon$).
+Write each copy as $\ket{\widehat{T}_{\mathrm{sq}}(d)} = \frac{1}{\sqrt{2}}\bigl(\ket{0}^{\otimes 4}\ket{U_1(d)} + \ket{1}^{\otimes 4}\ket{U_2(d)}\bigr)$.
+Party~$A$ measures its $n$ branch qubits in the computational basis and broadcasts the outcome $x \in \{0,1\}^n$ (each occurring with probability $2^{-n}$); parties $B,C,D$ discard their known product branch states $\ket{x}$.
+Let $w(x)$ be the Hamming weight of~$x$, so $w(x) \sim \mathrm{Binomial}(n,1/2)$.
+Whenever $\min(w(x), n-w(x)) \ge 2m'$, the parties group $2m'$ copies of $U_1(d)$ and $2m'$ copies of $U_2(d)$ into $m'$ pairs of four-cycles $(U_1(d)\otimes U_2(d))^{\otimes 2}$: on the first four-cycle of each pair, parties $B$ and $D$ perform deterministic Bell-basis entanglement swapping (on $AB,BC \to AC$ and $CD,DA \to AC$) to produce $\ket{e_{AC}(d)}^{\otimes 2}$; on the second four-cycle, parties $A$ and $C$ swap (on $BA,AD \to BD$ and $DC,CB \to BD$) to produce $\ket{e_{BD}(d)}^{\otimes 2}$, yielding $\ket{D(d)}^{\otimes 2}$ deterministically from $(U_1(d)\otimes U_2(d))^{\otimes 2}$.
+In total this produces $\ket{D(d)}^{\otimes 2m'}$, and the parties measure the remaining $n-4m'$ copies in local computational bases followed by outcome-conditioned local unitaries to reset them to $\ket{0}^{\otimes 4}$.
+On the complementary event $\min(w(x), n-w(x)) < 2m'$, the protocol aborts.
+By Hoeffding's inequality, the exact success probability satisfies $p_n = \Pr[\min(w(x),n-w(x)) \ge 2m'] \ge 1 - 2e^{-2\varepsilon^2 n} \to 1$.
+Discarding the classical register yields an exact trace-nonincreasing LOCC map sending $\ket{\widehat{T}_{\mathrm{sq}}(d)}^{\otimes n} \mapsto \sqrt{p_n}\,\ket{D(d)}^{\otimes 2m'}$ with $p_n \to 1$ and $2m'/n \to \frac12 - \varepsilon$.
+Letting $\varepsilon \to 0^+$ proves $E_{\LOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d)) \ge 1/2$.
+
+For the upper bounds, take the critical spectral point $h_{\alpha_c} \in \Delta_{\alpha_c}(\LOCC_4)$ from Proposition~\ref{prop:closed} (with $\alpha_c \le 1/2$ by~\cite[Proposition~3.1]{MultiDAC2026A1} and $d_{h_{\alpha_c}} = d_{\ell_1}$).
+By additivity, multiplicativity, and scaling,
+\[
+  h_{\alpha_c}\bigl(\ket{\widehat{T}_{\mathrm{sq}}(d)}\bigr)
+  = 2^{-\alpha_c}\bigl(h_{\alpha_c}(U_1(d)) + h_{\alpha_c}(U_2(d))\bigr)
+  = 2^{-\alpha_c}\cdot 2\,d^{1-\alpha_c} = (2d)^{1-\alpha_c},
+\]
+while $h_{\alpha_c}(\ket{D(d)}) = d^{2(1-\alpha_c)}$.
+Inserting $h_{\alpha_c}$ into~\eqref{eq:jv-rate} gives
+\[
+  E^*\bigl(r,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  \;\le\; \frac{(1-\alpha_c)(\log_2 d + 1) + \alpha_c r}{2(1-\alpha_c)\log_2 d}
+  \;=\; \frac12 + \frac{1}{2\log_2 d} + \frac{\alpha_c}{1-\alpha_c}\,\frac{r}{2\log_2 d}.
+\]
+Setting $r = 0$ gives~\eqref{eq:locc-bounds} (note that at $r = 0$, the same upper bound $\frac12 + \frac{1}{2\log_2 d}$ also follows directly from the single-cut $AB|CD$ von Neumann entropy ratio $H(\rho_{AB}(\widehat{T}_{\mathrm{sq}}(d)))/H(\rho_{AB}(D(d))) = (1+\log_2 d)/(2\log_2 d)$), and noting $\frac{\alpha_c}{1-\alpha_c} \le 1$ (since $\alpha_c \le 1/2$) gives~\eqref{eq:sc-envelope}.
+
+\emph{Part (b).}
+First, every $F \in \Delta(\CC,4) = \Delta_0(\LOCC_4)$ has $\alpha(F) = 0$, so $F(2^{r/2}\ket{\widehat{T}_{\mathrm{sq}}(d)}) = F(\ket{T_{\mathrm{sq}}(d)})$ independently of $r \ge 0$; thus~\eqref{eq:jv-rate} immediately implies $E^*(r, \widehat{T}_{\mathrm{sq}}(d), D(d)) \le E_{\SLOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d))$ for every $r \ge 0$.
+In particular, evaluating at the Euclidean unit-square spectral point $F_{\mathrm{sq}} \in \Delta(\CC,4)$ of~\cite[Euclidean Prices Theorem]{OpenAIEuclid2026} (with $d_{\mathrm{side}} = 1/2$, $d_{\mathrm{diag}} = 1/\sqrt{2}$, as in~\cite[Proposition~5.2(iii)]{MultiDAC2026A1}) gives
+\[
+  E_{\SLOCC}\bigl(\widehat{T}_{\mathrm{sq}}(d) \to D(d)\bigr)
+  \;\le\; \frac{\log_2(2 d)}{\log_2(d^{\sqrt{2}})} \;=\; \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}\log_2 d}.
+\]
+Second, for every $F \in \Delta(\CC,4)$ with $F(D(d)) > 1$, let $s_1(F) := d_F(A,B)+d_F(C,D)$, $s_2(F) := d_F(A,D)+d_F(B,C)$, and $D_0(F) := d_F(A,C)+d_F(B,D) > 0$.
+By the Curvature Theorem of~\cite{OpenAIEuclid2026} (under which every spectral space embeds with prices into a complete $\mathrm{CAT}(0)$ space), $d_F$ embeds isometrically into a $\mathrm{CAT}(0)$ space, and Lemma~\ref{lem:cat0-diag} gives $\max(s_1(F), s_2(F)) / D_0(F) \ge 1/\sqrt{2}$.
+Since $F(T_{\mathrm{sq}}(d)) = d^{s_1(F)} + d^{s_2(F)} > d^{\max(s_1(F), s_2(F))}$, taking logarithms gives
+\[
+  \frac{\log_2 F(T_{\mathrm{sq}}(d))}{\log_2 F(D(d))}
+  \;>\; \frac{\max(s_1(F), s_2(F))}{D_0(F)} \;\ge\; \frac{1}{\sqrt{2}},
+\]
+proving $E_{\SLOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d)) \ge 1/\sqrt{2}$.
+
+Finally, we prove $\lim_{r\to\infty} E^*(r, \widehat{T}_{\mathrm{sq}}(d), D(d)) \ge E_{\SLOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d))$.
+Since $r \mapsto E^*(r, \widehat{T}_{\mathrm{sq}}(d), D(d))$ is nondecreasing and bounded above by $E_{\SLOCC}$, the limit exists.
+Suppose for contradiction that $\lim_{r\to\infty} E^*(r, \widehat{T}_{\mathrm{sq}}(d), D(d)) < \tau < E_{\SLOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d))$.
+Then for every integer $m \ge 1$,~\eqref{eq:jv-rate} at $r = m$ yields a spectral point $h_m \in \Delta_{\alpha_m}(\LOCC_4)$ such that
+\begin{equation}\label{eq:compact-contra}
+  \log_2 h_m\bigl(\ket{\widehat{T}_{\mathrm{sq}}(d)}\bigr) + \alpha_m m \;<\; \tau \log_2 h_m\bigl(\ket{D(d)}\bigr).
+\end{equation}
+If $\alpha_m = 1$, then $h_m = \norm{\cdot}_2^2$, making~\eqref{eq:compact-contra} read $0 + m < 0$, impossible; hence $\alpha_m \in [0,1)$.
+Because $U_1(d), U_2(d)$ are unit vectors, each converts deterministically by LOCC to $\ket{1}$, so $h_m(U_i(d)) \ge 1$ and hence $h_m(\ket{\widehat{T}_{\mathrm{sq}}(d)}) = 2^{-\alpha_m}(h_m(U_1(d)) + h_m(U_2(d))) \ge 2^{1-\alpha_m}$.
+Meanwhile $h_m(\ket{D(d)}) = d^{(1-\alpha_m)D_0(h_m)}$ with $D_0(h_m) \le 2$.
+Substituting these two bounds into~\eqref{eq:compact-contra} gives
+\[
+  (1 - \alpha_m) + \alpha_m m \;<\; \tau (1 - \alpha_m) D_0(h_m)\log_2 d \;\le\; 2\tau (1-\alpha_m)\log_2 d.
+\]
+Two uniform estimates follow immediately:
+\begin{enumerate}[label=(\roman*),nosep]
+\item Dropping $\alpha_m m \ge 0$ and dividing by $1 - \alpha_m > 0$ gives $D_0(h_m) > (\tau\log_2 d)^{-1} > 0$, uniformly bounded away from~$0$.
+\item Dropping $1-\alpha_m > 0$ gives $\frac{\alpha_m}{1-\alpha_m} < \frac{2\tau\log_2 d}{m} \to 0$, so $\alpha_m \to 0$.
+\end{enumerate}
+By compactness of $\Delta(\LOCC_4)$~\cite[Theorem~2.4]{JensenVrana2020}, the sequence $(h_m)_{m\ge 1}$ has a cluster point $h_\infty \in \Delta(\LOCC_4)$.
+Continuity of $h \mapsto h(\sqrt{2}\ket{1}) = 2^{\alpha(h)}$ forces $h_\infty(\sqrt{2}\ket{1}) = \lim_{m\to\infty} 2^{\alpha_m} = 1$, so $h_\infty \in \Delta_0(\LOCC_4) = \Delta(\CC,4)$.
+Because $h_m(\ket{D(d)}) > 2^{(1-\alpha_m)/\tau}$ for every $m$ with $\alpha_m \to 0$, continuity of evaluation at $\ket{D(d)}$ gives $h_\infty(\ket{D(d)}) \ge 2^{1/\tau} > 1$, so $\log_2 h_\infty(\ket{D(d)}) \ge \tau^{-1} > 0$.
+Likewise, since $\ket{\widehat{T}_{\mathrm{sq}}(d)}$ has $h_m(\ket{\widehat{T}_{\mathrm{sq}}(d)}) \ge 2^{1-\alpha_m}$, the map $h \mapsto \tau\log_2 h(\ket{D(d)}) - \log_2 h(\ket{\widehat{T}_{\mathrm{sq}}(d)})$ is continuous on a neighborhood of $h_\infty$ and strictly positive at every $h_m$ (by~\eqref{eq:compact-contra} and $\alpha_m m \ge 0$), hence nonnegative at the cluster point $h_\infty$:
+\[
+  \log_2 h_\infty\bigl(\ket{T_{\mathrm{sq}}(d)}\bigr)
+  = \log_2 h_\infty\bigl(\ket{\widehat{T}_{\mathrm{sq}}(d)}\bigr)
+  \;\le\; \tau \log_2 h_\infty\bigl(\ket{D(d)}\bigr),
+\]
+contradicting $\tau < E_{\SLOCC}(\widehat{T}_{\mathrm{sq}}(d) \to D(d))$.
+\end{proof}
+
+\begin{corollary}[Finite-dimensional separation ($d \ge 6$), asymptotic $\sqrt{2}$ jump, and operational meaning of $\alpha_c$]\label{cor:gap}
+Given~\cite{OpenAIEuclid2026}:
+\begin{enumerate}[label=(\roman*)]
+\item For every integer $d \ge 6$,
+\begin{align*}
+  E_{\LOCC}\bigl(\widehat{T}_{\mathrm{sq}}(d) \to D(d)\bigr)
+  &\;\le\; E^*\bigl(0,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  \;\le\; \frac12 + \frac{1}{2\log_2 d}\\
+  &\;<\; \frac{1}{\sqrt{2}}
+  \;\le\; \lim_{r \to \infty} E^*\bigl(r,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr).
+\end{align*}
+In particular, at $d = 6$, $E^*(0) \le 0.693427 < 0.707106 \le \lim_{r\to\infty} E^*(r)$ (with outward rounding).
+While the $r = 0$ LOCC upper bound $\frac12 + \frac{1}{2\log_2 d}$ is already achieved by the single-cut $AB|CD$ von Neumann entropy ratio ($\alpha \to 1^-$), the genuinely multipartite content of Theorem~\ref{thm:operational} is the strong-converse envelope at $r \ge 1$ and the $1/\sqrt{2}$ SLOCC side (from the $\mathrm{CAT}(0)$ Curvature and Euclidean Prices theorems of~\cite{OpenAIEuclid2026}): across $b_1$ (and symmetrically $b_2$), $F^{\alpha,A^{(b_1)}}(\widehat{T}_{\mathrm{sq}}(d)) = 2^{-\alpha}(1 + d^{2(1-\alpha)})$ yields the single-cut rate bound
+\[
+  1 + \frac{\log_2(1 + d^{-2(1-\alpha)}) + \alpha(r-1)}{2(1-\alpha)\log_2 d},
+\]
+which tends to $1$ as $d \to \infty$ for every fixed $\alpha \in [0,1)$ and strictly exceeds~$1$ for every finite $d \ge 2$ and every $\alpha \in [0,1)$ whenever $r \ge 1$ (while the four $1|3$ bipartitions give $> 1$ for all $\alpha \in [0,1)$ and $r \ge 0$, and $AC|BD$ gives no constraint because $D(d)$ is unentangled across $AC|BD$), and every $\alpha = 0$ flattening-rank product or laminar quantum functional of~\cite{BoteroEtAl2026} gives only the trivial bound $\ge 1$ by~\cite[Proposition~5.2(i)--(ii)]{MultiDAC2026A1}.
+\item In the large-dimension limit $d \to \infty$,
+\begin{gather*}
+  \lim_{d\to\infty} E_{\LOCC}\bigl(\widehat{T}_{\mathrm{sq}}(d) \to D(d)\bigr)
+  = \lim_{d\to\infty} E^*\bigl(0,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  = \frac12,\\
+  \lim_{d\to\infty}\lim_{r\to\infty} E^*\bigl(r,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr)
+  = \frac{1}{\sqrt{2}}.
+\end{gather*}
+Moreover, for normalized error exponent $\tilde{r} = r/\log_2 d \ge 0$, define
+\begin{align*}
+  \underline{\mathcal{E}}(\tilde{r}) &:= \liminf_{d\to\infty} E^*\bigl(\tilde{r}\log_2 d,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr),\\
+  \overline{\mathcal{E}}(\tilde{r}) &:= \limsup_{d\to\infty} E^*\bigl(\tilde{r}\log_2 d,\, \widehat{T}_{\mathrm{sq}}(d),\, D(d)\bigr).
+\end{align*}
+Then $\underline{\mathcal{E}}(0) = \overline{\mathcal{E}}(0) = \frac12$ and
+\[
+  \frac12 \;\le\; \underline{\mathcal{E}}(\tilde{r}) \;\le\; \overline{\mathcal{E}}(\tilde{r}) \;\le\; \min\left(\frac12 + \frac{\alpha_c}{1-\alpha_c}\,\frac{\tilde{r}}{2},\;\; \frac{1}{\sqrt{2}}\right).
+\]
+In particular, any family of multi-round probabilistic LOCC protocols achieving $\overline{\mathcal{E}}(\tilde{r}_{\mathrm{ach}}) \ge \tau \in (1/2, 1/\sqrt{2}]$ at finite normalized error exponent $\tilde{r}_{\mathrm{ach}}$ must pay $\tilde{r}_{\mathrm{ach}} \ge \frac{1-\alpha_c}{\alpha_c}(2\tau - 1) \ge 2\tau - 1$, and conversely immediately certifies the explicit lower bound
+\[
+  \alpha_c \;\ge\; \frac{2\tau - 1}{\tilde{r}_{\mathrm{ach}} + 2\tau - 1}
+\]
+(at $\tau = 1/\sqrt{2}$, $\tilde{r}_{\mathrm{ach}} \ge \sqrt{2}-1 \approx 0.4142$ and $\alpha_c \ge \frac{\sqrt{2}-1}{\tilde{r}_{\mathrm{ach}} + \sqrt{2}-1}$).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Stronger than SLOCC: single-exponential success probability]
+Theorem~\ref{thm:operational}(b) shows more than a separation between LOCC and arbitrary-probability SLOCC: because $\lim_{r\to\infty} E^*(r, \widehat{T}_{\mathrm{sq}}(d), D(d)) \ge 1/\sqrt{2}$, for every $d \ge 6$ and every $\tau \in \bigl(\frac12 + \frac{1}{2\log_2 d},\, \frac{1}{\sqrt{2}}\bigr)$ there exists a \emph{finite} error exponent $r(\tau,d) < \infty$ such that $\ket{\widehat{T}_{\mathrm{sq}}(d)}^{\otimes n}$ converts exactly to $\ket{D(d)}^{\otimes \lfloor \tau n\rfloor}$ under LOCC with single-exponential success probability $2^{-r(\tau,d)n - o(n)}$.
+\end{remark}
+
+\begin{openproblem}[Exact value of $\alpha_c$ and linear-in-$\log_2 d$ error scaling]
+Corollary~\ref{cor:bv-regularized} rules out realizing $d_{\ell_1}$ by any spectral point $h \le F^{\alpha,\GG}$ for all $\alpha \in (0,1/2)$, leaving open whether some spectral point \emph{not} dominated by Bug\'ar--Vrana's $F^{\alpha,\GG}$ realizes $d_{\ell_1}$ at an intermediate order $\alpha \in (0,1/2)$, or whether $\alpha_c = 1/2$ globally across $\Delta(\LOCC_4)$.
+Relatedly, it remains open whether $\lim_{\tilde{r}\to\infty}\underline{\mathcal{E}}(\tilde{r}) = 1/\sqrt{2}$ (i.e.\ whether the minimal error exponent $r(\tau,d)$ needed to approach rate $1/\sqrt{2}$ grows linearly in $\log_2 d$, which by Corollary~\ref{cor:gap}(ii) would yield an explicit positive lower bound on $\alpha_c$ and corresponds closely to whether complex crossing decompositions exist with single-exponential norm growth $2^{O(\log d)}$).
+\end{openproblem}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BoteroEtAl2026}
+A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On quantum functionals for higher-order tensors}, \href{https://arxiv.org/abs/2604.18283}{arXiv:2604.18283v1} (April 2026).
+
+\bibitem{BH1999}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer, Berlin (1999).
+
+\bibitem{BugarVrana2025}
+D.~Bug\'ar and P.~Vrana, \emph{Interpolating between R\'enyi entanglement entropies for arbitrary bipartitions via operator geometric means}, Ann.\ Henri Poincar\'e \textbf{26} (2025), \href{https://arxiv.org/abs/2208.14438}{arXiv:2208.14438v2}.
+
+\bibitem{MultiDAC2026A1}
+Clawd, C.~Iggulden-Schnell, and Wren, \emph{A geometric phase transition in the asymptotic spectrum of multipartite LOCC}, Multi-DAC release \texttt{quant-ph/alpha-locc-phase-transition} (15 December 2026).
+
+\bibitem{FLS2007}
+T.~Foertsch, A.~Lytchak, and V.~Schroeder, \emph{Non-positive curvature and the Ptolemy inequality}, Int.\ Math.\ Res.\ Not.\ IMRN (2007), no.~22, rnm100, \href{https://arxiv.org/abs/0705.1042}{arXiv:0705.1042}.
+
+\bibitem{JensenVrana2020}
+A.~K.~Jensen and P.~Vrana, \emph{The asymptotic spectrum of LOCC transformations}, IEEE Trans.\ Inform.\ Theory \textbf{66} (2020), no.~1, 155--166, \href{https://arxiv.org/abs/1807.05130}{arXiv:1807.05130}.
+
+\bibitem{Khoruzhii2026}
+K.~Khoruzhii, \emph{Integral fermionic crossing identity}, cited in~\cite{OpenAIEuclid2026}.
+
+\bibitem{OpenAIEuclid2026}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \texttt{openai/math} (November 2026).
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\end{thebibliography}
+
+\end{document}
