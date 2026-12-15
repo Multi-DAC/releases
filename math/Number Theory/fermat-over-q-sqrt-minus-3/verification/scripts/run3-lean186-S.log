@@ -1,0 +1,26 @@
+bound: N^p <= 2^186
+p=13 |S|=90 hits=120 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=17 |S|=12 hits=24 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=19 |S|=36 hits=72 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=23 |S|=12 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=29 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=31 |S|=18 hits=36 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=37 |S|=18 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=41 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=43 |S|=18 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=47 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=53 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=59 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=61 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=67 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=71 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=73 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=79 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=83 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=89 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=97 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=101 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=103 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=107 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=109 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0
+p=113 |S|=6 hits=12 primitive=12 primitive_all_units=True | mutant(no units in S): primitive=0

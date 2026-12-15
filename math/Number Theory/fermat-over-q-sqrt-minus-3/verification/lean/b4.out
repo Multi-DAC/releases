@@ -1,0 +1,24 @@
+FermatEis.lean:202:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FermatEis.lean:754:12: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'FermatEis.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.prime_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.arch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.enough186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.TwoCubes.Solution.bound_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.eis_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.pays_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.le186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.units_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.isUnit_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.unit5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.unit127' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

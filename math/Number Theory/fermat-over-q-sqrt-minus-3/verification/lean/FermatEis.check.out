@@ -1,0 +1,29 @@
+date: 2026-12-15 03:28:45 PST
+cwd: build-beal (Lake project: lean-toolchain leanprover/lean4:v4.34.1, Mathlib d13f23b7, OAI/ copied from openai/math d8a83e95)
+sha256 FermatEis.lean: 9dbba520b4ea9d0ac1de3f43f76f3d3123494510f1cfca5ba169fe8103620a6a
+command: lake env lean FermatEis.lean
+--- output ---
+FermatEis.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FermatEis.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.prime_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.arch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.enough186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.TwoCubes.Solution.bound_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.eis_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.pays_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.le186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.units_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.isUnit_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.unit5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.unit127' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- end output ---
+exit code: 0
+finished: 03:28:59

@@ -1,0 +1,9 @@
+1 map on curve (remainder 0): True
+1 control (X=Y map) fails: True
+1 inverse lands on E (mod X^3+Y^3-1): True
+2 twist -> v^2=u^3+16: True
+3 isogeny image on E_-432: True
+  degree of x-map (max deg num, den): 3
+4 #E_-432(F_7) = 9 ; #E_16(F_7) = 9
+  7 splits in Q(sqrt-3) (-3 is a QR mod 7): True ; disc E_-432 = {2: 12, 3: 9, -1: 1}
+5 nine points on C: True ; distinct: 9

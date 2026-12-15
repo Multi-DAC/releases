@@ -1,0 +1,43 @@
+FermatEis.lean:202:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+FermatEis.lean:510:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FermatEis.lean:552:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+FermatEis.lean:665:21: error: mod_cast has type
+  QuadraticAlgebra.norm (S.x ^ S.n) ≤
+    2 * QuadraticAlgebra.norm (S.x ^ S.n + S.y ^ S.n) + 2 * QuadraticAlgebra.norm (S.y ^ S.n)
+but is expected to have type
+  QuadraticAlgebra.norm (S.x ^ S.n) ≤ 2 * QuadraticAlgebra.norm (S.z ^ S.n) + 2 * QuadraticAlgebra.norm (S.y ^ S.n)
+FermatEis.lean:669:21: error: mod_cast has type
+  QuadraticAlgebra.norm (S.y ^ S.n) ≤
+    2 * QuadraticAlgebra.norm (S.x ^ S.n + S.y ^ S.n) + 2 * QuadraticAlgebra.norm (S.x ^ S.n)
+but is expected to have type
+  QuadraticAlgebra.norm (S.y ^ S.n) ≤ 2 * QuadraticAlgebra.norm (S.z ^ S.n) + 2 * QuadraticAlgebra.norm (S.x ^ S.n)
+'FermatEis.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.prime_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.arch_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.enough186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.TwoCubes.Solution.bound_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.eis_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.pays_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Diff.le186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FermatEis.Triple.height_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FermatEis.Triple.units_of_large' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FermatEis.Triple.isUnit_of_large' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

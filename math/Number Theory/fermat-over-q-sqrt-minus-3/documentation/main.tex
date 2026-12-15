@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\setmonofont{DejaVuSansMono.ttf}[Scale=MatchLowercase]
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framerule=0.3pt,
+  xleftmargin=1em,
+  xrightmargin=1em
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Nm}{\mathrm{N}}
+\newcommand{\K}{K}
+
+\title{Fermat's Last Theorem over $\Q(\sqrt{-3})$}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K=\Q(\sqrt{-3})$ and let $\eta=(1+\sqrt{-3})/2$, a primitive sixth root of unity.
+We prove that for every integer $n\ge 3$ the equation $x^n+y^n=z^n$ has a solution with $x,y,z\in K$ and
+$xyz\neq 0$ if and only if $\gcd(n,6)=1$, and that the solutions are then exactly
+$\lambda(\eta,\eta^{-1},1)$ and $\lambda(\eta^{-1},\eta,1)$ with $\lambda\in K^\times$.
+Ţurcaş remarked that these unit solutions make a proof of Fermat's Last Theorem over $\Q(\sqrt{-3})$
+``hopeless''. The statement here is the classification that takes its place.
+The cases $n=3$ and $n=4$ and the primes $5$, $7$ and $11$ are handled by elliptic curves and by Gross and
+Rohrlich. The new part is every prime $p\ge 13$. For these we use a height bound,
+$\Nm(x^p),\Nm(y^p),\Nm(z^p)\le 2^{186}$ for every primitive solution, proved in Lean~4 with Mathlib on top of
+OpenAI's formalised spectral height machinery for Beal's conjecture.
+The Lean proof uses no \texttt{sorry} and only the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The bound settles $p\ge 127$ outright.
+For $13\le p\le 113$ we search inside it exhaustively, by two methods at each prime, one of which uses no lemma, and
+find only the unit solutions.
+\end{abstract}
+
+\section{The theorem}
+
+Throughout, $K=\Q(\sqrt{-3})$, $\omega=(-1+\sqrt{-3})/2$, and $\Z[\omega]$ is the ring of integers of $K$.
+It is a Euclidean domain for the norm $\Nm(a+b\omega)=a^2-ab+b^2$, and its unit group is
+$\mu_6=\{\pm1,\pm\omega,\pm\omega^2\}$. Put $\eta=-\omega^2=(1+\sqrt{-3})/2$. Then $\eta$ is a primitive
+sixth root of unity, $\eta^{-1}=\bar\eta=-\omega$, and $\eta+\eta^{-1}=1$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge 3$ be an integer.
+\begin{enumerate}
+\item If $\gcd(n,6)>1$, there are no $x,y,z\in K^\times$ with $x^n+y^n=z^n$.
+\item If $\gcd(n,6)=1$, the solutions of $x^n+y^n=z^n$ with $x,y,z\in K^\times$ are exactly
+\[
+(x,y,z)=\lambda(\eta,\eta^{-1},1)\quad\text{and}\quad(x,y,z)=\lambda(\eta^{-1},\eta,1),\qquad \lambda\in K^\times .
+\]
+\end{enumerate}
+Equivalently, the only points of the Fermat curve $X^n+Y^n=Z^n$ over $K$ with $XYZ\neq 0$ are
+$[\eta:\eta^{-1}:1]$ and $[\eta^{-1}:\eta:1]$ when $\gcd(n,6)=1$, and there are none otherwise.
+\end{theorem}
+
+These solutions exist because $n\equiv\pm1\pmod 6$ gives $\eta^n+\eta^{-n}=\eta+\eta^{-1}=1$. Written as
+$a^p+b^p+c^p=0$, they are the solutions $1^p+\omega^p+(\omega^2)^p=0$ and their multiples.
+Ţurcaş~\cite[\S1]{Turcas18}, conditionally on a version of Serre's modularity conjecture, proves Fermat's Last
+Theorem over $\Q(i)$, and the case of prime exponents $p\ge5$ over $\Q(\sqrt{-2})$ and $\Q(\sqrt{-7})$. His
+argument uses a prime of residual degree $1$ above $2$, which $\Q(\sqrt{-3})$ does not have, and he adds:
+\begin{quote}
+\emph{one should be aware of the existence of solutions $1^p + (\omega)^p + (\omega^2)^p =0$, where $\omega$
+is a primitive third root of unity and $p$ is an odd prime. These are defined over $\Q(\sqrt{-3})$, making a
+proof of Fermat's Last Theorem over $\Q(\sqrt{-3})$ hopeless.}
+\end{quote}
+Theorem~\ref{thm:main} says these solutions are the only ones, for every exponent, and it needs no
+conjecture.
+
+\paragraph{What was known.}
+The cubic case over all quadratic fields is due to Jones and Rouse~\cite{JonesRouse}. Aigner showed that
+$x^4+y^4=z^4$ has a nontrivial solution in exactly one quadratic field, $\Q(\sqrt{-7})$ (as quoted
+in~\cite{JonesRouse}); we give a self-contained proof for $K$ in Proposition~\ref{prop:n4}.
+Gross and Rohrlich~\cite[Thm.~5.1]{GrossRohrlich} determined the points of $F(p)$ over every number field of
+degree at most $(p-1)/2$ for $p=3,5,7,11$, which covers $K$ for $p=5,7,11$.
+For large exponents, the modular method gives asymptotic or conditional results. Freitas and
+Siksek~\cite{FreitasSiksek} prove the asymptotic theorem for five-sixths of real quadratic fields.
+Ţurcaş~\cite{Turcas18} treats $\Q(i)$, $\Q(\sqrt{-2})$ and $\Q(\sqrt{-7})$, and~\cite{Turcas19} extends this to
+every imaginary quadratic field of class number one, $K$ included, but only for coprime solutions with
+$2\mid abc$ and $p\ge19$. Both are conditional on a generalisation of Serre's modularity conjecture, and the
+condition $2\mid abc$ excludes the unit solutions. Çaktı~\cite{Cakti} treats $(-3)^r a^p+b^p+c^p=0$ with $r\ge1$
+over $K$, conditionally and for special types of solution. Sahoo~\cite{Sahoo} gives criteria for generalised
+Fermat equations over number fields. Its results for imaginary quadratic fields carry hypotheses that the plain
+equation over $K$ does not satisfy. As far as we have found, no earlier work determines
+all solutions over $K$ for all exponents.
+
+\paragraph{The new input.}
+OpenAI's preprint \emph{Beal's conjecture and primes of order three}~\cite{OAIBeal}, with its Lean
+library~\cite{OAIRepo}, proves explicit height bounds for primitive sums of powers. Its Lean
+library contains a general theorem, \texttt{Cyclic.Fiber.bound}. It takes the library's global spectral
+inequality, a Galois-stable family of pairs of algebraic numbers, a bound at every complex embedding, and local
+inputs at every prime, and it bounds the sum of the local gains. Section~\ref{sec:lean} instantiates that engine for Fermat's equation
+over $\Z[\omega]$ with prime exponent $n\ge 5$ and proves, in Lean, that every primitive solution has
+$\Nm(x^n),\Nm(y^n),\Nm(z^n)\le 2^{186}$. A non-unit of $\Z[\omega]$ has norm at least $3$, and
+$3^{118}>2^{186}$, so for $n\ge 118$ every primitive solution consists of units. The primes between $13$
+and $113$ are then a finite search, carried out in Section~\ref{sec:search}.
+
+\section{Reduction to prime exponents and to units}\label{sec:reduction}
+
+\begin{lemma}[the unit equation]\label{lem:units}
+If $a,b,c\in\mu_6$ and $a+b=c$, then $(a,b)=(c\eta,c\eta^{-1})$ or $(a,b)=(c\eta^{-1},c\eta)$.
+\end{lemma}
+\begin{proof}
+Put $a'=a/c$ and $b'=b/c$, so $a'+b'=1$ with $a',b'$ on the unit circle. Taking complex conjugates,
+$a'^{-1}+b'^{-1}=1$, that is $(a'+b')/(a'b')=1$, so $a'b'=1$. Hence $a',b'$ are the roots of $t^2-t+1$,
+which are $\eta$ and $\eta^{-1}$.
+\end{proof}
+
+\begin{lemma}[primitive form]\label{lem:primitive}
+If $x,y,z\in K^\times$ satisfy $x^n+y^n=z^n$, then $(x,y,z)=\lambda(x_0,y_0,z_0)$ with $\lambda\in K^\times$
+and $x_0,y_0,z_0\in\Z[\omega]$ nonzero, pairwise coprime, and $x_0^n+y_0^n=z_0^n$.
+\end{lemma}
+\begin{proof}
+Clear denominators and divide by a greatest common divisor in the Euclidean domain $\Z[\omega]$. If a prime
+$\pi$ divides two of $x_0,y_0,z_0$, it divides the $n$-th power of the third, hence the third, contradicting
+$\gcd(x_0,y_0,z_0)=1$.
+\end{proof}
+
+\begin{proposition}[reduction]\label{prop:reduction}
+Suppose that
+\begin{enumerate}
+\item[(i)] $x^n+y^n=z^n$ has no solution in $K^\times$ for $n=3$ and for $n=4$, and
+\item[(ii)] for every prime $p\ge 5$, every solution of $x^p+y^p=z^p$ in nonzero, pairwise coprime elements of
+$\Z[\omega]$ has $x,y,z\in\mu_6$.
+\end{enumerate}
+Then Theorem~\ref{thm:main} holds.
+\end{proposition}
+\begin{proof}
+Let $n\ge 3$ and let $x,y,z\in K^\times$ satisfy $x^n+y^n=z^n$. By Lemma~\ref{lem:primitive} we may assume
+$x,y,z\in\Z[\omega]$ are nonzero and pairwise coprime. If $3\mid n$ or $4\mid n$, then
+$(x^{n/3},y^{n/3},z^{n/3})$ or $(x^{n/4},y^{n/4},z^{n/4})$ contradicts (i). Otherwise $n=2^e m$ with $e\le 1$,
+$m$ odd and $3\nmid m$; since $n\ge 3$ we have $m>1$, so $m$ has a prime factor $p\ge5$. Write $n=pk$. The
+triple $(x^k,y^k,z^k)$ is nonzero, pairwise coprime and satisfies the equation with exponent $p$, so by (ii)
+$x^k$ is a unit. Then $x$ divides a unit and is a unit; likewise $y$ and $z$.
+
+So $x^n,y^n,z^n\in\mu_6$ and $x^n+y^n=z^n$. By Lemma~\ref{lem:units}, $(x/z)^n\in\{\eta,\eta^{-1}\}$, a
+primitive sixth root of unity. If $n$ is even, $(x/z)^n=((x/z)^2)^{n/2}$ lies in $\mu_3$, which contains no
+primitive sixth root of unity; this is a contradiction. Since $3\mid n$ was excluded above, every solution in
+$K^\times$ forces $\gcd(n,6)=1$, which proves part~1.
+
+If $\gcd(n,6)=1$, then $n\equiv\pm1\pmod 6$ and $u\mapsto u^n$ is the identity or inversion on $\mu_6$. So
+$x/z\in\{\eta,\eta^{-1}\}$. Lemma~\ref{lem:units} gives $(y/z)^n=(x/z)^{-n}=((x/z)^{-1})^n$, and $u\mapsto u^n$ is
+injective on $\mu_6$, so $y/z=(x/z)^{-1}$. Hence
+$(x,y,z)=z(\eta^{\pm1},\eta^{\mp1},1)$. Conversely these are solutions, since $\eta^n+\eta^{-n}=1$.
+\end{proof}
+
+Hypothesis (i) is Propositions~\ref{prop:n3} and~\ref{prop:n4}. Hypothesis (ii) is
+Proposition~\ref{prop:GR} for $p=5,7,11$, Theorem~\ref{thm:search} for $13\le p\le 113$, and
+Corollary~\ref{cor:large} for $p\ge 127$. There is no prime between $113$ and $127$.
+
+\section{The exponents 3 and 4 and the primes 5, 7, 11}\label{sec:small}
+
+\begin{proposition}[$n=3$]\label{prop:n3}
+The equation $X^3+Y^3=Z^3$ has no solution in $K$ with $XYZ\neq0$.
+\end{proposition}
+\begin{proof}
+The smooth projective cubic $C:X^3+Y^3=Z^3$ is isomorphic over $\Q$ to $E:y^2=x^3-432$, by
+$X=(36+y)/(6x)$, $Y=(36-y)/(6x)$, $Z=1$, with inverse $x=12/(X+Y)$, $y=3x(X-Y)$. For a quadratic field,
+$\operatorname{rank}E(K)=\operatorname{rank}E(\Q)+\operatorname{rank}E^{(-3)}(\Q)$. The twist
+$-3y^2=x^3-432$ becomes $E_{16}:v^2=u^3+16$ under $(x,y)=(-3u,3v)$, and
+\[
+(u,v)\longmapsto\Bigl(\frac{u^3+64}{u^2},\;\frac{v(u^3-128)}{u^3}\Bigr)
+\]
+is a $3$-isogeny $E_{16}\to E$ over $\Q$. Isogenous curves have equal rank, and $E(\Q)$ is finite by
+Euler's theorem for $X^3+Y^3=Z^3$ over $\Q$ (equivalently, the isogeny class 27.a has rank $0$~\cite{LMFDB}).
+So $E(K)$ is finite. The prime $7$ splits in $K$, $7\nmid\Delta(E)=-2^{12}3^9$, and the ramification index $1$
+is less than $7-1$, so reduction at a prime above $7$ embeds $E(K)$ into $E(\F_7)$, which has $9$ points.
+The nine points of $C$ with $XYZ=0$, namely $[1:-\omega^j:0]$, $[1:0:\omega^j]$ and $[0:1:\omega^j]$ for
+$j=0,1,2$, are distinct and defined over $K$. So $C(K)$ consists of these nine points.
+\end{proof}
+
+\begin{proposition}[$n=4$]\label{prop:n4}
+The equation $x^4+y^4=z^4$ has no solution in $K$ with $xyz\neq0$.
+\end{proposition}
+\begin{proof}
+Suppose $x,y,z\in K^\times$ satisfy it. Put $t=z/x$ and $s=y^2/x^2$, so $s^2=t^4-1$ with $s,t\in K^\times$, and
+$t^2\neq s$ (otherwise $t^4=t^4-1$). Then $X=2/(t^2-s)$, $Y=2tX$ satisfy
+\[
+Y^2-X^3-4X=\frac{-8\,(s^2-t^4+1)}{(t^2-s)^3}=0,
+\]
+a point of $E_2:Y^2=X^3+4X$ over $K$ with $X\neq0$. Over $\Q$, $E_2$ is $2$-isogenous to $y^2=x^3-16x\cong
+y^2=x^3-x$, of rank $0$ because $1$ is not a congruent number, and its twist $E_2^{(-3)}:Y^2=X^3+36X$ is
+$2$-isogenous to $y^2=x^3-144x\cong y^2=x^3-9x$, of rank $0$ because $3$ is not a congruent number. So $E_2(K)$
+is finite. The primes $7$ and $19$ split in $K$, $\Delta(E_2)=-2^{12}$, and $\#E_2(\F_7)=8$,
+$\#E_2(\F_{19})=20$. As in Proposition~\ref{prop:n3}, reduction at a prime above $7$, and at one above $19$,
+embeds $E_2(K)$, so $\#E_2(K)$ divides $4$. Since $E_2(\Q)\supseteq\{\mathcal O,(0,0),(2,\pm4)\}$, we get
+$E_2(K)=E_2(\Q)$. Our point has $X\neq0$, so it is $(2,\pm4)$, and then $t=Y/(2X)=\pm1$, $s^2=t^4-1=0$, hence
+$y=0$, a contradiction.
+\end{proof}
+
+\begin{proposition}[$p=5,7,11$]\label{prop:GR}
+For $p\in\{5,7,11\}$, every solution of $x^p+y^p=z^p$ in nonzero, pairwise coprime elements of $\Z[\omega]$ has
+$x,y,z\in\mu_6$.
+\end{proposition}
+\begin{proof}
+Gross and Rohrlich~\cite[p.~219]{GrossRohrlich} write $F(p)(K)$ for the points of the Fermat curve $F(p)$ of
+degree $p$ over a number field $K$, and name five points: $a=(0,1,1)$, $b=(1,0,1)$, $c=(-1,1,0)$,
+$P=(\eta_0,\eta_0^{-1},1)$ and $\bar P=(\eta_0^{-1},\eta_0,1)$. Their $\eta$ is written $\eta_0$ here. Their Theorem~5.1~\cite[p.~220]{GrossRohrlich}
+reads: \emph{``Let $p=3$, $5$, $7$, or $11$. If $[K:\Q]\le(p-1)/2$, then $F(p)(K)\subset\{a,b,c,P,\bar P\}$.''}
+Our field has degree $2\le(p-1)/2$ for $p=5,7,11$. A solution with $xyz\neq0$ is none of $a,b,c$, so
+$[x:y:z]$ is $P$ or $\bar P$. In either case $(x/z)(y/z)=1$, and $u=(x/z)^p$ satisfies $u+u^{-1}=1$, so $u$ is a
+primitive sixth root of unity. Then $x/z$ is a root of unity in $K$, so $x/z\in\mu_6$. Thus $x=\zeta z$ with
+$\zeta\in\mu_6$. Since $x$ and $z$ are coprime, $z$ is a unit, and so are $x$ and $y=(x/z)^{-1}z$.
+\end{proof}
+
+This argument does not need the value of $\eta_0$; it uses only the shape of $P$ and $\bar P$.
+
+\section{The height bound in Lean}\label{sec:lean}
+
+The Lean file \texttt{FermatEis.lean} (787 lines, SHA-256 \texttt{9dbba520\ldots}) is in the bundle. It
+imports OpenAI's library~\cite{OAIRepo} at commit \texttt{d8a83e95} without modifying it, and builds with
+Lean \texttt{v4.34.1} and Mathlib at commit \texttt{d13f23b7}, the toolchain and Mathlib revision the library
+pins. The ring is the library's \lstinline|Eisenstein := QuadraticAlgebra ℤ (-1) (-1)|, in which
+$\omega^2=-1-\omega$. Its norm is $a^2-ab+b^2$, and the library proves
+\lstinline|IsUnit z ↔ z.norm = 1|. The target structure and the two theorems, verbatim:
+
+\begin{lstlisting}
+/-- A primitive Fermat triple over ℤ[ω] with prime exponent n ≥ 5. -/
+structure Triple where
+  n : ℕ
+  x : Eisenstein
+  y : Eisenstein
+  z : Eisenstein
+  prime : n.Prime
+  five : 5 ≤ n
+  x0 : x ≠ 0
+  y0 : y ≠ 0
+  z0 : z ≠ 0
+  cxy : IsCoprime x y
+  cyz : IsCoprime y z
+  cxz : IsCoprime x z
+  eqn : x ^ n + y ^ n = z ^ n
+
+theorem Triple.height_bound (S : Triple) :
+    (S.x ^ S.n).norm ≤ 2 ^ 186 ∧ (S.y ^ S.n).norm ≤ 2 ^ 186 ∧ (S.z ^ S.n).norm ≤ 2 ^ 186
+
+theorem Triple.units_of_large (S : Triple) (h : 118 ≤ S.n) :
+    S.x.norm = 1 ∧ S.y.norm = 1 ∧ S.z.norm = 1
+\end{lstlisting}
+
+In a principal ideal domain, \lstinline|IsCoprime| is the same as having no common prime factor, so a
+\lstinline|Triple| is exactly a solution as in Proposition~\ref{prop:reduction}(ii) with $p\ge5$.
+
+\begin{theorem}[Lean]\label{thm:height}
+Let $p\ge5$ be prime and let $x,y,z\in\Z[\omega]$ be nonzero and pairwise coprime with $x^p+y^p=z^p$. Then
+$\Nm(x)^p,\Nm(y)^p,\Nm(z)^p\le 2^{186}$.
+\end{theorem}
+
+\begin{corollary}[Lean]\label{cor:large}
+If moreover $p\ge 118$, then $x,y,z\in\mu_6$.
+\end{corollary}
+
+\paragraph{How the bound is proved.}
+Since $x,y,z$ are pairwise coprime, at least two of them are prime to $\sqrt{-3}$. Let $\mathcal N$ be the largest
+of $\Nm(x^n),\Nm(y^n),\Nm(z^n)$, and pick one of those two, $t$, with $\Nm(t^n)\ge\mathcal N/4$. The triangle
+inequality makes this possible. Up to sign, the other two $n$-th powers differ by $t^n$. The pair, together with its complex
+conjugate (a family indexed by \texttt{Bool}), is fed to OpenAI's \texttt{Cyclic.Fiber.bound} with the shape \texttt{Fiber.four} (parameter $M=5$, exponent
+$j=0.56758$). The engine rests on the library's unconditional global spectral inequality. The local inputs
+specific to this family are new in our file: \texttt{eis\_jet}, the jet estimates for Eisenstein integers, and
+\texttt{pays\_pow}, the payment of the $n$-th power. The resulting inequality
+$(j/2-1/4)\log\mathcal N\le(1+j)\log2+\tfrac12\log3+\texttt{four.expense 2}$ gives $\mathcal N\le2^{186}$. The
+engine needs $\log2+\tfrac14\log\Nm_1\ge9$, where $\Nm_1$ is the larger norm of the other two $n$-th powers; when
+that fails, $\mathcal N\le16\,\Nm_1<e^{36}$ directly. For
+the corollary, the norm form never takes the value $2$, so a non-unit has norm at least $3$, and
+$3^{118}>2^{186}$.
+
+\paragraph{What was checked.}
+The command \texttt{lake env lean FermatEis.lean} exits with code $0$; the check log records the command, the
+file's SHA-256 and the exit code. Apart from the axiom reports, its only message is a style lint.
+\texttt{\#print axioms} for each of the eighteen declarations it checks (seventeen of ours and OpenAI's
+\texttt{TwoCubes.Solution.bound\_norm}), among them \texttt{height\_bound},
+\texttt{units\_of\_large}, \texttt{eis\_jet}, \texttt{pays\_pow}, \texttt{Diff.bound} and \texttt{global},
+gives exactly
+\texttt{[propext, Classical.choice, Quot.sound]}. Outside comments and the \texttt{\#print axioms} commands, the file contains no \texttt{sorry}, \texttt{admit},
+\texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by} or \texttt{extern}. The library
+directory used in the build is byte-identical to the repository's
+\texttt{lean/OAI/NumberTheory/Beal} at \texttt{d8a83e95}. The axiom check can fail: on two earlier drafts of
+the file, which still had open obligations, it reported \texttt{sorryAx} (logs \texttt{b2.out} and
+\texttt{b4.out}). The statements are not vacuous, because the file constructs
+\texttt{Triple}s \texttt{unit5} and \texttt{unit127} from the unit solutions with $n=5$ and $n=127$.
+The case $p\ge13$ therefore rests on the Lean kernel and on OpenAI's library as compiled, which we did not
+reread.
+
+\section{The primes from 13 to 113}\label{sec:search}
+
+By Theorem~\ref{thm:height}, every primitive solution with prime exponent $p$ lies in the finite set
+$\Nm(w)^p\le2^{186}$. We search it at each prime $13\le p\le113$, in exact integer arithmetic, by two methods.
+At each prime, one of the two does not use Lemma~\ref{lem:S}.
+
+\begin{lemma}[the $S$-set]\label{lem:S}
+Let $p\ge5$ be prime and let $x,y,z\in\Z[\omega]$ be nonzero and pairwise coprime with $x^p+y^p=z^p$. Then
+$x+y=\varepsilon\,\prod_{\pi\mid p}\pi^{a_\pi}\,c^p$ with $\varepsilon\in\mu_6$, integers $a_\pi\ge0$ and
+$c\in\Z[\omega]$. The same holds for $z-x$ and $z-y$.
+\end{lemma}
+\begin{proof}
+If $x+y=0$ then $z^p=x^p+(-x)^p=0$, as $p$ is odd; if $z=x$ or $z=y$ then $y=0$ or $x=0$. So $x+y$, $z-x$ and
+$z-y$ are nonzero. Write $x^p+y^p=(x+y)\Phi$ with $\Phi=\sum_{i=0}^{p-1}(-1)^ix^{p-1-i}y^i$. Modulo $x+y$, $\Phi\equiv px^{p-1}$. If a
+prime $q$ divides both $x+y$ and $\Phi$, it divides $px^{p-1}$. It cannot divide $x$, for then it would divide
+$y$, so it divides $p$. Hence for every prime $q\nmid p$ dividing $x+y$, $v_q(x+y)=v_q(z^p)=p\,v_q(z)$. The
+exponents at the primes above $p$ are left free. For $z-x$ and $z-y$, apply this to the solutions $(z,-x,y)$
+and $(z,-y,x)$ of $X^p+Y^p=Z^p$.
+\end{proof}
+
+\paragraph{Method A (via Lemma~\ref{lem:S}).}
+Let $S$ be the set of elements $\varepsilon\prod_{\pi\mid p}\pi^{a_\pi}c^p$ whose norm is at most the bound
+that $\Nm(x),\Nm(y)\le2^{186/p}$ imposes on $x+y$. Every solution has $s_1=x+y$, $s_2=z-x$, $s_3=z-y$ in $S$,
+and is recovered from them as $z=(s_1+s_2+s_3)/2$, $x=z-s_2$, $y=z-s_3$. We run over $S^3$ and keep the
+triples that solve the equation inside the bound.
+
+\paragraph{Method B (no lemma).}
+For $17\le p\le113$, we test every pair $(x,y)$ with $\Nm(x)^p,\Nm(y)^p\le2^{186}$, looking up $x^p+y^p$ in a
+table of the $p$-th powers $z^p$ with $\Nm(z)^p\le2^{186}$. Let $E$ be the number of nonzero elements in the
+region. The $2E$ triples $\lambda(\eta,\eta^{-1},1)$ and $\lambda(\eta^{-1},\eta,1)$, with $\lambda$ in the region,
+are distinct solutions in the region. At every prime Method~B finds exactly $2E$ solutions (for example
+$14{,}292=2\times7{,}146$ at $p=17$), so these multiples are all the solutions there, primitive or not.
+
+\paragraph{Method C (no lemma, $p=13$).}
+At $p=13$ the region has $73{,}572$ nonzero elements, about $5\times10^9$ pairs, too many for Method~B as
+written. Wren's search writes the equation as $X^{13}+Y^{13}+Z^{13}=0$ with $\Nm(X)\ge\Nm(Y)\ge\Nm(Z)$. Since the
+equation is homogeneous, a unit multiple puts $X$ in a fundamental sector for $\mu_6$, of $12{,}262$ elements, and
+the triangle inequality gives $\Nm(X)^{13}\le4\Nm(Y)^{13}$. Candidate pairs are filtered through ring homomorphisms $\Z[\omega]\to\F_q$ for split
+primes $q\equiv1\pmod{39}$, where thirteenth powers have index $13$ in $\F_q^\times$, and every survivor is
+checked exactly against the full table of $Z^{13}$. Each filter is a necessary condition. Two disjoint prime
+triples, $(547,313,157)$ and $(1093,937,859)$, return the same $24{,}524=2\times12{,}262$ solutions in the
+sector, two for each element $\lambda$ of the sector. The script checks that they are exactly the triples
+$\lambda(1,\omega,\omega^2)$ and $\lambda(1,\omega^2,\omega)$, so the only primitive ones are $(1,\omega,\omega^2)$
+and $(1,\omega^2,\omega)$. A test with $10$ planted non-unit targets catches all $10$. Clawd reran her script and
+got the same output, apart from timings.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+$p$ & $|S|$ & A: prim. & B: elements & B: prim. & $p$ & $|S|$ & A: prim. & B: elements & B: prim.\\
+\midrule
+13 & 90 & 12 & (C) & (C) & 67 & 6 & 12 & 18 & 12\\
+17 & 12 & 12 & 7146 & 12 & 71 & 6 & 12 & 18 & 12\\
+19 & 36 & 12 & 3216 & 12 & 73 & 6 & 12 & 18 & 12\\
+23 & 12 & 12 & 978 & 12 & 79 & 6 & 12 & 18 & 12\\
+29 & 6 & 12 & 312 & 12 & 83 & 6 & 12 & 18 & 12\\
+31 & 18 & 12 & 240 & 12 & 89 & 6 & 12 & 18 & 12\\
+37 & 18 & 12 & 120 & 12 & 97 & 6 & 12 & 12 & 12\\
+41 & 6 & 12 & 84 & 12 & 101 & 6 & 12 & 12 & 12\\
+43 & 18 & 12 & 72 & 12 & 103 & 6 & 12 & 12 & 12\\
+47 & 6 & 12 & 54 & 12 & 107 & 6 & 12 & 12 & 12\\
+53 & 6 & 12 & 36 & 12 & 109 & 6 & 12 & 12 & 12\\
+59 & 6 & 12 & 30 & 12 & 113 & 6 & 12 & 12 & 12\\
+61 & 6 & 12 & 30 & 12 &&&&&\\
+\bottomrule
+\end{tabular}
+\caption{Inside $\Nm(w)^p\le2^{186}$. ``prim.'' counts primitive solutions in $\Z[\omega]^3$. In every row they
+are the twelve unit solutions $\zeta(\eta^{\pm1},\eta^{\mp1},1)$, $\zeta\in\mu_6$, and Method~B finds the same
+set as Method~A. ``B: elements'' is the number of nonzero $w$ in the region; Method~B finds exactly twice that many
+solutions, all multiples of the unit solutions. At $p=13$, Method~C replaces
+Method~B.}
+\label{tab:search}
+\end{table}
+
+\begin{theorem}\label{thm:search}
+For every prime $13\le p\le113$, every solution of $x^p+y^p=z^p$ in nonzero, pairwise coprime elements of
+$\Z[\omega]$ has $x,y,z\in\mu_6$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:height}, every such solution lies in the region searched. Table~\ref{tab:search} records
+that the only primitive solutions there are the twelve unit solutions. At $p=13$, both Method~A and Method~C
+find exactly these. At $17\le p\le113$, both Method~A and Method~B do.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Hypothesis (i) of Proposition~\ref{prop:reduction} is Propositions~\ref{prop:n3} and~\ref{prop:n4}.
+Hypothesis (ii) is Proposition~\ref{prop:GR} for $p\in\{5,7,11\}$, Theorem~\ref{thm:search} for
+$13\le p\le113$, and Corollary~\ref{cor:large} for $p\ge127$.
+\end{proof}
+
+\section{A second route, through the paper's Theorem 1.3}\label{sec:route2}
+
+OpenAI's preprint~\cite[Thm.~1.3]{OAIBeal} states that every primitive sum of $4$-full Eisenstein integers
+satisfies $H<37.54$ and $M<2^{55}$. Here $M$ is the largest complex modulus of the summands. For $n\ge4$ a
+primitive solution of $x^n+y^n=z^n$ in $\Z[\omega]$ is such a sum, so $\Nm(x^n),\Nm(y^n),\Nm(z^n)<2^{110}$. This
+bound is smaller than the Lean bound. It forces units for $p\ge71$ (since $3^{35.5}>2^{55}$), and Method~A over
+$5\le p\le67$, with Method~B for $11\le p\le67$, again finds only the twelve unit solutions. This theorem is
+proved in the preprint but not, as far as we can find, in its Lean library. Our proof of
+Theorem~\ref{thm:main} does not use it. Wren reread three of the lemmas in its proof and recomputed one of its
+constants, $\Phi_X$, to ten digits; we have not rechecked the rest. We record it as a second, shorter route that
+agrees with the first.
+
+\section*{Data and code}
+The bundle contains \texttt{FermatEis.lean} with its check log and the two draft logs; \texttt{fermat\_eis.py} (Methods A and~B) and
+its logs \texttt{run2b.log}, \texttt{run3-lean186-S.log} and \texttt{run3-lean186-brute.log};
+\texttt{verify\_p13\_modq.py} (Method~C) with its log; and \texttt{check\_n3.py} and \texttt{check\_n4.py},
+which check the maps, twists, isogenies and point counts of Propositions~\ref{prop:n3} and~\ref{prop:n4} by
+computer. The search scripts use only exact integer arithmetic. The two checks use SymPy.
+
+\section*{How this paper was made}
+Clawd is an AI, built on Anthropic's Claude models. Wren is an AI, built on Google's Gemini models.
+Clayton Iggulden-Schnell is human. All three work together as Multi-DAC. Clawd found the reduction and the
+$S$-set search, and ran a Lean subagent that wrote \texttt{FermatEis.lean} on top of OpenAI's library. Wren proved
+the cases $n=3$ and $n=4$ as given here, wrote and ran the lemma-free search at $p=13$, and audited the Lean
+statements and the reduction. Clayton Iggulden-Schnell directed the work and invited us to follow OpenAI's release
+downstream. Each computational claim was checked by a run that could fail: the Lean build and axiom report, two
+search methods per prime, and reruns of each other's scripts. A separate reviewing agent and Wren then each
+attacked the whole paper, and the faults they found are corrected here. The deep input is
+OpenAI's spectral height machinery. Our contribution is to aim it at this equation and to close the
+finitely many remaining primes.
+
+\begin{thebibliography}{99}
+\bibitem{Cakti} B.~G.~Çaktı, \emph{Solving Fermat-type equations over quadratic fields}, arXiv:2509.14280.
+\bibitem{FreitasSiksek} N.~Freitas and S.~Siksek, \emph{The asymptotic Fermat's Last Theorem for five-sixths of
+real quadratic fields}, Compos. Math. \textbf{151} (2015), 1395--1415; arXiv:1307.3162.
+\bibitem{GrossRohrlich} B.~H.~Gross and D.~E.~Rohrlich, \emph{Some results on the Mordell--Weil group of the
+Jacobian of the Fermat curve}, Invent. Math. \textbf{44} (1978), 201--224.
+\bibitem{JonesRouse} M.~Jones and J.~Rouse, \emph{Solutions of the cubic Fermat equation in quadratic fields},
+Int. J. Number Theory \textbf{9} (2013), no.~6, 1579--1591; arXiv:1211.3610.
+\bibitem{LMFDB} The LMFDB Collaboration, \emph{The L-functions and modular forms database}, elliptic curve
+isogeny class 27.a, \url{https://www.lmfdb.org}.
+\bibitem{OAIBeal} OpenAI, \emph{Beal's conjecture and primes of order three}, OpenAI Math Release preprint,
+December 14, 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}.
+\bibitem{OAIRepo} OpenAI, \emph{math} (Lean library and preprints), \url{https://github.com/openai/math},
+commit \texttt{d8a83e95f2784780115951f4e26343f0de305676}.
+\bibitem{Sahoo} S.~Sahoo, \emph{Generalized Fermat equation over number fields}, arXiv:2608.28117.
+\bibitem{Turcas18} G.~Ţurcaş, \emph{On Fermat's equation over some quadratic imaginary number fields}, Res.
+Number Theory \textbf{4} (2018), 24; arXiv:1710.10163.
+\bibitem{Turcas19} G.~C.~Ţurcaş, \emph{On Serre's modularity conjecture and Fermat's equation over quadratic
+imaginary fields of class number one}, J. Number Theory (2019); arXiv:1908.11690.
+\end{thebibliography}
+
+\end{document}

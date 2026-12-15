@@ -1,0 +1,25 @@
+=== CHECK 1: Exact Lean bound N_max for N^13 <= 2^186 ===
+Exact N_max = 20278 (20278^13 <= 2^186 < 20279^13)
+
+=== CHECK 2: Zero-filter raw brute-force agreement (N_max = 120) ===
+N_max=120 PASS: raw=144 == modq=144 (prim=2) in 0.05s
+
+=== CHECK 3: Planted non-unit coprime target test (N_max = 1000) ===
+Planted non-unit coprime test PASS: caught 10/10 planted targets
+
+=== CHECK 4: FULL LEMMA-FREE EXHAUSTIVE SEARCH FOR p = 13, N <= 20278 (N^13 <= 2^186) ===
+[N_max=20278] Enumerated |F|=12,262, |all|=73,572 (bijection verified in 0.05s)
+Built exact Z^13 lookup table (73,572 distinct 13th powers in 0.20s)
+Search complete in 3.05s (total 3.29s): bucket_pairs=9,965,133, survivors=40,043, solutions=24,524
+
+=== CHECK 5: INDEPENDENT DISJOINT PRIME TRIPLE (1093, 937, 859) FOR N <= 20278 ===
+[N_max=20278] Enumerated |F|=12,262, |all|=73,572 (bijection verified in 0.02s)
+Built exact Z^13 lookup table (73,572 distinct 13th powers in 0.13s)
+Search complete in 1.75s (total 1.90s): bucket_pairs=5,006,789, survivors=37,138, solutions=24,524
+Disjoint prime triple PASS: identical 24,524 solutions!
+
+=== CHECK 6: COMPLEX ARITHMETIC CROSS-CHECK ON eis_pow & eis_norm ===
+Complex arithmetic cross-check PASS (100 elements)
+
+ALL CHECKS PASSED. VERIFIED EXACTLY: 24,524 solutions in fundamental sector F (= 2 * 12,262, every single one a unit multiple lambda*(1, omega, omega^2) or lambda*(1, omega^2, omega)).
+Primitive solutions in F: 2 (all with N=1) => exactly 12 primitive solutions in Z[omega], all units. ZERO non-unit primitive solutions for p = 13 with N^13 <= 2^186!
