@@ -1,0 +1,11 @@
+E1 LOGN=32: elements 924, ordered pairs 853776  (14s)
+[E1 real generator] coprime sets equal for every K: True; found 171/171; per K found/expected: 5:9/9 6:9/9 7:9/9 9:9/9 11:9/9 13:9/9 17:9/9 19:9/9 23:9/9 29:9/9 31:9/9 37:9/9 41:9/9 43:9/9 47:9/9 53:9/9 59:9/9 61:9/9 67:9/9
+[MUTANT j0] coprime sets equal for every K: False; found 158/171; per K found/expected: 5:9/9 6:2/9! 7:9/9 9:3/9! 11:9/9 13:9/9 17:9/9 19:9/9 23:9/9 29:9/9 31:9/9 37:9/9 41:9/9 43:9/9 47:9/9 53:9/9 59:9/9 61:9/9 67:9/9
+[MUTANT m0] coprime sets equal for every K: False; found 57/171; per K found/expected: 5:3/9! 6:3/9! 7:3/9! 9:3/9! 11:3/9! 13:3/9! 17:3/9! 19:3/9! 23:3/9! 29:3/9! 31:3/9! 37:3/9! 41:3/9! 43:3/9! 47:3/9! 53:3/9! 59:3/9! 61:3/9! 67:3/9!
+[MUTANT a00] coprime sets equal for every K: False; found 114/171; per K found/expected: 5:6/9! 6:6/9! 7:6/9! 9:6/9! 11:6/9! 13:6/9! 17:6/9! 19:6/9! 23:6/9! 29:6/9! 31:6/9! 37:6/9! 41:6/9! 43:6/9! 47:6/9! 53:6/9! 59:6/9! 61:6/9! 67:6/9!
+[MUTANT noK6] coprime sets equal for every K: False; found 162/171; per K found/expected: 5:9/9 6:0/9! 7:9/9 9:9/9 11:9/9 13:9/9 17:9/9 19:9/9 23:9/9 29:9/9 31:9/9 37:9/9 41:9/9 43:9/9 47:9/9 53:9/9 59:9/9 61:9/9 67:9/9
+E1 coprime hits by delta parts: {"j!=0": 60, "m!=0": 156, "|m|>=2": 0, "a0!=0": 78}
+E2 LOGN=110: generator hits (K, x, y) with a |m| >= 2 delta: 0; K values []; max |m| 0  (57s)
+[E2 real generator] planted scaled |m|>=2 pairs found 0/0; per K {}
+[MUTANT m in {-1,0,1}] planted scaled |m|>=2 pairs found 0/0; per K {}
+DONE 14:39:54

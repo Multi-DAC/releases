@@ -1,0 +1,45 @@
+search7 start 2026-12-15 14:32:07 args {'logn': 147, 'out': 'mut_N147_drop8_f001', 'nofam': False, 'mutant': 'drop8', 'frac': 0.01, 'chunk': 2048, 'resume': False, 'listall': False, 'hashset': 0}
+  m= 7: N(a) <= 2097152, 7607742 non-unit bases, 7607742 new values
+  m= 8: N(a) <= 339958, 1233288 non-unit bases, 616638 new values
+  m= 9: N(a) <= 82570, 299502 non-unit bases, 99828 new values
+  m=10: N(a) <= 26615, 96576 non-unit bases, 48263 new values
+  m=11: N(a) <= 10540, 38244 non-unit bases, 38235 new values
+  m=12: N(a) <= 4870, 17688 non-unit bases, 2897 new values
+  m=13: N(a) <= 2534, 9192 non-unit bases, 9186 new values
+  m=15: N(a) <= 891, 3234 non-unit bases, 1052 new values
+  m=17: N(a) <= 400, 1452 non-unit bases, 1452 new values
+  m=19: N(a) <= 213, 762 non-unit bases, 762 new values
+  m=23: N(a) <= 83, 294 non-unit bases, 294 new values
+  m=25: N(a) <= 58, 204 non-unit bases, 190 new values
+  m=29: N(a) <= 33, 114 non-unit bases, 114 new values
+  m=31: N(a) <= 26, 84 non-unit bases, 84 new values
+  m=37: N(a) <= 15, 48 non-unit bases, 48 new values
+  m=41: N(a) <= 12, 36 non-unit bases, 36 new values
+  m=43: N(a) <= 10, 30 non-unit bases, 30 new values
+  m=47: N(a) <= 8, 24 non-unit bases, 24 new values
+  m=53: N(a) <= 6, 12 non-unit bases, 12 new values
+  m=59: N(a) <= 5, 12 non-unit bases, 12 new values
+  m=61: N(a) <= 5, 12 non-unit bases, 12 new values
+  m=67: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=71: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=73: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=79: N(a) <= 3, 6 non-unit bases, 6 new values
+  m=83: N(a) <= 3, 6 non-unit bases, 6 new values
+  m=89: N(a) <= 3, 6 non-unit bases, 6 new values
+|P| = 8426971 (distinct values incl. 6 units); K = 92; M = [7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]; build 21.7s
+Pos 4210887, Zero 5197, Neg 4210887 (= Pos, conj-closure checked exactly)
+MUTANT drop8: 616644 values with an 8th-power rep removed from the Z-side bitmaps
+hashes+bitmaps 37.6s; Q [268435399, 2147483647, 2147482621, 2147283599]; R [160826295, 987654321, 1597334677, 1103515245]; bitmap densities ['0.02868', '0.00363', '0.00363', '0.003631']
+family partner arrays 61.2s; expected family pairs per kind {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}
+total pairs in domain 1.775347e+13 (ordered pairs |P|^2 = 7.101384e+13)
+kind PP done: family pairs found 12903, expected 1274720, MISMATCH (partial run: expected count is for the full kind)
+kind PN done: family pairs found 25926, expected 2552782, MISMATCH (partial run: expected count is for the full kind)
+kind PZ done: family pairs found 124, expected 3328, MISMATCH (partial run: expected count is for the full kind)
+kind ZZ done: family pairs found 0, expected 0, MATCH (partial run: expected count is for the full kind)
+GPU loop 2.8s; pairs 1.861869e+11 of 1.775347e+13; rate 6.678e+10/s; survivors 631; exact hits 372
+PROJECTION (frac 0.0100): full GPU loop ~ 266s
+unit relations found 12 vs 36-pair brute 12: OK
+planted (b): {'2^7+2^7=2^8': False, '(2w)^7+(2w)^7=(2w^2)^8': False}
+family: kernel {'PP': 12903, 'PN': 25926, 'PZ': 124, 'ZZ': 0} expected {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}; ordered family total 15316658
+hits: 372; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 961
+DONE 14:35:03 total 175.3s

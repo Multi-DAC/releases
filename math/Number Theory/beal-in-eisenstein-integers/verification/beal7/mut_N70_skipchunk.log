@@ -1,0 +1,34 @@
+search7 start 2026-12-15 14:36:33 args {'logn': 70, 'out': 'mut_N70_skipchunk', 'nofam': False, 'mutant': 'skipchunk', 'frac': 1.0, 'chunk': 64, 'resume': False, 'listall': False, 'hashset': 0}
+  m= 7: N(a) <= 1024, 3690 non-unit bases, 3690 new values
+  m= 8: N(a) <= 430, 1548 non-unit bases, 774 new values
+  m= 9: N(a) <= 219, 798 non-unit bases, 266 new values
+  m=10: N(a) <= 128, 456 non-unit bases, 225 new values
+  m=11: N(a) <= 82, 294 non-unit bases, 294 new values
+  m=12: N(a) <= 57, 204 non-unit bases, 29 new values
+  m=13: N(a) <= 41, 144 non-unit bases, 144 new values
+  m=15: N(a) <= 25, 84 non-unit bases, 26 new values
+  m=17: N(a) <= 17, 54 non-unit bases, 54 new values
+  m=19: N(a) <= 12, 36 non-unit bases, 36 new values
+  m=23: N(a) <= 8, 24 non-unit bases, 24 new values
+  m=25: N(a) <= 6, 12 non-unit bases, 12 new values
+  m=29: N(a) <= 5, 12 non-unit bases, 12 new values
+  m=31: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=37: N(a) <= 3, 6 non-unit bases, 6 new values
+  m=41: N(a) <= 3, 6 non-unit bases, 6 new values
+  m=43: N(a) <= 3, 6 non-unit bases, 6 new values
+|P| = 5622 (distinct values incl. 6 units); K = 44; M = [7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 29, 31, 37, 41, 43]; build 0.0s
+Pos 2715, Zero 192, Neg 2715 (= Pos, conj-closure checked exactly)
+hashes+bitmaps 5.5s; Q [268435399, 2147483647, 2147482621, 2147283599]; R [160826295, 987654321, 1597334677, 1103515245]; bitmap densities ['2.094e-05', '2.615e-06', '2.618e-06', '2.618e-06']
+family partner arrays 0.0s; expected family pairs per kind {'PP': 663, 'PN': 1434, 'PZ': 106, 'ZZ': 0}
+total pairs in domain 7.913748e+06 (ordered pairs |P|^2 = 3.160688e+07)
+MUTANT skipchunk: PP row chunk 1 skipped
+kind PP done: family pairs found 648, expected 663, MISMATCH
+kind PN done: family pairs found 1434, expected 1434, MATCH
+kind PZ done: family pairs found 106, expected 106, MATCH
+kind ZZ done: family pairs found 0, expected 0, MATCH
+GPU loop 0.0s; pairs 7.746100e+06 of 7.913748e+06; rate 2.437e+08/s; survivors 305; exact hits 305
+unit relations found 12 vs 36-pair brute 12: OK
+planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+family: kernel {'PP': 648, 'PN': 1434, 'PZ': 106, 'ZZ': 0} expected {'PP': 663, 'PN': 1434, 'PZ': 106, 'ZZ': 0}; ordered family total 8608
+hits: 305; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 920
+DONE 14:36:38 total 5.9s

@@ -1,0 +1,9 @@
+mode r2 LOGN=110 mutant=False: |A| = 199691, |B| = 435081, combos [(1, 1), (-1, 1), (1, -1)], exps [4, 5, 6], primes [61, 181, 241, 421, 541, 601, 661, 1021, 1201, 1321, 1381, 1621], setup 13.7s
+  combo 0 done: survivors so far 6023, 45.3s
+  combo 1 done: survivors so far 610711, 88.6s
+  combo 2 done: survivors so far 1215323, 114.8s
+first-pass residues 2.606e+11 (x 3 exps), survivors 1215323, GPU 114.8s
+exact hits 147: primitive 8 (all-unit 8, non-unit 0); non-primitive 139; total 128.9s
+positive control 16^6 + 2^24 = 32^5 found: True
+DONE 11:31:47
+EXIT 0

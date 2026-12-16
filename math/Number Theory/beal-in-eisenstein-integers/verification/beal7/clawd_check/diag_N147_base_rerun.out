@@ -1,0 +1,12 @@
+input: run_N147_final.json 147 (rerun by Clawd)
+KMAX 92
+pass 1: distinct halves of even P values 2106817 3s
+pass 2: |D| = 274 13s
+D up to conjugation: 194
+run hits with X == Y (canonical): 194
+only in my enumeration: 0 []
+only in the run: 0 []
+max norm in D: 2^146.000
+EQUAL total 13s
+off-diagonal class 2X + (-X) = X: |E| = 241 pairs up to conj: 172 missing from run: 0
+OFFDIAG EQUAL-SUBSET total 22s

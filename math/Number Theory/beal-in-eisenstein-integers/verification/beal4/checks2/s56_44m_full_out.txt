@@ -1,0 +1,27 @@
+C0 M.CLASSES == {4,6,9} u primes 5..67: True (20 classes)
+  K=4 done 14s
+  K=6 done 15s
+  K=9 done 15s
+  K=5 done 18s
+  K=7 done 18s
+  K=11 done 18s
+  K=13 done 18s
+  K=17 done 18s
+  K=19 done 18s
+  K=23 done 18s
+  K=29 done 18s
+  K=31 done 19s
+  K=37 done 19s
+  K=41 done 19s
+  K=43 done 19s
+  K=47 done 19s
+  K=53 done 19s
+  K=59 done 19s
+  K=61 done 19s
+  K=67 done 19s
+C4 LOGB4=110 own vs lemma path (|S_K| equal and hit sets equal): True; own pairs 1536000 (log: tested 1536000), mixed-a pairs 1249416
+C4 per K: 4:|S|1536 hits 0/0 6:|S|390 hits 0/0 9:|S|180 hits 8/8 5:|S|654 hits 216/216 7:|S|258 hits 144/144 11:|S|132 hits 48/48 13:|S|120 hits 24/24 17:|S|102 hits 24/24 19:|S|90 hits 24/24 23:|S|90 hits 24/24 29:|S|90 hits 0/0 31:|S|90 hits 24/24 37:|S|90 hits 0/0 41:|S|90 hits 0/0 43:|S|90 hits 24/24 47:|S|90 hits 24/24 53:|S|90 hits 0/0 59:|S|90 hits 0/0 61:|S|90 hits 0/0 67:|S|90 hits 0/0
+C4 hit case tally: {"hits": 584, "mixed_a": 0, "nonunit_c": 288}
+[C5 real work() enumeration] tested-pair sets equal own pairing for all K: True; pairs missing 0  (32s)
+[MUTANT samea] tested-pair sets equal own pairing for all K: False; pairs missing 1249416  (38s)
+DONE 14:38:12

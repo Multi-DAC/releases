@@ -1,0 +1,11 @@
+E0=7 LOGN=110 mutant=False: |P| = 235781 distinct values (281172 representations), built in 0.9s; distinct lookup keys 235781 of 235781
+pairs 2.780e+10, hits 201893, search 148.0s
+primitive hits 6 (all three terms units: True); non-primitive hits 201887
+  primitive: (-1, -1) + (1, 0) = (0, -1)
+  primitive: (-1, -1) + (0, 1) = (-1, 0)
+  primitive: (0, -1) + (-1, 0) = (-1, -1)
+  primitive: (0, -1) + (1, 1) = (1, 0)
+  primitive: (-1, 0) + (1, 1) = (0, 1)
+  primitive: (1, 0) + (0, 1) = (1, 1)
+control 2^e+2^e=2^(e+1) hits: 47; sample nonprimitive: [((6124780853, 966979916), (-966979916, 5157800937), (5157800937, 6124780853)), ((6124780853, 966979916), (-5157800937, -6124780853), (966979916, -5157800937)), ((-5157800937, 966979916), (6124780853, 5157800937), (966979916, 6124780853))]
+DONE 11:54:00

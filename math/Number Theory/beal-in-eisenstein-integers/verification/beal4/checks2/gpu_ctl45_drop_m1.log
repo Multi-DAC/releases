@@ -1,0 +1,13 @@
+mode 45 LOGN=110 mutant=False: |A| = 6390, |B| = 15215058, combos [(1, 1)], exps [4], primes [13, 37, 61, 73, 97, 109, 157, 181, 193, 229, 241, 277, 313, 337, 349, 373], setup 9.9s
+  combo 0 done: survivors so far 309, 15.4s
+first-pass residues 9.722e+10 (x 1 exps), survivors 309, GPU 15.4s
+exact hits 37: primitive 6 (all-unit 6, non-unit 0); non-primitive 31; total 25.3s
+positive control 2^21 + (-16)^5 = 32^4 found: True
+DONE 14:54:13
+--- gpu_ctl45 mutant=drop_m1 win=1500: full |A| = 435081, control rows in full A: {'C0': 547, 'C1': 947, 'C2': 237225, 'C3': 1890}
+  C0 sa=+1 N(W)=2^42.. W=(2097152, 0) u=(-1048576, 0): found True
+  C1 sa=-1 N(W)=2^48.. W=(16777216, 0) u=(33554432, 0): found False
+  C2 sa=-1 N(W)=2^104.. W=(-3128970608872449, -5536844913443249) u=(-5536844913443249, -2407874304570800): found False
+  C3 sa=+1 N(W)=2^55.. W=(258280326, 129140163) u=(129140163, -129140163): found True
+  first-pass pairs counted at torch.remainder: 97224220620
+gpu_ctl45 DONE 14:54:13 25s

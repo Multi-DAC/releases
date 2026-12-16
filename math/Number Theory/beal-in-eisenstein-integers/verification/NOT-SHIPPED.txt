@@ -1,0 +1,7 @@
+Files of the working folders left out of this bundle, and why.
+
+beal4/PAPER-OUTLINE.md  (working outline, superseded by the paper)
+beal7/checks4/kmut_droptile_N147_s1_ckpt.json  (50157039 bytes, over 20 MB)
+beal7/checks4/kmut_rowoff_N147_s1_ckpt.json  (47590223 bytes, over 20 MB)
+beal7/checks4/kmut_wrapadd_N147_s1_ckpt.json  (49808086 bytes, over 20 MB)
+beal7/checks4/plant_N147_s1_ckpt.json  (50157065 bytes, over 20 MB)

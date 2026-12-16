@@ -1,0 +1,5 @@
+E0=9 LOGN=110 mutant=False: |P| = 16519 distinct values (36180 representations), built in 0.0s
+pairs 1.364e+08, hits 6666, search 1.9s
+primitive hits 6 (all three terms units: True); non-primitive hits 6660
+control 2^e+2^e=2^(e+1) hits: 45; sample nonprimitive: [((531441, 1062882), (-1594323, -1594323), (-1062882, -531441)), ((531441, 1062882), (0, -1594323), (531441, -531441)), ((1048576, 0), (1048576, 0), (2097152, 0))]
+DONE 11:07:17

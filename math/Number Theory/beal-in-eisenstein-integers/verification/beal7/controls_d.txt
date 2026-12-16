@@ -1,0 +1,40 @@
+== fam on, L=40
+LOGN gpu 40 brute 40; mutant '' nofam False
+|P|: gpu 412 brute 412; only-gpu 0 only-brute 0
+ordered solutions: gpu 903 brute 903; only-gpu 0 only-brute 0
+IDENTICAL
+== nofam, L=40
+LOGN gpu 40 brute 40; mutant '' nofam True
+|P|: gpu 412 brute 412; only-gpu 0 only-brute 0
+ordered solutions: gpu 903 brute 903; only-gpu 0 only-brute 0
+IDENTICAL
+ctl_N40.log:unit relations found 12 vs 36-pair brute 12: OK
+ctl_N40.log:planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+ctl_N40.log:family: kernel {'PP': 37, 'PN': 96, 'PZ': 22, 'ZZ': 0} expected {'PP': 37, 'PN': 96, 'PZ': 22, 'ZZ': 0}; ordered family total 588
+ctl_N40.log:hits: 110; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 327
+ctl_N40_nofam.log:unit relations found 12 vs 36-pair brute 12: OK
+ctl_N40_nofam.log:planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+ctl_N40_nofam.log:family: kernel {'PP': 0, 'PN': 0, 'PZ': 0, 'ZZ': 0} expected {'PP': 0, 'PN': 0, 'PZ': 0, 'ZZ': 0}; ordered family total 588
+ctl_N40_nofam.log:hits: 265; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 903
+verify7: 110 hits re-checked exactly (reps, bounds, X + Y = Z, gcd); primitive 4, primitive all-unit 4, PRIMITIVE NON-UNIT 0; search7 classification agrees on every hit
+unit relations: brute over 36 pairs 12, search7 kernel list 12, EQUAL
+== fam on, L=70
+LOGN gpu 70 brute 70; mutant '' nofam False
+|P|: gpu 5622 brute 5622; only-gpu 0 only-brute 0
+ordered solutions: gpu 9538 brute 9538; only-gpu 0 only-brute 0
+IDENTICAL
+== nofam, L=70
+LOGN gpu 70 brute 70; mutant '' nofam True
+|P|: gpu 5622 brute 5622; only-gpu 0 only-brute 0
+ordered solutions: gpu 9538 brute 9538; only-gpu 0 only-brute 0
+IDENTICAL
+ctl_N70.log:unit relations found 12 vs 36-pair brute 12: OK
+ctl_N70.log:planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+ctl_N70.log:family: kernel {'PP': 663, 'PN': 1434, 'PZ': 106, 'ZZ': 0} expected {'PP': 663, 'PN': 1434, 'PZ': 106, 'ZZ': 0}; ordered family total 8608
+ctl_N70.log:hits: 311; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 942
+ctl_N70_nofam.log:unit relations found 12 vs 36-pair brute 12: OK
+ctl_N70_nofam.log:planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+ctl_N70_nofam.log:family: kernel {'PP': 0, 'PN': 0, 'PZ': 0, 'ZZ': 0} expected {'PP': 0, 'PN': 0, 'PZ': 0, 'ZZ': 0}; ordered family total 8608
+ctl_N70_nofam.log:hits: 2514; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 9538
+verify7: 311 hits re-checked exactly (reps, bounds, X + Y = Z, gcd); primitive 4, primitive all-unit 4, PRIMITIVE NON-UNIT 0; search7 classification agrees on every hit
+unit relations: brute over 36 pairs 12, search7 kernel list 12, EQUAL

@@ -1,0 +1,10 @@
+|P| = 8426971; build 19s
+Q [268435399, 2147483647, 2147482621, 2147283599] R [160826295, 987654321, 1597334677, 1103515245]
+hash k=1: device words differing from host 0; values of P whose bit is unset in the read-back copy 0 of 8426971
+hash k=2: device words differing from host 0; values of P whose bit is unset in the read-back copy 0 of 8426971
+hash k=3: device words differing from host 0; values of P whose bit is unset in the read-back copy 0 of 8426971
+hash k=4: device words differing from host 0; values of P whose bit is unset in the read-back copy 0 of 8426971
+row/column hashes pos: 4210887 values x 4 hashes, read-back entries differing from my residues 0
+row/column hashes conj: 4210887 values x 4 hashes, read-back entries differing from my residues 0
+row/column hashes zero: 5197 values x 4 hashes, read-back entries differing from my residues 0
+BASE: total 0 -> PASS  66s

@@ -1,0 +1,19 @@
+LOGN 110, classes [9, 11, 13, 17]
+K=9 (j,m,a0)=(2, -4, 0): independent G 21372 (scan 475^2, near 21492); work() box candidates 21372 (ncand 21373); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 624)  1s
+K=9 (j,m,a0)=(2, -4, 8): independent G 6252 (scan 283^2, near 6276); work() box candidates 6252 (ncand 6253); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 192)  1s
+K=9 (j,m,a0)=(2, 4, 0): independent G 21372 (scan 475^2, near 21492); work() box candidates 21372 (ncand 21373); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 624)  2s
+K=9 (j,m,a0)=(2, 4, 8): independent G 6252 (scan 283^2, near 6276); work() box candidates 6252 (ncand 6253); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 192)  2s
+K=11 (j,m,a0)=(0, -5, 0): independent G 4320 (scan 253^2, near 4320); work() box candidates 4320 (ncand 4321); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 60)  2s
+K=11 (j,m,a0)=(0, -5, 10): independent G 1224 (scan 163^2, near 1224); work() box candidates 1224 (ncand 1225); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 24)  2s
+K=11 (j,m,a0)=(0, 5, 0): independent G 4320 (scan 253^2, near 4320); work() box candidates 4320 (ncand 4321); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 60)  2s
+K=11 (j,m,a0)=(0, 5, 10): independent G 1224 (scan 163^2, near 1224); work() box candidates 1224 (ncand 1225); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 24)  2s
+K=13 (j,m,a0)=(0, -6, 0): independent G 1452 (scan 163^2, near 1452); work() box candidates 1452 (ncand 1453); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 72)  3s
+K=13 (j,m,a0)=(0, -6, 12): independent G 384 (scan 109^2, near 396); work() box candidates 384 (ncand 385); independent subset of work: True; MUTANT 0.9 rho covers: True (missing 0)  3s
+K=13 (j,m,a0)=(0, 6, 0): independent G 1452 (scan 163^2, near 1452); work() box candidates 1452 (ncand 1453); independent subset of work: True; MUTANT 0.9 rho covers: False (missing 72)  3s
+K=13 (j,m,a0)=(0, 6, 12): independent G 384 (scan 109^2, near 396); work() box candidates 384 (ncand 385); independent subset of work: True; MUTANT 0.9 rho covers: True (missing 0)  3s
+K=17 (j,m,a0)=(0, -8, 0): independent G 360 (scan 109^2, near 360); work() box candidates 360 (ncand 361); independent subset of work: True; MUTANT 0.9 rho covers: True (missing 0)  3s
+K=17 (j,m,a0)=(0, -8, 16): independent G 96 (scan 73^2, near 96); work() box candidates 96 (ncand 97); independent subset of work: True; MUTANT 0.9 rho covers: True (missing 0)  3s
+K=17 (j,m,a0)=(0, 8, 0): independent G 360 (scan 109^2, near 360); work() box candidates 360 (ncand 361); independent subset of work: True; MUTANT 0.9 rho covers: True (missing 0)  3s
+K=17 (j,m,a0)=(0, 8, 16): independent G 96 (scan 73^2, near 96); work() box candidates 96 (ncand 97); independent subset of work: True; MUTANT 0.9 rho covers: True (missing 0)  3s
+F1 all tasks covered: True
+DONE 14:41:24

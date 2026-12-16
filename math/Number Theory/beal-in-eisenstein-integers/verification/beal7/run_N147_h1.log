@@ -1,0 +1,53 @@
+START 2026-12-15 14:25:54 pid=2380 cmd=python -I -u search7.py --logn 147 --hashset 1 --out run_N147_h1
+     1s search7 start 2026-12-15 14:25:55 args {'logn': 147, 'out': 'run_N147_h1', 'nofam': False, 'mutant': '', 'frac': 1.0, 'chunk': 2048, 'resume': False, 'listall': False, 'hashset': 1}
+    14s   m= 7: N(a) <= 2097152, 7607742 non-unit bases, 7607742 new values
+    16s   m= 8: N(a) <= 339958, 1233288 non-unit bases, 616638 new values
+    17s   m= 9: N(a) <= 82570, 299502 non-unit bases, 99828 new values
+    17s   m=10: N(a) <= 26615, 96576 non-unit bases, 48263 new values
+    17s   m=11: N(a) <= 10540, 38244 non-unit bases, 38235 new values
+    17s   m=12: N(a) <= 4870, 17688 non-unit bases, 2897 new values
+    17s   m=13: N(a) <= 2534, 9192 non-unit bases, 9186 new values
+    17s   m=15: N(a) <= 891, 3234 non-unit bases, 1052 new values
+    17s   m=17: N(a) <= 400, 1452 non-unit bases, 1452 new values
+    17s   m=19: N(a) <= 213, 762 non-unit bases, 762 new values
+    17s   m=23: N(a) <= 83, 294 non-unit bases, 294 new values
+    17s   m=25: N(a) <= 58, 204 non-unit bases, 190 new values
+    17s   m=29: N(a) <= 33, 114 non-unit bases, 114 new values
+    17s   m=31: N(a) <= 26, 84 non-unit bases, 84 new values
+    17s   m=37: N(a) <= 15, 48 non-unit bases, 48 new values
+    17s   m=41: N(a) <= 12, 36 non-unit bases, 36 new values
+    17s   m=43: N(a) <= 10, 30 non-unit bases, 30 new values
+    17s   m=47: N(a) <= 8, 24 non-unit bases, 24 new values
+    17s   m=53: N(a) <= 6, 12 non-unit bases, 12 new values
+    17s   m=59: N(a) <= 5, 12 non-unit bases, 12 new values
+    17s   m=61: N(a) <= 5, 12 non-unit bases, 12 new values
+    17s   m=67: N(a) <= 4, 12 non-unit bases, 12 new values
+    17s   m=71: N(a) <= 4, 12 non-unit bases, 12 new values
+    17s   m=73: N(a) <= 4, 12 non-unit bases, 12 new values
+    17s   m=79: N(a) <= 3, 6 non-unit bases, 6 new values
+    17s   m=83: N(a) <= 3, 6 non-unit bases, 6 new values
+    17s   m=89: N(a) <= 3, 6 non-unit bases, 6 new values
+    17s |P| = 8426971 (distinct values incl. 6 units); K = 92; M = [7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]; build 15.8s
+    26s Pos 4210887, Zero 5197, Neg 4210887 (= Pos, conj-closure checked exactly)
+    51s hashes+bitmaps 24.7s; Q [267657679, 2144150303, 2139705863, 2136372529]; R [191196401, 1531548275, 1528373675, 1525992722]; bitmap densities ['0.03099', '0.003923', '0.003931', '0.003937']
+    82s family partner arrays 29.3s; expected family pairs per kind {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}
+    82s total pairs in domain 1.775347e+13 (ordered pairs |P|^2 = 7.101384e+13)
+   112s   PP rows 538624/4210887: pairs 2.1230e+12 (11.96%), survivors 4100, hits 159, fam 157543, 30s, rate 7.056e+10/s, ETA 222s
+   142s   PP rows 1175552/4210887: pairs 4.2592e+12 (23.99%), survivors 8145, hits 171, fam 348844, 60s, rate 7.088e+10/s, ETA 190s
+   172s   PP rows 1986560/4210887: pairs 6.3920e+12 (36.00%), survivors 12106, hits 182, fam 594665, 90s, rate 7.093e+10/s, ETA 160s
+   202s   PP rows 3377152/4210887: pairs 8.5182e+12 (47.98%), survivors 16051, hits 192, fam 1019114, 120s, rate 7.092e+10/s, ETA 130s
+   207s kind PP done: family pairs found 1274720, expected 1274720, MATCH
+   232s   PN rows 446464/4210887: pairs 1.0646e+13 (59.97%), survivors 20319, hits 549, fam 261340, 150s, rate 7.089e+10/s, ETA 100s
+   262s   PN rows 1062912/4210887: pairs 1.2777e+13 (71.97%), survivors 24360, hits 572, fam 631454, 180s, rate 7.091e+10/s, ETA 70s
+   292s   PN rows 1830912/4210887: pairs 1.4899e+13 (83.92%), survivors 28416, hits 599, fam 1096967, 210s, rate 7.089e+10/s, ETA 40s
+   322s   PN rows 3016704/4210887: pairs 1.7019e+13 (95.86%), survivors 32402, hits 616, fam 1820528, 240s, rate 7.085e+10/s, ETA 10s
+   332s kind PN done: family pairs found 2552782, expected 2552782, MATCH
+   333s kind PZ done: family pairs found 3328, expected 3328, MATCH
+   333s kind ZZ done: family pairs found 0, expected 0, MATCH
+   333s GPU loop 250.9s; pairs 1.775347e+13 of 1.775347e+13; rate 7.077e+10/s; survivors 34181; exact hits 1031
+   355s unit relations found 12 vs 36-pair brute 12: OK
+   355s planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+   355s family: kernel {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0} expected {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}; ordered family total 15316658
+   355s hits: 1031; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 3240
+   355s DONE 14:31:49 total 354.0s
+DONE exit=0 2026-12-15 14:31:51 total=357s

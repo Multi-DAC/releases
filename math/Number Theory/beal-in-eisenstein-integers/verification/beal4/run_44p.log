@@ -1,0 +1,12 @@
+fundamental unit check: |s+(eta)| = 1.931852; units in box 36; units with 1 < |s+| < |s+(eta)|: 0
+{4,4}+ LOGN=110 k1=False mutant=False: classes [5, 6, 7, 9, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67], deltas 25412, BA = 2^28.500
+G in boxes 6.0935e+08, residue survivors 269960, exact hits 43800, distinct pairs 5145: primitive 6 (all-unit 6, non-unit 0); 44.0s
+  unit: (6, (0, -1), (1, 0), (1, 1))
+  unit: (6, (1, 0), (1, 0), (2, 0))
+  unit: (5, (1, 1), (1, 1), (-2, -2))
+  unit: (5, (0, -1), (0, -1), (0, 2))
+  unit: (6, (0, -1), (1, 1), (-1, 0))
+  unit: (5, (1, 0), (1, 1), (0, -1))
+positive control 2^4 + 2^4 = 2^5 found: True
+DONE 11:37:28
+EXIT 0

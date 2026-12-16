@@ -1,0 +1,9 @@
+KMAX 44
+pass 1: distinct halves of even P values 1420 0s
+pass 2: |D| = 92 0s
+D up to conjugation: 67
+run hits with X == Y (canonical): 67
+only in my enumeration: 0 []
+only in the run: 0 []
+max norm in D: 2^70.000
+EQUAL total 0s

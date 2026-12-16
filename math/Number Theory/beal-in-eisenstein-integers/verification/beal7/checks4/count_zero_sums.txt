@@ -1,0 +1,1 @@
+domain pairs with X + Y = 0: {'PP': 0, 'PN': 1939388, 'PZ': 0, 'ZZ': 1976} total 1941364; planted pairs with Z = 0: 5; so X + Y = 0 pairs NOT themselves planted: 1941359; run's extra hits on planted sums: 1941363; extra hits not explained by Z = 0: 4

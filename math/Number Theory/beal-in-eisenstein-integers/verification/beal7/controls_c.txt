@@ -1,0 +1,36 @@
+== mutant drop8 (L=70)
+MUTANT drop8: 774 values with an 8th-power rep removed from the Z-side bitmaps
+kind PP done: family pairs found 663, expected 663, MATCH
+kind PN done: family pairs found 1434, expected 1434, MATCH
+kind PZ done: family pairs found 106, expected 106, MATCH
+kind ZZ done: family pairs found 0, expected 0, MATCH
+unit relations found 12 vs 36-pair brute 12: OK
+planted (b): {'2^7+2^7=2^8': False, '(2w)^7+(2w)^7=(2w^2)^8': False}
+  missed by gpu: ((-3486784401, -3486784401), (3486784401, 6973568802), (0, 3486784401))
+  missed by gpu: ((-3486784401, -3486784401), (6973568802, 3486784401), (3486784401, 0))
+  missed by gpu: ((-3486784401, 3486784401), (3486784401, 0), (0, 3486784401))
+DIFFERENT
+== mutant dropunits (L=70)
+MUTANT dropunits: 6 unit values removed from the Z-side bitmaps
+kind PP done: family pairs found 663, expected 663, MATCH
+kind PN done: family pairs found 1434, expected 1434, MATCH
+kind PZ done: family pairs found 106, expected 106, MATCH
+kind ZZ done: family pairs found 0, expected 0, MATCH
+unit relations found 0 vs 36-pair brute 12: FAIL
+planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+  missed by gpu: ((-1, 0), (0, -1), (-1, -1))
+  missed by gpu: ((-1, 0), (1, 1), (0, 1))
+  missed by gpu: ((0, -1), (-1, 0), (-1, -1))
+DIFFERENT
+== mutant skipchunk (L=70)
+MUTANT skipchunk: PP row chunk 1 skipped
+kind PP done: family pairs found 648, expected 663, MISMATCH
+kind PN done: family pairs found 1434, expected 1434, MATCH
+kind PZ done: family pairs found 106, expected 106, MATCH
+kind ZZ done: family pairs found 0, expected 0, MATCH
+unit relations found 12 vs 36-pair brute 12: OK
+planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+  missed by gpu: ((-177147, -177147), (0, -177147), (-177147, -354294))
+  missed by gpu: ((-177147, 177147), (177147, 354294), (0, 531441))
+  missed by gpu: ((-118098, -59049), (-59049, -118098), (-177147, -177147))
+DIFFERENT

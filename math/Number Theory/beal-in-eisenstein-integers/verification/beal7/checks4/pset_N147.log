@@ -1,0 +1,94 @@
+pset147 start 2026-12-15 17:17:07 logn 147
+  k= 7: N(a) <= 2097152, box |A|,|B| <= 1673, 7607742 non-unit bases, |S| now 7607742
+  k= 8: N(a) <= 339958, box |A|,|B| <= 674, 1233288 non-unit bases, |S| now 8224380
+  k= 9: N(a) <= 82570, box |A|,|B| <= 332, 299502 non-unit bases, |S| now 8324208
+  k=10: N(a) <= 26615, box |A|,|B| <= 189, 96576 non-unit bases, |S| now 8372471
+  k=11: N(a) <= 10540, box |A|,|B| <= 119, 38244 non-unit bases, |S| now 8410706
+  k=12: N(a) <= 4870, box |A|,|B| <= 81, 17688 non-unit bases, |S| now 8413603
+  k=13: N(a) <= 2534, box |A|,|B| <= 59, 9192 non-unit bases, |S| now 8422789
+  k=14: N(a) <= 1448, box |A|,|B| <= 44, 5244 non-unit bases, |S| now 8422789
+  k=15: N(a) <= 891, box |A|,|B| <= 35, 3234 non-unit bases, |S| now 8423841
+  k=16: N(a) <= 583, box |A|,|B| <= 28, 2100 non-unit bases, |S| now 8423841
+  k=17: N(a) <= 400, box |A|,|B| <= 24, 1452 non-unit bases, |S| now 8425293
+  k=18: N(a) <= 287, box |A|,|B| <= 20, 1032 non-unit bases, |S| now 8425293
+  k=19: N(a) <= 213, box |A|,|B| <= 17, 762 non-unit bases, |S| now 8426055
+  k=20: N(a) <= 163, box |A|,|B| <= 15, 588 non-unit bases, |S| now 8426055
+  k=21: N(a) <= 128, box |A|,|B| <= 14, 456 non-unit bases, |S| now 8426055
+  k=22: N(a) <= 102, box |A|,|B| <= 12, 360 non-unit bases, |S| now 8426055
+  k=23: N(a) <= 83, box |A|,|B| <= 11, 294 non-unit bases, |S| now 8426349
+  k=24: N(a) <= 69, box |A|,|B| <= 10, 246 non-unit bases, |S| now 8426349
+  k=25: N(a) <= 58, box |A|,|B| <= 9, 204 non-unit bases, |S| now 8426539
+  k=26: N(a) <= 50, box |A|,|B| <= 9, 180 non-unit bases, |S| now 8426539
+  k=27: N(a) <= 43, box |A|,|B| <= 8, 156 non-unit bases, |S| now 8426539
+  k=28: N(a) <= 38, box |A|,|B| <= 8, 132 non-unit bases, |S| now 8426539
+  k=29: N(a) <= 33, box |A|,|B| <= 7, 114 non-unit bases, |S| now 8426653
+  k=30: N(a) <= 29, box |A|,|B| <= 7, 102 non-unit bases, |S| now 8426653
+  k=31: N(a) <= 26, box |A|,|B| <= 6, 84 non-unit bases, |S| now 8426737
+  k=32: N(a) <= 24, box |A|,|B| <= 6, 78 non-unit bases, |S| now 8426737
+  k=33: N(a) <= 21, box |A|,|B| <= 6, 78 non-unit bases, |S| now 8426737
+  k=34: N(a) <= 20, box |A|,|B| <= 6, 66 non-unit bases, |S| now 8426737
+  k=35: N(a) <= 18, box |A|,|B| <= 5, 54 non-unit bases, |S| now 8426737
+  k=36: N(a) <= 16, box |A|,|B| <= 5, 54 non-unit bases, |S| now 8426737
+  k=37: N(a) <= 15, box |A|,|B| <= 5, 48 non-unit bases, |S| now 8426785
+  k=38: N(a) <= 14, box |A|,|B| <= 5, 48 non-unit bases, |S| now 8426785
+  k=39: N(a) <= 13, box |A|,|B| <= 5, 48 non-unit bases, |S| now 8426785
+  k=40: N(a) <= 12, box |A|,|B| <= 5, 36 non-unit bases, |S| now 8426785
+  k=41: N(a) <= 12, box |A|,|B| <= 5, 36 non-unit bases, |S| now 8426821
+  k=42: N(a) <= 11, box |A|,|B| <= 4, 30 non-unit bases, |S| now 8426821
+  k=43: N(a) <= 10, box |A|,|B| <= 4, 30 non-unit bases, |S| now 8426851
+  k=44: N(a) <= 10, box |A|,|B| <= 4, 30 non-unit bases, |S| now 8426851
+  k=45: N(a) <= 9, box |A|,|B| <= 4, 30 non-unit bases, |S| now 8426851
+  k=46: N(a) <= 9, box |A|,|B| <= 4, 30 non-unit bases, |S| now 8426851
+  k=47: N(a) <= 8, box |A|,|B| <= 4, 24 non-unit bases, |S| now 8426875
+  k=48: N(a) <= 8, box |A|,|B| <= 4, 24 non-unit bases, |S| now 8426875
+  k=49: N(a) <= 8, box |A|,|B| <= 4, 24 non-unit bases, |S| now 8426875
+  k=50: N(a) <= 7, box |A|,|B| <= 4, 24 non-unit bases, |S| now 8426875
+  k=51: N(a) <= 7, box |A|,|B| <= 4, 24 non-unit bases, |S| now 8426875
+  k=52: N(a) <= 7, box |A|,|B| <= 4, 24 non-unit bases, |S| now 8426875
+  k=53: N(a) <= 6, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426887
+  k=54: N(a) <= 6, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426887
+  k=55: N(a) <= 6, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426887
+  k=56: N(a) <= 6, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426887
+  k=57: N(a) <= 5, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426887
+  k=58: N(a) <= 5, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426887
+  k=59: N(a) <= 5, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426899
+  k=60: N(a) <= 5, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426899
+  k=61: N(a) <= 5, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426911
+  k=62: N(a) <= 5, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426911
+  k=63: N(a) <= 5, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426911
+  k=64: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426911
+  k=65: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426911
+  k=66: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426911
+  k=67: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426923
+  k=68: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426923
+  k=69: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426923
+  k=70: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426923
+  k=71: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426935
+  k=72: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426935
+  k=73: N(a) <= 4, box |A|,|B| <= 3, 12 non-unit bases, |S| now 8426947
+  k=74: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426947
+  k=75: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426947
+  k=76: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426947
+  k=77: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426947
+  k=78: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426947
+  k=79: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426953
+  k=80: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426953
+  k=81: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426953
+  k=82: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426953
+  k=83: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426959
+  k=84: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426959
+  k=85: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426959
+  k=86: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426959
+  k=87: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426959
+  k=88: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426959
+  k=89: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426965
+  k=90: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426965
+  k=91: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426965
+  k=92: N(a) <= 3, box |A|,|B| <= 3, 6 non-unit bases, |S| now 8426965
+independent: |S| = 8426971, KMAX 92, 11.2s
+core7.build_P(147): |P| = 8426971, K 92, M [7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89], 20.7s
+MAIN: |independent| 8426971 |core7| 8426971; indep-core7 0, core7-indep 0; sha indep bd8eb6f2a881db17538876f64c51686ac73088dd41d4f372161a5370259cfa53; sha core7 bd8eb6f2a881db17538876f64c51686ac73088dd41d4f372161a5370259cfa53; EQUAL
+MUTANT drop one: indep-core7 0, core7-indep 1, sha 79d90f7370eb27cbfe49043dc6dc50e16a71300f8bcfa0ebdb14152e293aaead; DIFFERENT (mutant caught)
+MUTANT alter one: indep-core7 1, core7-indep 1, sha a259da2f334c6fb05898dab73525ca170532215c79d41ea502ae08c5ce597cba; DIFFERENT (mutant caught)
+wrote beal7\checks4\pset_N147.json; DONE 17:19:45 total 158.6s
+EXIT 0

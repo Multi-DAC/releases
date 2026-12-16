@@ -1,0 +1,6 @@
+MUTANT drop8: 616644 values with an 8th-power rep removed from the Z-side bitmaps
+GPU loop 2.8s; pairs 1.861869e+11 of 1.775347e+13; rate 6.678e+10/s; survivors 631; exact hits 372
+PROJECTION (frac 0.0100): full GPU loop ~ 266s
+unit relations found 12 vs 36-pair brute 12: OK
+planted (b): {'2^7+2^7=2^8': False, '(2w)^7+(2w)^7=(2w^2)^8': False}
+hits: 372; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 961

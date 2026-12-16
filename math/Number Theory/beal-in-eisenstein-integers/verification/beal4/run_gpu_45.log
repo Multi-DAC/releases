@@ -1,0 +1,21 @@
+mode 45 LOGN=110 mutant=False: |A| = 435081, |B| = 15215058, combos [(1, 1), (-1, 1)], exps [4], primes [13, 37, 61, 73, 97, 109, 157, 181, 193, 229, 241, 277, 313, 337, 349, 373], setup 8.5s
+    combo 0 row 0/435081, survivors 12, 0s
+    combo 0 row 64000/435081, survivors 1714, 138s
+    combo 0 row 128000/435081, survivors 2780, 275s
+    combo 0 row 192000/435081, survivors 3690, 413s
+    combo 0 row 256000/435081, survivors 4572, 552s
+    combo 0 row 320000/435081, survivors 5405, 690s
+    combo 0 row 384000/435081, survivors 6231, 843s
+  combo 0 done: survivors so far 6895, 953.4s
+    combo 1 row 0/435081, survivors 6909, 953s
+    combo 1 row 64000/435081, survivors 8668, 1091s
+    combo 1 row 128000/435081, survivors 9764, 1229s
+    combo 1 row 192000/435081, survivors 10730, 1366s
+    combo 1 row 256000/435081, survivors 11657, 1504s
+    combo 1 row 320000/435081, survivors 12536, 1641s
+    combo 1 row 384000/435081, survivors 13372, 1779s
+  combo 1 done: survivors so far 14069, 1888.3s
+first-pass residues 1.324e+13 (x 1 exps), survivors 14069, GPU 1888.3s
+exact hits 359: primitive 12 (all-unit 12, non-unit 0); non-primitive 347; total 1897.1s
+positive control 2^21 + (-16)^5 = 32^4 found: True
+DONE 12:11:26

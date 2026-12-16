@@ -1,0 +1,16 @@
+mode 45 LOGN=110 mutant=False: |A| = 6390, |B| = 15215058, combos [(1, 1), (-1, 1)], exps [4], primes [13, 37, 61, 73, 97, 109, 157, 181, 193, 229, 241, 277, 313, 337, 349, 373], setup 9.1s
+    combo 0 row 0/6390, survivors 12, 0s
+  combo 0 done: survivors so far 309, 14.8s
+    combo 1 row 0/6390, survivors 321, 15s
+  combo 1 done: survivors so far 638, 29.6s
+first-pass residues 1.944e+11 (x 1 exps), survivors 638, GPU 29.6s
+exact hits 103: primitive 12 (all-unit 12, non-unit 0); non-primitive 91; total 38.7s
+positive control 2^21 + (-16)^5 = 32^4 found: True
+DONE 15:24:13
+--- gpu_ctl45 mutant=none win=1500: full |A| = 435081, control rows in full A: {'C0': 547, 'C1': 947, 'C2': 237225, 'C3': 1890}
+  C0 sa=+1 N(W)=2^42.. W=(2097152, 0) u=(-1048576, 0): found True
+  C1 sa=-1 N(W)=2^48.. W=(16777216, 0) u=(33554432, 0): found True
+  C2 sa=-1 N(W)=2^104.. W=(-3128970608872449, -5536844913443249) u=(-5536844913443249, -2407874304570800): found True
+  C3 sa=+1 N(W)=2^55.. W=(258280326, 129140163) u=(129140163, -129140163): found True
+  first-pass pairs counted at torch.remainder: 194448441240
+gpu_ctl45 DONE 15:24:13 39s

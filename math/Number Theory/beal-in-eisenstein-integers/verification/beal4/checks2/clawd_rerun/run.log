@@ -1,0 +1,11 @@
+START 2026-12-15 15:23:06 pid=20880 cmd=sh beal4/checks2/clawd_rerun/run_clawd.sh
+     0s === prim_highnorm --n 60 --logn 110 --seed 777
+    14s exit 0
+    14s === prim_highnorm --n 60 --logn 110 --seed 777 --mutant gcd_wrap64
+    27s exit 0
+    27s === gpu_ctl45 base
+    67s exit 0
+    67s === gpu_ctl45 --mut drop_m1
+    91s exit 0
+    91s CLAWD RERUN DONE
+DONE exit=0 2026-12-15 15:24:38 total=91s

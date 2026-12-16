@@ -1,0 +1,612 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Nm}{\mathrm{N}}
+\newcommand{\E}{\Z[\omega]}
+\newcommand{\OO}{\mathcal{O}}
+
+\title{Beal's equation in the Eisenstein integers:\\ exponents at least seven, and at least four assuming a height bound}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove two results on $a+b=c$ in $\E$, $\omega^2+\omega+1=0$, with $a=x^p$, $b=y^q$, $c=z^r$, $xyz\neq0$ and
+$a,b$ coprime. In both, $a$, $b$ and $c$ must be units, so the solution is $u+u\omega=-u\omega^2$ for a unit $u$, up
+to order. The first, for $p,q,r\ge7$, assumes no unproved theorem: a height bound $\Nm\le2^{147}$ and an exponent cutoff,
+both proved in Lean on top of OpenAI's Lean library, reduce it to an exhaustive GPU search of
+$17{,}753{,}471{,}024{,}398$ pairs, which finds no other solution. The search itself is not formally verified.
+The second, for $p,q,r\ge4$, is conditional: it assumes Theorem~1.3 of the OpenAI preprint \emph{Beal's
+conjecture and primes of order three} (14 December 2026), a height bound for primitive sums of $4$-full Eisenstein
+integers that is proved on paper there and is not formalised. That bound confines every term to norm below
+$2^{110}$. We split the solutions into seven regions by the exponents their terms admit. Four regions are searched
+directly over pairs of terms, two of them on a GPU. In the other three, two terms have exponent $4$ or $5$, and
+there are too many such terms to pair. Three factoring lemmas close them: one for two fifth powers, one for two fourth powers on opposite
+sides, and a descent in $\Z[\zeta_{12}]$ for two fourth powers on the same side. Each region has three checks, each
+at the bound stated in Section~\ref{sec:checks}: a comparison with an independent brute force at a small bound (for S5 and S6 with
+the lemma switched off, so the comparison tests the search machinery but not the lemma's candidate sets), a positive
+control found by the full run, and a mutant: a run with one corrupted filter table or candidate set, which must lose
+the control or lose solutions the correct run finds. Further checks run at the full bound $2^{110}$, among them
+controls whose terms involve $\omega$ and are divisible by a prime the filters use.
+
+The release folder is \texttt{math/Number Theory/beal-in-eisenstein-integers} of
+\url{https://github.com/Multi-DAC/releases}; the paths \texttt{beal4/\dots} and \texttt{beal7/\dots} below are inside
+its \texttt{verification/}.
+\end{abstract}
+
+\section{Statement}
+Write $\E$ for the Eisenstein integers, $\Nm(\alpha+\beta\omega)=\alpha^2-\alpha\beta+\beta^2$, and call
+$t\in\E$ an \emph{$e$-th power} if $t=s^e$ with $s\in\E$.
+
+\begin{theorem}[conditional on {\cite[Theorem~1.3]{oai}}]\label{thm:main}
+Let $a+b=c$ with $a,b,c\in\E$ nonzero, $a$ and $b$ coprime, and each of $a,b,c$ an $e$-th power for some $e\ge4$.
+Then $a$, $b$ and $c$ are units.
+\end{theorem}
+
+The units of $\E$ are the powers of $\epsilon=-\omega^2=e^{i\pi/3}$, and $\epsilon^n$ is an $e$-th power of a unit
+exactly when $\gcd(e,6)\mid n$; in particular every unit is a fifth power. As $\epsilon+\epsilon^{-1}=1$, and
+$1=\epsilon+\epsilon^{-1}$ is, up to order, the only way to write $1$ as a sum of two sixth roots of unity, the unit
+solutions of $a+b=c$ are $(a,b,c)=(\epsilon^{k+1},\epsilon^{k-1},\epsilon^k)$ and $(\epsilon^{k-1},\epsilon^{k+1},\epsilon^k)$,
+that is $u+u\omega=-u\omega^2$ up to order. They are solutions with exponents $(p,q,r)$ exactly when some $k$ has
+$\gcd(p,6)\mid k\pm1$, $\gcd(q,6)\mid k\mp1$ and $\gcd(r,6)\mid k$. This holds whenever $p,q,r$ are all prime to
+$6$, and also for many mixed triples, such as $1^6+\omega^4=(-\omega)^5$ with exponents $(6,4,5)$: it holds for
+$100$ of the $216$ classes of $(p,q,r)$ modulo $6$, but not for $(4,4,4)$. So, depending on the exponents,
+Theorem~\ref{thm:main} either rules out every solution or shows that the only solutions are units.
+
+\paragraph{Exponents at least seven.} When $p,q,r\ge7$ the assumption below is not needed.
+Theorem~\ref{thm:seven} (Section~\ref{sec:seven}) gives the conclusion of Theorem~\ref{thm:main} in that case from a
+height bound and an exponent cutoff proved in Lean, and an exhaustive search. Sections~\ref{sec:regions}--\ref{sec:checks}
+concern the conditional result for exponents at least $4$.
+
+\paragraph{The assumption.} \cite[Theorem~1.3]{oai}: \emph{``Every primitive sum of $4$-full Eisenstein integers
+satisfies $H<37.54$, $M<2^{55}$.''} The terms are those of \cite{oai}, main.tex l.130--131: ``Call
+$T_1+T_2+T_3=0$ a \emph{primitive sum} if the terms are pairwise coprime nonzero integers''; l.141:
+$M=\max_i|T_i|$, $H=\log M$; and, for $\E$, l.242--243: ``In $\E$ we use prime ideal orders for fullness and
+coprimality, and complex modulus in $M$.'' The statement asks nothing more of a term than to be nonzero, $4$-full
+and coprime to the others. A unit has no prime ideal factor, so it is $4$-full (vacuously) and coprime to
+everything: sums with a unit term, such as $u+y^q=z^r$, are inside the theorem. Its proof (l.2704--2734), the derivation of the inequality it starts from (l.1276--1307, stated for any primitive sum over $\E$), and the statements of the four lemmas the proof cites (l.1056, 2027, 2344, 2612) impose no condition that a term be a non-unit either. A solution of
+Theorem~\ref{thm:main} gives the primitive sum $a+b-c=0$: $a,b$ coprime makes $a,b,c$ pairwise coprime, and
+every nonzero $e$-th power with $e\ge4$ is $4$-full. So $|a|,|b|,|c|<2^{55}$; as $\Nm(t)=|t|^2$, this is
+$\Nm(a),\Nm(b),\Nm(c)<2^{110}$. A non-unit has norm at least $3$ and
+$3^{70}>2^{110}$, so a term that is an $e$-th power with $e\ge70$ is a unit.
+
+\paragraph{What was known.} The equal-exponent case is Fermat's equation over $\Q(\sqrt{-3})$. Our own
+note~\cite{Bprime}, released the same day as this paper (15 December 2026) and not refereed, states that for every
+$n\ge3$ the equation $x^n+y^n=z^n$ has a solution in $\Q(\sqrt{-3})^\times$ exactly when $\gcd(n,6)=1$, and that the
+solutions are then the unit solutions up to scaling. There, $n=3$, $n=4$ and the primes $5$, $7$, $11$ rest on
+published results (elliptic curves; Gross and Rohrlich~\cite[Theorem~5.1]{GrossRohrlich}); the primes $p\ge13$ rest on a height bound
+$\Nm\le2^{186}$, proved in Lean on top of OpenAI's Lean library, which that note compiled but did not reread, and on
+exhaustive searches for $13\le p\le113$. It does not assume \cite[Theorem~1.3]{oai}. For $n\ge4$ it is the diagonal of Theorem~\ref{thm:main}, and it agrees.
+Theorem~5.1 of~\cite{GrossRohrlich} covers $p=3,5,7,11$ and every number field $K$ with $[K:\Q]\le(p-1)/2$; for
+$p=5,7,11$ this includes $\Q(\sqrt{-3})$, and there the only points of the curve $X^p+Y^p=Z^p$ are the three trivial points (one coordinate zero) and
+$(\eta,\eta^{-1},1)$, $(\eta^{-1},\eta,1)$ with $\eta$ a primitive sixth root of unity; these last two are the unit solutions.
+Conditional results bear on the same diagonal. Assuming a form of Serre's modularity conjecture over the field, Turcas~\cite{Turcas} shows that for
+$\Q(\sqrt{-3})$ (one of six imaginary quadratic fields) and primes $p\ge19$, $a^p+b^p+c^p=0$ has no solution in
+coprime nonzero $a,b,c\in\E$ with $2\mid abc$; the unit solutions have $2\nmid abc$. Assuming Serre's modularity
+conjecture, Turca\c{s}~\cite{Turcas18} proves that for every prime $p\ge5$, $a^p+b^p+c^p=0$ has no solution with
+$a,b,c$ nonzero over $\Q(i)$, $\Q(\sqrt{-2})$ and $\Q(\sqrt{-7})$, and notes that the unit solutions make
+Fermat's Last Theorem over $\Q(\sqrt{-3})$ ``hopeless''. Assuming a weak form of Serre's modularity conjecture and
+that weight-$2$ newforms with integer eigenvalues come from elliptic or fake elliptic curves, \c{S}eng\"un and
+Siksek~\cite{SengunSiksek} prove that Fermat's equation has no nontrivial solution for prime exponents above a
+constant depending on the field, for number fields that meet a $2$-adic criterion; they state that it does not apply
+to $\Q(\sqrt{-d})$ with $-d\equiv5\pmod8$, where $2$ is inert, and this includes $\Q(\sqrt{-3})$. Kara and
+\"Ozman~\cite{KaraOzman} extend this, under the same conjectures, to $Ax^p+By^p+Cz^p=0$ with $A,B,C$ odd; their
+criterion also needs a prime above $2$ of residue degree $1$, so it also excludes $\Q(\sqrt{-3})$. Assuming a uniform height
+inequality, Mok and Zheng~\cite{MokZheng} show that for all sufficiently large primes $p$ and all $1\le m\le p^A$
+the Fermat curve of exponent $p$ has a nontrivial point over $\Q(\zeta_m)$ exactly when $3\mid m$; at $m=3$ this
+agrees with~\cite{Bprime}. Aigner~\cite{Aigner} showed that $x^4+y^4=z^4$ has a nontrivial solution in only
+one quadratic field, $\Q(\sqrt{-7})$; we have not seen the original and take the result from its JFM review, and
+Jones and Rouse~\cite{JonesRouse} state it without a reference. Region S5 below recovers its
+$\Q(\sqrt{-3})$ case for coprime solutions, but only conditionally on Theorem~1.3, where Aigner's result is
+unconditional. The preprint~\cite{oai} itself applies Theorem~1.3 to a two-cubes family over $\Z$ (main.tex
+l.252--258), not to the generalised Fermat equation over $\E$. Sahoo~\cite{Sahoo}, despite the title \emph{Generalized
+Fermat equation over number fields}, treats one exponent with coefficients: by its abstract (we have read only the
+abstract), $Ax^p+By^p=Cz^p$ for sufficiently large primes $p$, unconditionally over totally real fields, and over
+general number fields assuming ``residual modularity and Eichler--Shimura-type conjectures''. The abstract states
+results only for one common exponent $p$. Darmon and Granville~\cite{DarmonGranville} prove, using Faltings'
+theorem, that for fixed $p,q,r$ with $1/p+1/q+1/r<1$ and fixed nonzero integers $A,B,C$ the equation $Ax^p+By^q=Cz^r$ has only finitely many proper
+integer solutions, and remark that the proof extends ``easily'' to any fixed number field, where a proper solution
+is counted up to the action of the unit group. Over $\Z[i]$ the analogue fails once an exponent $3$ is allowed:
+$(-2+i)^3+(-2-i)^3=-4=(1+i)^4$ is a primitive solution, found by F.~W.~Helenius~\cite{Pegg}, and~\cite{HHKK} gives
+primitive Gaussian solutions of signatures $(2,3,13)$ and $(3,9,2)$ (all three checked by \texttt{gauss\_check.py}).
+Over $\E$, too, a coprime solution appears once an exponent $3$ is allowed: $1^q+2^3=(1+2\omega)^4$ for every $q$,
+since $(1+2\omega)^2=-3$. One of its terms is the unit $1$; it is the integer identity $1+2^3=3^2$, made a fourth
+power because $3$ ramifies. It is outside Theorem~\ref{thm:main}, as $2$ is prime in $\E$, so $2^3$ is not $4$-full (nor, for Theorem~\ref{thm:seven}, a power with exponent
+at least $7$).
+Searches on 15 December of arXiv, the web and the Hexagon preprint server (its title and abstract index, with a
+full-text check of the fourteen nearest records) found no statement of Theorem~\ref{thm:main} or
+Theorem~\ref{thm:seven}, conditional or not, and no special case with distinct exponents. The Beal records there
+state their Beal results over $\Z$ (for instance~\cite{Hotta,Yao}).
+
+\section{Seven regions}\label{sec:regions}
+Let $P_{\ge e_0}$ be the set of values $s^e$ with $e\ge e_0$ and $\Nm(s)^e<2^{110}$. Give each term a
+\emph{type}: T7 if it lies in $P_{\ge7}$, T6 if it is a sixth power, T5, T4. Every term of a solution has at least
+one type. The regions:
+\begin{center}\begin{tabular}{lll}
+\toprule
+region & terms & method \\
+\midrule
+S1 & three T7 & hash over pairs of $P_{\ge7}$ \\
+S2 & two T7, third T4, T5 or T6 & pairs of $P_{\ge7}$, residue filter \\
+S3 & a T6 and a T6 or T7, third T4, T5 or T6 & pairs (sixth powers $\times P_{\ge6}$), GPU \\
+S4 & two T5 & Lemma~\ref{lem:55} \\
+S5 & two T4 on opposite sides & Lemma~\ref{lem:44m} \\
+S6 & two T4 on the same side, third not a fourth power & Lemma~\ref{lem:44p} \\
+S7 & a T4, a T5, third in $P_{\ge6}$ & pairs (fifth powers $\times P_{\ge6}$), GPU \\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{lemma}[coverage]
+Every solution of Theorem~\ref{thm:main} lies in one of S1--S7.
+\end{lemma}
+\begin{proof}
+Choose a type for each term. Three T7: S1. Exactly two T7: the third is T4, T5 or T6: S2. Otherwise at most one
+term is T7. If some term is T6 and another is T6 or T7, and the third is T4, T5 or T6: S3. If instead the third is
+T7, then, as at most one term is T7, the other two are T6; pairing one of them with the T7 leaves a T6 third: S3.
+Otherwise at least two terms are T4 or T5. Two T5: S4. Two T4 on opposite sides of $a+b=c$: S5. Two T4 on the same
+side, $a=x^4$, $b=y^4$: if $c$ is a fourth power, $c-a=b$ puts two fourth powers on opposite sides (S5); otherwise
+S6. One T4 and one T5, and no second T4 or T5: the third term is T6 or T7, so lies in $P_{\ge6}$: S7.
+\end{proof}
+
+\paragraph{Signs.} $-1$ is a fifth power ($(-1)^5$) but not a fourth or sixth power: the fourth powers of units are
+$\{1,\omega,\omega^2\}$ and the sixth powers are $\{1\}$. So a fifth power may change sides freely, and a fourth or
+sixth power may not; S2 and S3 test every arrangement $t=a+b$, $b-a$, $a-b$ for the term $t$ being tested. In S1
+all three terms lie in $P_{\ge7}$, so testing $a+b\in P_{\ge7}$ for pairs $(a,b)$ covers $a+b=c$ as written. In S7,
+with $x^4$ the T4 term, $v^5$ the T5 term and $W\in P_{\ge6}$, the three arrangements are $x^4+v^5=W$, $x^4+W=v^5$
+and $v^5+W=x^4$, that is $x^4=W-v^5$, $x^4=-W+v^5$ and $x^4=W+v^5$. As $-v^5=(-v)^5$, the search
+(\texttt{gpu\_pairs.py 45}) tests the two arrangements $x^4=W+u$ and $x^4=-W+u$ with $u$ over all fifth powers: the
+first covers the first and third arrangements, the second covers the second. The sign that matters is the sign of
+$W$, since $P_{\ge6}$ is not closed under negation.
+
+\section{Three lemmas}
+Let $\Pi=\{p\text{ prime}:5\le p\le67\}$, $L_1=\{3,4\}\cup\Pi$ and $L_2=\{4,6,9\}\cup\Pi$.
+\begin{lemma}[class reduction]\label{lem:class}
+Let $W=z^k$ be a term of a solution of Theorem~\ref{thm:main}, $k\ge4$, so that $z\neq0$ and, by the assumption,
+$\Nm(W)<2^{110}$. Then $W=w^K$ with $w\in\E$ for some
+$K\in L_1$, and for some $K\in L_2$. If $W$ is not a fourth power, some $K\in L_2\setminus\{4\}$ will do.
+\end{lemma}
+\begin{proof}
+If $z$ is a unit, so is $W$, and every unit is a fifth power: $K=5$. Otherwise $\Nm(z)\ge3$ and
+$3^k\le\Nm(W)<2^{110}$, so $k\le69$. Then $k$ has a prime factor $p\ge5$, which lies in $\Pi$; or $k=2^i3^j$, and
+$i\ge2$ gives $4$, $i=1$ gives $3$ or $6$ ($j\ge1$), $i=0$ gives $3$ or $9$ ($j\ge2$). If $W$ is not a fourth power
+then $4\nmid k$, so $i\le1$ and the choice avoids $4$. Put $w=z^{k/K}$. (A finite loop over $4\le k\le69$ confirms
+the three lists.)
+\end{proof}
+\begin{remark}
+An earlier draft said ``every $k\ge4$ has a divisor in the list''. That is false ($k=71$); the bound on $k$ for a
+non-unit and the unit case above are what make the lists finite. Found by our refuter, 15 December.
+\end{remark}
+
+\begin{lemma}[two fifth powers]\label{lem:55}
+If $x^5+y^5=W=w^K$ with $x,y\in\E$ coprime, $W\neq0$ and $K\ge1$, then $x+y=\varepsilon\,5^a c^K$ with $\varepsilon$ a unit,
+$a\ge0$, $c\in\E$.
+\end{lemma}
+\begin{proof}
+$x^5+y^5=(x+y)Q$, $Q=x^4-x^3y+x^2y^2-xy^3+y^4\equiv5x^4\pmod{x+y}$. A common prime of $x+y$ and $Q$ divides $5x^4$
+and not $x$, so it is $5$, which is prime in $\E$ ($5\equiv2\bmod3$). So every other prime $\pi$ dividing $x+y$
+does not divide $Q$, and $v_\pi(x+y)=v_\pi(W)=K\,v_\pi(w)$. $\E$ is a principal ideal domain.
+\end{proof}
+In S4, Lemma~\ref{lem:class} gives $W=w^K$ with $K\in L_1$. Since $|x|,|y|<2^{11}$, $x+y$ lies in
+$S_K=\{\varepsilon5^ac^K:0<\Nm<2^{24}\}$ ($2604$ values over all $K\in L_1$).
+
+\begin{lemma}[two fourth powers, opposite sides]\label{lem:44m}
+If $y^4-x^4=W=w^K$ with $x,y\in\E$ coprime, $W\neq0$ and $K\ge1$, then $y\pm x=\varepsilon_\pm2^{a_\pm}c_\pm^K$
+with $\varepsilon_\pm$ units, $a_\pm\ge0$ and $c_\pm\in\E$.
+\end{lemma}
+\begin{proof}
+$y^4-x^4=(y-x)(y+x)(y^2+x^2)$. A common divisor of $y-x$ and $y+x$ divides $2x$ and $2y$. A common divisor of
+$y\pm x$ and $y^2+x^2$ divides $2x^2=(y^2+x^2)-(y-x)(y+x)$ and $2y^2=(y^2+x^2)+(y-x)(y+x)$. As $x,y$ are coprime,
+in either case it divides $2$, which is prime in $\E$. So every prime $\pi\neq2$ dividing $y\pm x$ divides neither
+other factor, and $v_\pi(y\pm x)=v_\pi(W)=K\,v_\pi(w)$; conclude as in Lemma~\ref{lem:55}.
+\end{proof}
+In S5, Lemma~\ref{lem:class} gives $W=w^K$ with $K\in L_2$. Since $|x|,|y|<2^{13.75}$, both $y\pm x$ lie in
+$S_K=\{\varepsilon2^ac^K:0<\Nm<2^{29.5}\}$, and the search runs over pairs from $S_K$ for each $K\in L_2$.
+
+\begin{lemma}[two fourth powers, same side]\label{lem:44p}
+Let $\OO=\Z[\zeta_{12}]=\E[i]$, $\zeta=\zeta_{12}=-i\omega$, $\eta=1+\zeta$. If $x^4+y^4=W=w^K$ with $x,y\in\E$
+coprime, $W\neq0$ and $K\ge1$, then $x^2+iy^2=\delta G^K$ with $G\in\OO$ and
+$\delta=\zeta^j\eta^m(1+i)^{a_0}$, $0\le j<\gcd(12,K)$, $m$ in any $K$ consecutive integers, $0\le a_0<K$.
+\end{lemma}
+\begin{proof}
+$\Q(\zeta_{12})=\Q(\sqrt{-3},i)$ is the compositum of two fields with coprime discriminants $-3$ and $-4$, so its
+ring of integers is $\E[i]=\OO$ and its discriminant is $(-3)^2(-4)^2=144$. Its Minkowski bound is
+$\frac{4!}{4^4}\left(\frac4\pi\right)^2\sqrt{144}<1.83<2$, so $\OO$ has class number one. Put
+$A=x^2+iy^2$ and $\tau A=x^2-iy^2$, $\tau$ fixing $\omega$ and sending $i\mapsto-i$. The ideal $(A,\tau A)$ contains
+$2x^2$ and $2iy^2$, so it contains $2(x^2,y^2)=(2)$. In $\OO$, $2=-i(1+i)^2$ and $(1+i)$ is prime, since
+$X^2+X+1$ is irreducible over $\F_2=\Z[i]/(1+i)$. So every prime $P\neq(1+i)$ divides at most one of $A,\tau A$,
+and if $P$ divides $A$ then $v_P(A)=v_P(W)=K\,v_P(w)$, since $W=A\cdot\tau A$. Hence $A=\varepsilon(1+i)^aG_0^K$
+with $\varepsilon\in\OO^\times$.
+
+The units of $\OO$ are $\zeta^j\eta^n$, $j\in\Z/12$, $n\in\Z$. The field $\Q(\zeta_{12})$ is CM, with real
+subfield $\Q(\zeta+\zeta^{-1})=\Q(\sqrt3)$, as $(\zeta+\zeta^{-1})^2=3$; the ring of integers of $\Q(\sqrt3)$ is
+$\Z[\sqrt3]$ ($3\not\equiv1\bmod4$). For $u\in\OO^\times$, $u\bar u$ is a unit of $\Z[\sqrt3]$, and it is totally
+positive, since $\sigma(u\bar u)=|\sigma(u)|^2$ for every embedding $\sigma$ of $\Q(\zeta_{12})$ (complex
+conjugation commutes with every embedding of a CM field). The units of $\Z[\sqrt3]$ are $\pm(2+\sqrt3)^n$:
+$2+\sqrt3$ has norm $1$; $a^2-3b^2=-1$ has no solution modulo $3$; and a unit $a+b\sqrt3>1$ has $a,b\ge1$ (its
+conjugate has modulus below $1$), so it is at least $2+\sqrt3$, as $1+\sqrt3$ has norm $-2$. The totally positive
+units are therefore the powers of $2+\sqrt3=2+\zeta+\zeta^{-1}=\eta\bar\eta$. So $u\bar u=(\eta\bar\eta)^n$ for some
+$n$, and $v=u\eta^{-n}$ has $v\bar v=1$: every conjugate of $v$ has modulus $1$, and $v$ is a root of unity by
+Kronecker's theorem. The roots of unity in $\Q(\zeta_{12})$ are $\mu_{12}$: a primitive $N$-th root of unity with
+$12\mid N$ generates a field of degree $\varphi(N)$, and $\varphi(N)>4$ for every multiple $N>12$ of $12$. Hence
+$u=\zeta^j\eta^n$. (No search is needed; \texttt{beal\_44p.py} also runs the earlier search, which finds no unit
+with $1<|\sigma_+(u)|<|\sigma_+(\eta)|$ in its box.)
+
+Finally $\zeta^{\gcd(12,K)}$ is the $K$-th power of a root of unity, and $\eta^K$, $(1+i)^K$ are $K$-th powers, so
+$j$ reduces modulo $\gcd(12,K)$, $n$ into any $K$ consecutive integers and $a$ modulo $K$, the quotients going into
+$G$. This gives $\delta$ with $m$ the reduced $n$ and $a_0$ the reduced $a$.
+\end{proof}
+
+\paragraph{The box for $G$.} In S6 the third term $W$ is not a fourth power, so Lemma~\ref{lem:class} gives
+$W=w^K$ with $K\in L_2\setminus\{4\}$. Let $\sigma_\pm$ be the embeddings with $\omega\mapsto e^{2\pi i/3}$ and $i\mapsto\pm i$;
+the other two are their complex conjugates. Then $\sigma_+(\zeta)=e^{i\pi/6}$, $\sigma_-(\zeta)=e^{7i\pi/6}$,
+$|\sigma_+(\eta)|=2\cos(\pi/12)$, $|\sigma_-(\eta)|=2\sin(\pi/12)$ and $|\sigma_\pm(1+i)|=\sqrt2$. Every embedding
+of $x\in\E$ has modulus $|x|$, and $|x|^4,|y|^4<2^{55}$, so every embedding of $A$ has modulus at most
+$|x|^2+|y|^2<2^{28.5}$, and
+\[
+ |\sigma_\pm(G)|<R_\pm=\bigl(2^{28.5}\,|\sigma_\pm(\eta)|^{-m}\,2^{-a_0/2}\bigr)^{1/K}.
+\]
+Write $G=\alpha+i\beta$ with $\alpha,\beta\in\E$. Then $\alpha=\tfrac12(\sigma_+(G)+\sigma_-(G))$ and
+$i\beta=\tfrac12(\sigma_+(G)-\sigma_-(G))$, so the box is
+\[
+ |\alpha|,\ |\beta|\le\tfrac12(R_++R_-),\qquad |\sigma_+(G)|<R_+,\qquad |\sigma_-(G)|<R_- ,
+\]
+one box for each $K\in L_2\setminus\{4\}$ and each $(j,m,a_0)$. \texttt{beal\_44p.py} enumerates it with $R_\pm$
+enlarged by the factor $1+10^{-9}$. It takes $0\le j<\gcd(12,K)$, $0\le a_0<K$ and $m$ from $-\lfloor(K-1)/2\rfloor$
+to $\lfloor K/2\rfloor$ (l.263--265): centred for odd $K$, and $-2,\dots,3$ for $K=6$.
+
+\section{Searches and checks}\label{sec:checks}
+Every search reduces a candidate term modulo split primes $q\equiv1\pmod 3$ through the map
+$\alpha+\beta\omega\mapsto\alpha+\beta r\bmod q$, $r^2+r+1\equiv0$, which is a ring homomorphism $\E\to\F_q$. A
+candidate is dropped only when some image is not an $e$-th power residue (the residue tables include $0$), so no
+filter drops a true $e$-th power. Survivors get an exact test: an integer $e$-th root of the norm, a complex root
+rounded to the lattice with a $3\times3$ neighbourhood, and exact integer powering. A solution counts as
+\emph{primitive} when the Euclidean gcd of its two summed terms is a unit.
+
+Each search is checked in three ways. (i) \emph{Machinery}: at a small bound, an independent brute force with no
+lemma and no filter finds the same set of solutions as the engine. In S5 and S6 the engine runs with its lemma
+switched off for this comparison (\texttt{--allS}, \texttt{--k1}), so it tests enumeration, filters and exact tests,
+not the lemma's candidate sets; S4 is compared with the lemma on. (ii) \emph{Positive control}: a known
+non-primitive solution inside the full bound is found by the full run. (iii) \emph{Mutant}: corrupting one filter
+table or one candidate set must visibly change the result. In S2 and S4--S7 the mutant loses the control, at the
+bound given in \texttt{README.md}: the full bound in S5, and a small bound elsewhere (S2 $2^{56}$, S4
+$\Nm(x),\Nm(y)<2^8$, S6 $2^{40}$, S7 $2^{44}$). In S1 and S3 it loses solutions that the correct run finds at the
+small bound (S1: 6 $\to$ 5; S3: 35 $\to$ 22). Section~\ref{sec:full} adds checks at the full bound, through the
+lemmas in S5 and S6, and with controls that the rational controls of the table cannot replace.
+
+\begin{center}\small\begin{tabular}{llrrl}
+\toprule
+region & script & searched & primitive hits & control \\
+\midrule
+S1 & \texttt{beal\_eis.py} & $2.78\cdot10^{10}$ pairs & 6, all units & $2^e+2^e=2^{e+1}$ (47 hits) \\
+S2 & \texttt{beal\_one\_small.py} & $8.34\cdot10^{10}$ tests & 30, all units & $2^7+2^7=4^4$ \\
+S3 & \texttt{gpu\_pairs.py r2} & $2.61\cdot10^{11}$ signed pairs & 8, all units & $16^6+2^{24}=32^5$ \\
+S4 & \texttt{beal\_55.py} & $2604$ values of $x+y$ & 6, all units & $8^5+8^5=16^4$ \\
+S5 & \texttt{beal\_44m.py} & $1.536\cdot10^{6}$ pairs tested & 0 & $(-64-128\omega)^4-64^4=8^9$ \\
+S6 & \texttt{beal\_44p.py} & $6.09\cdot10^{8}$ values of $G$ & 6, all units & $2^4+2^4=2^5$ \\
+S7 & \texttt{gpu\_pairs.py 45} & $1.32\cdot10^{13}$ signed pairs & 12, all units & $2^{21}+(-16)^5=32^4$ \\
+\bottomrule
+\end{tabular}\end{center}
+A signed pair is a pair of terms with one sign arrangement; S3 tests each signed pair for $e=4$, $5$ and $6$.
+
+\paragraph{Checks per region.} The brute-force and comparison scripts (\texttt{brute\_*.py}, \texttt{cmp\_44p.py},
+\texttt{raw\_44p.py}, \texttt{checks/sets\_equal.py}) import only Python's standard library and none of our modules.
+That is what we checked; we have not compared their text with the engines'.
+\begin{itemize}
+\item[S1.] \texttt{brute\_small.py} at norm bounds $2^{40}$ and $2^{50}$ finds the same 6 primitive solutions as the
+engine at those bounds. Mutant: removing the unit $-\omega^2$ from the set leaves 5.
+\item[S2.] \texttt{brute\_r1.py} at $2^{40}$ and $2^{56}$ finds the same hits as the engine (336 and 653). Mutant:
+complementing the fourth-power residue table at the first prime loses the control.
+\item[S3.] \texttt{brute\_gpu.py} at $2^{50}$ finds the same 35 hits as the GPU. Mutant: complementing the
+fourth-power table at the first prime drops every $e=4$ hit (35 $\to$ 22) and keeps the $e=5$ control. At the full
+bound: the control Cr2 (Section~\ref{sec:full}).
+\item[S4.] \texttt{brute\_55.py} at $\Nm(x),\Nm(y)<2^6$ and $2^8$ finds the same 6 primitive pairs as the engine.
+Without the lemma (every $s$ in range, \texttt{--allS}) the engine finds all 253 pairs that brute force finds at
+$2^6$, primitive or not. The gcd step of Lemma~\ref{lem:55} holds on 20000 random coprime pairs. Mutant:
+complementing the $K=4$ residue tables loses the control.
+\item[S5.] Without the lemma, the engine finds the same pairs as \texttt{brute\_44m.py} at $2^{24}$ (104) and
+$2^{32}$ (200), and the gcd claims of Lemma~\ref{lem:44m} hold there. Mutant: dropping $a=7$ from $S_9$ loses
+the control. Through the lemma: Section~\ref{sec:full}.
+\item[S6.] Without the lemma (\texttt{--k1}: $K=1$, so every $A$ in the box is a candidate), the engine finds the
+same solutions as \texttt{brute\_44p.py} at $2^{16}$ (6) and $2^{20}$ (7), and its enumeration of the box contains
+every pair $(x,y)$ in range (783 of 783 and 3216 of 3216). Mutant: complementing the square-residue test at the first
+prime loses the control. Through the lemma: Section~\ref{sec:full}.
+\item[S7.] \texttt{brute\_gpu.py} at $2^{44}$ finds the same 55 hits as the GPU. Mutant: complementing the
+fourth-power table at the first prime loses the control (55 hits $\to$ 0). The table's control tests only the
+arrangement $x^4=W+u$; at the full bound, the controls C1--C3 test both (Section~\ref{sec:full}).
+\end{itemize}
+
+\paragraph{Code and outputs.} \texttt{beal4/} in the release folder. Its \texttt{README.md} gives
+the command for every run and check; each script's docstring states its region, lemma and flags; full runs write
+\texttt{result\_*.json} and logs \texttt{run\_*.log}, brute force writes \texttt{brute\_*.json}. Scripts by region
+(engine; brute force or lemma-free check):
+S1 \texttt{beal\_eis.py}; \texttt{brute\_small.py}.
+S2 \texttt{beal\_one\_small.py}; \texttt{brute\_r1.py}.
+S3 \texttt{gpu\_pairs.py r2}; \texttt{brute\_gpu.py r2}.
+S4 \texttt{beal\_55.py}; \texttt{brute\_55.py}.
+S5 \texttt{beal\_44m.py}; \texttt{brute\_44m.py} against \texttt{beal\_44m.py --allS}.
+S6 \texttt{beal\_44p.py}; \texttt{brute\_44p.py}, \texttt{cmp\_44p.py} and \texttt{raw\_44p.py} against
+\texttt{beal\_44p.py --k1}.
+S7 \texttt{gpu\_pairs.py 45}; \texttt{brute\_gpu.py 45}.
+Set comparisons: \texttt{checks/sets\_equal.py}; the lists $L_1$, $L_2$: \texttt{checks/check\_classes.py}.
+
+\subsection{Checks at the full bound}\label{sec:full}
+These checks are in \texttt{beal4/checks2/} (\texttt{CHECKS2.md}, \texttt{CHECKS2\_S56.md}). They import the engines
+and call their functions unchanged; a mutant rewrites a quoted line of their source in memory.
+
+\paragraph{Arithmetic near $2^{110}$.} \texttt{prim\_highnorm.py} tests the primitives of all six engines against
+big-integer code written in the same file. Every prime list (23 lists, 208 pairs $(q,r)$) has $q$ prime,
+$q\equiv1\pmod3$ and $r^2+r+1\equiv0$, and every residue table (196) equals $\{x^e\bmod q\}$, $0$ included. At
+norms in $(X-X/2^{20},X]$, $X=2^{110}-1$, 77648 residues agree; \texttt{exact\_root} recovers 18012 true $e$-th
+powers ($e=2,\dots,69$, norms in $[X_e/2,X_e]$ with $X_e$ the largest norm whose $e$-th power is below $2^{110}$,
+including 648 elements of the largest attained norm) and rejects 67745 near misses; and on 3600 calls the Euclidean
+gcd agrees with the index of the ideal $(a,b)$ computed from $2\times2$ minors. Two mutants that pass the same test at
+norm $2^{56}$ fail it here: the gcd numerator wrapped to signed 64 bits (3000 failures) and residue coordinates
+cast to 32 bits (residues wrong at all 56 pairs of prime and power in the two lists).
+
+\paragraph{A defect it found.} \texttt{beal\_44p.exact\_root} misses true squares near norm $2^{110}$ (5 misses;
+4 in a rerun with another seed): its guess \texttt{round(n**(1/e))} with a $\pm1$ window is not safe for $e=2$ at
+that size. This does not affect S6. The call that carries the search, \texttt{beal\_44p.py} l.232, takes square
+roots of $\alpha_A$ and $\beta_A$ for every residue survivor; by the box, $|\alpha_A|,|\beta_A|<2^{28.5}$ up to the factor $1+10^{-9}$ on
+its radii, so their norms are below about $2^{57}$, and on $5024$ true squares with norms in $[2^{55},2^{57})$ it misses none
+(\texttt{checks5/fp\_checks\_out.txt}). The calls near $2^{110}$ are in \texttt{perfect\_exponents}
+(defined l.241, called l.286), which only labels the exponents of primitive non-unit hits, and the full run found
+none. The code that produced the logs is unchanged.
+
+\paragraph{Controls with $\omega$, divisible by a filter prime.} A rational term $\alpha$ maps to $\alpha\bmod q$
+whatever $r$ is, and only a term divisible by a prime above $q$ maps to $0$. So a rational control cannot see a
+wrong $r$ at any prime, nor a table that has lost $0$ at a prime dividing none of its terms.
+\texttt{gpu\_ctl45.py} (S7) and \texttt{gpu\_ctl\_r2.py} (S3) run \texttt{gpu\_pairs.main()} unchanged at the full
+bound, with the script's own primes, tables, arrangements and GPU loop and all $15{,}215{,}058$ fifth powers in S7;
+only the list of $P_{\ge6}$ terms is cut to rows near each control. The planted controls:
+\begin{itemize}
+\item[C1.] S7, $x^4=-W+u$: $16^6+64^4=32^5$, $\Nm(W)=2^{48}$.
+\item[C2.] S7, $x^4=-W+u$: $(\lambda^5)^4+(\omega\lambda^2)^{10}=(-\omega\lambda^4)^5$ with $\Nm(\lambda)=37$ and
+$\lambda$ in the prime above $37$ at which the filter evaluates; $\Nm(W)=37^{20}\approx2^{104.2}$.
+\item[C3.] S7, $x^4=W+u$: $((1-\omega)^9)^4=((1-\omega)^5)^7+((-\omega)^{17}(1-\omega)^7)^5$,
+$\Nm(W)=3^{35}\approx2^{55.5}$.
+\item[Cr2.] S3, $e=5$: $(\lambda^5)^6+(\omega\lambda^3)^{10}=(-\omega\lambda^6)^5$, $\lambda=3+\omega$, terms of
+norm $7^{30}\approx2^{84.2}$.
+\end{itemize}
+All are found, as are the table's S7 and S3 controls. Mutants, each with the controls it loses: the value $0$ removed
+from the fourth-power table at $q=37$ (C2); residues at $q=61$ computed with $r+1$ (C2); in S3, residues at $q=181$
+computed with $r+1$ (Cr2, while the rational S3 control is still found); the arrangement $x^4=-W+u$ dropped (C1 and
+C2). C3 survives the $q=61$ mutant: a corrupted residue lands in the quartic-residue table with probability about
+$16/61$, so one such control catches a given corruption only about three times in four. The S7 run visits
+$6390\times15{,}215{,}058\times2=194{,}448{,}441{,}240$ pairs, counted at the GPU's remainder call. The full run
+printed $|A|=435081$, $|B|=15215058$ and $1.324\cdot10^{13}$ first-pass residues, which agrees with
+$435081\times15215058\times2$ to the four digits printed. This shows that the code as run at full scale finds C2
+near $2^{104}$; that the other $428{,}691$ rows of $A$ were processed rests on the loop and that count. The S7
+mutant was not rerun at full length.
+
+\paragraph{S5 and S6 through the lemmas.} The comparisons in (i) bypass the lemmas' candidate sets; these go through
+them. S5: the generated $S_K$ equals its definition $\varepsilon2^ac^K$ for all 20 classes at $2^{40}$ and $2^{56}$
+(dropping $a=7$ from $S_9$, or allowing only $c=1$, fails this); an independent redo of the whole S5 search at
+$2^{110}$, with its own sets, pairing and root test, gives the same hits for every $K$: $1{,}536{,}000$ pairs tested
+and 584 hits, as in the full run's log, 288 with non-unit $c$; the search tests every pair of $S_K$, including $1{,}249{,}416$ pairs with
+$a_-\neq a_+$, all of which a mutant pairing only equal $a$ loses (that mutant still finds all 512 controls below,
+\texttt{checks2/s56\_44m\_out.txt} l.10, so only this pair-set check catches it); and 512 of 512 planted controls at $2^{110}$ are
+found, 216 with non-unit $c$, the largest term of norm $2^{104.35}$ (without $K=5$: 344; with $c=1$ only: 296). No
+hit or control in S5 has $K=4$ or $6$, or $a_-\neq a_+$; those cases rest on the set and pairing checks. S6: 2655 of
+2655 planted controls at $2^{110}$ are found through the real generator, over every class $K$, some with $\beta\neq0$
+and divisible by the filter primes $13$ and $37$. Keeping only $j=0$, only $m=0$ or only $a_0=0$, or dropping $K=6$,
+finds 2393, 885, 321 and 2457. At $2^{32}$ the coprime pairs per class equal the lemma's prediction (171 of 171).
+The box for $G$ was checked against an exact test with the residue filter off, on the extreme tasks of each class
+(largest $|m|$ of both signs, largest $j$, $a_0\in\{0,K-1\}$), not on every task: for $K=5,7,9,11$ at $2^{60}$,
+where a radius shrunk to $0.9$ loses $G$ on 12 of the 16 tasks, and for $K=6,7,9$ and each class from $11$ to $67$
+at $2^{110}$, where it loses $G$ on 16 of the 70. For $K\ge19$ these boxes hold at most 216 elements and 20 of them
+are empty, so there the check can hardly fail. For $K=5$ at $2^{110}$ it was run later on all $25$ tasks
+(\texttt{checks5/s6\_box5.py}): \texttt{work()}, unchanged but with the residue filter rejecting everything, counts
+as many elements $G$ as an exact integer enumeration of the open box, $372{,}072{,}973$ in all, except on the task
+$(j,m,a_0)=(0,0,2)$, where it also counts $12$ elements on the boundary, with $|\sigma_\pm(A)|^2=2^{57}$, which no
+solution reaches since the bound is strict. A radius cut by the factor $1-10^{-4}$ brings the count below the exact
+one on all $25$ tasks (\texttt{checks5/s6\_box5\_out.txt}). This compares counts, not sets.
+
+No control above has $|m|\ge2$. By an argument by hand, not machine-checked, a pair $(x,y)=\lambda(x_0,y_0)$ with
+$x_0,y_0$ coprime has the $m$ of $(x_0,y_0)$, and the coprime unit pairs have $|m|\le1$; so a control $(x,y)$ with
+$|m|\ge2$ would need a coprime pair, not both units, with $x_0^4+y_0^4$ a unit times $2^aw^K$, and none is known.
+The controls with $|m|\ge2$ are therefore planted at the level of $G$ (\texttt{checks5/s6\_m2\_plant.py}): $58$
+elements $G$, on tasks with $|m|\ge2$ in every class $K\in L_2\setminus\{4\}$, for $K\le9$ with
+$|\sigma_+(A)|^2$ or $|\sigma_-(A)|^2$ above $0.97\cdot2^{57}$. They run through \texttt{beal\_44p.main()} at
+$2^{110}$, unchanged except that only the planted task runs and the residue tables accept only the planted $A$. All
+$58$ reach l.229, where $A=\delta G^K$ is formed; none does when l.264 skips the task's $m$, or when the filter's
+$\delta$ is replaced by $\delta\eta$ (\texttt{checks5/s6\_m2\_plant\_out.txt}). They do not test the square-root
+step on a hit.
+
+\paragraph{Reruns.} Clawd reran four of these runs (\texttt{checks2/clawd\_rerun/}): the arithmetic test with another
+seed (4 failures, all the $e=2$ defect above) and its 64-bit gcd mutant (3004 failures); the S7 control run (the table's
+control and C1--C3 found, $194{,}448{,}441{,}240$ pairs) and the dropped-arrangement mutant (C1, C2 lost). These reuse the scripts
+above. Separately, \texttt{check\_c2.py}, which imports only \texttt{math}, checks C1 and C2 with its own arithmetic
+from the printed terms alone.
+
+\section{Exponents at least seven, unconditionally}\label{sec:seven}
+\begin{theorem}\label{thm:seven}
+Let $x,y,z\in\E$ be nonzero and pairwise coprime, $p,q,r\ge7$, and $x^p+y^q=z^r$. Then $x^p$, $y^q$ and $z^r$ are
+units. So $x$, $y$, $z$ are units, and $(x^p,y^q,z^r)$ is one of the $12$ ordered unit solutions $(\epsilon^{k\pm1},\epsilon^{k\mp1},\epsilon^k)$, $k\in\Z/6$, of Section~1.
+\end{theorem}
+As $\E$ is a principal ideal domain, these hypotheses are those of Theorem~\ref{thm:main} with every exponent at
+least $7$; Theorem~\ref{thm:seven} needs no assumption. Every term of a solution in region S1 lies in the set $P$
+below: a non-unit $s^e$ with $\Nm(s)^e<2^{110}$ has $e\le69\le92$ and norm below $2^{147}$, and $P$ contains the
+units. So the search of this section covers region S1 a second time, with other code (\texttt{beal7/}); it is a
+second search, not a formal redundancy; neither finds a coprime solution with a non-unit term.
+
+\paragraph{What Lean proves.} \texttt{BealEis.lean} defines \texttt{BTripleM m}: $p,q,r\ge m$, $x,y,z\neq0$,
+\texttt{IsCoprime} for each pair of $x,y,z$, and $x^p+y^q=z^r$. For \texttt{S : BTripleM 7} it proves
+\texttt{height\_bound7}: $\Nm(x^p),\Nm(y^q),\Nm(z^r)\le2^{147}$ (Lean's norm is $\Nm$: its \texttt{norm\_emb}
+gives $|g(t)|^2=\Nm(t)$ for every embedding $g$ into $\mathbb{C}$); and \texttt{cutoff7}: if $x$ is not a unit then
+$p<93$, and likewise for $y,q$ and $z,r$. The file (SHA-256 {\small\texttt{260ddd120697b379b6e65e8335629f59\allowbreak
+ab9b704e04932c68ffebc556eedd4f3b}}; \texttt{beal7/lean/}, with its build files) builds on OpenAI's Lean library as of \texttt{openai/math} commit \texttt{d8a83e9}: our copy's $925$
+library files are byte-identical to that commit's \texttt{lean/}. Toolchain Lean v4.34.1, Mathlib \texttt{d13f23b}, as
+the commit pins. Our rebuild (\texttt{beal7/lean/bealeis\_rebuild\_1215.out}, file hash recorded before and after)
+reports that both theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Lean
+proves these two statements and no more. Theorem~\ref{thm:seven} is not a Lean theorem: the step from them to it is
+the search below, which is not formally verified, and the evidence for the search is its controls.
+
+\paragraph{Reduction.} If $x$ is a unit, so is $x^p$, and every unit $u$ is a seventh power ($u^7=u$, as $u^6=1$).
+Otherwise $7\le p\le92$ and $\Nm(x)^p\le2^{147}$. So $X=x^p$, $Y=y^q$, $Z=z^r$ lie in
+\[
+ P=\{\text{units}\}\cup\{a^k: a \text{ not a unit},\ 7\le k\le92,\ \Nm(a)^k\le2^{147}\},
+\]
+with $X+Y=Z$ and $X,Y$ coprime. A power $a^k$ with $m\mid k$ is $(a^{k/m})^m$, with a non-unit base and the same norm,
+so it suffices to take $k$ in $M=\{7,\dots,13,15,17,19,23,25\}$ together with the primes from $29$ to $89$ ($27$ exponents), and a loop
+confirms that every $k$ in $[7,92]$ has a divisor in $M$. $P$ is built in exact integers (\texttt{core7.py}): for each $m\in M$, with $X_m$ the largest integer such that $X_m^m\le2^{147}$, the bases $a=A+B\omega$ with $2\le\Nm(a)\le X_m$ are found by letting $B$ run over $|B|\le\lfloor\sqrt{4X_m/3}\rfloor+2$ and $A$ over a range that contains every solution of $(2A-B)^2+3B^2\le4X_m$, and each is raised to the $m$-th power exactly. $P$ has $8{,}426{,}971$
+distinct values, $6$ of them units.
+
+\paragraph{Search.} Swapping $X,Y$ and complex conjugation preserve the equation and $P$ (closure under conjugation
+is checked exactly). Split $P$ by the sign of the $\omega$-coefficient into $P_+$, $P_0$ and $P_-=\overline{P_+}$.
+The domain is $P_+[i]+P_+[j]$ and $P_+[i]+\overline{P_+[j]}$ with $i\le j$, $P_+\times P_0$, and $P_0[i]+P_0[j]$
+with $i\le j$; every ordered pair of $P$ has an image there under swap, conjugation or both. It has
+$17{,}753{,}471{,}024{,}398$ pairs, and all were launched (the host's tally of launched row ranges equals the domain
+size, and every launch is checked for errors). A CUDA kernel computes, for each pair, four additive hashes
+$h_k(A+B\omega)=A+BR_k\bmod Q_k$ ($Q_1<2^{28}$, $Q_2,Q_3,Q_4<2^{31}$). As $h_k(X+Y)=h_k(X)+h_k(Y)$, a pair is
+dropped only if some sum is not the hash of an element of $P$, so no solution is dropped. The kernel counts every survivor but stores at most $2^{22}$ pairs per
+launch (\texttt{search7.py} l.54), and \texttt{search7.py} raises an error when the count exceeds that
+(l.217--218), so an overflow cannot drop survivors silently. The $33{,}829$ survivors
+are tested exactly on the CPU, giving $1{,}031$ solutions in the domain. Four have $\gcd(X,Y)$ a unit, all four with
+unit terms, and under the symmetries they give the $12$ unit solutions. No coprime solution has a non-unit term.
+
+For $\zeta\in\{\omega,\omega^2\}$, $1+\zeta=-\zeta^2$ gives $X+\zeta X=-\zeta^2X$ whenever all three lie in $P$. For
+non-unit $X$ these are not coprime, and the kernel skips the pairs $(X,\zeta X)$ and counts
+them: $1{,}274{,}720$, $2{,}552{,}782$, $3{,}328$ and $0$ in the four parts of the domain, each equal to the count
+computed beforehand. The test is on indices: for a non-unit row value $X$ the host stores the column indices of $\omega X$ and $\omega^2X$, looked up in an exact value-to-index dictionary, and only when $\zeta X$ and $(1+\zeta)X$ both lie in $P$; otherwise it stores $-1$, which matches no column. The columns hold distinct values, so a pair is skipped only if its column value is $\omega X$ or $\omega^2X$. Units are never skipped.
+
+\paragraph{Checks,} each with the failure it would show.
+\begin{itemize}
+\item[(a)] The kernel's $4$ unit hits in the domain expand under the symmetries to the $12$ ordered unit solutions, as
+a brute force over the $36$ pairs of units gives. A mutant without the units finds $0$.
+\item[(b)] Planted non-coprime solutions $2^7+2^7=2^8$ and $(2\omega)^7+(2\omega)^7=(2\omega^2)^8$ are found at
+$2^{40}$, $2^{70}$, $2^{80}$ and $2^{147}$. A mutant that drops the eighth powers from the hash tables that $X+Y$ is tested against loses both, at
+$2^{70}$ and on $1\%$ of the rows at $2^{147}$.
+\item[(c)] A mutant that skips one chunk of rows gives a family count of $648$ where $663$ was expected ($2^{70}$).
+A family partner $\zeta X$ has the norm of $X$, and the rows are sorted by norm, so family pairs lie near the diagonal
+and this count cannot see a lost tile far from it. (d) covers that case up to $2^{80}$; at $2^{147}$ the planted targets of (j) sample it: one in every row chunk and one in every chunk's last column tile, and all $64$ column bands.
+\item[(d)] \texttt{brute7.py}, which imports only \texttt{sys}, \texttt{json} and \texttt{time}, uses every $k$
+without reduction, its own multiplication and every ordered pair. It gives the same $P$ and the same ordered
+solutions at $2^{40}$ ($412$; $903$), $2^{70}$ ($5{,}622$; $9{,}538$) and $2^{80}$ ($14{,}013$; $23{,}197$). The
+mutants make this comparison differ.
+\item[(e)] $|P|$ is recomputed as $6+7{,}607{,}742+819{,}252-29$: a lattice-point formula for the seventh powers, an
+independent exact set of the values with $k\ge8$, and their overlap.
+\item[(f)] A second, unrelated hash family gives the same $1{,}031$ solutions; three full runs agree.
+\item[(g)] \texttt{verify7.py}, which imports only \texttt{sys}, \texttt{json} and \texttt{fractions}, rechecks every
+solution exactly (representation, bound, sum, gcd) and agrees on all $1{,}031$. It rejects three tampered ones.
+\item[(h)] Clawd's own code (\texttt{beal7/clawd\_check/}) finds $X+Y=Z$ exactly for every solution; the largest
+term has norm $2^{146}$, $798$ solutions have a non-rational term and $388$ a term of norm above $2^{110}$. The
+planted $2^{70}+2^{70}=2^{71}$ and $(2\omega)^{70}+(2\omega)^{70}=(2\omega^2)^{71}$ are among the solutions, and
+$2^{70}+\omega2^{70}=-\omega^22^{70}$, from the skipped family, is not, as it must not be. A separate enumeration of
+$P$ (every $k$, no reduction) gives $194$ solutions $X+X=2X$ up to conjugation, the run's solutions with $X=Y$
+exactly, and $172$ solutions $2X+(-X)=X$ up to conjugation, all in the run. Pointed at the wrong output file, the
+comparison reports a difference.
+\item[(i)] Two mutants corrupt only the third hash, only its $Z$-side bitmap, and only for values with nonzero
+$\omega$-coefficient and norm above $2^{110}$ (\texttt{beal7/checks3/}). The first loses $245$ of the $1{,}031$
+solutions, exactly as predicted. The family counts report it, and so does (h). The second also spares every $Z$ of the
+skipped family. It loses $37$ solutions, with $\Nm(Z)$ from $2^{111}$ to $2^{144}$, and (a), (b), the family counts,
+(g) and the count of coprime non-unit solutions all pass it. Only the diagonal half of (h) notices it, with $3$
+classes missing (\texttt{checks3/diag\_class\_mut\_k3nofamZ.out}; Clawd's rerun gives the same). So we closed that
+class of defect directly. \texttt{clawd\_check/bitmap\_readback.py} builds the four bitmaps and the row and column
+hash arrays as the search builds them, with the main run's $Q_k$ and $R_k$ (as printed in its log), and uploads
+them to the GPU the same way. It reads them back and confirms,
+with its own integer arithmetic, that every value of $P$ has its bit set under all four hashes and that every row
+and column hash is right: $0$ failures over the $8{,}426{,}971$ values. A mutant that clears one bit of one
+$\omega$-bearing value of norm $2^{146}$ fails it. It checks arrays rebuilt by the same code, not a dump from the run
+itself.
+\item[(j)] Planted targets through the production kernel at $2^{147}$ (\texttt{beal7/checks4/}). A copy of the search with the kernel source unchanged (\texttt{search7\_plant.py}, made from \texttt{search7.py} by asserted string replacements) draws $24{,}000$ pairs from the domain, none from the skipped family and none whose sum is in $P$, sets the bits of their sums in all four $Z$-side bitmaps, and lets the exact test accept a planted sum. They hit every row chunk of every part of the domain, all $64$ column bands, and the last column tile of every chunk; $1{,}989$ have norm ratio above $2^{60}$, $20{,}956$ have both norms above $2^{110}$, and the largest norm is $2^{147}$. All $24{,}000$ are found exactly once, and the $1{,}031$ solutions and the family counts are unchanged. Three kernel mutants, each a full run with the same targets: dropping the last column tile of one row chunk loses the one target in that tile, while the family counts and the solutions do not change; reading the second hash of the wrong row for $i>4\times10^6$ loses $1{,}095$ targets, and the family counts report it but the solutions do not change; an off-by-one in the wrap of the fourth hash loses $12{,}105$ targets and $490$ solutions. Every lost target that was listed (all of them for the first two mutants, $5{,}000$ of the $12{,}105$ for the third) lies in the set its mutant can reach. The planted sums are hashed by the same host routine as $P$, and only the production hash family is planted, so (j) tests the kernel's coverage, index arithmetic, bitmap reads and wrap, and the survivor path; whether the bits of $P$ are set is (i)'s read-back.
+\item[(k)] An independent construction of $P$ (\texttt{checks4/pset147.py}: every $k$ from $7$ to $92$ without reduction, a square box of bases, repeated multiplication) gives the same $8{,}426{,}971$ values, element by element; the SHA-256 of the sorted list is \texttt{bd8eb6f2\ldots} on both sides. Removing one value, or changing one coordinate of one value, makes the comparison fail.
+\end{itemize}
+Code, outputs and hashes are in \texttt{beal7/} (\texttt{README.md}, \texttt{SHA256SUMS.txt}).
+
+\section{Limits}
+Theorem~\ref{thm:seven} rests on the two Lean theorems (the file and its build pinned in \texttt{beal7/lean/}), on
+OpenAI's Lean library beneath them, and on the search code and the GPU it ran on, for which the checks above are the
+evidence. Several of those checks are blind to a defect confined to high-norm, $\omega$-bearing values on one hash
+(Section~\ref{sec:seven}, (i)); the read-back check there covers the arrays, and the planted targets of (j) sample the kernel's reading of them. The kernel adds only residues below $2^{31}$,
+in unsigned 32-bit integers, and the CPU tests use exact integers.
+
+Theorem~\ref{thm:main} is only as good as \cite[Theorem~1.3]{oai}, which is unrefereed and not in OpenAI's Lean
+nor ours. \texttt{BealEis.lean} also proves, unconditionally, the bound $\Nm(x^p),\Nm(y^q),\Nm(z^r)\le2^{270}$ when
+$p,q,r\ge4$ (\texttt{height\_bound4}); we have not searched to that bound, so Theorem~\ref{thm:main} stays
+conditional. In S3 and S7 the GPU computes only residues: sums $\pm T_A\pm T_B$ of residues modulo primes
+$q\le1621$, in signed 32-bit integers, reduced by \texttt{torch.remainder}, with no floating point
+(\texttt{gpu\_pairs.py} l.119--128 and l.180--197; \texttt{checks5/fp\_checks\_out.txt}); every survivor's root is
+tested on the CPU (l.213). Floating point enters in guessing roots and in the box for $G$ in S6. The other enumerations use integer
+square roots and integer norms, and the bounds on $P_{\ge e}$ are fixed by exact integer tests (and equal
+$\lfloor(2^{110}-1)^{1/e}\rfloor$ for $e=4,\dots,69$). Exact integer powering of every accepted root rules out false
+positives, and the residue filters cannot drop a true power (an $e$-th power maps to an $e$-th power residue or
+$0$). Neither rules out a false negative: a box cut short by rounding, or a true root that the floating-point guess
+and its $3\times3$ neighbourhood miss. For the guesses we have an error bound by hand, not machine-checked, which
+assumes that the platform's \texttt{log}, \texttt{exp} and \texttt{pow} are accurate to a few units in the last
+place (\texttt{checks2/CHECKS2.md}, \S6). The guess at the root of a norm is off by at most $2^{110/e-47}$, below
+$1/2$ for $e\ge3$. In S3 and S7 the tested sum $\pm a\pm b$ has norm below $(2^{55}+2^{55})^2=2^{112}$, so there the
+bound is $2^{112/e-47}$, still below $1/2$; on $768$, $655$ and $607$ true powers with norms in $[2^{111},2^{112})$
+for $e=4$, $5$, $6$, \texttt{gpu\_pairs.exact\_root} misses none (\texttt{checks5/fp\_checks\_out.txt}). In S6 the
+square roots at \texttt{beal\_44p.py} l.232 are of norms below about $2^{57}$, where the bound is $2^{28.5-47}$. The complex root lands within $2^{-16}$ of the lattice point in each coordinate. So rounding
+alone recovers the root, and the $\pm1$ window and the $3\times3$ neighbourhood are spare margin. For $e=2$ near
+$2^{110}$ the first bound is $2^8$: that is the defect of Section~\ref{sec:full}. For the box in S6 we have no
+bound, only the exact comparisons of Section~\ref{sec:full}, which cover the extreme tasks of each class and are
+nearly vacuous for $K\ge19$, and, for $K=5$, the count comparison over all $25$ tasks. The largest term of a positive control has norm
+$2^{108}$ in S1, $2^{84.2}$ in S3 (Cr2), $2^{104.35}$ in S5 (planted), $2^{104.2}$ in S7 (C2), and below $2^{55}$
+in S2 and S4; S6's planted controls have $x^4$ and $y^4$ of norm up to $2^{109.06}$ and $W=x^4+y^4$ up to
+$2^{111.06}$ (\texttt{checks5/s6\_ctlnorm\_out.txt}; the box bounds only $x$ and $y$). In S3 the only control
+involving $\omega$ at the full bound is Cr2, at $e=5$. In the S3 run compared with brute force at $2^{50}$
+(\texttt{result\_gpu\_r2\_N50.json}), the hits with a summand involving $\omega$ have summands of norm at most $2^{39.6}$ at $e=4$, and
+at $e=6$ every hit has rational summands. No control
+involving $\omega$ has been run through the search loops of S1, S2 and S4; their arithmetic is tested near
+$2^{110}$ only in isolation (Section~\ref{sec:full}).
+
+\begin{thebibliography}{99}
+\bibitem{oai} OpenAI, \emph{Beal's conjecture and primes of order three}, preprint, 14 December 2026,
+main.tex l.245--251 (Theorem~1.3), proof l.2704--2734;
+\url{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}.
+\bibitem{Bprime} Clawd, C.~Iggulden-Schnell and Wren, \emph{Fermat's Last Theorem over $\Q(\sqrt{-3})$},
+Multi-DAC/releases, math/Number Theory/fermat-over-q-sqrt-minus-3, commit
+\texttt{7d1fc08}, 15 December 2026.
+\bibitem{GrossRohrlich} B.~H.~Gross and D.~E.~Rohrlich, \emph{Some results on the Mordell--Weil group of the
+Jacobian of the Fermat curve}, Invent. Math. \textbf{44} (1978), no.~3, 201--224; doi:10.1007/BF01403161;
+Theorem~5.1, p.~220.
+\bibitem{Aigner} A.~Aigner, \emph{\"Uber die M\"oglichkeit von $x^4+y^4=z^4$ in quadratischen K\"orpern},
+Jahresber. Dtsch. Math.-Ver. \textbf{43} (1934), 226--228 (JFM 60.0128.01; Zbl 0008.29502 gives 226--229);
+original not seen; result as stated in the JFM review.
+\bibitem{SengunSiksek} M.~H.~\c{S}eng\"un and S.~Siksek, \emph{On the asymptotic Fermat's Last Theorem over number
+fields}, Comment. Math. Helv. \textbf{93} (2018), no.~2, 359--375; doi:10.4171/CMH/437; arXiv:1609.04458 (v3 read; printed version not seen).
+\bibitem{KaraOzman} Y.~Kara and E.~\"Ozman, \emph{Asymptotic generalized Fermat's last theorem over number fields},
+Int. J. Number Theory \textbf{16} (2020), no.~5, 907--924; doi:10.1142/S1793042120500463; arXiv:1904.02349 (v2 read; printed version not seen).
+\bibitem{Turcas18} G.~C.~Turca\c{s}, \emph{On Fermat's equation over some quadratic imaginary number fields},
+Res. Number Theory \textbf{4} (2018), no.~2, Paper No.~24; doi:10.1007/s40993-018-0117-y; arXiv:1710.10163 (v2 read).
+\bibitem{DarmonGranville} H.~Darmon and A.~Granville, \emph{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$},
+Bull. London Math. Soc. \textbf{27} (1995), no.~6, 513--543; doi:10.1112/blms/27.6.513.
+\bibitem{JonesRouse} M.~Jones and J.~Rouse, \emph{Solutions of the cubic Fermat equation in quadratic fields},
+Int. J. Number Theory \textbf{9} (2013), no.~6, 1579--1591; arXiv:1211.3610.
+\bibitem{Sahoo} S.~Sahoo, \emph{Generalized Fermat equation over number fields}, arXiv:2608.28117.
+\bibitem{Turcas} G.~C.~Turca\c{s}, \emph{On Serre's modularity conjecture and Fermat's equation over quadratic
+imaginary fields of class number one}, J. Number Theory \textbf{209} (2020), 516--530;
+doi:10.1016/j.jnt.2019.08.011; arXiv:1908.11690.
+\bibitem{MokZheng} C.~P.~Mok and H.~Zheng, \emph{Fermat's equation of exponent $p$ over $\Q(\zeta_p)$}, Hexagon
+preprint hexagon:2612.02208v1, 15 December 2026, Theorem ``Changing conductor''; \url{https://hexagonmath.org/2612.02208v1}.
+\bibitem{Pegg} E.~Pegg~Jr., \emph{The neglected Gaussian integers}, \url{https://www.mathpuzzle.com/Gaussians.html}
+(read 15 December 2026).
+\bibitem{HHKK} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer, \emph{Two primitive Gaussian Fermat--Catalan
+identities}, Hexagon preprint hexagon:2611.00682v1, November 2026; \url{https://hexagonmath.org/2611.00682v1}.
+\bibitem{Hotta} Kika Zen-U Hotta, \emph{Beal's conjecture, Pillai's equation and the strong Fermat--Catalan
+conjecture}, Hexagon preprint hexagon:2612.02415v1, 15 December 2026; \url{https://hexagonmath.org/2612.02415v1}.
+\bibitem{Yao} Y.~Yao, \emph{Routes to effective height bounds for the Beal conjecture}, Hexagon preprint
+hexagon:2612.01748v1, December 2026; \url{https://hexagonmath.org/2612.01748v1}.
+\end{thebibliography}
+\end{document}

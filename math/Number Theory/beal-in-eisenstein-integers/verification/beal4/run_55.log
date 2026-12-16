@@ -1,0 +1,11 @@
+{5,5} LOGB=22 mutant=False: |S_K| = 3:1344, 4:402, 5:204, 7:90, 11:54, 13:42, 17:36, 19:36, 23:36, 29:36, 31:36, 37:36, 41:36, 43:36, 47:36, 53:36, 59:36, 61:36, 67:36; total 2604
+x elements: 15215058; built in 0.2s
+residue survivors 98597, exact hits 1327, search 370.7s
+unordered hits 569: primitive 6 (all-unit 6, with a non-unit 0); non-primitive 563
+  unit: (5, (0, -1), (1, 0), (-1, -1), (1, 1), (0, -1))
+  unit: (5, (1, 1), (1, 0), (0, 1), (0, -1), (1, 1))
+  unit: (4, (-1, -1), (-1, 0), (0, -1), (0, 1), (0, 1))
+  unit: (4, (0, 1), (-1, 0), (1, 1), (-1, -1), (-1, -1))
+positive control 8^5 + 8^5 = 16^4 (class 4) found: True
+DONE 11:31:18
+EXIT 0

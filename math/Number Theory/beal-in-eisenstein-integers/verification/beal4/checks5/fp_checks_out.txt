@@ -1,0 +1,11 @@
+[G] GPU loop dtypes (gpu_pairs.py l.157-194), evaluated on device cpu
+  mode 45: primes 13..373; TA dtype torch.int32, sum dtype torch.int32, remainder dtype torch.int32 (min 0), nonzero index dtype torch.int64; largest |sa*TA+sb*TB| <= 2*373-2 = 744 < 2^31: True
+  mode r2: primes 61..1621; TA dtype torch.int32, sum dtype torch.int32, remainder dtype torch.int32 (min 0), nonzero index dtype torch.int64; largest |sa*TA+sb*TB| <= 2*1621-2 = 3240 < 2^31: True
+  PLANTED float32 TA: sum dtype torch.float32, floating True
+[R] exact_root at the norms reached
+  gpu_pairs e=4, N(v) in [2^111, 2^112): tested 768 (edge elements 24), misses 0; MUTANT f32 misses 314 of 825; MUTANT off2 misses 769 of 769
+  gpu_pairs e=5, N(v) in [2^111, 2^112): tested 655 (edge elements 12), misses 0; MUTANT f32 misses 0 of 672; MUTANT off2 misses 701 of 701
+  gpu_pairs e=6, N(v) in [2^111, 2^112): tested 607 (edge elements 12), misses 0; MUTANT f32 misses 0 of 622; MUTANT off2 misses 610 of 610
+  beal_44p e=2, N(v) in [2^55, 2^57): tested 5024 (edge elements 24), misses 0; MUTANT f32 misses 3738 of 5024
+  beal_44p e=2, N(v) in [2^109, 2^110) (the known defect, perfect_exponents only): tested 1252, misses 48
+DONE

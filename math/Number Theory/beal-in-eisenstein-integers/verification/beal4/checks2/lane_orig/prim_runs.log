@@ -1,0 +1,219 @@
+=== prim_highnorm.py --n 60 --logn 110 
+prim_highnorm LOGN=110 seed=20261215 n=60 mutant=none
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^110-1, max |coord| = 2^55.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 18012 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^110, incl. 648 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 67745 near misses checked for rejection (1175 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 110) = floor((2^110-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^110: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [5] beal_44p.exact_root missed true power: e=2
+FAILURES: 5   (12s)
+RESULT: FAIL
+=== prim_highnorm.py --n 60 --logn 56 
+prim_highnorm LOGN=56 seed=20261215 n=60 mutant=none
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^56-1, max |coord| = 2^28.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 10024 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^56, incl. 318 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 37011 near misses checked for rejection (827 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 56) = floor((2^56-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^56: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+FAILURES: 0   (3s)
+RESULT: PASS
+=== prim_highnorm.py --n 60 --logn 110 --mutant root_f32
+prim_highnorm LOGN=110 seed=20261215 n=60 mutant=root_f32
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^110-1, max |coord| = 2^55.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 18012 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^110, incl. 648 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 67745 near misses checked for rejection (1175 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 110) = floor((2^110-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^110: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [1] beal_44m.exact_root missed true power: e=4
+  failures [95] beal_44p.exact_root missed true power: e=2
+  failures [95] beal_44p.exact_root missed true power: e=3
+  failures [1] beal_44p.exact_root missed true power: e=4
+  failures [1] gpu_pairs.exact_root missed true power: e=4
+FAILURES: 193   (12s)
+RESULT: FAIL
+=== prim_highnorm.py --n 60 --logn 56 --mutant root_f32
+prim_highnorm LOGN=56 seed=20261215 n=60 mutant=root_f32
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^56-1, max |coord| = 2^28.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 10024 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^56, incl. 318 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 37011 near misses checked for rejection (827 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 56) = floor((2^56-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^56: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [79] beal_44p.exact_root missed true power: e=2
+FAILURES: 79   (3s)
+RESULT: FAIL
+=== prim_highnorm.py --n 60 --logn 110 --mutant gcd_wrap64
+  (mutant text not in beal_eis.egcd; that module left unmutated)
+prim_highnorm LOGN=110 seed=20261215 n=60 mutant=gcd_wrap64
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^110-1, max |coord| = 2^55.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 18012 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^110, incl. 648 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 67745 near misses checked for rejection (1175 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 110) = floor((2^110-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^110: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [600] beal_44m.egcd raised RuntimeError('Euclid')
+  failures [600] beal_44p.egcd raised RuntimeError('Euclid')
+  failures [5] beal_44p.exact_root missed true power: e=2
+  failures [600] beal_55.egcd raised RuntimeError('Euclid')
+  failures [600] beal_one_small.egcd raised RuntimeError('Euclid')
+  failures [600] gpu_pairs.egcd raised RuntimeError('Euclid')
+FAILURES: 3005   (11s)
+RESULT: FAIL
+=== prim_highnorm.py --n 60 --logn 56 --mutant gcd_wrap64
+  (mutant text not in beal_eis.egcd; that module left unmutated)
+prim_highnorm LOGN=56 seed=20261215 n=60 mutant=gcd_wrap64
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^56-1, max |coord| = 2^28.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 10024 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^56, incl. 318 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 37011 near misses checked for rejection (827 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 56) = floor((2^56-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^56: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+FAILURES: 0   (3s)
+RESULT: PASS
+=== prim_highnorm.py --n 60 --logn 110 --mutant res_int32
+prim_highnorm LOGN=110 seed=20261215 n=60 mutant=res_int32
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^110-1, max |coord| = 2^55.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 18012 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^110, incl. 648 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 67745 near misses checked for rejection (1175 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 110) = floor((2^110-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^110: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [5] beal_44p.exact_root missed true power: e=2
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=109 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=109 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=13 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=13 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=157 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=157 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=181 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=181 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=193 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=193 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=229 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=229 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=241 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=241 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=277 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=277 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=313 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=313 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=337 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=337 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=349 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=349 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=37 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=37 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=373 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=373 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=61 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=61 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=73 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=73 power=5
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=97 power=1
+  failures [1] gpu_pairs.residues gpu_pairs 45 q=97 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1021 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1021 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1201 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1201 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1321 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1321 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1381 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1381 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1621 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=1621 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=181 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=181 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=241 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=241 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=421 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=421 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=541 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=541 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=601 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=601 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=61 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=61 power=5
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=661 power=1
+  failures [1] gpu_pairs.residues gpu_pairs r2 q=661 power=5
+FAILURES: 61   (12s)
+RESULT: FAIL
+=== prim_highnorm.py --n 60 --logn 56 --mutant res_int32
+prim_highnorm LOGN=56 seed=20261215 n=60 mutant=res_int32
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^56-1, max |coord| = 2^28.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 10024 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^56, incl. 318 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 37011 near misses checked for rejection (827 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 56) = floor((2^56-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^56: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+FAILURES: 0   (3s)
+RESULT: PASS
+=== prim_highnorm.py --n 60 --logn 110 --mutant res_r2
+prim_highnorm LOGN=110 seed=20261215 n=60 mutant=res_r2
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^110-1, max |coord| = 2^55.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 18012 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^110, incl. 648 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 67745 near misses checked for rejection (1175 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 110) = floor((2^110-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^110: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [5] beal_44p.exact_root missed true power: e=2
+  failures [1] beal_44p: bad split prime/root (37,11)
+  failures [1] beal_55 K=11: bad split prime/root (199,93)
+  failures [1] beal_55 K=13: bad split prime/root (157,13)
+  failures [1] beal_55 K=17: bad split prime/root (307,18)
+  failures [1] beal_55 K=19: bad split prime/root (457,134)
+  failures [1] beal_55 K=23: bad split prime/root (277,117)
+  failures [1] beal_55 K=29: bad split prime/root (523,61)
+  failures [1] beal_55 K=31: bad split prime/root (1117,121)
+  failures [1] beal_55 K=37: bad split prime/root (1777,630)
+  failures [1] beal_55 K=3: bad split prime/root (13,4)
+  failures [1] beal_55 K=41: bad split prime/root (1231,127)
+  failures [1] beal_55 K=43: bad split prime/root (1291,347)
+  failures [1] beal_55 K=47: bad split prime/root (1129,388)
+  failures [1] beal_55 K=4: bad split prime/root (37,11)
+  failures [1] beal_55 K=53: bad split prime/root (3499,157)
+  failures [1] beal_55 K=59: bad split prime/root (1063,344)
+  failures [1] beal_55 K=5: bad split prime/root (61,14)
+  failures [1] beal_55 K=61: bad split prime/root (733,308)
+  failures [1] beal_55 K=67: bad split prime/root (2011,206)
+  failures [1] beal_55 K=7: bad split prime/root (127,20)
+  failures [1] beal_one_small: bad split prime/root (181,49)
+  failures [1] gpu_pairs 45: bad split prime/root (37,11)
+  failures [1] gpu_pairs r2: bad split prime/root (181,49)
+FAILURES: 28   (12s)
+RESULT: FAIL
+=== prim_highnorm.py --n 60 --logn 56 --mutant res_r2
+prim_highnorm LOGN=56 seed=20261215 n=60 mutant=res_r2
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^56-1, max |coord| = 2^28.21, agree with Python-int (a + b r)^p mod q
+[2] exact_root: 10024 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^56, incl. 318 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 37011 near misses checked for rejection (827 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 56) = floor((2^56-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^56: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [1] beal_44p: bad split prime/root (37,11)
+  failures [1] beal_55 K=11: bad split prime/root (199,93)
+  failures [1] beal_55 K=13: bad split prime/root (157,13)
+  failures [1] beal_55 K=17: bad split prime/root (307,18)
+  failures [1] beal_55 K=19: bad split prime/root (457,134)
+  failures [1] beal_55 K=23: bad split prime/root (277,117)
+  failures [1] beal_55 K=29: bad split prime/root (523,61)
+  failures [1] beal_55 K=31: bad split prime/root (1117,121)
+  failures [1] beal_55 K=37: bad split prime/root (1777,630)
+  failures [1] beal_55 K=3: bad split prime/root (13,4)
+  failures [1] beal_55 K=41: bad split prime/root (1231,127)
+  failures [1] beal_55 K=43: bad split prime/root (1291,347)
+  failures [1] beal_55 K=47: bad split prime/root (1129,388)
+  failures [1] beal_55 K=4: bad split prime/root (37,11)
+  failures [1] beal_55 K=53: bad split prime/root (3499,157)
+  failures [1] beal_55 K=59: bad split prime/root (1063,344)
+  failures [1] beal_55 K=5: bad split prime/root (61,14)
+  failures [1] beal_55 K=61: bad split prime/root (733,308)
+  failures [1] beal_55 K=67: bad split prime/root (2011,206)
+  failures [1] beal_55 K=7: bad split prime/root (127,20)
+  failures [1] beal_one_small: bad split prime/root (181,49)
+  failures [1] gpu_pairs 45: bad split prime/root (37,11)
+  failures [1] gpu_pairs r2: bad split prime/root (181,49)
+FAILURES: 23   (3s)
+RESULT: FAIL

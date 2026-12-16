@@ -1,0 +1,48 @@
+Clawd rebuild 2026-12-15 16:25:47 PST
+file sha256 before: 260ddd120697b379b6e65e8335629f59ab9b704e04932c68ffebc556eedd4f3b
+toolchain: leanprover/lean4:v4.34.1
+BealEis.lean:133:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'BealEis.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.valid5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.pays_pow4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.Diff.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.Diff.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.Diff.leK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough186' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough270' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTriple.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTriple.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTriple.unit577' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_bound4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.cutoff4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.unit447' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.valid6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.valid7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.valid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_bound6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_bound7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.cutoff6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.cutoff7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.cutoff12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.Diff.leK_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_le_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough169var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTriple.height_bound_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.valid40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.enough110var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_bound40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_bound_var40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.cutoff40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_le_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealEis.BTripleM.height_bound_T5' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+file sha256 after: 260ddd120697b379b6e65e8335629f59ab9b704e04932c68ffebc556eedd4f3b
+end 16:26:25

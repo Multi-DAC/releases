@@ -1,0 +1,2 @@
+verify7: 994 hits re-checked exactly (reps, bounds, X + Y = Z, gcd); primitive 4, primitive all-unit 4, PRIMITIVE NON-UNIT 0; search7 classification agrees on every hit
+unit relations: brute over 36 pairs 12, search7 kernel list 12, EQUAL

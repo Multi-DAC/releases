@@ -1,0 +1,6 @@
+== tampered Z:
+AssertionError: ('power', (1, 16384), (0, 4), 7)
+== tampered prim:
+AssertionError: ('classification differs', {'kind': 'PP', 'i': 44, 'j': 44, 'X': [0, 8192], 'Y': [0, 8192], 'Z': [0, 16384], 'repX': [[[0, 2], 13]], 'repY': [[[0, 2], 13]], 'repZ': [[[0, 4], 7]], 'primitive': True, 'all_unit': False})
+== tampered rep:
+AssertionError: ('bounds', (0, 8192), (0, 2), 6)

@@ -1,0 +1,11 @@
+== fam on, L=80
+LOGN gpu 80 brute 80; mutant '' nofam False
+|P|: gpu 14013 brute 14013; only-gpu 0 only-brute 0
+ordered solutions: gpu 23197 brute 23197; only-gpu 0 only-brute 0
+IDENTICAL
+unit relations found 12 vs 36-pair brute 12: OK
+planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+family: kernel {'PP': 1757, 'PN': 3682, 'PZ': 166, 'ZZ': 0} expected {'PP': 1757, 'PN': 3682, 'PZ': 166, 'ZZ': 0}; ordered family total 22096
+hits: 369; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 1113
+verify7: 369 hits re-checked exactly (reps, bounds, X + Y = Z, gcd); primitive 4, primitive all-unit 4, PRIMITIVE NON-UNIT 0; search7 classification agrees on every hit
+unit relations: brute over 36 pairs 12, search7 kernel list 12, EQUAL

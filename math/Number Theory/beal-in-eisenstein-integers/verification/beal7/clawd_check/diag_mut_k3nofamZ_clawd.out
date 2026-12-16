@@ -1,0 +1,11 @@
+KMAX 92
+pass 1: distinct halves of even P values 2106817 4s
+pass 2: |D| = 274 17s
+D up to conjugation: 194
+run hits with X == Y (canonical): 191
+only in my enumeration: 3 [(0, 576460752303423488), (0, 9223372036854775808), (0, 2361183241434822606848)]
+only in the run: 0 []
+max norm in D: 2^146.000
+DIFFERENT total 17s
+off-diagonal class 2X + (-X) = X: |E| = 241 pairs up to conj: 172 missing from run: 0
+OFFDIAG EQUAL-SUBSET total 26s

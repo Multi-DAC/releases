@@ -1,0 +1,11 @@
+C1 LOGB4=40: elements 14838, classes 20, S_K == definition for all K: True []  (0s)
+C1 LOGB4=56: elements 237720, classes 20, S_K == definition for all K: True []  (4s)
+C2 LOGB4=32 lemma-path vs brute (found/expected per K, nonempty K only): 5:24/24 7:24/24 11:24/24; all equal: True
+C3 planted candidates built (8s)
+C3 planted per K: 9:8 5:168 7:120 11:48 13:24 17:24 19:24 23:24 31:24 43:24 47:24
+C3 case tally: {"total": 512, "mixed_a": 0, "nonunit_c": 216, "both_nonunit_c": 216, "mixed_a_and_nonunit_c": 0, "maxN4_log2": 104.34864436570646}
+[C3 real lemma path LOGB4=110] planted found 512/512; per K: 9:8/8 5:168/168 7:120/120 11:48/48 13:24/24 17:24/24 19:24/24 23:24/24 31:24/24 43:24/24 47:24/24  (13s)
+[MUTANT noK5] planted found 344/512; per K: 9:8/8 5:0/168 7:120/120 11:48/48 13:24/24 17:24/24 19:24/24 23:24/24 31:24/24 43:24/24 47:24/24  (18s)
+[MUTANT unitc (c = 1 only)] planted found 296/512; per K: 9:8/8 5:48/168 7:48/120 11:24/48 13:24/24 17:24/24 19:24/24 23:24/24 31:24/24 43:24/24 47:24/24  (18s)
+[MUTANT samea (pairs only within equal a)] planted found 512/512; per K: 9:8/8 5:168/168 7:120/120 11:48/48 13:24/24 17:24/24 19:24/24 23:24/24 31:24/24 43:24/24 47:24/24  (19s)
+DONE 14:36:22

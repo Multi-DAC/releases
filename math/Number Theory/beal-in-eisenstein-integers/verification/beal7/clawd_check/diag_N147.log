@@ -1,0 +1,11 @@
+START 2026-12-15 14:53:48 pid=9716 cmd=python -I -u clawd_check\diag_class.py run_N147_final.json 147
+     0s KMAX 92
+     4s pass 1: distinct halves of even P values 2106817 3s
+    18s pass 2: |D| = 274 18s
+    18s D up to conjugation: 194
+    18s run hits with X == Y (canonical): 194
+    18s only in my enumeration: 0 []
+    18s only in the run: 0 []
+    18s max norm in D: 2^146.000
+    18s EQUAL total 18s
+DONE exit=0 2026-12-15 14:54:07 total=19s

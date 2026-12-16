@@ -1,0 +1,2 @@
+[MUTANT a=7 dropped from S_9] C1 S_K == definition for all K: False; classes differing (K, missing): [(9, 6)]
+[MUTANT c = 1 only] C1 S_K == definition for all K: False; classes differing (K, missing): [(4, 90), (6, 24), (9, 6), (5, 48), (7, 18)]

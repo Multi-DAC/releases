@@ -1,0 +1,18 @@
+drop3: 8187032 values; of these 1041 keep their k=3 bit through a collision with a kept value
+hits: base 1031, mutant 786; lost 245; mutant-only 0
+PREDICTED mutant hit set: 786 hits; equal to the actual mutant hit set: True
+lost hits whose Z is in drop3: 245 of 245
+lost hits: floor(log2 N(Z)) range [110]..[146]; kinds {'PP': 77, 'PN': 110, 'PZ': 58, 'ZZ': 0}
+ordered solutions from hits: base 3240, mutant 2320, lost 920
+mutant primitive non-unit hits: 0; primitive all-unit: 4
+planted: X = (2w)^70 = (0, 1180591620717411303424), Z = (2w^2)^71 = (0, 2361183241434822606848), N(Z) = 2^142; X in P True, Z in P True
+  in base hits: 1 [('PP', 2130115, 2130115, [[[-2, -2], 71]])]
+  Z in drop3: True; h3(Z) shared with a kept value: False; PREDICTED lost: True; in mutant hits: 0
+  (2w)^7+(2w)^7=(2w^2)^8 Z in drop3: False; in mutant hits: True
+family per kind: expected (unmutated) / PREDICTED under mutant / mutant kernel count:
+  PP: 1274720 / 33329 / 33329  pred==kernel  MISMATCH (coverage control fires)
+  PN: 2552782 / 69955 / 69955  pred==kernel  MISMATCH (coverage control fires)
+  PZ: 3328 / 617 / 617  pred==kernel  MISMATCH (coverage control fires)
+  ZZ: 0 / 0 / 0  pred==kernel  MATCH
+unit control ok: True; planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}; survivors base 33829 mutant 1755
+done 77s

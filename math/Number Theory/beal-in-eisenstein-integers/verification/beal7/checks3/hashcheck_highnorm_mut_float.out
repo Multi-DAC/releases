@@ -1,0 +1,26 @@
+Q [268435399, 2147483647, 2147482621, 2147283599] R [160826295, 987654321, 1597334677, 1103515245] (equal to run_N147_final.json)
+|P| 8426971, Pos 4210887, Zero 5197; build 32s
+max coordinate bit length in P: 74
+search arrays 64s
+|S| = 8425926 (N > 2^110: 8191184; B != 0: 8421774; both: 8187032); not in S: 1045
+reps to recompute: 9306802; m values [0, 7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]
+hash k=1: Q=268435399 R=160826295: my recomputation vs search array (allv order): 8695126 mismatches of 9306802 reps; bitmap bit unset for 8426766
+hash k=2: Q=2147483647 R=987654321: my recomputation vs search array (allv order): 8695126 mismatches of 9306802 reps; bitmap bit unset for 8661529
+hash k=3: Q=2147482621 R=1597334677: my recomputation vs search array (allv order): 8695126 mismatches of 9306802 reps; bitmap bit unset for 8660940
+hash k=4: Q=2147283599 R=1103515245: my recomputation vs search array (allv order): 8695126 mismatches of 9306802 reps; bitmap bit unset for 8661296
+  k=1 Hpos: 4210887 entries in S compared, 3949842 mismatches
+  k=1 Hconj: 4210887 entries in S compared, 3949815 mismatches
+  k=1 Hzero: 4152 entries in S compared, 3150 mismatches
+  k=2 Hpos: 4210887 entries in S compared, 3949842 mismatches
+  k=2 Hconj: 4210887 entries in S compared, 3949815 mismatches
+  k=2 Hzero: 4152 entries in S compared, 3150 mismatches
+  k=3 Hpos: 4210887 entries in S compared, 3949842 mismatches
+  k=3 Hconj: 4210887 entries in S compared, 3949815 mismatches
+  k=3 Hzero: 4152 entries in S compared, 3150 mismatches
+  k=4 Hpos: 4210887 entries in S compared, 3949842 mismatches
+  k=4 Hconj: 4210887 entries in S compared, 3949815 mismatches
+  k=4 Hzero: 4152 entries in S compared, 3150 mismatches
+kernel emulation (uint32 add + conditional subtract) on 1031 base hits x 4 hashes: 1012 mismatches; conditional subtract taken [511, 514, 539, 498]
+  largest N(Z) among base hits: 2^146
+examples: [(1, (9025109746509626771607, 15343197108191551535112), 145719705, 209749681), (1, (8902608036933388280985, 15355537706984656024712), 76097394, 111949186), (1, (8841099298792249706112, 15361245765029845080576), 166200896, 172421555), (2, (9025109746509626771607, 15343197108191551535112), 953509224, 304174934), (2, (8902608036933388280985, 15355537706984656024712), 1058884766, 2045354359), (2, (8841099298792249706112, 15361245765029845080576), 230583933, 1806030167)]
+MUTANT=float TOTAL MISMATCHES 100803275 -> FAIL  101s

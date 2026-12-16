@@ -1,0 +1,28 @@
+search7 start 2026-12-15 14:25:45 args {'logn': 40, 'out': 'ctl_N40_h1', 'nofam': False, 'mutant': '', 'frac': 1.0, 'chunk': 64, 'resume': False, 'listall': False, 'hashset': 1}
+  m= 7: N(a) <= 52, 192 non-unit bases, 192 new values
+  m= 8: N(a) <= 32, 114 non-unit bases, 57 new values
+  m= 9: N(a) <= 21, 78 non-unit bases, 26 new values
+  m=10: N(a) <= 16, 54 non-unit bases, 27 new values
+  m=11: N(a) <= 12, 36 non-unit bases, 36 new values
+  m=12: N(a) <= 10, 30 non-unit bases, 4 new values
+  m=13: N(a) <= 8, 24 non-unit bases, 24 new values
+  m=15: N(a) <= 6, 12 non-unit bases, 4 new values
+  m=17: N(a) <= 5, 12 non-unit bases, 12 new values
+  m=19: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=23: N(a) <= 3, 6 non-unit bases, 6 new values
+  m=25: N(a) <= 3, 6 non-unit bases, 6 new values
+|P| = 412 (distinct values incl. 6 units); K = 25; M = [7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25]; build 0.0s
+Pos 183, Zero 46, Neg 183 (= Pos, conj-closure checked exactly)
+hashes+bitmaps 3.3s; Q [267657679, 2144150303, 2139705863, 2136372529]; R [191196401, 1531548275, 1528373675, 1525992722]; bitmap densities ['1.539e-06', '1.922e-07', '1.925e-07', '1.929e-07']
+family partner arrays 0.0s; expected family pairs per kind {'PP': 37, 'PN': 96, 'PZ': 22, 'ZZ': 0}
+total pairs in domain 4.317100e+04 (ordered pairs |P|^2 = 1.697440e+05)
+kind PP done: family pairs found 37, expected 37, MATCH
+kind PN done: family pairs found 96, expected 96, MATCH
+kind PZ done: family pairs found 22, expected 22, MATCH
+kind ZZ done: family pairs found 0, expected 0, MATCH
+GPU loop 0.0s; pairs 4.317100e+04 of 4.317100e+04; rate 4.317e+13/s; survivors 110; exact hits 110
+unit relations found 12 vs 36-pair brute 12: OK
+planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': True}
+family: kernel {'PP': 37, 'PN': 96, 'PZ': 22, 'ZZ': 0} expected {'PP': 37, 'PN': 96, 'PZ': 22, 'ZZ': 0}; ordered family total 588
+hits: 110; primitive 4 (all-unit 4, NON-UNIT 0); ordered solutions from hits 327
+DONE 14:25:48 total 3.5s

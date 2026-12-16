@@ -1,0 +1,11 @@
+mode r2 LOGN=110 mutant=False: |A| = 6154, |B| = 6955, combos [(1, 1), (-1, 1), (1, -1)], exps [4, 5, 6], primes [61, 181, 241, 421, 541, 601, 661, 1021, 1201, 1321, 1381, 1621], setup 3.3s
+  combo 0 done: survivors so far 61, 0.3s
+  combo 1 done: survivors so far 6596, 0.6s
+  combo 2 done: survivors so far 13129, 0.8s
+first-pass residues 1.284e+08 (x 3 exps), survivors 13129, GPU 0.8s
+exact hits 22: primitive 3 (all-unit 3, non-unit 0); non-primitive 19; total 4.1s
+positive control 16^6 + 2^24 = 32^5 found: True
+DONE 15:02:30
+--- gpu_ctl_r2 mutant=r181: rows {(6, 'Cr2a'): 10161, (6, 'rat'): 154, (6, 'full'): 199691, (None, 'Cr2a'): 30816, (None, 'Cr2b'): 30824, (None, 'rat'): 947, (None, 'full'): 435081}
+  Cr2 omega-bearing N(a) = 2^84.. a = (-5473473904043, -3001600798200), b = (3001600798200, -2471873105843): found False
+  rational 16^6 + 2^24 = 32^5: found True

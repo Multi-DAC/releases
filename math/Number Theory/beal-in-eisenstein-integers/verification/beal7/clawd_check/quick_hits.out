@@ -1,0 +1,7 @@
+hits 1031 X+Y=Z failures 0
+largest term norm in hits: 2^146.000
+hits with a non-rational term: 798
+hits with a term of norm > 2^110: 388
+control 2^70 + 2^70 = 2^71 (norm 2^142) FOUND | norm Z = 2^142.0
+control (2w)^70 + (2w)^70 = (2w^2)^71 (norm 2^142) FOUND | norm Z = 2^142.0
+control NEGATIVE: 2^70 + w 2^70 = -w^2 2^70 is the excluded family, so it must be MISSING MISSING | norm Z = 2^140.0

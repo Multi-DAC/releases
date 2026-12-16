@@ -1,0 +1,14 @@
+prim_highnorm LOGN=110 seed=777 n=60 mutant=none
+[0] prime lists: 23 lists, 208 (q, r) pairs: q prime, q = 1 mod 3, r^2 + r + 1 = 0 mod q
+[0] residue tables: 196 tables equal {x^e mod q} (0 included)
+[1] residues: 77648 residue values at N in (X - X/2^20, X], X = 2^110-1, max |coord| = 2^55.21, agree with Python-int (a + b r)^p mod q
+  FAIL: beal_44p.exact_root missed true power: e=2 x=(-150417739, 40234496) N(x)=30296292792370681
+  FAIL: beal_44p.exact_root missed true power: e=2 x=(-178425486, -150439163) N(x)=27625415046768547
+  FAIL: beal_44p.exact_root missed true power: e=2 x=(-189545905, -97969230) N(x)=26955953766558775
+  FAIL: beal_44p.exact_root missed true power: e=2 x=(-187813311, -51534126) N(x)=28250811097815411
+[2] exact_root: 18012 true e-th powers (e = 2..69, N(x) in [X_e/2, X_e], X_e = max N(x) with N(x)^e < 2^110, incl. 648 edge elements of the largest attained norm, rational/branch-cut and unit cases) checked for recovery; 67718 near misses checked for rejection (1175 near misses had a perfect-power norm and were skipped)
+[2b] gpu_pairs.max_norm(e, 110) = floor((2^110-1)^(1/e)) for e = 4..69; beal_44m.int_root_exact exact at the edge
+[3] egcd: 3600 calls (6 modules x 600 pairs: random pairs, pairs with a planted common factor of norm up to 2^60, unit multiples) at N close to 2^110: N(egcd) = gcd of minors, g divides both, primitivity verdict agrees
+  failures [4] beal_44p.exact_root missed true power: e=2
+FAILURES: 4   (12s)
+RESULT: FAIL

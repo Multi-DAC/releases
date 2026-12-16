@@ -1,0 +1,30 @@
+== plant_N147_s1
+real exact hits: run 1031 (1031 distinct), ref 1031 (1031 distinct); run-ref 0, ref-run 0; SAME
+family kernel counts: run {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}, ref {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}, expected {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}; SAME; run matches its expected: True
+primitive non-unit: run 0, ref 0; survivors run 1999564, ref 33829; |P| run 8426971 ref 8426971
+plant: n 24000, found exactly once 24000, missing 0, duplicates 0, extra hits on planted sums 1941363; missing by kind {}; by tag {}
+== kmut_droptile_N147_s1
+real exact hits: run 1031 (1031 distinct), ref 1031 (1031 distinct); run-ref 0, ref-run 0; SAME
+family kernel counts: run {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}, ref {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}, expected {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}; SAME; run matches its expected: True
+primitive non-unit: run 0, ref 0; survivors run 1999563, ref 33829; |P| run 8426971 ref 8426971
+plant: n 24000, found exactly once 23999, missing 1, duplicates 0, extra hits on planted sums 1941363; missing by kind {'PN': 1}; by tag {'lastcoltile': 1}
+== kmut_rowoff_N147_s1
+real exact hits: run 1031 (1031 distinct), ref 1031 (1031 distinct); run-ref 0, ref-run 0; SAME
+family kernel counts: run {'PP': 1210241, 'PN': 2423809, 'PZ': 3244, 'ZZ': 0}, ref {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}, expected {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}; DIFFERENT; run matches its expected: False
+primitive non-unit: run 0, ref 0; survivors run 1900817, ref 33829; |P| run 8426971 ref 8426971
+plant: n 24000, found exactly once 22905, missing 1095, duplicates 0, extra hits on planted sums 1843694; missing by kind {'PN': 387, 'PP': 389, 'PZ': 319}; by tag {'lastcoltile': 310, 'random': 327, 'rowchunk': 309, 'high': 67, 'diag': 12, 'grid': 30, 'wrap4': 9, 'edge': 4, 'far': 27}
+== kmut_wrapadd_N147_s1
+real exact hits: run 541 (541 distinct), ref 1031 (1031 distinct); run-ref 0, ref-run 490; DIFFERENT
+  lost real hit: ('PN', 1, 1)
+  lost real hit: ('PN', 3, 5)
+  lost real hit: ('PN', 4, 4)
+  lost real hit: ('PN', 4, 5)
+  lost real hit: ('PN', 5, 8)
+  lost real hit: ('PN', 9, 12)
+  lost real hit: ('PN', 13, 13)
+  lost real hit: ('PN', 23, 23)
+  lost real hit: ('PN', 26, 31)
+  lost real hit: ('PN', 27, 31)
+family kernel counts: run {'PP': 639369, 'PN': 1281352, 'PZ': 1670, 'ZZ': 0}, ref {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}, expected {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}; DIFFERENT; run matches its expected: False
+primitive non-unit: run 0, ref 0; survivors run 1987046, ref 33829; |P| run 8426971 ref 8426971
+plant: n 24000, found exactly once 11895, missing 12105, duplicates 0, extra hits on planted sums 1941361; missing by kind {'PN': 4282, 'PP': 4315, 'PZ': 3085, 'ZZ': 423}; by tag {'unit': 69, 'far': 769, 'lastcoltile': 3021, 'rowchunk': 3100, 'random': 3037, 'grid': 813, 'diag': 206, 'wrap4': 394, 'high': 691, 'edge': 5}

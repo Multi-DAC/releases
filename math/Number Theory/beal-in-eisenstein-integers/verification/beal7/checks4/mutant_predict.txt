@@ -1,0 +1,3 @@
+droptile: reachable planted 1; missing 1; missing within reachable 1; missing outside reachable 0; reachable but still found 0
+rowoff: reachable planted 1104; missing 1095; missing within reachable 1095; missing outside reachable 0; reachable but still found 9
+wrapadd: reachable planted 12183; missing 12105 (list truncated to 5000); of the listed 5000: within reachable 5000, outside reachable 0; reachable but still found >= 78 (count only)

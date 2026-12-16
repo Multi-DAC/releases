@@ -1,0 +1,26 @@
+Q [268435399, 2147483647, 2147482621, 2147283599] R [160826295, 987654321, 1597334677, 1103515245] (equal to run_N147_final.json)
+|P| 8426971, Pos 4210887, Zero 5197; build 32s
+max coordinate bit length in P: 74
+search arrays 47s
+|S| = 8425926 (N > 2^110: 8191184; B != 0: 8421774; both: 8187032); not in S: 1045
+reps to recompute: 9306802; m values [0, 7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]
+hash k=1: Q=268435399 R=160826295: my recomputation vs search array (allv order): 0 mismatches of 9306802 reps; bitmap bit unset for 0
+hash k=2: Q=2147483647 R=987654321: my recomputation vs search array (allv order): 0 mismatches of 9306802 reps; bitmap bit unset for 0
+hash k=3: Q=2147482621 R=1597334677: my recomputation vs search array (allv order): 0 mismatches of 9306802 reps; bitmap bit unset for 0
+hash k=4: Q=2147283599 R=1103515245: my recomputation vs search array (allv order): 0 mismatches of 9306802 reps; bitmap bit unset for 0
+  k=1 Hpos: 4210887 entries in S compared, 0 mismatches
+  k=1 Hconj: 4210887 entries in S compared, 0 mismatches
+  k=1 Hzero: 4152 entries in S compared, 0 mismatches
+  k=2 Hpos: 4210887 entries in S compared, 0 mismatches
+  k=2 Hconj: 4210887 entries in S compared, 0 mismatches
+  k=2 Hzero: 4152 entries in S compared, 0 mismatches
+  k=3 Hpos: 4210887 entries in S compared, 0 mismatches
+  k=3 Hconj: 4210887 entries in S compared, 0 mismatches
+  k=3 Hzero: 4152 entries in S compared, 0 mismatches
+  k=4 Hpos: 4210887 entries in S compared, 0 mismatches
+  k=4 Hconj: 4210887 entries in S compared, 0 mismatches
+  k=4 Hzero: 4152 entries in S compared, 0 mismatches
+kernel emulation (uint32 add + conditional subtract) on 1031 base hits x 4 hashes: 2084 mismatches; conditional subtract taken [0, 0, 0, 0]
+  largest N(Z) among base hits: 2^146
+examples: []
+MUTANT=noreduce TOTAL MISMATCHES 2084 -> FAIL  85s

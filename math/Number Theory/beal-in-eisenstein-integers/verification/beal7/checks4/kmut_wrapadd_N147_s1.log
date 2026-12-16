@@ -1,0 +1,70 @@
+search7 start 2026-12-15 17:10:53 args {'logn': 147, 'out': 'kmut_wrapadd_N147_s1', 'nofam': False, 'mutant': '', 'frac': 1.0, 'chunk': 2048, 'resume': False, 'listall': False, 'hashset': 0, 'plant': 24000, 'seed': 1, 'kmutant': 'wrapadd', 'cap': 4194304}
+  m= 7: N(a) <= 2097152, 7607742 non-unit bases, 7607742 new values
+  m= 8: N(a) <= 339958, 1233288 non-unit bases, 616638 new values
+  m= 9: N(a) <= 82570, 299502 non-unit bases, 99828 new values
+  m=10: N(a) <= 26615, 96576 non-unit bases, 48263 new values
+  m=11: N(a) <= 10540, 38244 non-unit bases, 38235 new values
+  m=12: N(a) <= 4870, 17688 non-unit bases, 2897 new values
+  m=13: N(a) <= 2534, 9192 non-unit bases, 9186 new values
+  m=15: N(a) <= 891, 3234 non-unit bases, 1052 new values
+  m=17: N(a) <= 400, 1452 non-unit bases, 1452 new values
+  m=19: N(a) <= 213, 762 non-unit bases, 762 new values
+  m=23: N(a) <= 83, 294 non-unit bases, 294 new values
+  m=25: N(a) <= 58, 204 non-unit bases, 190 new values
+  m=29: N(a) <= 33, 114 non-unit bases, 114 new values
+  m=31: N(a) <= 26, 84 non-unit bases, 84 new values
+  m=37: N(a) <= 15, 48 non-unit bases, 48 new values
+  m=41: N(a) <= 12, 36 non-unit bases, 36 new values
+  m=43: N(a) <= 10, 30 non-unit bases, 30 new values
+  m=47: N(a) <= 8, 24 non-unit bases, 24 new values
+  m=53: N(a) <= 6, 12 non-unit bases, 12 new values
+  m=59: N(a) <= 5, 12 non-unit bases, 12 new values
+  m=61: N(a) <= 5, 12 non-unit bases, 12 new values
+  m=67: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=71: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=73: N(a) <= 4, 12 non-unit bases, 12 new values
+  m=79: N(a) <= 3, 6 non-unit bases, 6 new values
+  m=83: N(a) <= 3, 6 non-unit bases, 6 new values
+  m=89: N(a) <= 3, 6 non-unit bases, 6 new values
+|P| = 8426971 (distinct values incl. 6 units); K = 92; M = [7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]; build 15.8s
+Pos 4210887, Zero 5197, Neg 4210887 (= Pos, conj-closure checked exactly)
+PLANT: 24000 planted pairs drawn in 0.4s; strata {"n": 24000, "seed": 1, "per_kind": {"PP": 8514, "PN": 8448, "PZ": 6214, "ZZ": 824}, "per_tag": {"rowchunk": 6174, "lastcoltile": 6174, "grid": 1604, "far": 1600, "high": 1400, "edge": 23, "unit": 160, "diag": 445, "wrap4": 400, "random": 6021}, "rejected": {"family": 2, "sum_in_P": 4, "invalid_index": 3}, "far_ratio_gt_2^60": 1989, "far_ratio_gt_2^60_and_big_side_gt_2^80": 1987, "both_norms_gt_2^110": 20956, "omega_bearing_both": 16830, "omega_note": "omega-bearing: value is not an associate of a rational integer (A != 0, B != 0, A != B)", "omega_both_and_high_gt_2^110": 15618, "unit_term": 175, "wrap_k": [12210, 12137, 12224, 12183], "wrap_all4": 2022, "max_logN": 146.99999518448462, "coverage": {"PP": {"row_chunks_hit": 2057, "row_chunks_total": 2057, "col_bands64_hit": 64, "pairs_in_last_col_tile_of_their_chunk": 2065}, "PN": {"row_chunks_hit": 2057, "row_chunks_total": 2057, "col_bands64_hit": 64, "pairs_in_last_col_tile_of_their_chunk": 2064}, "PZ": {"row_chunks_hit": 2057, "row_chunks_total": 2057, "col_bands64_hit": 64, "pairs_in_last_col_tile_of_their_chunk": 2144}, "ZZ": {"row_chunks_hit": 3, "row_chunks_total": 3, "col_bands64_hit": 64, "pairs_in_last_col_tile_of_their_chunk": 56}}}
+hashes+bitmaps 16.6s; Q [268435399, 2147483647, 2147482621, 2147283599]; R [160826295, 987654321, 1597334677, 1103515245]; bitmap densities ['0.03099', '0.003928', '0.003928', '0.003928']
+family partner arrays 21.7s; expected family pairs per kind {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}
+KERNEL MUTANT wrapadd: applied at {'kinds': None, 'r0': None, 'desc': 'hash-4 modular add off by one on wrap, all kinds'}
+total pairs in domain 1.775347e+13 (ordered pairs |P|^2 = 7.101384e+13)
+  PP rows 540672/4210887: pairs 2.1305e+12 (12.00%), survivors 4839, hits 87, fam 79253, 30s, rate 7.090e+10/s, ETA 220s
+  PP rows 1179648/4210887: pairs 4.2716e+12 (24.06%), survivors 9491, hits 93, fam 175587, 60s, rate 7.105e+10/s, ETA 190s
+  PP rows 1994752/4210887: pairs 6.4102e+12 (36.11%), survivors 14249, hits 100, fam 300008, 90s, rate 7.109e+10/s, ETA 160s
+  PP rows 3403776/4210887: pairs 8.5401e+12 (48.10%), survivors 19479, hits 108, fam 515459, 120s, rate 7.105e+10/s, ETA 130s
+kind PP done: family pairs found 639369, expected 1274720, MISMATCH
+  PN rows 450560/4210887: pairs 1.0662e+13 (60.05%), survivors 227002, hits 291, fam 132372, 150s, rate 7.097e+10/s, ETA 100s
+  PN rows 1064960/4210887: pairs 1.2783e+13 (72.00%), survivors 512430, hits 302, fam 317523, 181s, rate 7.066e+10/s, ETA 70s
+  PN rows 1789952/4210887: pairs 1.4801e+13 (83.37%), survivors 850821, hits 318, fam 538091, 211s, rate 7.017e+10/s, ETA 42s
+  PN rows 2879488/4210887: pairs 1.6845e+13 (94.88%), survivors 1359834, hits 324, fam 871637, 242s, rate 6.960e+10/s, ETA 13s
+kind PN done: family pairs found 1281352, expected 2552782, MISMATCH
+kind PZ done: family pairs found 1670, expected 3328, MISMATCH
+kind ZZ done: family pairs found 0, expected 0, MATCH
+GPU loop 264.0s; pairs 1.775347e+13 of 1.775347e+13; rate 6.725e+10/s; survivors 1987046; exact hits 541
+PLANT RESULT: 24000 planted; found exactly once 11895; missing 12105 (by kind {'PN': 4282, 'PP': 4315, 'PZ': 3085, 'ZZ': 423}; by tag {'unit': 69, 'far': 769, 'lastcoltile': 3021, 'rowchunk': 3100, 'random': 3037, 'grid': 813, 'diag': 206, 'wrap4': 394, 'high': 691, 'edge': 5}); duplicates 0; extra hits on planted sums 1941361
+  MISSING ('PN', 0, 173289) tags ['unit'] logNX 0.0 logNY 114.1
+  MISSING ('PN', 0, 1101381) tags ['unit'] logNX 0.0 logNY 133.2
+  MISSING ('PN', 0, 1157191) tags ['unit'] logNX 0.0 logNY 133.7
+  MISSING ('PN', 0, 1170941) tags ['unit'] logNX 0.0 logNY 133.8
+  MISSING ('PN', 0, 1204421) tags ['unit'] logNX 0.0 logNY 134.1
+  MISSING ('PN', 0, 1344017) tags ['unit'] logNX 0.0 logNY 135.3
+  MISSING ('PN', 0, 1898827) tags ['unit'] logNX 0.0 logNY 138.8
+  MISSING ('PN', 0, 1925213) tags ['unit'] logNX 0.0 logNY 139.0
+  MISSING ('PN', 0, 2394285) tags ['unit'] logNX 0.0 logNY 141.2
+  MISSING ('PN', 0, 2478658) tags ['unit'] logNX 0.0 logNY 141.6
+  MISSING ('PN', 0, 3021462) tags ['unit'] logNX 0.0 logNY 143.6
+  MISSING ('PN', 0, 3249176) tags ['unit'] logNX 0.0 logNY 144.3
+  MISSING ('PN', 0, 3272499) tags ['unit'] logNX 0.0 logNY 144.4
+  MISSING ('PN', 1, 364185) tags ['unit'] logNX 0.0 logNY 121.8
+  MISSING ('PN', 1, 1361807) tags ['unit'] logNX 0.0 logNY 135.4
+unit relations found 10 vs 36-pair brute 12: FAIL
+planted (b): {'2^7+2^7=2^8': True, '(2w)^7+(2w)^7=(2w^2)^8': False}
+family: kernel {'PP': 639369, 'PN': 1281352, 'PZ': 1670, 'ZZ': 0} expected {'PP': 1274720, 'PN': 2552782, 'PZ': 3328, 'ZZ': 0}; ordered family total 15316658
+hits: 541; primitive 3 (all-unit 3, NON-UNIT 0); ordered solutions from hits 1700
+DONE 17:16:44 total 350.5s
+EXIT 0 Tue Dec 15 17:16:45 PST 2026
