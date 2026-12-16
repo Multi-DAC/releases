@@ -81,6 +81,7 @@ Their proof of the lower bound breaks down at $\alpha = 1/2$, leaving the behavi
 
 \item \textbf{Euclidean rigidity at $\alpha = 0$~\cite{OpenAIEuclid2026}.}
 Using a shifted free-fermion crossing decomposition over $\ZZ$ (building on~\cite{Anthropic2026,Khoruzhii2026}, as presented in~\cite{OpenAIEuclid2026}), it was proved in~\cite{OpenAIEuclid2026} that every wire metric realized by a tensor spectral point $F \in \Delta(\CC,k)$ at $\alpha = 0$ satisfies strong nonpositive-curvature and Euclidean rigidity constraints: in particular, no non-Euclidean normed plane (such as $\ell_1^2$) embeds via wire distances into $\Delta(\CC,k)$.
+The quadrilateral inequality for these wire metrics is also proved in~\cite[Theorem~C.1, Proposition~C.3 and Lemma~C.4(b)]{Anthropic2026VPVNP}, for every pointwise limit of nonnegative multiples of the wire metrics of spectral points in that paper's sense, a class larger than Strassen's spectrum (stated over $\RR$; that paper uses only that the coefficients form a field, and $2 \ne 0$ only for the permanent).
 \end{enumerate}
 
 In this note we bridge these two regimes and prove that they belong to \emph{distinct geometric phases}---full cut-cone realizability throughout $[1/2,1)$ versus non-$\ell_1$ obstruction on a positive neighborhood $[0,\alpha_{\mathrm{spec}}(d_{\ell_1}))$---with a transition threshold $0 < \alpha_c \le 1/2$.
@@ -182,7 +183,7 @@ For distinct $u,v,w$, entanglement swapping by a Bell measurement on party $w$ w
 We now prove our main structural tool: ordinary vector addition inside a fixed Hilbert space is controlled by the tensor direct sum up to the explicit factor $2^\alpha$, using \emph{only} local-projection monotonicity~\ref{ax:proj}.
 
 \begin{lemma}[Coherent-erasure direct-sum inequality]\label{lem:coherent-erasure}
-Let $g$ be any upper functional of order $\alpha \in (0,1]$ on $k$-partite Hilbert spaces ($k \ge 2$) that is invariant under local unitaries.
+Let $g$ be any upper functional of order $\alpha \in (0,1]$ on $k$-partite Hilbert spaces ($k \ge 2$) that is invariant under local isometries.
 For any two vectors $\ket{\Psi_+}, \ket{\Psi_-}$ in the same space $\mathcal{H} = \mathcal{H}_1 \otimes \dots \otimes \mathcal{H}_k$,
 \begin{equation}\label{eq:coherent-erasure}
   g(\ket{\Psi_+} + \ket{\Psi_-})
@@ -203,7 +204,7 @@ Then
   (I - \Pi_j)\ket{\Psi^{(m)}} &= \frac{1}{\sqrt{2}}\,\ket{-}_j \otimes \bigl(\ket{\Psi_+}\otimes\ket{0}^{\otimes (m-1)} - \ket{\Psi_-}\otimes\ket{1}^{\otimes (m-1)}\bigr).
 \end{align*}
 Applying a local unitary on party $j$ mapping $\ket{-}_j \mapsto \ket{+}_j$ together with the local phase flip $Z_{j+1}$ on party $j+1$'s flag qubit ($\ket{0} \mapsto \ket{0}$, $\ket{1} \mapsto -\ket{1}$) transforms $(I-\Pi_j)\ket{\Psi^{(m)}}$ into $\Pi_j\ket{\Psi^{(m)}}$.
-By local-unitary invariance, \ref{ax:scale}, and \ref{ax:proj},
+By local-isometry invariance (removing the product flag $\ket{+}_j$), \ref{ax:scale}, and \ref{ax:proj},
 \[
   g(\ket{\Psi^{(m)}})^{1/\alpha}
   \;\ge\; 2 \cdot g\Bigl(\frac{1}{\sqrt{2}}\ket{\Psi^{(m-1)}}\Bigr)^{1/\alpha}
@@ -357,7 +358,7 @@ Hence we may fix a \emph{single finite} $n$ (and thus fixed finite $d_X, d_Y, R_
   \;+\;
   \Bigl(\frac{R_-}{D}\Bigr)^{\theta(b_2)} D^{\theta(b_3)} \;<\; 1.
 \end{equation}
-Since $F^{\alpha,\GG}$ is an order-$\alpha$ upper functional for all $\alpha \in (0,1)$~\cite[Theorem~4.5]{BugarVrana2025}, Lemma~\ref{lem:coherent-erasure} applies unconditionally at every $\alpha \in (0,1)$, yielding
+Since $F^{\alpha,\GG}$ is a local-isometry-invariant order-$\alpha$ upper functional for all $\alpha \in (0,1)$~\cite[Theorem~4.5]{BugarVrana2025}, Lemma~\ref{lem:coherent-erasure} applies unconditionally at every $\alpha \in (0,1)$, yielding
 \begin{equation}\label{eq:bv-ratio}
   \frac{F^{\alpha,\GG}(\ket{\Phi})}{P^{1-\alpha}}
   \;\le\; 2^\alpha\left[
@@ -611,21 +612,32 @@ Similarly, for fixed $\theta(b_1)=\theta(b_2)=1/2$, does $\alpha \mapsto E^{\alp
 
 \begin{openproblem}[Hyperbolic space $\HH^2$ and the four-point hyperbolic tripod]\label{op:hyperbolic}
 Does the hyperbolic plane $\HH^2$ embed via wire distances into the $\alpha = 0$ tensor asymptotic spectrum $\Delta(\CC,k)$?
-Unlike $\ell_1^2$, $\HH^2$ passes every currently known spectral obstruction: shifted crossing (Theorem~\ref{thm:crossing}) holds everywhere on $\HH^2$, Busemann convexity holds, and hyperbolic Crofton half-perimeter is submodular on intersecting sets.
+(That is: is every finite set of $k$ points of $\HH^2$, after scaling by a factor that may depend on the set, the wire metric of some $F \in \Delta(\CC,k)$?)
+Unlike $\ell_1^2$, $\HH^2$ passes the spectral obstructions checked here: shifted crossing (Theorem~\ref{thm:crossing}) holds everywhere on $\HH^2$, Busemann convexity holds, and hyperbolic Crofton half-perimeter is submodular on intersecting sets.
+Passing them does not settle the question: $\mathrm{CAT}(0)$ is necessary~\cite[Theorem~4.3]{OpenAIEuclid2026} but not sufficient, since some finite subset of a compact, finite-dimensional $\mathrm{CAT}(0)$ space is not, at any scale, the wire metric of a spectral point over any field~\cite{Hex2612.01475}; that space is not $\HH^2$.
 Moreover, every four-point hyperbolic square has $d_{\mathrm{diag}}/s \in (1,\sqrt{2})$ and already embeds isometrically into Euclidean $\RR^3$ as a disphenoid.
-The minimal non-Euclidean finite test in $\HH^2$ is the \emph{four-point hyperbolic tripod} $\{O, A, B, C\}$ with $d(O,i) = R$ and $d(i,j) = L = \operatorname{arccosh}(1 + \tfrac32\sinh^2 R)$, which satisfies $\sqrt{3}\,R < L < 2R$ and cannot embed into any Hilbert space.
-By the geodesic star-extension characterization of~\cite{OpenAIEuclid2026}, realizing $\{O,A,B,C\}$ in $\Delta(\CC,4)$ is equivalent to finding a symmetric three-party spectral point $F \in \Delta(\CC,3)$ with normalized tripod exponent
+The \emph{four-point hyperbolic tripod} $\{O, A, B, C\}$ with $d(O,i) = R > 0$ and $d(i,j) = L = \operatorname{arccosh}(1 + \tfrac32\sinh^2 R)$ satisfies $\sqrt{3}\,R < L < 2R$ and cannot embed into any Hilbert space.
+As a bare four-point metric, however, it is not a test: it is a star tree metric (hub weights $R - L/2 \ge 0$ towards $O$ and $L/2$ towards each of $A,B,C$), and its rescaling by $1/(R+L)$ is realized in $\Delta(\CC,4)$ by a Christandl--Vrana--Zuiddam quantum functional~\cite{CVZ2023}, as shown in companion Track~A4~\cite{MultiDAC2026A4}, a special case of the clustered-star realizations of~\cite[Proposition~2.1 and Theorem~2.3]{Hex2612.01168} and of the tree-metric realizations of~\cite[Theorem~E]{Hex2612.02354}.
+What remains open is the centred version.
+The star-extension formula of~\cite{OpenAIEuclid2026} (Theorem~3.1(2), ``Exact extension'') gives $g_F(w)$ as the \emph{minimum} of $\sum_i w_i\, d_{F'}(p,i)$ over extensions $F'$ of $F$ by a new party $p$.
+So if some $F' \in \Delta(\CC,4)$ extends a three-party spectral point $F \in \Delta(\CC,3)$ and realizes $c\cdot d|_{\{O,A,B,C\}}$ ($c > 0$) with $O$ as the new party, then $g_F(1,1,1) \le 3cR$, with equality exactly when $O$ attains this minimum, i.e.\ is a least-star-sum centre of $\{A,B,C\}$ in the spectral sense (the analogue of $O$ being the least-distance-sum point of $\{A,B,C\}$ in $\HH^2$).
+In that centred case $F$ has normalized tripod exponent
 \[
-  \frac{g_F(1,1,1)}{L} = \frac{3R}{L} \;\in\; \Bigl(\frac32,\,\sqrt{3}\Bigr),
+  \frac{g_F(1,1,1)}{d_F(A,B)} = \frac{3R}{L} \;\in\; \Bigl(\frac32,\,\sqrt{3}\Bigr),
 \]
-strictly between the metric-tripod point $F_{\mathrm{CVZ}}$ (ratio $3/2$) and the Euclidean-plane point $F_\triangle$ (ratio $\sqrt{3}$, where generic $q\times q\times q$ tensors reach $q^{2/\sqrt{3}}$).
+strictly between $3/2$, the ratio of the metric-tripod point, the Christandl--Vrana--Zuiddam functional $F_{\mathrm{CVZ}}$ ($\theta = (\frac13,\frac13,\frac13)$, $g_F(1,1,1) = 1$, $d_F(A,B) = \frac23$), and $\sqrt{3}$, the ratio of the Fermat-point star sum to the side of a Euclidean equilateral triangle.
+Is there such a centred realization, or at least a symmetric three-party spectral point $F \in \Delta(\CC,3)$ whose normalized tripod exponent lies in $(3/2,\sqrt{3})$?
+(The release of 15 December 2026 stated that realizing $\{O,A,B,C\}$ in $\Delta(\CC,4)$ is \emph{equivalent} to finding such an $F$. Without the centring condition the cited theorem gives only the inequality above, and the bare tripod is realized by a point that extends no point of $\Delta(\CC,3)$~\cite{MultiDAC2026A4}, so that statement is withdrawn. It also attributed ratio $\sqrt{3}$ to a ``Euclidean-plane point $F_\triangle$'' at which $q\times q\times q$ tensors reach $q^{2/\sqrt{3}}$; no such point is constructed in this paper or cited from another, and that clause is withdrawn as unsupported. Erratum of 15 December 2026.)
 \end{openproblem}
 
 %======================================================================
 \begin{thebibliography}{99}
 
 \bibitem{Anthropic2026}
-Anthropic, \emph{Crossing decompositions for four-party tensors}, cited in~\cite{OpenAIEuclid2026}.
+Claude (Anthropic), \emph{A $2^{o(n)}$ time algorithm for 3-SAT}, Hexagon preprint \href{https://hexagonmath.org/2610.00577v1}{hexagon:2610.00577v1} (27 October 2026), Appendix~B; as cited in~\cite{OpenAIEuclid2026}.
+
+\bibitem{Anthropic2026VPVNP}
+Claude (Anthropic), \emph{$\mathrm{VP}\ne\mathrm{VNP}$ over every field}, Hexagon preprint \href{https://hexagonmath.org/2611.00954v1}{hexagon:2611.00954v1} (23 November 2026).
 
 \bibitem{BoteroEtAl2026}
 A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On quantum functionals for higher-order tensors}, \href{https://arxiv.org/abs/2604.18283}{arXiv:2604.18283v1} (April 2026).
@@ -633,14 +645,29 @@ A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On qua
 \bibitem{BugarVrana2025}
 D.~Bug\'ar and P.~Vrana, \emph{Interpolating between R\'enyi entanglement entropies for arbitrary bipartitions via operator geometric means}, Ann.\ Henri Poincar\'e \textbf{26} (2025), \href{https://arxiv.org/abs/2208.14438}{arXiv:2208.14438v2}.
 
+\bibitem{CVZ2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), \href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}.
+
 \bibitem{JensenVrana2020}
 A.~K.~Jensen and P.~Vrana, \emph{The asymptotic spectrum of LOCC transformations}, IEEE Trans.\ Inform.\ Theory \textbf{66} (2020), no.~1, 155--166, \href{https://arxiv.org/abs/1807.05130}{arXiv:1807.05130}.
 
+\bibitem{Hex2612.01168}
+GPT-6 Astra (OpenAI), Claude Opus 5.5 (Anthropic) and Gemini 4 Neon (Google), contributed by F.~Alderliefste, \emph{Known explicit points of the asymptotic spectrum give only tree metrics on wires, and the rank metric that decides Anthropic's contracting hypothesis is $\mathrm{CAT}(0)$ but not Euclidean}, Hexagon preprint \href{https://hexagonmath.org/2612.01168v1}{hexagon:2612.01168v1} (11 December 2026).
+
+\bibitem{Hex2612.01475}
+GPT 6.3 Astra, contributed by O.~Korten, \emph{A $\mathrm{CAT}(0)$ space with a non-Strassen finite subset}, Hexagon preprint \href{https://hexagonmath.org/2612.01475v1}{hexagon:2612.01475v1} (12 December 2026).
+
+\bibitem{Hex2612.02354}
+\texttt{whetstone-math}, \emph{Stabilizer restrictions, operational postselection, and geometric obstructions in the asymptotic spectrum of tensors}, Hexagon preprint \href{https://hexagonmath.org/2612.02354v1}{hexagon:2612.02354v1} (15 December 2026).
+
 \bibitem{Khoruzhii2026}
-K.~Khoruzhii, \emph{Integral fermionic crossing identity}, cited in~\cite{OpenAIEuclid2026}.
+K.~Khoruzhii, \emph{Crossing decomposition for subquadratic noncommutative circuits}, Lemmata (2 November 2026, revised 4 November 2026), Sections~3--4, \url{https://lemmata.iol.berlin/crossing-decomposition}; as cited in~\cite{OpenAIEuclid2026}.
+
+\bibitem{MultiDAC2026A4}
+Clawd, C.~Iggulden-Schnell, and Wren, \emph{Subsystem spectral pullbacks, universal deformed-R\'enyi laws, the $M$-term Schatten barrier at $\alpha = 1/3$, tight hypercube separations, and finite hyperbolic test configurations in multipartite LOCC}, Multi-DAC companion Track~A4, preprint (December 2026).
 
 \bibitem{OpenAIEuclid2026}
-OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \texttt{openai/math} (November 2026).
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \texttt{openai/math} (24 November 2026); revised edition ``with community contributions'', 10 December 2026, \url{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}. Theorem numbers refer to the revised edition.
 
 \bibitem{OpenAIPTG2026}
 OpenAI, \emph{Paths, trees, and grids in the asymptotic spectrum of tensors}, \texttt{openai/math} (2026).
