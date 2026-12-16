@@ -1,0 +1,959 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\SLOCC}{\mathrm{SLOCC}}
+\newcommand{\CUT}{\mathrm{CUT}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\!\langle#2|}
+\newcommand{\norm}[1]{\|#1\|}
+
+\title{Subsystem Spectral Pullbacks, Universal Deformed-R\'enyi Laws,\\
+the $M$-Term Schatten Barrier at $\alpha = 1/3$, Tight Hypercube\\
+Separations, and Finite Hyperbolic Test Configurations\\
+in Multipartite LOCC%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs.
+Verification code (\texttt{verify\_a4\_exact.py}) and recorded outputs (\texttt{verify\_a4\_exact.out}) are archived with this preprint.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four downstream structural and operational theorems on Jensen and Vrana's asymptotic spectrum $\Delta(\LOCC_k)$ of multipartite pure-state LOCC transformations~\cite{JensenVrana2020}, continuing~\cite{MultiDAC2026A1,MultiDAC2026A2,MultiDAC2026A3}.
+
+First (independent of~\cite{OpenAIEuclid2026}), we prove an exact \emph{one-party orthogonal direct-sum contraction}: whenever even a single party $j_* \in [k]$ has mutually orthogonal reduced supports across $\ket{\psi_1},\dots,\ket{\psi_M}$, there is an exact deterministic LOCC protocol $\bigoplus_{r=1}^M \ket{\psi_r} \succcurlyeq_{\LOCC} \sum_{r=1}^M \ket{\psi_r}$, yielding $g(\sum_r\ket{\psi_r}) \le \sum_r g(\ket{\psi_r})$, for every local-isometry-invariant order-$\alpha$ upper functional $g$ and every $g \in \Delta_\alpha(\LOCC_k)$, with neither the two-term factor $2^\alpha$ of~\cite[Lemma~2.4]{MultiDAC2026A1} nor the exponent $1/(1+\alpha)$ of~\cite[Theorem~2.2]{MultiDAC2026A2}.
+Combining this with cyclic-window GHZ reduction yields a unique canonical subset entanglement capacity $c_h(A) \in [0,1]$ ($h(\ket{\GHZ_A(d)}) = d^{(1-\alpha)c_h(A)}$) and an exact \emph{Subsystem Spectral-Slice Pullback Theorem}: for every $h \in \Delta_\alpha(\LOCC_k)$ ($\alpha \in (0,1)$) and every $A \subseteq [k]$ ($|A|\ge 2$), with $\gamma(A) := \alpha + (1-\alpha)c_h(A)$ and $\beta_*(A) := \alpha/\gamma(A) \in [\alpha,1]$ (equivalently $\beta_*(A)^{-1}-1 = c_h(A)(\alpha^{-1}-1)$), $h$ obeys an exact $\ell_{1/\gamma(A)}$ direct-sum law on $A$ and the rescaled restriction $h_A(\ket{\psi}_A) := h(\ket{\psi}_A\otimes\ket{0}_{A^c})^{1/\gamma(A)}$ lies in $\Delta_{\beta_*(A)}(\LOCC_{|A|})$ with rescaled capacities $c_{h_A}(B) = c_h(B)/c_h(A)$ (when $c_h(A) > 0$).
+As an immediate corollary, \emph{every} spectral point $h \in \Delta_\alpha(\LOCC_k)$ obeys the exact universal deformed-R\'enyi law $h(\ket{\Gamma_A(\vec{p})}) = (\sum_i p_i^{\beta_*(A)})^{\gamma(A)}$ on every weighted subset-GHZ state---and in particular $h(\ket{\sigma}_{uv}) = (\Tr\rho_u^{\beta_*})^{\gamma(u,v)}$, or $\frac{\log_2 h(\ket{\widehat{\sigma}}_{uv})}{1-\alpha} = d_h(u,v)\,H_{\beta_*(u,v)}(\rho_u)$ (for unit-norm $\ket{\widehat{\sigma}}_{uv}$ and $d_h(u,v) > 0$), on \emph{every} bipartite pure state $\ket{\sigma}_{uv}$, padded by $\ket{0}$ on the other parties. For Vrana's singleton-bipartition spectral points, a direct computation from Bug\'ar and Vrana's optimisation formula~\cite[eq.~(upperEqProofMiddlestep)]{BugarVrana2025} gives the same value; the corollary gives the law for every spectral point.
+
+Second (independent of~\cite{OpenAIEuclid2026}), upgrading the teleportation lemma of~\cite{MultiDAC2026A3} to arbitrary non-flat Schmidt spectra gives the non-flat Schatten-$2\beta_*$ upper bound $h(\ket{\Psi}) \le d_X^{(1-\alpha)d_h(A,B)}\allowbreak\, d_Y^{(1-\alpha)d_h(C,D)}\allowbreak\, \norm{\Psi}_{S_{2\beta_*}(AB|CD)}^{2\alpha}$.
+We prove via exact Schatten--H\"older duality that on a symmetric four-point square of side $s \in (0,1/2]$, for \emph{any} $M \ge 1$ and \emph{any} linear decomposition $\ket{\Phi(d_X,d_Y)} = \sum_{j=1}^M \ket{T_j}$ bounded termwise across $AB|CD$ or $AD|BC$ by this bound at $\Phi$'s dimensions $d_X, d_Y$, the Schatten exponent $p(\alpha,s) = 2\beta_* = 2\alpha/(\alpha+(1-\alpha)s)$ crosses~$1$ (the trace norm) at $\alpha = s/(1+s)$ ($\alpha = 1/3$ for $d_{\ell_1}$), forcing the normalized biased coherent-erasure sum to be $\ge 1$ throughout $[s/(1+s), 1)$ (and even under zero-loss $\ell_1$ subadditivity throughout $[s/(1+s), 1/2]$).
+This extends the two-term flat barrier of~\cite[Proposition~3.5]{MultiDAC2026A3} to arbitrary $M$-term non-flat decompositions.
+
+Third, on the $m$-dimensional hypercube $Q_m$ ($k = 2^m$ parties), using the superposition of all $M_m = m 2^{m-1}$ \emph{individual} edges rather than $m$ coordinate matchings defeats Majority and Tribes single-cut collapse and yields an asymptotic LOCC rate $\frac{1}{m 2^{m-1}}$ (independent of~\cite{OpenAIEuclid2026}) versus a large-$r$/SLOCC rate $\frac{1}{\sqrt{m}\,2^{m-1}}$ (given~\cite{OpenAIEuclid2026}), improving the $\Theta(\sqrt{\log k})$ diamond-graph separation of~\cite{MultiDAC2026A3} to an exact $\sqrt{\log_2 k}$ jump with quasipolynomial sufficient finite-$d$ threshold $\log_2 d_0(m) = \Theta(m^{3/2}) = \Theta((\log k)^{3/2})$ (versus the sufficient threshold $\log_2 d_0 = \Theta(\sqrt{m}\,2^m) = \Theta(\sqrt{k\log k})$ of~\cite{MultiDAC2026A3} on the diamond graphs $G_m$), exact Euclidean mean width $W(Q_m) = m$, and a deformed-R\'enyi edge order $\beta_m = \frac{m}{m+1} \to 1$ on non-flat edge states, which tightens the coefficient of a subdominant term of the strong-converse bound.
+Conversely, given OpenAI's Euclidean Prices Theorem~\cite{OpenAIEuclid2026}, the Arora--Lee--Naor embedding theorem~\cite{ALN2008} proves a universal wire-conversion ceiling $\limsup_{d\to\infty} E_{\SLOCC} \le c_2(\CUT_k)\,R_{\CUT} \le O(\sqrt{\log k}\log\log k)\,R_{\CUT}$, establishing that $\Theta(\sqrt{\log k})$ is optimal up to $O(\log\log k)$ among all cut-tight wire families.
+
+Fourth (independent of~\cite{OpenAIEuclid2026}), the metric of every set of $k$ distinct points of $\HH^n$ ($n\ge 2$) belongs to $\CUT_k$ (a direct consequence of Robertson's Crofton formula~\cite{Robertson1998}) and so, by~\cite[Proposition~3.1]{MultiDAC2026A1}, when $k \ge 4$ and after normalizing by its total Crofton cut mass, is realized in $\Delta_\alpha(\LOCC_k)$ for all $\alpha \in [1/2,1)$. The bare symmetric four-point hyperbolic tripod $\{O,A,B,C\} \subset \HH^2$ ($R > 0$), which~\cite[Open Problem~5.5]{MultiDAC2026A1} proposed as a minimal test, is strictly non-Euclidean ($3R^2 - L^2 < 0$) yet is a weighted four-leaf star tree metric, realized after rescaling by $1/(R+L)$ in $\Delta(\CC,4)$ by the Christandl--Vrana--Zuiddam singleton functional $F^{(1-3a,a,a,a)}$ with $a = \frac{L}{2R+2L}$. This realizer extends no point of $\Delta(\CC,3)$, so the theorem behind the equivalence stated in that open problem does not reach it, and that equivalence is unsupported (A1 withdraws it in this release); the centred version, and the open problem's actual question whether $\HH^2$ embeds into $\Delta(\CC,k)$, remain open.
+We exhibit minimal genuinely non-Euclidean, non-tree $\mathrm{CAT}(-1)$ test configurations in $\HH^2$ with explicit nonnegative cut decompositions: a perturbed four-point tripod and the closed-form symmetric five-point center-plus-square family $S_5(R)$.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+In our preceding three companion papers~\cite{MultiDAC2026A1,MultiDAC2026A2,MultiDAC2026A3}, we studied the wire-metric geometry of the order-$\alpha$ slice $\Delta_\alpha(\LOCC_k)$ of Jensen and Vrana's asymptotic spectrum $\Delta(\LOCC_k)$~\cite{JensenVrana2020}, establishing:
+(i) full cut-cone realizability $\{d_\theta : \theta \in \mathcal{P}(B_k)\} \subseteq \{d_h : h \in \Delta_\alpha(\LOCC_k)\}$ for all $k \ge 4$ and $\alpha \in [1/2,1)$~\cite[Proposition~3.1]{MultiDAC2026A1}, via Bug\'ar and Vrana's operator geometric means~\cite{BugarVrana2025};
+(ii) biased coherent-erasure quasinorms and exact non-extension of Bug\'ar--Vrana's flat-spectrum product formula below $\alpha = 1/2$ for crossing two-cut weights~\cite{MultiDAC2026A2};
+(iii) an exact cut-cone phase transition at $\alpha_c(\CUT_k) = 1/2$ and explicit $\frac13 \le \alpha_c(d_{\ell_1}) \le \frac12$ without free fermions~\cite{MultiDAC2026A3}; and
+(iv) an unbounded $\sqrt{m+1} = \Theta(\sqrt{\log k_m})$ operational LOCC-versus-SLOCC conversion gap on the GNRS diamond graphs $G_m$ ($k_m = \frac23(4^m+2)$ parties)~\cite{MultiDAC2026A3}.
+
+Four natural structural and quantitative questions remained open across~\cite{MultiDAC2026A1,MultiDAC2026A2,MultiDAC2026A3}:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Subsystem restriction and non-flat states:} Beyond flat wire states $\ket{e_{uv}(d)}$, what does a global spectral point $h \in \Delta_\alpha(\LOCC_k)$ equal on an arbitrary non-flat bipartite state $\ket{\sigma}_{uv}$ or a general subsystem state $\ket{\psi}_A \otimes \ket{0}_{A^c}$ ($A \subsetneq [k]$)?
+Notice that restricting $h \in \Delta_\alpha(\LOCC_k)$ to a proper subset $A$ is \emph{not} additive under $A$-direct sums $\oplus_A$ whenever $c_h(A) < 1$, so it is not a priori a spectral point of $\Delta_\alpha(\LOCC_{|A|})$.
+\item \emph{Strength of the $\alpha = 1/3$ barrier on $d_{\ell_1}$:} Proposition~3.5 of~\cite{MultiDAC2026A3} placed a Cauchy--Schwarz barrier at $\alpha = 1/3$ only for \emph{two-term} decompositions $\ket{\Phi} = \ket{\Psi_+}+\ket{\Psi_-}$ bounded via flat flattening-rank teleportation. Could an $M$-term decomposition ($M \ge 3$) or a sharper non-flat entanglement-spectrum teleportation bound push $\alpha_c(d_{\ell_1})$ strictly past $1/3$?
+\item \emph{Tightness and scaling of wire-state operational gaps:} On the diamond graphs $G_m$ of~\cite{MultiDAC2026A3}, the $\sqrt{m+1}$ jump used $k_m = \frac23(4^m+2)$ parties, and A3's sufficient local-dimension threshold is exponential: $\log_2 d_0(m) = \Theta(\sqrt{m}\,2^m) = \Theta(\sqrt{k_m\log k_m})$. Moreover,~\cite[Open Problem~4.5(2)]{MultiDAC2026A3} asked whether wire-state conversions can break the $\sqrt{\log k}$ scale altogether.
+\item \emph{Hyperbolic geometry in $\Delta(\CC,k)$:} Open Problem~5.5 of~\cite{MultiDAC2026A1} asks: ``Does the hyperbolic plane $\HH^2$ embed via wire distances into the $\alpha = 0$ tensor asymptotic spectrum $\Delta(\CC,k)$?'' It proposed the symmetric four-point hyperbolic tripod $\{O,A,B,C\} \subset \HH^2$ as the minimal non-Euclidean finite test.
+\end{enumerate}
+
+We address the four questions as follows:
+\begin{itemize}[nosep]
+\item In Section~\ref{sec:pullback}, we prove the exact \emph{one-party orthogonal direct-sum contraction} (Theorem~\ref{thm:one-party-orth}) and deduce the \emph{Subsystem Spectral-Slice Pullback Theorem} (Theorem~\ref{thm:pullback}): for every $h \in \Delta_\alpha(\LOCC_k)$ ($\alpha \in (0,1)$) and $A \subseteq [k]$ ($|A|\ge 2$), $h_A := (h|_A)^{1/\gamma(A)}$ is an exact spectral point in the \emph{shifted} slice $\Delta_{\beta_*(A)}(\LOCC_{|A|})$ with $\beta_*(A) = \frac{\alpha}{\alpha+(1-\alpha)c_h(A)} \ge \alpha$ (M\"obius inverse-order scaling $\beta_*^{-1}-1 = c_h(A)(\alpha^{-1}-1)$).
+At $|A|=2$ and on diagonal subset-GHZ states, this immediately yields the universal deformed-R\'enyi spectral law $h(\ket{\sigma}_{uv}) = (\Tr\rho_u^{\beta_*})^{\gamma(u,v)}$ (Corollary~\ref{cor:deformed-renyi}) and a M\"obius critical-order bound for embedded subsystems (Corollary~\ref{cor:mobius-alphac}).
+\item In Section~\ref{sec:barrier}, we upgrade the teleportation bound to arbitrary non-flat Schmidt spectra (Lemma~\ref{lem:spectrum-teleport} and Corollary~\ref{cor:schatten-ub}), yielding $h(\ket{\Psi}) \le d_X^{(1-\alpha)d_h(A,B)}\allowbreak\, d_Y^{(1-\alpha)d_h(C,D)}\allowbreak\, \norm{\Psi}_{S_{2\beta_*}(AB|CD)}^{2\alpha}$, and prove via exact Schatten--H\"older duality that no $M$-term decomposition ($M \ge 1$) of $\ket{\Phi(d_X,d_Y)}$ bounded termwise by this non-flat Schatten-$2\beta_*$ bound at $\Phi$'s dimensions $d_X, d_Y$ can breach $\alpha = s/(1+s)$ (Theorem~\ref{thm:m-term-barrier}).
+\item In Section~\ref{sec:hypercube}, we show that superposing all $M_m = m 2^{m-1}$ \emph{individual} edges of the $m$-dimensional hypercube $Q_m$ ($k = 2^m$ parties) defeats the single-cut collapse noted for coordinate matchings in~\cite[Remark~4.4]{MultiDAC2026A3} (cited as corrected in this release), yielding an exact $\sqrt{m} = \sqrt{\log_2 k}$ LOCC-versus-SLOCC jump with quasipolynomial sufficient finite-$d$ threshold $\log_2 d_0(m) = \Theta(m^{3/2})$, exact mean width $W(Q_m) = m$, an exponentially wider strong-converse window, and a deformed-R\'enyi edge order $\beta_m = m/(m+1) \to 1$ on non-flat edge states, which tightens the coefficient of a subdominant term (Theorem~\ref{thm:hypercube}).
+Conversely, we prove the universal Arora--Lee--Naor wire-conversion ceiling $\limsup_{d\to\infty} E_{\SLOCC} \le c_2(\CUT_k)\,R_{\CUT} \le O(\sqrt{\log k}\log\log k)\,R_{\CUT}$ (Theorem~\ref{thm:aln-ceiling}), showing that $\Theta(\sqrt{\log k})$ is optimal up to $O(\log\log k)$ among all cut-tight wire families, and state what a super-$\sqrt{\log k}\log\log k$ gap would require.
+Concurrently with this paper, Theorem~D of~\cite{Hex2612.02354} separates LOCC from SLOCC on one five-party conversion, $K_{2,3}(D) \to E_{01}(Q)\otimes K_3(Q)$: rate $3/4$ for LOCC with subexponential postselection, against at least $\omega/(2(\omega-1))$ for SLOCC.
+\item In Section~\ref{sec:hyperbolic}, we note that the metric of every set of $k$ distinct points of $\HH^n$ ($n \ge 2$) lies in $\CUT_k$ (a direct consequence of the Crofton formula~\cite{Robertson1998}) and so, by~\cite[Proposition~3.1]{MultiDAC2026A1}, with at least four points and after normalizing by its total Crofton cut mass, is realized throughout $\alpha \in [1/2,1)$; we show that the bare symmetric four-point hyperbolic tripod is a star tree metric, realized after rescaling by $1/(R+L)$ in $\Delta(\CC,4)$ by the Christandl--Vrana--Zuiddam singleton functional $F^{(1-3a,a,a,a)}$ with $a = \frac{L}{2R+2L}$ (a special case of~\cite{Hex2612.01168,Hex2612.02354}), so, being a tree metric, it does not test non-tree $\mathrm{CAT}(-1)$ geometry; and we exhibit the minimal non-Euclidean, non-tree $\mathrm{CAT}(-1)$ test configurations in $\HH^2$ (Proposition~\ref{prop:hyperbolic}). The centred tripod of~\cite[Open Problem~5.5]{MultiDAC2026A1} remains open (Open Problem~\ref{op:centred}).
+\end{itemize}
+
+\paragraph{Dependency transparency.}
+All results in Section~\ref{sec:pullback} (Theorem~\ref{thm:one-party-orth}, Lemma~\ref{lem:subset-cap}, Theorem~\ref{thm:pullback}, Corollaries~\ref{cor:deformed-renyi} and~\ref{cor:mobius-alphac}), Section~\ref{sec:barrier} (Lemma~\ref{lem:spectrum-teleport}, Corollary~\ref{cor:schatten-ub}, Theorem~\ref{thm:m-term-barrier}), Section~\ref{sec:hyperbolic} (Proposition~\ref{prop:hyperbolic}), and Theorem~\ref{thm:hypercube}(a), (b), and (d) in Section~\ref{sec:hypercube} are \textbf{completely independent of~\cite{OpenAIEuclid2026}}; they depend only on published results of Strassen~\cite{Strassen1988}, Christandl--Vrana--Zuiddam~\cite{CVZ2023}, Jensen--Vrana~\cite{JensenVrana2020}, Bug\'ar--Vrana~\cite{BugarVrana2025}, and Robertson~\cite{Robertson1998}, together with the results of our companion papers~\cite{MultiDAC2026A1,MultiDAC2026A2,MultiDAC2026A3} cited for them (such as~\cite[Proposition~3.1]{MultiDAC2026A1}, \cite[Proposition~4.1]{MultiDAC2026A2} and~\cite[Corollary~3.2(i)]{MultiDAC2026A3}), none of which uses~\cite{OpenAIEuclid2026}. Theorem~\ref{thm:aln-ceiling} also uses the Arora--Lee--Naor theorem~\cite{ALN2008}, and Theorem~\ref{thm:hypercube}(c) uses Reshetnyak's quadruple comparison~\cite{BergNikolaev2008}.
+Only Theorem~\ref{thm:hypercube}(c) (the SLOCC/large-$r$ rate on $Q_m$) and Theorem~\ref{thm:aln-ceiling} (the universal Arora--Lee--Naor wire ceiling) invoke~\cite{OpenAIEuclid2026} (specifically the $\mathrm{CAT}(0)$ Curvature Theorem~\cite[Theorem~4.3]{OpenAIEuclid2026}---whose proof in~\cite{OpenAIEuclid2026} relies on the shifted free-fermion crossing construction via Lemma~``Norm rigidity''---and the Euclidean Prices Theorem~\cite[Theorem~1.1]{OpenAIEuclid2026}; Theorem~\ref{thm:aln-ceiling} uses only the Euclidean Prices Theorem).
+The one consequence of the curvature theorem that Theorem~\ref{thm:hypercube}(c) uses, the quadrilateral inequality for wire pseudometrics, is also proved by Anthropic~\cite[Theorem~C.1, Proposition~C.3 and Lemma~C.4(b)]{Anthropic2026VPVNP}, for every price (a pointwise limit of nonnegative multiples of wire pseudometrics of spectral points in that paper's sense, a class larger than Strassen's spectrum; its Sections~A--L work over $\RR$, using only that the coefficients form a field, with $2 \ne 0$ needed only for the permanent, and its Appendix~M treats all fields); its proof also rests on a crossing inequality for two wires (its Section~B), so either source carries a crossing dependence. Like~\cite{OpenAIEuclid2026}, the Hexagon preprints cited in this paper are unrefereed; no theorem or proof here depends on~\cite{Hex2612.01168,Hex2612.01475,Hex2612.02354}, and the remarks that cite them (in the proof of Theorem~\ref{thm:hypercube} and before Proposition~\ref{prop:hyperbolic}) are not used.
+
+%======================================================================
+\section{One-Party Orthogonal Contraction and Subsystem Spectral Pullbacks}\label{sec:pullback}
+%======================================================================
+
+We follow the notation of~\cite{JensenVrana2020,BugarVrana2025,MultiDAC2026A1,MultiDAC2026A2,MultiDAC2026A3}: for $k \ge 2$, every spectral point $h \in \Delta_\alpha(\LOCC_k)$ of order $\alpha \in [0,1]$ is normalized ($h(\ket{1}) = 1$, $h(0) = 0$), additive under $k$-party tensor direct sum $\oplus$, multiplicative under tensor product $\otimes$, invariant under local isometries, homogeneous of order $\alpha$ ($h(\sqrt{p}\,\ket{\psi}) = p^\alpha h(\ket{\psi})$), and monotone under the Jensen--Vrana LOCC preorder $\succcurlyeq_{\LOCC_k}$ on (possibly unnormalized) $k$-partite pure states (where $\ket{\psi} \succcurlyeq_{\LOCC_k} \ket{\varphi}$ means $\ket{\psi}/\norm{\psi}_2$ converts by LOCC to $\ket{\varphi}/\norm{\varphi}_2$ with probability at least $\norm{\varphi}_2^2/\norm{\psi}_2^2$).
+In particular, for every local orthogonal projection $\Pi$ on any single party $j \in [k]$, $h(\Pi\ket{\psi}) \le h(\ket{\psi})$ (for $\alpha \in (0,1]$ by~\cite[Lemma~2.2]{MultiDAC2026A1} /~\cite[Section~4]{BugarVrana2025}, and for $\alpha = 0$ by SLOCC restriction monotonicity).
+Notice also that for every $\alpha \in (0,1]$ and every nonzero $\ket{\psi}$, measuring every party in any basis and resetting to $\ket{0}$ gives deterministic LOCC $\ket{\psi}/\norm{\psi}_2 \succcurlyeq_{\LOCC_k} \ket{1}$, hence $h(\ket{\psi}) \ge \norm{\psi}_2^{2\alpha} > 0$.
+
+\subsection{One-Party Orthogonal Direct-Sum Contraction}
+
+In~\cite[Lemma~2.4]{MultiDAC2026A1}, bounding a sum $\ket{\Psi_+}+\ket{\Psi_-}$ of two arbitrary vectors by their $k$-party direct sum $\ket{\Psi_+}\oplus\ket{\Psi_-}$ incurred a factor $2^\alpha$, and~\cite[Theorem~2.2]{MultiDAC2026A2} incurred an exponent $1/(1+\alpha)$.
+When even \emph{one} party holds mutually orthogonal supports across the summands, that loss vanishes completely.
+
+\begin{theorem}[One-party orthogonal direct-sum contraction]\label{thm:one-party-orth}
+Let $k \ge 2$, $M \ge 1$, and $\ket{\psi_0},\dots,\ket{\psi_{M-1}} \in \bigotimes_{j=1}^k \mathcal{H}_j$.
+Suppose there exists a single party $j_* \in [k]$ and mutually orthogonal projections $\Pi_0,\dots,\Pi_{M-1}$ on $\mathcal{H}_{j_*}$ ($\Pi_r\Pi_s = \delta_{rs}\Pi_r$) such that $(\Pi_r \otimes I_{\bar{j}_*})\ket{\psi_s} = \delta_{rs}\ket{\psi_s}$ for all $r,s \in \{0,\dots,M-1\}$.
+Then there is an exact deterministic LOCC protocol converting the $k$-party tensor direct sum into the ordinary Hilbert-space sum with unit probability and zero norm loss:
+\begin{equation}\label{eq:one-party-orth-locc}
+  \bigoplus_{r=0}^{M-1} \ket{\psi_r}
+  \;\succcurlyeq_{\LOCC_k}\;
+  \sum_{r=0}^{M-1} \ket{\psi_r}.
+\end{equation}
+Consequently, for every functional $f$ that is either an order-$\alpha$ upper functional ($\alpha \in (0,1]$) invariant under local isometries or a spectral point $f \in \Delta_\alpha(\LOCC_k)$ ($\alpha \in [0,1]$),
+\begin{equation}\label{eq:one-party-orth-ineq}
+  f\Bigl(\sum_{r=0}^{M-1} \ket{\psi_r}\Bigr)
+  \;\le\; \sum_{r=0}^{M-1} f(\ket{\psi_r}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Observe first that $\braket{\psi_r}{\psi_s} = \bra{\psi_r}(\Pi_r\Pi_s\otimes I_{\bar{j}_*})\ket{\psi_s} = 0$ for $r \ne s$, so $\norm{\sum_r \ket{\psi_r}}_2^2 = \sum_r \norm{\psi_r}_2^2 = \norm{\bigoplus_r \ket{\psi_r}}_2^2$.
+If all $\ket{\psi_r} = 0$ the claim is trivial; otherwise normalize without loss of generality so $\sum_r \norm{\psi_r}_2^2 = 1$.
+Represent the direct sum on $\bigotimes_{j=1}^k (\mathcal{H}_j \otimes F_j)$ (with flag registers $F_j \cong \CC^M$) as
+\[
+  \ket{\Psi_{\mathrm{in}}}
+  \;=\; \sum_{r=0}^{M-1} \ket{\psi_r} \otimes \bigotimes_{j=1}^k \ket{r}_{F_j}.
+\]
+Set $\omega := e^{2\pi i/M}$ and let $\{\ket{f_a} := M^{-1/2}\sum_{r=0}^{M-1}\omega^{ar}\ket{r}\}_{a=0}^{M-1}$ be the $M$-dimensional Fourier basis on $\CC^M$.
+Execute the following deterministic LOCC protocol:
+\begin{enumerate}[label=\arabic*.,nosep]
+\item \emph{Fourier flag erasure on all $j \ne j_*$:} Each party $j \ne j_*$ measures its flag register $F_j$ in $\{\ket{f_a}\}_{a=0}^{M-1}$, discards $F_j$, and broadcasts the outcome $a_j \in \{0,\dots,M-1\}$ to party $j_*$.
+Because $\braket{f_{a_j}}{r} = M^{-1/2}\omega^{-a_j r}$ and the surviving flag states $\ket{r}_{F_{j_*}}$ are mutually orthogonal, every outcome tuple $(a_j)_{j \ne j_*}$ occurs with exact probability $M^{-(k-1)}$, leaving the normalized state $\sum_{r=0}^{M-1} \omega^{-Ar}\ket{\psi_r}\otimes\ket{r}_{F_{j_*}}$ where $A := \sum_{j \ne j_*} a_j \bmod M$.
+\item \emph{Phase correction at $j_*$:} Party $j_*$ applies the diagonal unitary $\sum_{r=0}^{M-1} \omega^{Ar}\ketbra{r}{r}$ on $F_{j_*}$, restoring $\sum_{r=0}^{M-1}\ket{\psi_r}\otimes\ket{r}_{F_{j_*}}$.
+\item \emph{Controlled local disentangling at $j_*$:} Let $\Pi_\perp := I_{\mathcal{H}_{j_*}} - \sum_{r=0}^{M-1}\Pi_r$ and let $X_r\ket{s} := \ket{(s+r)\bmod M}$ be the cyclic shift unitary on $F_{j_*}$.
+Then
+\[
+  U \;:=\; \sum_{r=0}^{M-1} \Pi_r \otimes X_r^\dagger \;+\; \Pi_\perp \otimes I_{F_{j_*}}
+\]
+is a local unitary on $\mathcal{H}_{j_*} \otimes F_{j_*}$ (since $\Pi_0,\dots,\Pi_{M-1},\Pi_\perp$ are mutually orthogonal projections summing to $I_{\mathcal{H}_{j_*}}$).
+Applying $U$ gives
+\[
+  (U \otimes I_{\bar{j}_*})\sum_{r=0}^{M-1}\ket{\psi_r}\otimes\ket{r}_{F_{j_*}}
+  \;=\; \sum_{r=0}^{M-1}(\Pi_r\otimes I_{\bar{j}_*})\ket{\psi_r}\otimes (X_r^\dagger\ket{r}_{F_{j_*}})
+  \;=\; \Bigl(\sum_{r=0}^{M-1}\ket{\psi_r}\Bigr)\otimes\ket{0}_{F_{j_*}}.
+\]
+Party $j_*$ discards the decoupled ancilla $\ket{0}_{F_{j_*}}$.
+\end{enumerate}
+Every branch succeeds deterministically and yields $\sum_r\ket{\psi_r}$, proving~\eqref{eq:one-party-orth-locc}.
+
+For a spectral point $f \in \Delta_\alpha(\LOCC_k)$, monotonicity under $\succcurlyeq_{\LOCC_k}$ and additivity under $\oplus$ give~\eqref{eq:one-party-orth-ineq}.
+An upper functional is not assumed LOCC-monotone (monotonicity is not among the axioms (U1)--(U4) of~\cite[Definition~2.1]{MultiDAC2026A1}), so for an order-$\alpha$ upper functional $f$ ($\alpha \in (0,1]$) we follow the protocol through the axioms instead, as in the proof of~\cite[Lemma~2.4]{MultiDAC2026A1}.
+Let $\ket{\Psi}$ be the state before the erasure of flag $F_j$ ($j \ne j_*$), and let $P_a$ ($a = 0,\dots,M-1$) be the projection of $F_j$ onto $\ket{f_a}$.
+Iterating (U4) over the mutually orthogonal $P_0,\dots,P_{M-1}$ (which sum to $I_{F_j}$) gives $f(\ket{\Psi})^{1/\alpha} \ge \sum_{a} f(P_a\ket{\Psi})^{1/\alpha}$.
+Each $P_a\ket{\Psi}$ equals $M^{-1/2}\ket{f_a}_{F_j}$ times the state with flag $F_j$ erased and the phase $\omega^{-ar}$ on branch $r$; the phase is undone by a diagonal unitary on $F_{j_*}$ and $\ket{f_a}_{F_j}$ is rotated to $\ket{0}_{F_j}$ and discarded, so by local-unitary invariance, discarding the product ancilla (local-isometry invariance, used in the same way in the proof of~\cite[Lemma~2.4]{MultiDAC2026A1}) and (U1), every term equals $(M^{-\alpha} f(\ket{\Psi'}))^{1/\alpha} = M^{-1} f(\ket{\Psi'})^{1/\alpha}$, where $\ket{\Psi'}$ is the state after the erasure.
+Summing the $M$ equal terms gives $f(\ket{\Psi}) \ge f(\ket{\Psi'})$ with zero loss.
+After all $k-1$ erasures, local-unitary invariance under $U$ and discarding $\ket{0}_{F_{j_*}}$ give $f(\sum_r\ket{\psi_r}) \le f(\bigoplus_r\ket{\psi_r}) \le \sum_r f(\ket{\psi_r})$ by (U3).
+For $\alpha > 0$ this is the zero-loss flag erasure of~\cite[Lemma~2.4]{MultiDAC2026A1}, with its final lossy projection replaced by the local unitary $U$ at $j_*$.
+At $\alpha = 0$ the inequality~\eqref{eq:one-party-orth-ineq} needs no orthogonality at all, since ordinary vector addition already satisfies $f(\sum_r\ket{\psi_r}) \le \sum_r f(\ket{\psi_r})$ on $\Delta(\CC,k)$: the sum is the image of $\bigoplus_r\ket{\psi_r}$ under the local linear maps $(a_1,\dots,a_M) \mapsto a_1+\dots+a_M$, and spectral points are monotone under restriction and additive on direct sums~\cite{Strassen1988}.
+\end{proof}
+
+\subsection{Canonical Subset Entanglement Capacities and the Pullback Theorem}
+
+For any nonempty subset $A \subseteq [k]$ with $|A| \ge 2$ and any integer $d \ge 1$, let
+\[
+  \ket{\GHZ_A(d)} \;:=\; \frac{1}{\sqrt{d}}\sum_{i=0}^{d-1} \Bigl(\bigotimes_{u \in A}\ket{i}_u\Bigr) \otimes \Bigl(\bigotimes_{w \notin A}\ket{0}_w\Bigr)
+\]
+denote the normalized $d$-level GHZ state on $A$ (so $\ket{\GHZ_{\{u,v\}}(d)} = \ket{e_{uv}(d)}$ and $\ket{\GHZ_{[k]}(d)} = d^{-1/2}\langle d \rangle$).
+
+\begin{lemma}[Canonical subset entanglement capacity $c_h(A)$]\label{lem:subset-cap}
+Let $k \ge 2$, $\alpha \in [0,1)$, $h \in \Delta_\alpha(\LOCC_k)$, and $A \subseteq [k]$ with $|A| \ge 2$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For all integers $D \ge D' \ge 1$, $\ket{\GHZ_A(D)} \succcurlyeq_{\LOCC_k} \ket{\GHZ_A(D')}$ deterministically.
+\item There exists a unique constant $c_h(A) \in [0,1]$, independent of $d \ge 1$, such that
+\[
+  h\bigl(\ket{\GHZ_A(d)}\bigr) \;=\; d^{(1-\alpha)c_h(A)} \qquad (\forall\, d \ge 1).
+\]
+Moreover, $c_h([k]) = 1$, $c_h(\{u,v\}) = d_h(u,v)$, $c_h(A) \le c_h(B)$ whenever $A \subseteq B$, and
+\begin{equation}\label{eq:cap-steiner}
+  \max_{u,v \in A} d_h(u,v) \;\le\; c_h(A) \;\le\; \min_{\substack{T\text{ tree on }V(T)\subseteq [k]\\ A \subseteq V(T)}} \sum_{e \in E(T)} d_h(e).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~(i), pick any party $u_0 \in A$ and define the $D$ Kraus operators $K_r : \CC^D \to \CC^{D'}$ ($r = 0,\dots,D-1$) by
+\[
+  K_r \;:=\; \frac{1}{\sqrt{D'}}\sum_{j=0}^{D'-1} \ket{j}\!\bra{(r+j)\bmod D}.
+\]
+Each diagonal projector $\ketbra{x}{x}$ ($x \in \ZZ_D$) appears in $K_r^\dagger K_r$ for exactly $D'$ indices $r$, so $\sum_{r=0}^{D-1} K_r^\dagger K_r = I_D$.
+Applying $\{K_r\}$ at party $u_0$ to $\ket{\GHZ_A(D)}$ produces outcome $r$ with exact probability $1/D$ and post-measurement normalized state $D'^{-1/2}\sum_{j=0}^{D'-1}\ket{j}_{u_0}\otimes\bigotimes_{u\in A\setminus\{u_0\}}\ket{(r+j)\bmod D}_u \otimes \ket{0}_{A^c}$.
+Broadcasting $r$ so each $u \in A\setminus\{u_0\}$ applies the local cyclic shift $\ket{(r+j)\bmod D} \mapsto \ket{j}$ yields $\ket{\GHZ_A(D')}$ deterministically.
+
+For~(ii), $f(d) := h(\ket{\GHZ_A(d)})$ satisfies $f(1) = 1$, $f(d_1 d_2) = f(d_1)f(d_2)$ (by multiplicativity of $h$ and $\ket{\GHZ_A(d_1 d_2)} \cong \ket{\GHZ_A(d_1)}\otimes\ket{\GHZ_A(d_2)}$), and $f(d_1) \le f(d_2)$ for $d_1 \le d_2$ by~(i).
+Hence $f(d) = d^{\beta_A}$ for a unique $\beta_A \ge 0$ (as in~\cite[Lemma~2.3]{MultiDAC2026A1}).
+For any $A \subseteq B$, measuring every party $w \in B\setminus A$ in the $d$-dimensional Fourier basis, resetting each measured party to $\ket{0}_w$, and phase-correcting at $u_0 \in A$ gives $\ket{\GHZ_B(d)} \succcurlyeq_{\LOCC_k} \ket{\GHZ_A(d)}$ deterministically, so $c_h(A) := \beta_A/(1-\alpha)$ is monotone in $A$ with $c_h([k]) = 1$ (since $h(\ket{\GHZ_{[k]}(d)}) = d^{-\alpha} h(\langle d\rangle) = d^{1-\alpha}$) and $c_h(\{u,v\}) = d_h(u,v)$.
+This immediately yields the left inequality of~\eqref{eq:cap-steiner}.
+For the right inequality, let $T$ be any tree with $A \subseteq V(T) \subseteq [k]$.
+By induction on $|V(T)|$, $\bigotimes_{e \in E(T)}\ket{e(d)} \succcurlyeq_{\LOCC_k} \ket{\GHZ_{V(T)}(d)}$ deterministically: the base $|V(T)|=2$ is trivial, and attaching a leaf $v$ via edge $(u,v)$ to $T' = T\setminus\{v\}$ succeeds by party $u$ applying the local copying isometry $\ket{i}_u \mapsto \ket{i}_u\ket{i}_{u'}$ to $\ket{\GHZ_{V(T')}(d)}$ and teleporting $u' \to v$ via $\ket{e_{uv}(d)}$.
+Combining with $\ket{\GHZ_{V(T)}(d)} \succcurlyeq_{\LOCC_k} \ket{\GHZ_A(d)}$ and applying $h$ yields $d^{(1-\alpha)c_h(A)} \le d^{(1-\alpha)\sum_{e\in E(T)} d_h(e)}$, proving~\eqref{eq:cap-steiner}.
+\end{proof}
+
+Now let $A \subseteq [k]$ ($|A| \ge 2$).
+For (possibly unnormalized) pure states $\ket{\psi_1},\dots,\ket{\psi_M}$ on the subsystem $\bigotimes_{u \in A}\mathcal{H}_u$, write $\bigoplus_{r=1}^M{}_{\!A}\,\ket{\psi_r}$ for their $|A|$-party tensor direct sum on $A$ (i.e.\ $\sum_{r=1}^M \ket{\psi_r}_A \otimes \bigotimes_{u\in A}\ket{r}_{F_u}$, carrying orthogonal flags on every party in $A$ while parties in $A^c$ remain in the shared product state $\ket{0}_{A^c}$).
+Observe that $\bigoplus_{r=1}^M{}_{\!A}\,\ket{\psi_r} \otimes \ket{0}_{A^c}$ is \emph{not} a $k$-party direct sum when $A \subsetneq [k]$; nevertheless, Theorem~\ref{thm:one-party-orth} pins its exact $h$-value for every $h \in \Delta_\alpha(\LOCC_k)$.
+
+\begin{theorem}[Subsystem spectral-slice pullback theorem]\label{thm:pullback}
+Let $k \ge 2$, $\alpha \in [0,1)$, $h \in \Delta_\alpha(\LOCC_k)$, and let $A \subseteq [k]$ with $|A| \ge 2$.
+Set
+\begin{equation}\label{eq:gamma-beta}
+  \gamma(A) \;:=\; \alpha + (1-\alpha)\,c_h(A) \;\in\; [\alpha, 1],
+  \qquad
+  \beta_*(A) \;:=\; \frac{\alpha}{\gamma(A)} \;\in\; [\alpha, 1] \quad (\text{when } \gamma(A) > 0),
+\end{equation}
+so that for $\alpha \in (0,1)$, the effective R\'enyi order $\beta_*(A)$ obeys the exact M\"obius rescaling
+\begin{equation}\label{eq:mobius}
+  \frac{1}{\beta_*(A)} - 1 \;=\; c_h(A)\Bigl(\frac{1}{\alpha} - 1\Bigr),
+  \qquad
+  \gamma(A)\bigl(1 - \beta_*(A)\bigr) \;=\; (1-\alpha)\,c_h(A).
+\end{equation}
+Suppose $\gamma(A) > 0$ (which holds automatically for every $\alpha \in (0,1)$, and at $\alpha = 0$ iff $c_h(A) > 0$). Then:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Exact $\ell_{1/\gamma(A)}$ direct-sum law on $A$:} For all finite collections of (possibly unnormalized) pure states $\ket{\psi_1},\dots,\ket{\psi_M}$ on $A$,
+\begin{equation}\label{eq:l-gamma-law}
+  h\Bigl(\Bigl(\bigoplus_{r=1}^M{}_{\!A}\,\ket{\psi_r}\Bigr)\otimes\ket{0}_{A^c}\Bigr)
+  \;=\; \left(\sum_{r=1}^M h\bigl(\ket{\psi_r}\otimes\ket{0}_{A^c}\bigr)^{1/\gamma(A)}\right)^{\gamma(A)}.
+\end{equation}
+\item \textbf{Spectral-slice pullback:} Define $h_A$ on $|A|$-partite pure states by
+\begin{equation}\label{eq:pullback-def}
+  h_A(\ket{\psi}_A) \;:=\; h\bigl(\ket{\psi}_A \otimes \ket{0}_{A^c}\bigr)^{1/\gamma(A)}.
+\end{equation}
+Then $h_A \in \Delta_{\beta_*(A)}(\LOCC_{|A|})$ (where at $\alpha = 0$ with $c_h(A) > 0$, $\beta_*(A) = 0$ and $h_A \in \Delta(\CC, |A|)$; and at $\alpha \in (0,1)$ with $c_h(A) = 0$, $\beta_*(A) = 1$ and $h_A(\ket{\psi}_A) = \norm{\psi}_2^2 \in \Delta_1(\LOCC_{|A|})$).
+Moreover, whenever $c_h(A) > 0$, its canonical subset capacities and wire pseudometric on $A$ are the exact rescalings
+\begin{equation}\label{eq:pullback-caps}
+  c_{h_A}(B) \;=\; \frac{c_h(B)}{c_h(A)} \quad (\forall\, B \subseteq A,\; |B|\ge 2),
+  \qquad
+  d_{h_A}(u,v) \;=\; \frac{d_h(u,v)}{c_h(A)} \quad (\forall\, u,v \in A).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Set $\gamma := \gamma(A) > 0$ and $a_r := h(\ket{\psi_r}\otimes\ket{0}_{A^c}) \ge 0$ ($r = 1,\dots,M$).
+Write $\ket{\Psi} := (\bigoplus_{r=1}^M{}_{\!A}\,\ket{\psi_r})\otimes\ket{0}_{A^c} = \sum_{r=1}^M \ket{\psi_r}_A \otimes (\bigotimes_{u\in A}\ket{r}_{F_u}) \otimes \ket{0}_{A^c}$.
+If $a_r = 0$ for all $r$, then applying Theorem~\ref{thm:one-party-orth} (using the orthogonal flag projections on any single party $u_0 \in A$) gives $h(\ket{\Psi}) \le \sum_r a_r = 0$, so~\eqref{eq:l-gamma-law} holds trivially.
+Assume henceforth that $S := \sum_{r=1}^M a_r^{1/\gamma} > 0$, and set $q^*_r := a_r^{1/\gamma}/S \in [0,1]$ ($\sum_r q^*_r = 1$).
+
+For any integer $n \ge 1$, expand $\ket{\Psi}^{\otimes n}$ over type classes $\mathcal{P}_n(M) := \{\mathbf{m} = (m_1,\dots,m_M) \in \ZZ_{\ge 0}^M : \sum_{r=1}^M m_r = n\}$:
+\[
+  \ket{\Psi}^{\otimes n} \;=\; \sum_{\mathbf{m} \in \mathcal{P}_n(M)} \ket{\Psi_{\mathbf{m}}},
+  \qquad
+  \ket{\Psi_{\mathbf{m}}} \;:=\; \sum_{\mathbf{r} \in T_{\mathbf{m}}} \Bigl(\bigotimes_{t=1}^n \ket{\psi_{r_t}}_A\Bigr) \otimes \Bigl(\bigotimes_{u \in A} \ket{\mathbf{r}}_{F_u^{\otimes n}}\Bigr) \otimes \ket{0}_{A^c},
+\]
+where $T_{\mathbf{m}} \subset [M]^n$ is the set of strings of type $\mathbf{m}$, of cardinality $N_{\mathbf{m}} := \binom{n}{m_1,\dots,m_M}$.
+For each string $\mathbf{r} \in [M]^n$, fix a permutation $\pi_{\mathbf{r}} \in S_n$ sorting $\mathbf{r}$ into nondecreasing order.
+Because \emph{every} party $u \in A$ holds its own copy of $\ket{\mathbf{r}}_{F_u^{\otimes n}}$, each $u \in A$ applies the controlled local permutation unitary $V_u := \sum_{\mathbf{r} \in [M]^n} U_{\pi_{\mathbf{r}}}^{(u)} \otimes \ketbra{\mathbf{r}}{\mathbf{r}}_{F_u^{\otimes n}}$ on $\mathcal{H}_u^{\otimes n}\otimes F_u^{\otimes n}$, transforming $\ket{\Psi_{\mathbf{m}}}$ by local unitaries into
+\[
+  \Bigl(\sum_{\mathbf{r} \in T_{\mathbf{m}}} \bigotimes_{u \in A}\ket{\mathbf{r}}_{F_u^{\otimes n}}\Bigr) \otimes \Bigl(\bigotimes_{r=1}^M \ket{\psi_r}_A^{\otimes m_r}\Bigr) \otimes \ket{0}_{A^c}
+  \;\cong_{\mathrm{LU}}\;
+  \sqrt{N_{\mathbf{m}}}\,\ket{\GHZ_A(N_{\mathbf{m}})} \otimes \bigotimes_{r=1}^M (\ket{\psi_r}_A\otimes\ket{0}_{A^c})^{\otimes m_r}.
+\]
+By homogeneity, multiplicativity, and Lemma~\ref{lem:subset-cap}(ii),
+\[
+  h(\ket{\Psi_{\mathbf{m}}})
+  \;=\; N_{\mathbf{m}}^\alpha \cdot N_{\mathbf{m}}^{(1-\alpha)c_h(A)} \prod_{r=1}^M a_r^{m_r}
+  \;=\; N_{\mathbf{m}}^\gamma \prod_{r=1}^M a_r^{m_r}
+\]
+(with the convention $0^0 = 1$).
+Fix any party $u_0 \in A$ and let $\Pi_{\mathbf{m}}$ be the orthogonal projection on $F_{u_0}^{\otimes n}$ onto $\operatorname{span}\{\ket{\mathbf{r}} : \mathbf{r} \in T_{\mathbf{m}}\}$.
+Then $(\Pi_{\mathbf{m}} \otimes I)\ket{\Psi_{\mathbf{m}'}} = \delta_{\mathbf{m},\mathbf{m}'}\ket{\Psi_{\mathbf{m}}}$.
+On the one hand, projection monotonicity on party $u_0$ yields $h(\ket{\Psi})^n = h(\ket{\Psi}^{\otimes n}) \ge \max_{\mathbf{m} \in \mathcal{P}_n(M)} h(\ket{\Psi_{\mathbf{m}}})$.
+On the other hand, Theorem~\ref{thm:one-party-orth} applied with party $j_* = u_0$ and projections $\{\Pi_{\mathbf{m}}\}$ gives
+\[
+  h(\ket{\Psi})^n
+  \;\le\; \sum_{\mathbf{m} \in \mathcal{P}_n(M)} h(\ket{\Psi_{\mathbf{m}}})
+  \;\le\; (n+1)^M \max_{\mathbf{m} \in \mathcal{P}_n(M)} N_{\mathbf{m}}^\gamma \prod_{r=1}^M a_r^{m_r},
+\]
+since $|\mathcal{P}_n(M)| = \binom{n+M-1}{M-1} \le (n+1)^M$.
+
+Recall the standard method-of-types bounds $(n+1)^{-M} 2^{n H(\mathbf{m}/n)} \le N_{\mathbf{m}} \le 2^{n H(\mathbf{m}/n)}$, where $H(q) = -\sum_{r=1}^M q_r \log_2 q_r$.
+For every $\mathbf{m} \in \mathcal{P}_n(M)$ with $q := \mathbf{m}/n$ supported on $\{r : a_r > 0\}$ (otherwise $\prod_r a_r^{m_r} = 0$), writing $a_r = S^\gamma (q^*_r)^\gamma$ gives
+\[
+  N_{\mathbf{m}}^\gamma \prod_{r=1}^M a_r^{m_r}
+  \;\le\; 2^{n\gamma H(q)} \prod_{r=1}^M \bigl(S^\gamma (q^*_r)^\gamma\bigr)^{n q_r}
+  \;=\; S^{\gamma n} \cdot 2^{-n\gamma D(q \| q^*)}
+  \;\le\; S^{\gamma n}
+\]
+by Gibbs' inequality $D(q \| q^*) \ge 0$.
+Taking $n$-th roots and $n \to \infty$ gives $h(\ket{\Psi}) \le S^\gamma$.
+Conversely, choosing a sequence $\mathbf{m}^{(n)} \in \mathcal{P}_n(M)$ supported on $\{r : a_r > 0\}$ with $\mathbf{m}^{(n)}/n \to q^*$ gives
+\[
+  h(\ket{\Psi})
+  \;\ge\; (n+1)^{-M\gamma/n}\, 2^{\gamma H(\mathbf{m}^{(n)}/n)} \prod_{r=1}^M a_r^{m^{(n)}_r/n}
+  \;\xrightarrow{\;n\to\infty\;}\; 2^{\gamma H(q^*)} \prod_{r=1}^M \bigl(S^\gamma (q^*_r)^\gamma\bigr)^{q^*_r}
+  \;=\; S^\gamma,
+\]
+proving~\eqref{eq:l-gamma-law}.
+
+For~(ii), check the defining axioms of $\Delta(\LOCC_{|A|})$ for $h_A(\ket{\psi}_A) = h(\ket{\psi}_A\otimes\ket{0}_{A^c})^{1/\gamma}$:
+normalization ($h_A(\ket{1}_A) = 1$, $h_A(0) = 0$) and multiplicativity ($h_A(\ket{\psi}\otimes\ket{\varphi}) = h_A(\ket{\psi})h_A(\ket{\varphi})$) are immediate;
+additivity $h_A(\ket{\psi_1}\oplus_A\ket{\psi_2}) = h_A(\ket{\psi_1}) + h_A(\ket{\psi_2})$ is precisely~\eqref{eq:l-gamma-law} raised to power $1/\gamma$;
+and monotonicity under $\succcurlyeq_{\LOCC_{|A|}}$ follows because padding any $\LOCC_{|A|}$ protocol converting $\ket{\widehat{\psi}}_A \to \ket{\widehat{\varphi}}_A$ with probability $p \ge \norm{\varphi}_2^2/\norm{\psi}_2^2$ by doing nothing on $A^c$ produces an $\LOCC_k$ protocol with the identical success probability $p$, so $h(\ket{\psi}_A\otimes\ket{0}_{A^c}) \ge h(\ket{\varphi}_A\otimes\ket{0}_{A^c})$ and $x \mapsto x^{1/\gamma}$ is strictly increasing.
+Homogeneity gives $h_A(\sqrt{p}\,\ket{\psi}_A) = (p^\alpha h(\ket{\psi}_A\otimes\ket{0}_{A^c}))^{1/\gamma} = p^{\alpha/\gamma} h_A(\ket{\psi}_A) = p^{\beta_*(A)} h_A(\ket{\psi}_A)$, so $h_A \in \Delta_{\beta_*(A)}(\LOCC_{|A|})$.
+When $\alpha \in (0,1)$ and $c_h(A) = 0$, $\beta_*(A) = 1$, and the unique element of $\Delta_1(\LOCC_{|A|})$ is $\norm{\psi}_2^2$ (since every normalized state $\ket{\widehat{\psi}}_A$ satisfies $\ket{\GHZ_A(D)} \succcurlyeq_{\LOCC_{|A|}} \ket{\widehat{\psi}}_A \succcurlyeq_{\LOCC_{|A|}} \ket{1}_A$ for large enough $D$, forcing $h_A(\ket{\widehat{\psi}}_A) = 1$~\cite{JensenVrana2020}).
+Finally, when $c_h(A) > 0$, using~\eqref{eq:mobius} gives for every $B \subseteq A$ ($|B|\ge 2$) and $d \ge 1$:
+\[
+  h_A(\ket{\GHZ_B(d)}) \;=\; d^{\frac{(1-\alpha)c_h(B)}{\gamma(A)}} \;=\; d^{(1-\beta_*(A))\,\frac{c_h(B)}{c_h(A)}},
+\]
+proving~\eqref{eq:pullback-caps}.
+\end{proof}
+
+At $\alpha = 0$, part~(ii) is the normalization on subsets of~\cite{OpenAIEuclid2026} (section ``Normalization on subsets''), proved there by the same grouping of $(U\oplus V)^{\otimes n}$ by type; the content here is the extension to $\alpha \in (0,1)$, with the shifted order $\beta_*(A)$.
+
+\begin{corollary}[Universal exact deformed-R\'enyi law for bipartite and subset-GHZ states]\label{cor:deformed-renyi}
+Let $k \ge 2$, $\alpha \in (0,1)$, and $h \in \Delta_\alpha(\LOCC_k)$.
+For every subset $A \subseteq [k]$ ($|A| \ge 2$) and every (possibly unnormalized) weighted diagonal subset-GHZ state $\ket{\Gamma_A(\vec{p})} := \sum_{i=1}^R \sqrt{p_i}\,(\bigotimes_{u\in A}\ket{i}_u)\otimes\ket{0}_{A^c}$ ($p_i > 0$),
+\begin{equation}\label{eq:deformed-renyi-ghz}
+  h\bigl(\ket{\Gamma_A(\vec{p})}\bigr)
+  \;=\; \left(\sum_{i=1}^R p_i^{\beta_*(A)}\right)^{\gamma(A)},
+  \qquad
+  \gamma(A) = \alpha + (1-\alpha)c_h(A),\quad \beta_*(A) = \frac{\alpha}{\gamma(A)}.
+\end{equation}
+In particular, for \emph{every} (possibly unnormalized) bipartite pure state $\ket{\sigma}_{uv}$ on parties $\{u,v\} \subset [k]$ (padded with $\ket{0}$ elsewhere) with reduced density matrix $\rho_u = \Tr_v \ketbra{\sigma}{\sigma}$,
+\begin{equation}\label{eq:deformed-renyi-bip}
+  h\bigl(\ket{\sigma}_{uv}\bigr)
+  \;=\; \Bigl(\Tr\bigl(\rho_u^{\beta_*(u,v)}\bigr)\Bigr)^{\gamma(u,v)},
+  \qquad
+  \gamma(u,v) = \alpha + (1-\alpha)d_h(u,v),\quad \beta_*(u,v) = \frac{\alpha}{\gamma(u,v)}.
+\end{equation}
+When $\ket{\sigma}_{uv}$ is unit-normalized and $d_h(u,v) > 0$, this reads identically in terms of the order-$\beta$ R\'enyi entropy $H_\beta(\rho) := \frac{1}{1-\beta}\log_2\Tr(\rho^\beta)$ as
+\begin{equation}\label{eq:deformed-renyi-ent}
+  \frac{\log_2 h(\ket{\sigma}_{uv})}{1-\alpha} \;=\; d_h(u,v)\, H_{\beta_*(u,v)}(\rho_u)
+  \qquad\text{with}\qquad
+  \frac{1}{\beta_*(u,v)} - 1 \;=\; d_h(u,v)\Bigl(\frac{1}{\alpha} - 1\Bigr).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Because $\ket{\Gamma_A(\vec{p})} = (\bigoplus_{i=1}^R{}_{\!A}\,\sqrt{p_i}\ket{1}_A)\otimes\ket{0}_{A^c}$ and $h_A \in \Delta_{\beta_*(A)}(\LOCC_{|A|})$ is additive under $\oplus_A$ and homogeneous of order $\beta_*(A)$,
+\[
+  h(\ket{\Gamma_A(\vec{p})}) \;=\; h_A\Bigl(\bigoplus_{i=1}^R{}_{\!A}\,\sqrt{p_i}\ket{1}_A\Bigr)^{\gamma(A)}
+  \;=\; \left(\sum_{i=1}^R p_i^{\beta_*(A)}\right)^{\gamma(A)},
+\]
+proving~\eqref{eq:deformed-renyi-ghz}.
+By the Schmidt decomposition, every bipartite pure state $\ket{\sigma}_{uv}$ is locally isometric to $\ket{\Gamma_{\{u,v\}}(\vec{p})}$ where $\vec{p}$ is the eigenvalue vector of $\rho_u$, yielding~\eqref{eq:deformed-renyi-bip} (equivalently, $h_{\{u,v\}} \in \Delta_{\beta_*(u,v)}(\LOCC_2) = \{\Tr(\rho_u^{\beta_*(u,v)})\}$ by~\cite{JensenVrana2020}).
+When $d_h(u,v) > 0$, $\beta_*(u,v) < 1$ and~\eqref{eq:mobius} converts~\eqref{eq:deformed-renyi-bip} into~\eqref{eq:deformed-renyi-ent}.
+\end{proof}
+
+\begin{remark}[Relation to Bug\'ar and Vrana's functionals]
+Bug\'ar and Vrana's operator-geometric-mean functionals $F^{\alpha,\GG}$~\cite{BugarVrana2025} are upper functionals, not spectral points in general, so Corollary~\ref{cor:deformed-renyi} applies to them only where they are spectral points.
+One such family is Vrana's singleton-bipartition spectral points, which~\cite[Proposition~``extension'']{BugarVrana2025} recovers.
+For these, on a diagonal state $\ket{\Gamma_A(\vec{p})}$ with $\sum_i p_i = 1$ and total singleton weight $w$ on $A$, the asymptotic formula~\cite[eq.~(upperEqProofMiddlestep)]{BugarVrana2025} gives the exponent $\log_2 h = \max_{q}\bigl[(1-\alpha)\,w\,H(q) - \alpha\,D(q\|p)\bigr]$, and this maximum equals $\gamma\log_2\sum_i p_i^{\beta_*}$ with $\gamma = \alpha + (1-\alpha)w$, the value of Corollary~\ref{cor:deformed-renyi}.
+\texttt{verify\_a4\_exact.py} maximises the left side numerically on random cases and compares it with the closed form; a control with $\alpha$ in place of $\beta_*$ fails the comparison.
+Corollary~\ref{cor:deformed-renyi} gives the same law for \emph{every} spectral point $h \in \Delta_\alpha(\LOCC_k)$, regardless of how $h$ is constructed, and on all weighted subset-GHZ states $\ket{\Gamma_A(\vec{p})}$.
+Moreover, whenever $\rho_u$ is non-flat and $d_h(u,v) \in (0,1)$, $\beta_*(u,v) > \alpha$ implies $H_{\beta_*(u,v)}(\rho_u) < H_\alpha(\rho_u)$ strictly. On a unit bipartite state this tightens Bug\'ar and Vrana's product bound~\cite[Proposition~``halfsandwichedgmeanbound'']{BugarVrana2025}, which gives $(\Tr\rho_u^\alpha)^{w} = 2^{(1-\alpha)\,w\,H_\alpha(\rho_u)}$ for cut weight $w = d_h(u,v)$ (cf.\ Theorem~\ref{thm:hypercube}(d)).
+\end{remark}
+
+\begin{corollary}[M\"obius critical-order scaling for embedded subsystems]\label{cor:mobius-alphac}
+Let $d_0$ be an $m$-party wire pseudometric ($m \ge 2$) with realizability set $R_{d_0} := \{\beta \in [0,1) : \exists\,g \in \Delta_\beta(\LOCC_m)\text{ with } d_g = d_0\}$ and critical order $\alpha_c(d_0) := \inf R_{d_0}$.
+If $h \in \Delta_\alpha(\LOCC_k)$ ($\alpha \in (0,1)$, $k \ge m$) restricts on an $m$-element subset $A \subseteq [k]$ to $d_h|_A = \lambda\cdot d_0$ with $c_h(A) = \lambda > 0$, then $\beta_*(A) \in R_{d_0}$; in particular,
+\[
+  \alpha \;\ge\; \frac{\lambda\,\alpha_c(d_0)}{1 - \alpha_c(d_0) + \lambda\,\alpha_c(d_0)},
+  \qquad\text{i.e., when } \alpha_c(d_0) > 0,\qquad
+  \frac{1}{\alpha} - 1 \;\le\; \frac{1}{\lambda}\Bigl(\frac{1}{\alpha_c(d_0)} - 1\Bigr).
+\]
+\end{corollary}
+\begin{proof}
+Immediate from Theorem~\ref{thm:pullback}(ii), since $h_A \in \Delta_{\beta_*(A)}(\LOCC_m)$ has $d_{h_A} = d_h|_A / c_h(A) = d_0$, hence $\beta_*(A) \in R_{d_0}$ and $\beta_*(A) \ge \alpha_c(d_0)$.
+\end{proof}
+
+%======================================================================
+\section{Entanglement-Spectrum Teleportation and the Universal $M$-Term Schatten-$2\beta_*$ Barrier}\label{sec:barrier}
+%======================================================================
+
+In~\cite[Lemma~2.1 and Corollary~2.2]{MultiDAC2026A3}, a four-party vector $\ket{\Psi} \in \CC^{d_X}_A\otimes\CC^{d_Y}_B\otimes\CC^{d_X}_C\otimes\CC^{d_Y}_D$ of flattening rank $R_+ = \rk_{AB|CD}(\Psi)$ was bounded via flat teleportation from $\ket{e_{AB}(d_X)}\otimes\ket{e_{BC}(R_+)}\otimes\ket{e_{CD}(d_Y)}$.
+Replacing the flat middle wire $\ket{e_{BC}(R_+)}$ by the exact non-flat bipartite Schmidt seed $\ket{\sigma_+}_{BC}$ streamlines the protocol to two steps and yields a Schatten-$2\beta_*$ bound, strictly smaller than the flat one for non-flat spectra when $d_h(B,C) > 0$ (at $d_h(B,C) = 0$ the two coincide).
+
+\begin{lemma}[Non-flat entanglement-spectrum teleportation]\label{lem:spectrum-teleport}
+Let $d_X, d_Y \ge 1$ and let $\ket{\Psi} \in \CC^{d_X}_A\otimes\CC^{d_Y}_B\otimes\CC^{d_X}_C\otimes\CC^{d_Y}_D$ be any nonzero vector with unit normalization $\ket{\widehat{\Psi}} = \ket{\Psi}/\norm{\Psi}_2$ and Schmidt decomposition across $AB \mid CD$ given by
+\[
+  \ket{\widehat{\Psi}} \;=\; \sum_{r=1}^{R_+} \sqrt{p_r}\,\ket{u_r}_{AB} \otimes \ket{v_r}_{CD}
+  \qquad \Bigl(p_r > 0,\; \sum_{r=1}^{R_+} p_r = 1\Bigr).
+\]
+Let $\ket{\sigma_+}_{BC} := \sum_{r=1}^{R_+} \sqrt{p_r}\,\ket{r}_B\ket{r}_C$ be the corresponding bipartite Schmidt seed.
+Then exact two-step deterministic LOCC achieves
+\begin{equation}\label{eq:spectrum-teleport}
+  \ket{e_{AB}(d_X)} \otimes \ket{\sigma_+}_{BC} \otimes \ket{e_{CD}(d_Y)}
+  \;\succcurlyeq_{\LOCC_4}\;
+  \ket{\widehat{\Psi}}.
+\end{equation}
+Symmetrically, with the $AD \mid BC$ Schmidt seed $\ket{\sigma_-}_{DC}$, one has $\ket{e_{AD}(d_X)}\otimes\ket{\sigma_-}_{DC}\otimes\ket{e_{CB}(d_Y)} \succcurlyeq_{\LOCC_4} \ket{\widehat{\Psi}}$.
+\end{lemma}
+\begin{proof}
+Label the shared registers of $\ket{e_{AB}(d_X)}\otimes\ket{\sigma_+}_{BC}\otimes\ket{e_{CD}(d_Y)}$ as $(A_1,B_1)$, $(B_2,C_2)$, and $(C_3,D_3)$.
+\begin{enumerate}[label=\arabic*.,nosep]
+\item \emph{Local Schmidt isometries at $B$ and $C$:} Party $B$ applies the local isometry $U_B : \ket{r}_{B_2} \mapsto \ket{u_r}_{A'B'}$ into ancillas $A' \cong \CC^{d_X}, B' \cong \CC^{d_Y}$, and party $C$ applies $V_C : \ket{r}_{C_2} \mapsto \ket{v_r}_{C'D'}$ into ancillas $C' \cong \CC^{d_X}, D' \cong \CC^{d_Y}$.
+This converts $\ket{\sigma_+}_{B_2 C_2}$ into $\sum_{r=1}^{R_+} \sqrt{p_r}\,\ket{u_r}_{A'B'}\otimes\ket{v_r}_{C'D'}$ deterministically.
+\item \emph{Parallel teleportations $A' \to A_1$ and $D' \to D_3$:} Party $B$ teleports $A'$ to $A_1$ using $\ket{e_{AB}(d_X)}$ via $d_X$-dimensional Heisenberg--Weyl Bell measurement and Pauli correction at $A$; party $C$ teleports $D'$ to $D_3$ using $\ket{e_{CD}(d_Y)}$ via $d_Y$-dimensional Bell measurement and Pauli correction at $D$.
+\end{enumerate}
+Every one of the $d_X^2 d_Y^2$ Bell outcomes produces $\ket{\widehat{\Psi}}$ on $(A_1,B',C',D_3)$ with unit conditional fidelity (verified explicitly in \texttt{verify\_a4\_exact.py} by state-vector simulation at $(d_X,d_Y) = (2,3)$ on a random complex state, whose Schmidt spectrum is non-flat).
+The symmetric $AD \mid BC$ statement follows by exchanging parties $B$ and $D$.
+\end{proof}
+
+Recall that for any $p \in (0,\infty]$ and any matricization $M_\Psi$ of $\ket{\Psi}$ across a bipartition $\kappa$ with singular values $\sigma_1,\dots,\sigma_R > 0$, the Schatten-$p$ (quasi)norm is $\norm{\Psi}_{S_p(\kappa)} := (\sum_{r=1}^R \sigma_r^p)^{1/p}$ (with $\norm{\Psi}_{S_\infty(\kappa)} := \max_r \sigma_r$).
+
+\begin{corollary}[Non-flat Schatten-$2\beta_*$ spectral upper bound]\label{cor:schatten-ub}
+Let $\alpha \in (0,1)$, $h \in \Delta_\alpha(\LOCC_4)$, and $\ket{\Psi} \in \CC^{d_X}_A\otimes\CC^{d_Y}_B\otimes\CC^{d_X}_C\otimes\CC^{d_Y}_D$.
+Set $\beta_+ := \frac{\alpha}{\alpha+(1-\alpha)d_h(B,C)}$ and $\beta_- := \frac{\alpha}{\alpha+(1-\alpha)d_h(C,D)}$.
+Then
+\begin{align}
+  h(\ket{\Psi}) &\;\le\; d_X^{(1-\alpha)d_h(A,B)}\, d_Y^{(1-\alpha)d_h(C,D)}\, \norm{\Psi}_{S_{2\beta_+}(AB|CD)}^{2\alpha},\label{eq:schatten-ub-plus}\\
+  h(\ket{\Psi}) &\;\le\; d_X^{(1-\alpha)d_h(A,D)}\, d_Y^{(1-\alpha)d_h(B,C)}\, \norm{\Psi}_{S_{2\beta_-}(AD|BC)}^{2\alpha}.\label{eq:schatten-ub-minus}
+\end{align}
+\end{corollary}
+\begin{proof}
+If $\ket{\Psi} = 0$ both bounds are trivial.
+Otherwise let $\rho_{AB}(\Psi) = \Tr_{CD}\ketbra{\Psi}{\Psi}$ be the unnormalized reduced matrix, whose eigenvalues are $\lambda_r = \norm{\Psi}_2^2 p_r = \sigma_r^2$ (squared singular values of $\Psi$ across $AB|CD$).
+Applying $h$ to~\eqref{eq:spectrum-teleport}, multiplying by $\norm{\Psi}_2^{2\alpha}$, and invoking Corollary~\ref{cor:deformed-renyi} with $\gamma_+ := \alpha + (1-\alpha)d_h(B,C) = \alpha/\beta_+$ yields
+\begin{align*}
+  h(\ket{\Psi})
+  &\;\le\; \norm{\Psi}_2^{2\alpha}\, d_X^{(1-\alpha)d_h(A,B)}\, d_Y^{(1-\alpha)d_h(C,D)} \Bigl(\sum_{r=1}^{R_+} p_r^{\beta_+}\Bigr)^{\gamma_+}\\
+  &\;=\; d_X^{(1-\alpha)d_h(A,B)}\, d_Y^{(1-\alpha)d_h(C,D)} \Bigl(\sum_{r=1}^{R_+} \sigma_r^{2\beta_+}\Bigr)^{\alpha/\beta_+}\\
+  &\;=\; d_X^{(1-\alpha)d_h(A,B)}\, d_Y^{(1-\alpha)d_h(C,D)}\, \norm{\Psi}_{S_{2\beta_+}(AB|CD)}^{2\alpha},
+\end{align*}
+since $\norm{\Psi}_2^{2\alpha} = (\norm{\Psi}_2^{2\beta_+})^{\alpha/\beta_+}$.
+Bound~\eqref{eq:schatten-ub-minus} is symmetric.
+\end{proof}
+
+When $\ket{\Psi}$ has flat spectrum of rank $R_+$ across $AB|CD$, $\norm{\Psi}_{S_{2\beta_+}}^{2\alpha} = \norm{\Psi}_2^{2\alpha} R_+^{(1-\alpha)d_h(B,C)}$, recovering~\cite[Corollary~2.2]{MultiDAC2026A3}; for non-flat $\ket{\Psi}$ with $d_h(B,C) > 0$,~\eqref{eq:schatten-ub-plus} is strictly tighter (at $d_h(B,C) = 0$, $\beta_+ = 1$ and the two bounds coincide).
+Even with this non-flat Schatten-$2\beta_*$ upper bound and arbitrary $M$-term decompositions, the threshold $\alpha = s/(1+s)$ ($\alpha = 1/3$ on $d_{\ell_1}$) remains a barrier for the route of Theorem~\ref{thm:m-term-barrier} (each term bounded at $\Phi$'s dimensions $d_X, d_Y$); below it, A3 already excludes the square~\cite[Corollary~3.2(i)]{MultiDAC2026A3}.
+
+\begin{theorem}[Universal $M$-term Schatten-$2\beta_*$ barrier at $\alpha = \frac{s}{1+s}$]\label{thm:m-term-barrier}
+Let $s \in (0,1/2]$, let $\alpha \in (0,1)$, and suppose $h \in \Delta_\alpha(\LOCC_4)$ has a symmetric square wire metric with side $s$ ($d_h(A,B)=d_h(B,C)=d_h(C,D)=d_h(D,A)=s$) and diagonal $2s$ ($d_h(A,C)=d_h(B,D)=2s$; for $d_{\ell_1}$, $s=1/2$ and $\frac{s}{1+s}=\frac13$).
+Let $d_X, d_Y \ge 1$, set $D := d_X d_Y$, and let $\ket{\Phi} := \ket{e_{AC}(d_X)}\otimes\ket{e_{BD}(d_Y)}$, so $h(\ket{\Phi}) = D^{2(1-\alpha)s}$.
+Set
+\[
+  \beta_*(\alpha,s) \;:=\; \frac{\alpha}{\alpha+(1-\alpha)s},
+  \qquad
+  p(\alpha,s) \;:=\; 2\beta_*(\alpha,s) \;=\; \frac{2\alpha}{\alpha+(1-\alpha)s}.
+\]
+For \emph{any} integer $M \ge 1$, \emph{any} linear decomposition $\ket{\Phi} = \sum_{j=1}^M \ket{T_j}$ in $\CC^{d_X}_A\otimes\CC^{d_Y}_B\otimes\CC^{d_X}_C\otimes\CC^{d_Y}_D$, and \emph{any} cut assignment $\kappa_j \in \{AB|CD,\, AD|BC\}$, let
+\[
+  B_j(\alpha,s) \;:=\; D^{(1-\alpha)s}\,\norm{T_j}_{S_{p(\alpha,s)}(\kappa_j)}^{2\alpha}
+\]
+be the Schatten-$2\beta_*$ upper bound of Corollary~\ref{cor:schatten-ub} on $\ket{T_j}$.
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item The Schatten exponent $p(\alpha,s)$ crosses $1$ (the trace norm) at $\alpha = \frac{s}{1+s}$, with $p(\alpha,s) \ge 1 \iff \alpha \ge \frac{s}{1+s}$.
+\item For every $\alpha \in \bigl[\frac{s}{1+s},\, 1\bigr)$,
+\begin{equation}\label{eq:m-term-barrier}
+  \sum_{j=1}^M \left(\frac{B_j(\alpha,s)}{h(\ket{\Phi})}\right)^{\frac{1}{1+\alpha}}
+  \;\ge\; \sum_{j=1}^M \bigl|\braket{\Phi}{T_j}\bigr|^{\frac{2\alpha}{1+\alpha}}
+  \;\ge\; 1.
+\end{equation}
+Thus no $M$-term decomposition of $\ket{\Phi}$ bounded termwise by $B_j$ (Corollary~\ref{cor:schatten-ub} at $\Phi$'s dimensions $d_X, d_Y$) and the biased coherent-erasure quasinorm inequality~\cite[Theorem~2.2]{MultiDAC2026A2} can produce a contradiction for any $\alpha \ge \frac{s}{1+s}$.
+\item Furthermore, even if the summands $\ket{T_1},\dots,\ket{T_M}$ satisfy the one-party orthogonality hypothesis of Theorem~\ref{thm:one-party-orth} (removing the $1/(1+\alpha)$ exponent altogether), the $\ell_1$ sum still satisfies
+\begin{equation}\label{eq:m-term-barrier-l1}
+  \sum_{j=1}^M \frac{B_j(\alpha,s)}{h(\ket{\Phi})}
+  \;\ge\; \sum_{j=1}^M \bigl|\braket{\Phi}{T_j}\bigr|^{2\alpha}
+  \;\ge\; 1
+  \qquad \text{for every } \alpha \in \Bigl[\frac{s}{1+s},\, \frac12\Bigr].
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(i) is immediate: $p(\alpha,s) \ge 1 \iff 2\alpha \ge \alpha + (1-\alpha)s \iff \alpha(1+s) \ge s \iff \alpha \ge \frac{s}{1+s}$.
+
+For~(ii), fix $\alpha \in [\frac{s}{1+s}, 1)$, so $p := p(\alpha,s) \in [1, 2)$, and let $q \in (2,\infty]$ be its H\"older conjugate ($\frac{1}{p} + \frac{1}{q} = 1$, with $q = \infty$ at $p = 1$).
+Observe the exact exponent identity
+\[
+  \frac{1}{p} \;=\; \frac{\alpha + (1-\alpha)s}{2\alpha} \;=\; \frac12 + \frac{(1-\alpha)s}{2\alpha}
+  \qquad\Longrightarrow\qquad
+  -\frac{(1-\alpha)s}{2\alpha} \;=\; \frac12 - \frac{1}{p} \;=\; \frac{1}{q} - \frac12.
+\]
+Across either bipartition $\kappa_j \in \{AB|CD,\, AD|BC\}$, the $D \times D$ matricization $M_\Phi^{(\kappa_j)}$ of $\ket{\Phi} = \ket{e_{AC}(d_X)}\otimes\ket{e_{BD}(d_Y)}$ is $D^{-1/2}$ times a unitary permutation matrix, so all $D$ of its singular values equal $D^{-1/2}$.
+Hence
+\[
+  \norm{\Phi}_{S_q(\kappa_j)} \;=\; \bigl(D \cdot (D^{-1/2})^q\bigr)^{1/q} \;=\; D^{\frac{1}{q} - \frac12} \;=\; D^{-\frac{(1-\alpha)s}{2\alpha}}
+\]
+(including at $p = 1, q = \infty$, where $\norm{\Phi}_{S_\infty(\kappa_j)} = D^{-1/2} = D^{\frac12 - 1}$).
+By Schatten--H\"older duality (von Neumann's trace inequality) for $p \ge 1$, setting $a_j := |\braket{\Phi}{T_j}| = |\Tr((M_\Phi^{(\kappa_j)})^\dagger M_{T_j}^{(\kappa_j)})|$ gives
+\[
+  a_j \;\le\; \norm{\Phi}_{S_q(\kappa_j)}\,\norm{T_j}_{S_p(\kappa_j)} \;=\; D^{-\frac{(1-\alpha)s}{2\alpha}}\,\norm{T_j}_{S_p(\kappa_j)}.
+\]
+Raising both sides to power $2\alpha$ yields
+\[
+  \frac{B_j(\alpha,s)}{h(\ket{\Phi})}
+  \;=\; D^{-(1-\alpha)s}\,\norm{T_j}_{S_p(\kappa_j)}^{2\alpha}
+  \;=\; \Bigl(D^{-\frac{(1-\alpha)s}{2\alpha}}\,\norm{T_j}_{S_p(\kappa_j)}\Bigr)^{2\alpha}
+  \;\ge\; a_j^{2\alpha}.
+\]
+Because $\sum_{j=1}^M a_j \ge |\braket{\Phi}{\sum_{j=1}^M T_j}| = \norm{\Phi}_2^2 = 1$ and $\frac{2\alpha}{1+\alpha} \in (0,1]$ (as $\alpha \in (0,1)$), subadditivity of $x \mapsto x^{\frac{2\alpha}{1+\alpha}}$ on $[0,\infty)$ gives
+\[
+  \sum_{j=1}^M \left(\frac{B_j(\alpha,s)}{h(\ket{\Phi})}\right)^{\frac{1}{1+\alpha}}
+  \;\ge\; \sum_{j=1}^M a_j^{\frac{2\alpha}{1+\alpha}}
+  \;\ge\; \Bigl(\sum_{j=1}^M a_j\Bigr)^{\frac{2\alpha}{1+\alpha}}
+  \;\ge\; 1,
+\]
+proving~\eqref{eq:m-term-barrier}.
+For~(iii), when $\alpha \in [\frac{s}{1+s}, \frac12]$ we have $2\alpha \in (0,1]$, so $\sum_{j=1}^M a_j^{2\alpha} \ge (\sum_{j=1}^M a_j)^{2\alpha} \ge 1$, proving~\eqref{eq:m-term-barrier-l1}.
+\end{proof}
+
+Theorem~\ref{thm:m-term-barrier} shows \emph{why} $\alpha = 1/3$ is where single-cut path teleportation, with every term bounded at $\Phi$'s dimensions, stops on $d_{\ell_1}$: below $\alpha = 1/3$, $p = 2\beta_* < 1$ enters the non-convex Schatten quasinorm regime where H\"older duality breaks down; at and above $\alpha = 1/3$, $S_p$ becomes a Banach norm whose exact H\"older dual norm of $\ket{\Phi}$ cancels the outer-wire teleportation factor $D^{(1-\alpha)s}$ identically.
+Below $1/3$ the two-term SWAP decomposition of~\cite{MultiDAC2026A3} breaches $1$ only at large $d$: its sum crosses $1$ at $\alpha \approx 0.159$ for $d = 10$ and $\alpha \approx 0.3332$ for $d = 10^8$, and~\cite[Table~1]{MultiDAC2026A3} gives $d_{\min}(0.33) = 134{,}724$; the side below $s/(1+s)$ is~\cite[Corollary~3.2(i)]{MultiDAC2026A3}.
+\texttt{verify\_a4\_exact.py} tests the pair $\alpha = \frac13 \pm 10^{-3}$ at $d = 10^8$ with the closed form of the SWAP sum (checked against singular-value evaluation for $d \le 8$), and a control that accepts the threshold $1/3$ and rejects $0.25$, $0.30$ and $0.36$. These are checks of the two-term instance; they do not test the general $M$-term bound, which rests on the proof above.
+
+Theorem~\ref{thm:m-term-barrier} does not exclude other routes past $1/3$. Its proof does not cover term-adapted dimensions: Corollary~\ref{cor:schatten-ub} applied through local isometries to a term $T_j$ whose supports at $A$ and $D$ have ranks $r_A, r_D$ gives the smaller prefactor $(r_A r_D)^{(1-\alpha)s}$ in place of $D^{(1-\alpha)s}$, and the H\"older argument then closes only for $\alpha \ge 2s/(1+2s)$, leaving the window $[s/(1+s), 2s/(1+2s))$, which is $[1/3, 1/2)$ on $d_{\ell_1}$, open on this route.
+Nor does it exclude other combination inequalities, star topologies at $B$ (listed in~\cite{MultiDAC2026A3}), or reference states other than $\ket{\Phi}$.
+
+%======================================================================
+\section{Tight Individual-Edge Hypercube Separations and the Universal Wire Ceiling}\label{sec:hypercube}
+%======================================================================
+
+\subsection{Individual-Edge Hypercube Separation on $Q_m$}
+
+In~\cite[Remark~4.4]{MultiDAC2026A3} (cited as corrected in this release), it was observed that superposing the $m$ \emph{coordinate matchings} of the $m$-dimensional hypercube $Q_m$ fails to yield a $\sqrt{m}$ separation because a single Ben-Or--Linial Tribes cut hits only $O(\frac{\log m}{m}\cdot 2^{m-1})$ edges per matching while separating $\Omega(2^{m-1})$ antipodal pairs (the Majority cut crosses $\Theta(2^{m-1}/\sqrt{m})$ edges per matching).
+We now show that switching from $m$ coordinate matchings to the superposition of all $M_m := m 2^{m-1}$ \emph{individual edges} of $Q_m$ completely defeats Majority and Tribes cuts (since $\max_{e\in E(Q_m)} \one_b(e) = 1$ for every nontrivial cut $b$) while dramatically sharpening the diamond-graph family of~\cite{MultiDAC2026A3} in party count, finite-dimensional threshold, strong-converse window, and mean-width exactness.
+
+For $m \ge 2$, let $V_m := \{0,1\}^m$ ($k = 2^m$ parties), let $E_m := E(Q_m)$ be the $M_m := m 2^{m-1}$ hypercube edges $\{x, x \oplus e_j\}$, and let $A_m := \{\{x, \bar{x}\} : x \in \{0,1\}^m/\pm\}$ be the $2^{m-1}$ antipodal pairs ($\bar{x} := x \oplus \one$).
+For any integer $d \ge 2$ (and, in part~(d), any unit-norm bipartite pure state $\ket{\sigma}$ with reduced matrix $\rho$), define the $2^m$-party source and target states
+\begin{equation}\label{eq:hypercube-states}
+  \ket{\widehat{T}_{Q_m}(d)} \;:=\; \frac{1}{\sqrt{M_m}} \bigoplus_{e \in E_m} \ket{e(d)},
+  \qquad
+  \ket{D_{Q_m}(d)} \;:=\; \bigotimes_{\{x,\bar{x}\}\in A_m} \ket{e_{x,\bar{x}}(d)},
+\end{equation}
+and $\ket{\widehat{T}_{Q_m}(\sigma)} := M_m^{-1/2} \bigoplus_{e \in E_m} \ket{\sigma}_e$.
+Let $\theta_{Q_m} \in \mathcal{P}(B_{2^m})$ be the uniform distribution over the $m$ coordinate bipartitions $b_j := \{x \in V_m : x_j = 0\} \mid \{x \in V_m : x_j = 1\}$ ($j = 1,\dots,m$), and let $\alpha_c(Q_m) := \min\{\alpha \in [0,1) : \exists\, h \in \Delta_\alpha(\LOCC_{2^m})\text{ with } d_h = d_{\theta_{Q_m}}\}$ (attained by~\cite[Proposition~4.1]{MultiDAC2026A2}).
+
+\begin{theorem}[Tight individual-edge hypercube separation and deformed-R\'enyi strong converse]\label{thm:hypercube}
+For every integer $m \ge 2$ and every integer $d \ge 2$, let $M_m = m 2^{m-1}$ and let $\ket{\widehat{T}_{Q_m}(d)}, \ket{D_{Q_m}(d)}$ be as in~\eqref{eq:hypercube-states}.
+Then $\frac{1}{m+1} \le \alpha_c(Q_m) \le \frac12$, and:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Deterministic LOCC rate bounds and strong-converse envelope (independent of~\cite{OpenAIEuclid2026}):}
+\begin{equation}\label{eq:qm-locc}
+\begin{aligned}
+  \frac{1}{m 2^{m-1}}
+  &\;\le\; E_{\LOCC}\bigl(\widehat{T}_{Q_m}(d) \to D_{Q_m}(d)\bigr)\\
+  &\;\le\; E^*\bigl(0,\,\widehat{T}_{Q_m}(d),\,D_{Q_m}(d)\bigr)
+  \;\le\; \frac{1}{m 2^{m-1}} + \frac{\log_2 M_m}{2^{m-1}\log_2 d},
+\end{aligned}
+\end{equation}
+and for every converse error exponent $r \ge 0$,
+\begin{equation}\label{eq:qm-sc}
+\begin{aligned}
+  E^*\bigl(r,\,\widehat{T}_{Q_m}(d),\,D_{Q_m}(d)\bigr)
+  &\;\le\; \frac{1}{m 2^{m-1}} + \frac{\log_2 M_m + \frac{\alpha_c(Q_m)}{1-\alpha_c(Q_m)}\,r}{2^{m-1}\log_2 d}\\
+  &\;\le\; \frac{1}{m 2^{m-1}} + \frac{m - 1 + \log_2 m + r}{2^{m-1}\log_2 d}.
+\end{aligned}
+\end{equation}
+
+\item \textbf{Blindness of flattening ranks, fixed-order single cuts at $r \ge \log_2 M_m$, and all $\alpha = 0$ laminar functionals (independent of~\cite{OpenAIEuclid2026}):}
+For a bipartition $b$, let $c_D(b)$ be the number of antipodal pairs it separates. A cut with $c_D(b) = 0$ (for even $m$, the parity cut is one) gives $\log F(\ket{D_{Q_m}(d)}) = 0$ and no bound, so~(i)--(iii) are stated for cuts with $c_D(b) \ge 1$, or for distributions charging at least one such cut.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Every flattening-rank product $F_\theta = \prod_b \rk_b^{\theta(b)}$ ($\theta \in \mathcal{P}(B_{2^m})$ charging some $b$ with $c_D(b) \ge 1$) gives only $> \frac{1}{2^{m-1}}$ (blind to the asymptotic LOCC rate by factor $m$).
+\item For every strong-converse exponent $r \ge \log_2 M_m = m - 1 + \log_2 m$, every single bipartition $b \in B_{2^m}$ with $c_D(b) \ge 1$, every $\alpha \in [0,1)$, and every finite $d \ge 2$,
+\[
+  \frac{\log_2 F^{\alpha,A^{(b)}}\bigl(2^{r/2}\ket{\widehat{T}_{Q_m}(d)}\bigr)}{\log_2 F^{\alpha,A^{(b)}}\bigl(\ket{D_{Q_m}(d)}\bigr)}
+  \;>\; \frac{1}{2^{m-1}},
+\]
+whereas~\eqref{eq:qm-sc} stays strictly below $\frac{1}{2^{m-1}}$ for all $r < \frac{m-1}{m}\log_2 d - \log_2 M_m$ (nonempty above $r = \log_2 M_m$ as soon as $\log_2 d > \frac{2m}{m-1}\log_2 M_m$).
+(As in~\cite{MultiDAC2026A3}, at $r = 0$ the single-cut von Neumann entropy ratio on any coordinate cut $b_j$ already equals the right-hand side of~\eqref{eq:qm-locc}, so the genuinely multipartite content lies in the strong-converse regime $r \ge \log_2 M_m$ and on the SLOCC side.)
+\item Every scale-invariant ($\alpha = 0$) restriction-monotone functional $F$ agreeing with $\prod_b \rk_b^{\theta(b)}$ on EPR products for a laminar distribution $\theta \in \mathcal{P}_{\mathrm{lam}}(B_{2^m})$ charging some $b$ with $c_D(b) \ge 1$---including all such laminar quantum functionals of~\cite{BoteroEtAl2026}---satisfies $\frac{\log_2 F(\widehat{T}_{Q_m}(d))}{\log_2 F(D_{Q_m}(d))} \ge \frac{1}{\sqrt{m}\,2^{m-1}}$ (blind to the asymptotic LOCC rate by $\ge \sqrt{m}$).
+\end{enumerate}
+
+\item \textbf{Large-$r$ / SLOCC rate bounds and quasipolynomial finite-$d$ threshold (given~\cite{OpenAIEuclid2026}):}
+\begin{equation}\label{eq:qm-slocc}
+\begin{aligned}
+  \frac{1}{\sqrt{m}\,2^{m-1}}
+  &\;\le\; \lim_{r\to\infty} E^*\bigl(r,\,\widehat{T}_{Q_m}(d),\,D_{Q_m}(d)\bigr)\\
+  &\;=\; E_{\SLOCC}\bigl(\widehat{T}_{Q_m}(d) \to D_{Q_m}(d)\bigr)
+  \;\le\; \frac{1}{\sqrt{m}\,2^{m-1}} + \frac{\sqrt{m}\,\log_2 M_m}{2^{m-1}\log_2 d}.
+\end{aligned}
+\end{equation}
+Consequently, $\lim_{d\to\infty} E_{\SLOCC}/E_{\LOCC} = \sqrt{m} = \sqrt{\log_2 k}$, and strict finite-dimensional separation $E^*(0) < E_{\SLOCC}$ holds for every $d \ge d_0(m) := \lfloor 2^{m\log_2 M_m / (\sqrt{m}-1)}\rfloor + 1$ ($\log_2 d_0(m) = \Theta(m^{3/2}) = \Theta((\log k)^{3/2})$; $d_0(m)$ is a sufficient threshold, not shown to be necessary).
+
+\item \textbf{Deformed-R\'enyi strong-converse tightening on non-flat edge states (independent of~\cite{OpenAIEuclid2026}):}
+For any unit-norm bipartite pure state $\ket{\sigma}$ with reduced density matrix $\rho$, every $\alpha \in [1/2,1)$, and every $r \ge 0$, setting $\beta_m(\alpha) := \frac{m\alpha}{1+(m-1)\alpha} \in (\alpha, 1)$ gives
+\begin{equation}\label{eq:qm-nonflat}
+  E^*\bigl(r,\,\widehat{T}_{Q_m}(\sigma),\,D_{Q_m}(2)\bigr)
+  \;\le\; \frac{H_{\beta_m(\alpha)}(\rho)}{m 2^{m-1}} + \frac{\log_2 M_m + \frac{\alpha}{1-\alpha}\,r}{2^{m-1}}.
+\end{equation}
+In particular, at $\alpha = 1/2$, the effective edge R\'enyi order is $\beta_m(1/2) = \frac{m}{m+1} \to 1$, replacing $H_{1/2}(\rho)$ by the strictly smaller $H_{\frac{m}{m+1}}(\rho) \to H(\rho)$ for every non-flat $\rho$. This tightens the coefficient of a subdominant term: at fixed $d = 2$ the additive term $\log_2 M_m/2^{m-1}$ exceeds $H_{\beta_m}(\rho)/(m2^{m-1})$ by a factor of at least $m\log_2 M_m/\log_2(\dim\rho)$ (for $\dim\rho \ge 2$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First verify $\frac{1}{m+1} \le \alpha_c(Q_m) \le \frac12$.
+Since $\theta_{Q_m} \in \mathcal{P}(B_{2^m})$, $\alpha_c(Q_m) \le 1/2$ by~\cite[Proposition~3.1]{MultiDAC2026A1}.
+Conversely, let $h \in \Delta_\alpha(\LOCC_{2^m})$ have $d_h = d_{\theta_{Q_m}}$, and let $F_2 \subset V_m$ be any two-dimensional face of $Q_m$ (four vertices varying in coordinates $1,2$).
+On $F_2$, $d_h|_{F_2} = \frac{2}{m} d_{\ell_1}$ (sides $1/m$, diagonals $2/m$), so $c := c_h(F_2) \ge 2/m > 0$ by~\eqref{eq:cap-steiner}.
+The bare restriction $\ket{\psi}_{F_2} \mapsto h(\ket{\psi}_{F_2}\otimes\ket{0}_{F_2^c})$ is not a point of $\Delta_\alpha(\LOCC_4)$ when $c < 1$ (it takes the value $d^{(1-\alpha)c}$ on $\ket{\GHZ_{F_2}(d)}$, and it is not additive under $\oplus_{F_2}$); the pullback is.
+By Theorem~\ref{thm:pullback}(ii), $h_{F_2} \in \Delta_{\beta_*}(\LOCC_4)$ with $\beta_* := \beta_*(F_2)$ and wire metric $d_{h_{F_2}} = d_h|_{F_2}/c = 2s'\cdot d_{\ell_1}$, where $s' := \frac{1}{mc} \in (0,\frac12]$.
+Then~\cite[Corollary~3.2(i)]{MultiDAC2026A3} gives $\beta_* \ge \frac{s'}{1+s'}$.
+At $\alpha = 0$ this is impossible, since $\beta_* = 0$.
+For $\alpha \in (0,1)$, \eqref{eq:mobius} turns it into $c\,(\frac{1}{\alpha} - 1) = \frac{1}{\beta_*} - 1 \le \frac{1}{s'} = mc$, i.e.\ $\alpha \ge \frac{1}{m+1}$, whatever the value of $c$.
+Hence $\alpha_c(Q_m) \ge \frac{1}{m+1}$.
+
+\emph{Part~(a).}
+Set $\ket{Q_m(d)} := \bigotimes_{e\in E_m}\ket{e(d)}$.
+We prove the exact deterministic double-cover entanglement-swapping relation
+\begin{equation}\label{eq:qm-double-cover}
+  \ket{Q_m(d)}^{\otimes 2} \;\succcurlyeq_{\LOCC_{2^m}}\; \ket{D_{Q_m}(d)}^{\otimes 2}.
+\end{equation}
+For each vertex $x \in \{0,1\}^m$, let $P_x$ be the length-$m$ directed path from $x$ to $\bar{x}$ obtained by flipping coordinates $1,2,\dots,m$ in order: at step $j \in \{1,\dots,m\}$, $P_x$ traverses the directed coordinate-$j$ edge from $u(x,j) := (\bar{x}_1,\dots,\bar{x}_{j-1},x_j,\dots,x_m)$ to $u(x,j)\oplus e_j$.
+For each fixed $j$, the map $x \mapsto u(x,j)$ is a bijection on $\{0,1\}^m$, so every undirected coordinate-$j$ edge $\{u, u\oplus e_j\}$ is traversed by exactly two paths among $\{P_x\}_{x\in V_m}$ (once in each direction), and every antipodal pair $\{x,\bar{x}\} \in A_m$ is connected by exactly two paths ($P_x$ and $P_{\bar{x}}$).
+Entanglement swapping along all $2^m$ paths $\{P_x\}$ deterministically converts $\ket{Q_m(d)}^{\otimes 2}$ into $\ket{D_{Q_m}(d)}^{\otimes 2}$, proving~\eqref{eq:qm-double-cover}.
+Given $\ket{\widehat{T}_{Q_m}(d)}^{\otimes n}$ and $\varepsilon \in (0, M_m^{-1})$, party $0^m$ measures its $n$ branch registers in the $E_m$ basis and broadcasts the outcomes; by Hoeffding's inequality and a union bound, the branch counts $(N_e)_{e\in E_m} \sim \mathrm{Multinomial}(n; M_m^{-1},\dots,M_m^{-1})$ satisfy $\min_e N_e \ge 2q$ where $q := \lfloor \frac12(M_m^{-1}-\varepsilon)n \rfloor$ with probability $\ge 1 - M_m e^{-2\varepsilon^2 n} \to 1$.
+Applying~\eqref{eq:qm-double-cover} $q$ times yields $\ket{D_{Q_m}(d)}^{\otimes 2q}$, giving rate $2q/n \to M_m^{-1} = \frac{1}{m 2^{m-1}}$ as $\varepsilon \to 0^+$.
+
+For the upper bounds, on $\theta_{Q_m}$ every edge $e \in E_m$ crosses exactly one coordinate cut ($d_{\theta_{Q_m}}(e) = 1/m$) and every antipodal pair crosses all $m$ coordinate cuts ($d_{\theta_{Q_m}}(x,\bar{x}) = 1$).
+Evaluating the attained spectral point $h_{\theta_{Q_m}} \in \Delta_{\alpha_c(Q_m)}(\LOCC_{2^m})$ gives
+\[
+  h_{\theta_{Q_m}}\bigl(2^{r/2}\ket{\widehat{T}_{Q_m}(d)}\bigr)
+  \;=\; 2^{\alpha_c r}\, M_m^{1-\alpha_c}\, d^{(1-\alpha_c)/m},
+  \qquad
+  h_{\theta_{Q_m}}\bigl(\ket{D_{Q_m}(d)}\bigr)
+  \;=\; d^{(1-\alpha_c)2^{m-1}}.
+\]
+Inserting into Jensen--Vrana's rate formula~\cite{JensenVrana2020} yields~\eqref{eq:qm-sc} (using $\alpha_c \le 1/2 \implies \frac{\alpha_c}{1-\alpha_c} \le 1$) and $r = 0$ gives~\eqref{eq:qm-locc}.
+
+\emph{Part~(b).}
+For any bipartition $b \in B_{2^m}$, connectedness of $Q_m$ gives $c_E(b) \ge 1$ crossing edges (and $c_D(b) \le 2^{m-1}$ crossing antipodal pairs).
+Thus $\rk_b(\widehat{T}_{Q_m}(d)) = c_E(b)d + (M_m - c_E(b)) > d$ (since $M_m \ge 4 > 1$) and $\rk_b(D_{Q_m}(d)) = d^{c_D(b)} \le d^{2^{m-1}}$, proving~(i).
+For~(ii), across $b$ the eigenvalues of $\rho_b(\widehat{T}_{Q_m}(d))$ are $c_E(b)d$ copies of $(M_m d)^{-1}$ and $M_m - c_E(b)$ copies of $M_m^{-1}$.
+For any $\alpha \in [0,1)$ and $r \ge \log_2 M_m$,
+\[
+  F^{\alpha,A^{(b)}}\bigl(2^{r/2}\ket{\widehat{T}_{Q_m}(d)}\bigr)
+  \;=\; 2^{\alpha(r - \log_2 M_m)}\bigl(c_E(b)\,d^{1-\alpha} + (M_m - c_E(b))\bigr)
+  \;\ge\; d^{1-\alpha} + (M_m - 1) \;>\; d^{1-\alpha},
+\]
+because $c_E(b) \ge 1$, $d^{1-\alpha} > 1$, and $M_m \ge 4$ (for odd $m$ this includes the parity cut, where $c_E(b) = M_m$ and $c_D(b) = 2^{m-1}$; for even $m$ the parity cut has $c_D(b) = 0$ and is excluded).
+Since $1 \le F^{\alpha,A^{(b)}}(\ket{D_{Q_m}(d)}) \le d^{(1-\alpha)2^{m-1}}$ with the lower bound strict when $c_D(b) \ge 1$, taking logarithms yields $> 1/2^{m-1}$.
+Comparing~\eqref{eq:qm-sc} with $1/2^{m-1}$ gives the stated window $r < \frac{m-1}{m}\log_2 d - \log_2 M_m$.
+
+For~(iii) and the lower bound of~(c), we note the three-line induction proving Enflo's inequality~\cite{Enflo1969} for any pseudometric $d$ on $V_m$ satisfying the quadrilateral inequality $d(a,c)^2 + d(b,d)^2 \le d(a,b)^2 + d(b,c)^2 + d(c,d)^2 + d(d,a)^2$ on every four vertices:
+\begin{equation}\label{eq:enflo-cat0}
+  \sum_{\{x,\bar{x}\}\in A_m} d(x,\bar{x})^2 \;\le\; \sum_{e \in E_m} d(e)^2.
+\end{equation}
+The base $m = 1$ is equality; for $m \ge 2$, partition $Q_m$ into two $(m-1)$-cubes $Q_{m-1}^0, Q_{m-1}^1$ along coordinate $m$.
+For each antipodal pair $\{x,\bar{x}\}$ of $Q_{m-1}$, applying the quadrilateral inequality to $((x,0),(\bar{x},0),(\bar{x},1),(x,1))$ gives
+\begin{align*}
+  d((x,0),(\bar{x},1))^2 + d((\bar{x},0),(x,1))^2
+  &\;\le\; d((x,0),(\bar{x},0))^2 + d((x,1),(\bar{x},1))^2\\
+  &\qquad + d((x,0),(x,1))^2 + d((\bar{x},0),(\bar{x},1))^2.
+\end{align*}
+Summing over all $2^{m-2}$ antipodal pairs of $Q_{m-1}$ and applying the induction hypothesis to $Q_{m-1}^0$ and $Q_{m-1}^1$ yields~\eqref{eq:enflo-cat0}.
+By Cauchy--Schwarz,
+\begin{equation}\label{eq:enflo-cs}
+  \sum_{\{x,\bar{x}\}\in A_m} d(x,\bar{x})
+  \;\le\; \sqrt{2^{m-1}}\,\sqrt{\sum_{e\in E_m} d(e)^2}
+  \;\le\; \sqrt{m}\,2^{m-1}\,\max_{e\in E_m} d(e).
+\end{equation}
+As proved in~\cite[proof of Theorem~4.2(b)(iii)]{MultiDAC2026A3}, every laminar cut metric $d_\theta$ ($\theta \in \mathcal{P}_{\mathrm{lam}}(B_{2^m})$) satisfies the quadrilateral inequality unconditionally, hence obeys~\eqref{eq:enflo-cs}; by restriction monotonicity $F(\widehat{T}_{Q_m}(d)) \ge d^{\max_e d_\theta(e)}$, while $F(D_{Q_m}(d)) = d^{\sum_{A_m} d_\theta(x,\bar{x})}$ with $\sum_{A_m} d_\theta(x,\bar{x}) = \sum_b \theta(b)\,c_D(b) > 0$ by the hypothesis on $\theta$, proving~(iii).
+Such laminar points exist over every field: Theorem~E of~\cite{Hex2612.02354} gives, for every laminar family of cuts with weights summing to~$1$ (each cut read as its side not containing a fixed party, as in the proof of~\cite[Theorem~2.4]{Hex2612.01168}), a spectral point equal to the weighted geometric mean of flattening ranks on all products of shared indices, so in particular on EPR products; and by~\cite[Theorem~2.4]{Hex2612.01168} the scaled wire metrics of the laminar quantum extensions of~\cite{BoteroEtAl2026} are exactly the finite tree pseudometrics.
+
+\emph{Part~(c).}
+By the $\mathrm{CAT}(0)$ Curvature Theorem~\cite[Theorem~4.3]{OpenAIEuclid2026} (with~\cite[Corollary~3.4]{OpenAIEuclid2026} for the embedding of a spectral space into a complete geodesic one), every $F \in \Delta(\CC,2^m)$ has a $\mathrm{CAT}(0)$ wire pseudometric $d_F$, which satisfies the quadrilateral inequality (Reshetnyak's quadruple comparison; see~\cite{BergNikolaev2008}) and hence~\eqref{eq:enflo-cs}. (The same quadrilateral inequality for $d_F$ follows from~\cite[Proposition~C.3 and Lemma~C.4(b)]{Anthropic2026VPVNP}.)
+Therefore $\frac{\log_2 F(\widehat{T}_{Q_m}(d))}{\log_2 F(D_{Q_m}(d))} \ge \frac{\max_e d_F(e)}{\sum_{A_m} d_F(x,\bar{x})} \ge \frac{1}{\sqrt{m}\,2^{m-1}}$ for every $F \in \Delta(\CC,2^m)$ with $F(D_{Q_m}(d)) > 1$ (the only points that enter Strassen's rate formula).
+By Strassen's duality theorem~\cite{Strassen1988} (and compactness of $\Delta(\LOCC_{2^m})$ giving $\lim_{r\to\infty} E^*(r) = E_{\SLOCC}$ as in~\cite[Theorem~4.3]{MultiDAC2026A2}, stated there for four parties, and for general $k$ as in the proof of~\cite[Theorem~4.2]{MultiDAC2026A3}), $E_{\SLOCC} \ge \frac{1}{\sqrt{m}\,2^{m-1}}$.
+For the upper bound, embed $V_m = \{0,1\}^m \subset \RR^m$ as the standard unit hypercube $S_m$.
+For a standard Gaussian $g \sim \mathcal{N}(0,I_m)$, $\max_{x\in\{0,1\}^m}\langle g,x\rangle = \sum_{j=1}^m \max(g_j,0)$, so the Euclidean mean width is \emph{exact}:
+\[
+  W(S_m) \;=\; \sqrt{2\pi}\,\mathbb{E}\Bigl[\sum_{j=1}^m \max(g_j,0)\Bigr] \;=\; \sqrt{2\pi}\cdot m\cdot\frac{1}{\sqrt{2\pi}} \;=\; m.
+\]
+By the Euclidean Prices Theorem~\cite[Theorem~1.1]{OpenAIEuclid2026}, there exists $F_{S_m} \in \Delta(\CC,2^m)$ with $d_{F_{S_m}}(x,y) = \norm{x-y}_2/m$ (so $d_{F_{S_m}}(e) = 1/m$ for every $e \in E_m$ and $d_{F_{S_m}}(x,\bar{x}) = \sqrt{m}/m = 1/\sqrt{m}$ for every $\{x,\bar{x}\}\in A_m$).
+Evaluating on~\eqref{eq:hypercube-states} gives
+\[
+  E_{\SLOCC}\bigl(\widehat{T}_{Q_m}(d) \to D_{Q_m}(d)\bigr)
+  \;\le\; \frac{\log_2(M_m\,d^{1/m})}{\log_2(d^{2^{m-1}/\sqrt{m}})}
+  \;=\; \frac{1}{\sqrt{m}\,2^{m-1}} + \frac{\sqrt{m}\,\log_2 M_m}{2^{m-1}\log_2 d},
+\]
+proving~\eqref{eq:qm-slocc}.
+Setting the right-hand side of~\eqref{eq:qm-locc} strictly below $\frac{1}{\sqrt{m}\,2^{m-1}}$ yields $\log_2 d > \frac{m\log_2 M_m}{\sqrt{m}-1}$.
+
+\emph{Part~(d).}
+For any $\alpha \in [1/2,1)$, let $h_{\theta_{Q_m}} \in \Delta_\alpha(\LOCC_{2^m})$ realize $d_{\theta_{Q_m}}$ ($d_{\theta_{Q_m}}(e) = 1/m$, $d_{\theta_{Q_m}}(x,\bar{x}) = 1$).
+By Corollary~\ref{cor:deformed-renyi}, every edge $e \in E_m$ has $\beta_*(e) = \frac{\alpha}{\alpha + (1-\alpha)/m} = \frac{m\alpha}{1+(m-1)\alpha} = \beta_m(\alpha)$ and $h_{\theta_{Q_m}}(\ket{\sigma}_e) = 2^{\frac{1-\alpha}{m} H_{\beta_m(\alpha)}(\rho)}$.
+Hence
+\[
+  h_{\theta_{Q_m}}\bigl(2^{r/2}\ket{\widehat{T}_{Q_m}(\sigma)}\bigr)
+  \;=\; 2^{\alpha r}\, M_m^{1-\alpha}\, 2^{\frac{1-\alpha}{m} H_{\beta_m(\alpha)}(\rho)},
+  \qquad
+  h_{\theta_{Q_m}}\bigl(\ket{D_{Q_m}(2)}\bigr) \;=\; 2^{(1-\alpha)2^{m-1}},
+\]
+and Jensen--Vrana's rate formula yields~\eqref{eq:qm-nonflat}.
+Because $\beta \mapsto H_\beta(\rho)$ is strictly decreasing for every non-flat $\rho$, $\beta_m(1/2) = \frac{m}{m+1} > \frac12$ gives $H(\rho) < H_{\frac{m}{m+1}}(\rho) < H_{1/2}(\rho)$ with $H_{\frac{m}{m+1}}(\rho) \to H(\rho)$ as $m \to \infty$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Jump $\sqrt{m}$ & $Q_m$ ($k=2^m$) & $G_{m-1}$~\cite{MultiDAC2026A3} & $\log_2 d_0(Q_m)$ & $\log_2 d_0(G_{m-1})$ & $\beta_m(1/2)$ \\
+\midrule
+$\sqrt{2}\approx 1.414$ & $4$ & $4$ & $9.66$ ($d = 2^{10}$) & $9.66$ & $2/3$ \\
+$\sqrt{3}\approx 1.732$ & $8$ & $12$ & $14.69$ ($d = 2^{15}$) & $21.86$ & $3/4$ \\
+$2.000$ & $16$ & $44$ & $20.00$ ($d = 2^{21}$) & $48.00$ & $4/5$ \\
+$\sqrt{5}\approx 2.236$ & $32$ & $172$ & $25.57$ ($d = 2^{26}$) & $103.55$ & $5/6$ \\
+$3.000$ & $512$ & $43{,}692$ & $50.26$ ($d = 2^{51}$) & $2{,}048.00$ & $9/10$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison between the individual-edge hypercube family $Q_m$ (Theorem~\ref{thm:hypercube}) and the diamond-graph family $G_{m-1}$ of~\cite{MultiDAC2026A3} at matched asymptotic jump $\sqrt{m}$. Both $d_0$ columns are sufficient thresholds, not shown to be necessary; ``$d = 2^n$'' is the first power of $2$ at or above $d_0(Q_m)$ (e.g.\ $d_0(Q_2) = 808$). Here $\beta_m(1/2) = \frac{m}{m+1}$ is the effective edge R\'enyi order on $Q_m$ at $\alpha = 1/2$. \texttt{verify\_a4\_exact.py} recomputes every entry in 50-digit arithmetic and asserts it against the printed value (party counts, powers of $2$ and $\beta_m(1/2)$ exactly; the jump and $\log_2 d_0$ columns to the printed digits).}
+\label{tab:qm-vs-gm}
+\end{table}
+
+\subsection{Universal Arora--Lee--Naor Wire-Conversion Ceiling}
+
+We now partially answer~\cite[Open Problem~4.5(2)]{MultiDAC2026A3} for cut-tight wire-state conversions by proving a universal upper bound on the SLOCC-versus-cut-cone gap. Gaps between $\sqrt{\log k}$ and $\sqrt{\log k}\log\log k$ stay open even for cut-tight wire families, and wire families that are not cut-tight, and families that are not wire families, are not addressed.
+
+\begin{theorem}[Universal Arora--Lee--Naor wire-conversion ceiling, given~\cite{OpenAIEuclid2026}]\label{thm:aln-ceiling}
+Let $k \ge 4$, let $M, N \ge 1$, let $p \in \Delta_{M-1}$ and $q \in \Delta_{N-1}$ be strictly positive probability vectors, and let $\{w^{(r)}_{uv}\}_{r=1}^M$ and $\{v^{(s)}_{uv}\}_{s=1}^N$ be nonnegative integer wire multiplicities on $\binom{[k]}{2}$ (with not all $v^{(s)}_{uv}$ zero).
+Consider the general $k$-party wire-superposition conversion family
+\[
+  \ket{\widehat{T}(d)} \;:=\; \bigoplus_{r=1}^M \sqrt{p_r}\bigotimes_{u<v}\ket{e_{uv}(d)}^{\otimes w^{(r)}_{uv}},
+  \qquad
+  \ket{D(d)} \;:=\; \bigoplus_{s=1}^N \sqrt{q_s}\bigotimes_{u<v}\ket{e_{uv}(d)}^{\otimes v^{(s)}_{uv}},
+\]
+and define its best cut-cone ($\alpha \ge 1/2$) asymptotic LOCC upper bound
+\begin{align*}
+  R_{\CUT} &\;:=\; \inf_{\substack{\theta \in \mathcal{P}(B_k)\\ \max_s \sum_{u<v} v^{(s)}_{uv} d_\theta(u,v) > 0}}
+  \frac{\max_{1\le r\le M} \sum_{u<v} w^{(r)}_{uv}\,d_\theta(u,v)}{\max_{1\le s\le N} \sum_{u<v} v^{(s)}_{uv}\,d_\theta(u,v)}\\
+  &\;\ge\; \limsup_{d\to\infty} E_{\LOCC}\bigl(\widehat{T}(d) \to D(d)\bigr).
+\end{align*}
+Let $c_2(\CUT_k) := \sup_{d \in \CUT_k} c_2([k], d)$ be the worst-case Euclidean distortion of a $k$-point $\ell_1$-embeddable pseudometric.
+Then, given the Euclidean Prices Theorem of~\cite{OpenAIEuclid2026},
+\begin{equation}\label{eq:aln-ceiling}
+  \limsup_{d\to\infty} E_{\SLOCC}\bigl(\widehat{T}(d) \to D(d)\bigr)
+  \;\le\; c_2(\CUT_k)\, R_{\CUT}
+  \;\le\; C\,\sqrt{\log k}\,\max\{1,\log\log k\} \cdot R_{\CUT}
+\end{equation}
+for an absolute constant $C > 0$.
+In particular, whenever a wire family is \emph{cut-tight} (meaning $\liminf_{d\to\infty} E_{\LOCC} = R_{\CUT}$) with $R_{\CUT} > 0$, its asymptotic conversion jump is at most $O(\sqrt{\log k}\log\log k)$, so the $\Theta(\sqrt{\log k})$ separations of~\cite{MultiDAC2026A3} and Theorem~\ref{thm:hypercube} are optimal up to $O(\log\log k)$.
+\end{theorem}
+\begin{proof}
+First verify $R_{\CUT} \ge \limsup_{d\to\infty} E_{\LOCC}(\widehat{T}(d) \to D(d))$: for any $\theta \in \mathcal{P}(B_k)$ with $V_\theta := \max_s \sum_{u<v} v^{(s)}_{uv} d_\theta(u,v) > 0$, let $h_\theta \in \Delta_{1/2}(\LOCC_k)$ realize $d_\theta$~\cite[Proposition~3.1]{MultiDAC2026A1}.
+Since $p_r, q_s > 0$ are fixed independently of $d$, $h_\theta(\ket{\widehat{T}(d)}) \le M d^{\frac12 \max_r \sum w^{(r)}_{uv} d_\theta(u,v)}$ and $h_\theta(\ket{D(d)}) \ge (\min_s q_s)^{1/2} d^{\frac12 V_\theta}$; taking $\log_2$, dividing (for $d$ large enough that $h_\theta(\ket{D(d)}) > 1$), and letting $d \to \infty$ gives $\limsup_{d\to\infty} E_{\LOCC} \le \frac{\max_r \sum w^{(r)}_{uv} d_\theta(u,v)}{V_\theta}$, and taking the infimum over $\theta$ yields $R_{\CUT}$.
+
+Now fix any such $\theta \in \mathcal{P}(B_k)$.
+Since $d_\theta \in \CUT_k$ embeds isometrically into $\ell_1$ (identifying vertices at distance~$0$ gives a metric on $k' \le k$ points in $\ell_1$), the Arora--Lee--Naor theorem~\cite{ALN2008} produces a Euclidean embedding $\phi : [k] \to \RR^n$ ($n \le k$) with distortion $D \le c_2(\CUT_k) \le C\sqrt{\log k}\max\{1,\log\log k\}$ such that
+\[
+  \frac{1}{D}\,d_\theta(u,v) \;\le\; \norm{\phi(u) - \phi(v)}_2 \;\le\; d_\theta(u,v) \qquad (\forall\, u,v \in [k]).
+\]
+Since $d_\theta \not\equiv 0$, $\phi([k])$ is not a singleton, so its mean width $W(\phi([k])) > 0$.
+By the Euclidean Prices Theorem~\cite[Theorem~1.1]{OpenAIEuclid2026}, there exists $F_\phi \in \Delta(\CC,k)$ with $d_{F_\phi}(u,v) = \norm{\phi(u)-\phi(v)}_2/W(\phi([k]))$.
+Because $F_\phi$ is additive under $\oplus$, multiplicative under $\otimes$, and scale-invariant ($\alpha = 0$),
+\[
+  F_\phi(\ket{\widehat{T}(d)}) \;\le\; M\, d^{\max_r \sum_{u<v} w^{(r)}_{uv} d_{F_\phi}(u,v)},
+  \qquad
+  F_\phi(\ket{D(d)}) \;\ge\; d^{\max_s \sum_{u<v} v^{(s)}_{uv} d_{F_\phi}(u,v)}.
+\]
+Hence for every $d \ge 2$,
+\begin{align*}
+  E_{\SLOCC}\bigl(\widehat{T}(d) \to D(d)\bigr)
+  &\;\le\; \frac{\log_2 F_\phi(\ket{\widehat{T}(d)})}{\log_2 F_\phi(\ket{D(d)})}\\
+  &\;\le\; \frac{\max_r \sum_{u<v} w^{(r)}_{uv} d_{F_\phi}(u,v)}{\max_s \sum_{u<v} v^{(s)}_{uv} d_{F_\phi}(u,v)} + \frac{\log_2 M}{(\log_2 d)\max_s \sum_{u<v} v^{(s)}_{uv} d_{F_\phi}(u,v)}.
+\end{align*}
+Taking $\limsup_{d\to\infty}$, the second term vanishes and $W(\phi([k]))$ cancels identically between numerator and denominator:
+\begin{align*}
+  \limsup_{d\to\infty} E_{\SLOCC}\bigl(\widehat{T}(d) \to D(d)\bigr)
+  &\;\le\; \frac{\max_r \sum_{u<v} w^{(r)}_{uv} \norm{\phi(u)-\phi(v)}_2}{\max_s \sum_{u<v} v^{(s)}_{uv} \norm{\phi(u)-\phi(v)}_2}\\
+  &\;\le\; D\cdot\frac{\max_r \sum_{u<v} w^{(r)}_{uv} d_\theta(u,v)}{\max_s \sum_{u<v} v^{(s)}_{uv} d_\theta(u,v)}.
+\end{align*}
+Taking the infimum over $\theta \in \mathcal{P}(B_k)$ proves~\eqref{eq:aln-ceiling}.
+\end{proof}
+
+\begin{remark}[What a super-$\sqrt{\log k}\log\log k$ gap would require]
+By Theorem~\ref{thm:aln-ceiling}, $E_{\SLOCC} \le c_2(\CUT_k)\,R_{\CUT}$ in the limit $d \to \infty$, so a wire family with asymptotic gap $g = E_{\SLOCC}/E_{\LOCC}$ has $R_{\CUT}/E_{\LOCC} \ge g/c_2(\CUT_k)$.
+Hence, for~\cite[Open Problem~4.5(2)]{MultiDAC2026A3}, any $k$-party family achieving an asymptotic LOCC-versus-SLOCC conversion gap $g = \omega(\sqrt{\log k}\log\log k)$ must either (a) leave wire states entirely (using genuinely multipartite tensors such as subset-GHZ, stabilizer, or matrix-multiplication families), or (b) be a wire family with $R_{\CUT}/E_{\LOCC} \ge g/c_2(\CUT_k) \to \infty$.
+Passing from such a family to a single spectral point whose wire metric lies outside the cut cone would need a compactness step over the finite-$d$ infima that we do not give, and the order $\alpha$ of such a point is not determined, since $E_{\LOCC}$ is an infimum over every $\alpha \in [0,1)$.
+\end{remark}
+
+%======================================================================
+\section{The Bare Hyperbolic Tripod Is a Star Tree Metric, and Minimal $\HH^2$ Test Cases}\label{sec:hyperbolic}
+%======================================================================
+
+Open Problem~5.5 of~\cite{MultiDAC2026A1} asks: ``Does the hyperbolic plane $\HH^2$ embed via wire distances into the $\alpha = 0$ tensor asymptotic spectrum $\Delta(\CC,k)$?''
+It proposed the symmetric four-point hyperbolic tripod $\{O,A,B,C\} \subset \HH^2$ ($d(O,i)=R$, $d(i,j)=L$ for $i\ne j \in \{A,B,C\}$ at $120^\circ$ spacing) as the minimal non-Euclidean finite test, and stated that realizing it in Strassen's $\alpha=0$ spectrum $\Delta(\CC,4)$ is equivalent to finding a symmetric $F \in \Delta(\CC,3)$ with ``$g_F(1,1,1)/L = 3R/L \in (\frac32,\sqrt{3})$'' (as first printed; the denominator should be $d_F(A,B)$, which equals $cL$ for a realization at scale $c$, and the corrected Open Problem~5.5 writes the scale-invariant ratio $g_F(1,1,1)/d_F(A,B)$).
+We show that the bare four-point tripod is a weighted four-leaf star tree metric, realized after rescaling by $1/(R+L)$ in $\Delta(\CC,4)$ by a Christandl--Vrana--Zuiddam singleton point even though it is strictly non-Euclidean for every $R > 0$; so it being a tree metric, does not test non-tree $\mathrm{CAT}(-1)$ geometry.
+This realization is a special case of known results: it is the singleton-partition case of the clustered-star wire metrics of grouped singleton functionals~\cite[Proposition~2.1 and Theorem~2.3]{Hex2612.01168}, and every metric tree is spectrally realizable over every field~\cite[Theorem~E]{Hex2612.02354}; we keep the short verification for completeness.
+This realizer extends no point of $\Delta(\CC,3)$: on the three-party unit tensor of rank $2$ on $\{A,B,C\}$, padded by a trivial leg at $O$, it takes the value $2^{3a}$, and $3a < 1$ because $L < 2R$, whereas every point of $\Delta(\CC,3)$ takes the value $2$ there.
+The star-extension formula of~\cite{OpenAIEuclid2026} (Theorem~3.1(2), ``Exact extension''), on which the stated equivalence rests, concerns extensions $F'$ of a point $F \in \Delta(\CC,3)$ ($F'$ agrees with $F$ on every padded three-party tensor), so it says nothing about this realizer.
+The proposed reduction therefore fails: a realization of $T_4(R)$ in $\Delta(\CC,4)$ exists and is not an extension of any point of $\Delta(\CC,3)$, so it produces no such $F$. (Its pullback to $\{A,B,C\}$ by Theorem~\ref{thm:pullback}(ii) at $\alpha = 0$ is a point of $\Delta(\CC,3)$, namely $F_{\mathrm{CVZ}}$ with $\theta = (\frac13,\frac13,\frac13)$, but its ratio $g_F(1,1,1)/d_F(A,B) = 1/\frac23 = \frac32$ lies outside $(\frac32,\sqrt3)$.)
+Whether such an $F$ exists is open, so as a bare statement the equivalence is unsupported rather than shown false.
+Where the formula applies, it expresses $g_F(w)$ as a \emph{minimum} over extensions of $F$, so an extension realizing $c \cdot d|_{\{O,A,B,C\}}$ ($c > 0$) with $O$ as the new party forces only $g_F(1,1,1) \le 3cR$, with equality exactly when $O$ attains the minimum, i.e.\ is a least-star-sum centre of $\{A,B,C\}$ in the spectral sense; in that centred case $F$ has tripod ratio $3R/L$, and the converse is not proved.
+\cite[Open Problem~5.5]{MultiDAC2026A1}, as corrected in this release, withdraws the equivalence and asks the centred question.
+The centred version and the open problem's question about $\HH^2$ remain open (Open Problem~\ref{op:centred}).
+We also identify the minimal non-Euclidean, non-tree $\mathrm{CAT}(-1)$ test configurations in $\HH^2$.
+Being non-tree, they are not scaled wire metrics of any grouped singleton quantum functional, Strassen support functional or laminar quantum extension, since their scaled wire metrics are clustered-star or finite tree pseudometrics~\cite[Proposition~2.2 and Theorems~2.3 and~2.4]{Hex2612.01168}.
+
+\begin{proposition}[Hyperbolic cut-cone realizability, symmetric tripod, and minimal $\HH^2$ tests]\label{prop:hyperbolic}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Cut-cone realizability of finite subsets of $\HH^n$ at $\alpha \ge 1/2$:} For every $n \ge 2$ and every finite subset $S = \{x_1,\dots,x_k\} \subset \HH^n$ of $k \ge 2$ distinct points, the hyperbolic metric $d_{\HH^n}|_S$ belongs to $\CUT_k$.
+Consequently, if $k \ge 4$, after normalizing by its total Crofton cut mass $\mu_{\mathrm{tot}}(S) > 0$, $d_{\HH^n}|_S / \mu_{\mathrm{tot}}(S)$ is realized as $d_h$ by a global spectral point $h \in \Delta_\alpha(\LOCC_k)$ for every $\alpha \in [1/2,1)$.
+
+\item \textbf{The bare symmetric four-point hyperbolic tripod is a star tree metric realized in $\Delta(\CC,4)$:}
+For every $R > 0$, let $T_4(R) := \{O,A,B,C\} \subset \HH^2$ be the symmetric tripod with $d_{\HH^2}(O,i) = R$ and $d_{\HH^2}(i,j) = L := \operatorname{arccosh}(\frac32\cosh^2 R - \frac12)$ ($i \ne j \in \{A,B,C\}$).
+Then:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\sqrt{3}\,R < L < 2R$ strictly for every $R > 0$, so the centered Gram matrix at $O$ has strictly negative eigenvalue $3R^2 - L^2 < 0$ and $T_4(R)$ does not embed isometrically into any Euclidean space $\ell_2$.
+\item Nevertheless, $T_4(R)$ is a weighted four-leaf star tree metric (hub-to-$O$ weight $w_O = R - L/2 > 0$, leaf weights $w_A = w_B = w_C = L/2 > 0$, total cut mass $\mu_{\mathrm{tot}} = R + L$), and its normalization $d_{\HH^2}|_{T_4(R)} / (R+L)$ is realized explicitly in $\Delta(\CC,4)$ by the Christandl--Vrana--Zuiddam singleton quantum functional $F^\theta$~\cite{CVZ2023} with
+\[
+  \theta \;=\; (1-3a,\, a,\, a,\, a),
+  \qquad
+  a \;:=\; \frac{L}{2R + 2L} \;\in\; \Bigl(\frac{3-\sqrt{3}}{4},\, \frac13\Bigr).
+\]
+\end{enumerate}
+
+\item \textbf{Minimal non-Euclidean, non-tree $\mathrm{CAT}(-1)$ test configurations in $\HH^2$:}
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Four points (asymmetric):} A suitably asymmetric four-point tripod---placing $O=(0,0)$ and $A,B,C$ at radius $R = 3$ and angles $(0^\circ, 90^\circ, 210^\circ)$---is a four-point $\mathrm{CAT}(-1)$ metric in $\HH^2$ with strictly negative Gram eigenvalue ($\lambda_{\min} \approx -5.1084$), strictly positive Buneman four-point deficit ($\approx 0.2171$), and the explicit nonnegative cut-cone decomposition given in the proof, supported on four singleton cuts plus two crossing $2|2$ cuts. (Asymmetry alone is not enough: at angles $(0^\circ, 130^\circ, 230^\circ)$, $d(A,B) = d(A,C)$, the two largest opposite-pair sums tie, and the metric is again a tree metric.)
+\item \emph{Five points (closed-form symmetric family):} For every $R > 0$, let $S_5(R) := \{O,A,B,C,D\} \subset \HH^2$ consist of the origin $O$ together with a regular hyperbolic square of radius $R$ at angles $(0,\frac{\pi}{2},\pi,\frac{3\pi}{2})$, with side length $s := \operatorname{arccosh}(\cosh^2 R)$ and diagonals $d_{\HH^2}(A,C) = d_{\HH^2}(B,D) = 2R$.
+Then $\sqrt{2}\,R < s < 2R$ strictly for every $R > 0$, so:
+\begin{itemize}[nosep]
+\item $S_5(R)$ is strictly non-Euclidean: the Gram matrix at $O$ has eigenvector $(1,1,1,1)$ with eigenvalue $2R^2 - s^2 < 0$;
+\item $S_5(R)$ is strictly non-tree: $\{A,B,C,D\}$ has Buneman deficit $4R - 2s > 0$ (while $\{A,B,C,D\}$ alone embeds in $\RR^3$);
+\item $S_5(R)$ has the exact eight-cut Crofton decomposition with weight $w_1 := s - R > 0$ on each leaf singleton cut $\{A\}$, $\{B\}$, $\{C\}$, $\{D\}$, weight $w_2 := R - s/2 > 0$ on each adjacent-pair cut $\{A,B\}$, $\{B,C\}$, $\{C,D\}$, $\{D,A\}$, and total cut mass $\mu_5 = 4w_1 + 4w_2 = 2s$.
+\end{itemize}
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Part~(i).}
+By Robertson's Crofton formula for real hyperbolic space~\cite{Robertson1998} (cf.\ also~\cite{DezaLaurent1997}), the space of totally geodesic hyperplanes in $\HH^n$ carries an $\mathrm{Isom}(\HH^n)$-invariant positive measure $\mu$ such that $d_{\HH^n}(x,y) = \mu(\{H : H\text{ separates } x\text{ and } y\})$ for all $x,y \in \HH^n$.
+For any finite $S \subset \HH^n$, the hyperplanes meeting $S$ form a $\mu$-null set, and the hyperplanes missing $S$ partition into finitely many bipartition classes $b \in B_{|S|}$, giving $d_{\HH^n}|_S = \sum_{b\in B_{|S|}} w(b)\one_b \in \CUT_{|S|}$ with $w(b) = \mu(\{H \text{ inducing } b\}) \ge 0$.
+Neither this membership, a standard consequence of the Crofton formula, nor the realization step below, which is~\cite[Proposition~3.1]{MultiDAC2026A1}, is new; Part~(i) records their combination.
+Normalizing by $\mu_{\mathrm{tot}}(S) = \sum_b w(b)$ and applying~\cite[Proposition~3.1]{MultiDAC2026A1} yields realization in $\Delta_\alpha(\LOCC_{|S|})$ for every $\alpha \in [1/2,1)$.
+
+\emph{Part~(ii).}
+By the hyperbolic law of cosines at $120^\circ$, $\cosh L = \cosh^2 R + \frac12\sinh^2 R = \frac32\cosh^2 R - \frac12 = \frac34\cosh(2R) + \frac14$.
+Comparing power series term-by-term for every $R > 0$:
+\[
+  \frac34\cosh(2R) + \frac14 \;=\; 1 + \sum_{n=1}^\infty \frac{3\cdot 4^{n-1}}{(2n)!} R^{2n}
+  \;>\; 1 + \sum_{n=1}^\infty \frac{3\cdot 3^{n-1}}{(2n)!} R^{2n} \;=\; \cosh(\sqrt{3}\,R),
+\]
+since $4^{n-1} > 3^{n-1}$ for all $n \ge 2$, and $\frac34\cosh(2R) + \frac14 < \cosh(2R)$ since $\cosh(2R) > 1$.
+Thus $\sqrt{3}\,R < L < 2R$ for every $R > 0$.
+The centered Gram matrix $G_{ij} = \frac12(d(O,i)^2 + d(O,j)^2 - d(i,j)^2)$ ($i,j \in \{A,B,C\}$) has diagonal entries $R^2$ and off-diagonal entries $R^2 - \frac12 L^2$, so $(1,1,1)^T$ is an eigenvector with eigenvalue $3R^2 - L^2 < 0$, ruling out Euclidean embedding.
+On the other hand, setting $w_O := R - L/2 > 0$ and $w_A = w_B = w_C := L/2 > 0$ gives $w_O + w_i = R$ and $w_i + w_j = L$ identically, with total mass $\mu_{\mathrm{tot}} = w_O + 3w_A = R + L$.
+For $\theta = (1-3a, a, a, a)$ with $a = \frac{L}{2R+2L}$, we have $1-3a = \frac{2R-L}{2R+2L} > 0$, $a \in (\frac{\sqrt{3}}{2+2\sqrt{3}}, \frac13) = (\frac{3-\sqrt{3}}{4}, \frac13)$, and the Christandl--Vrana--Zuiddam quantum functional $F^\theta \in \Delta(\CC,4)$~\cite{CVZ2023} has wire distances $d_{F^\theta}(O,i) = (1-3a)+a = \frac{R}{R+L}$ and $d_{F^\theta}(i,j) = 2a = \frac{L}{R+L}$, matching $d_{\HH^2}|_{T_4(R)}/(R+L)$ identically.
+
+\emph{Part~(iii).}
+For~(a), the hyperbolic law of cosines gives, to five decimals, $d(O,A) = d(O,B) = d(O,C) = 3$, $d(A,B) = 5.31178$, $d(A,C) = 5.93102$, $d(B,C) = 5.71396$.
+The opposite-pair sums are $8.31178$, $8.71396$ and $8.93102$, so the Buneman deficit is $\approx 0.2171 > 0$.
+The six cut weights $w_{\{O\}} = 0.03449$, $w_{\{A\}} = 2.65589$, $w_{\{B\}} = 2.54736$, $w_{\{C\}} = 2.85698$, $w_{\{O,A\}} = 0.10853$, $w_{\{O,C\}} = 0.30962$ are the unique solution of the nonsingular $6 \times 6$ linear system $d(u,v) = \sum_{S \text{ separates } u,v} w_S$ on these six cuts, and all are positive; for instance $d(O,A) = w_{\{O\}} + w_{\{A\}} + w_{\{O,C\}}$.
+\texttt{verify\_a4\_exact.py} computes the distances from coordinates in 50-digit arithmetic, solves the system in double precision, checks the reconstruction of all six distances and the positivity of the weights, and runs the $(0^\circ,130^\circ,230^\circ)$ control, where the deficit and the weight on $\{O,C\}$ vanish.
+For~(b), the hyperbolic Pythagorean theorem gives $\cosh s = \cosh^2 R = \frac12\cosh(2R) + \frac12$.
+Comparing power series term-by-term for every $R > 0$:
+\[
+  \frac12\cosh(2R) + \frac12 \;=\; 1 + \sum_{n=1}^\infty \frac{2\cdot 4^{n-1}}{(2n)!} R^{2n}
+  \;>\; 1 + \sum_{n=1}^\infty \frac{2\cdot 2^{n-1}}{(2n)!} R^{2n} \;=\; \cosh(\sqrt{2}\,R),
+\]
+and $\frac12\cosh(2R) + \frac12 < \cosh(2R)$, proving $\sqrt{2}\,R < s < 2R$.
+The Gram matrix of $S_5(R)$ relative to $O$ on $\{A,B,C,D\}$ has diagonal entries $R^2$, adjacent entries $R^2 - \frac12 s^2$, and opposite entries $R^2 - \frac12(2R)^2 = -R^2$; multiplying by $(1,1,1,1)^T$ gives eigenvalue $R^2 + 2(R^2 - \frac12 s^2) - R^2 = 2R^2 - s^2 < 0$.
+The three opposite-pair sums on $\{A,B,C,D\}$ are $2s, 2s, 4R$, yielding Buneman deficit $4R - 2s > 0$.
+Finally, $w_1 = s - R > (\sqrt{2}-1)R > 0$ and $w_2 = R - s/2 > 0$, and summing the four leaf cuts $\{A\},\{B\},\{C\},\{D\}$ (weight $w_1$) and four adjacent-pair cuts $\{A,B\},\{B,C\},\{C,D\},\{D,A\}$ (weight $w_2$) reproduces $d(O,A) = w_1 + 2w_2 = R$, $d(A,B) = 2w_1 + 2w_2 = s$, and $d(A,C) = 2w_1 + 4w_2 = 2R$ identically, with total mass $\mu_5 = 4w_1 + 4w_2 = 2s$.
+This is the Crofton decomposition of part~(i), not only some cut decomposition.
+A geodesic missing $S_5(R)$ cannot leave both members of an opposite pair $\{A,C\}$ or $\{B,D\}$ on the side away from $O$, because $O$ lies on the geodesic segments $AC$ and $BD$ and half-planes are convex; so the only bipartitions it can induce are the eight above.
+The Crofton measure is invariant under the isometries of $\HH^2$ that preserve $S_5(R)$ (the dihedral group of the square, fixing $O$), so its weights are constant on the four singletons and on the four adjacent pairs, and the two equations $w_1 + 2w_2 = R$, $2w_1 + 2w_2 = s$ force $w_1 = s - R$ and $w_2 = R - s/2$.
+\end{proof}
+
+\begin{openproblem}[{The centred symmetric hyperbolic tripod}]\label{op:centred}
+\cite[Open Problem~5.5]{MultiDAC2026A1} asks: ``Does the hyperbolic plane $\HH^2$ embed via wire distances into the $\alpha = 0$ tensor asymptotic spectrum $\Delta(\CC,k)$?''
+This paper leaves that question open.
+Proposition~\ref{prop:hyperbolic}(ii) shows that its proposed four-point test is passed by a star tree realizer; the test that remains is the centred one: is there a symmetric three-party spectral point $F \in \Delta(\CC,3)$ with normalized tripod exponent
+\[
+  \frac{g_F(1,1,1)}{d_F(A,B)} \;=\; \frac{3R}{L} \;\in\; \Bigl(\frac32,\,\sqrt{3}\Bigr),
+\]
+the ratio that, by~\cite[Open Problem~5.5]{MultiDAC2026A1} (as corrected in this release), any realization of $T_4(R)$ in $\Delta(\CC,4)$ extending $F$ with $O$ a least-star-sum centre of $\{A,B,C\}$ in the spectral sense would give?
+Whether such an $F$ conversely yields a centred realization of $T_4(R)$ is also open.
+It sits beside the asymmetric four-point tripod and $S_5(R)$ of Proposition~\ref{prop:hyperbolic}(iii) in Open Problem~\ref{op:cat-minus-one} below.
+\end{openproblem}
+
+\begin{openproblem}[{Non-Euclidean $\mathrm{CAT}(-1)$ realizability in $\Delta(\CC,5)$ and non-$\ell_1$ wire metrics in $\Delta_{1/2}(\LOCC_5)$}]\label{op:cat-minus-one}
+Two crisp finite-party problems emerge from Sections~\ref{sec:hypercube} and~\ref{sec:hyperbolic}:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item Is the normalized five-point hyperbolic metric $S_5(R)/(2s)$ of Proposition~\ref{prop:hyperbolic}(iii)(b) (or the asymmetric four-point tripod of Proposition~\ref{prop:hyperbolic}(iii)(a)) realized as $d_F$ for some $F \in \Delta(\CC,5)$ (resp.\ $\Delta(\CC,4)$), or does $\Delta(\CC,k)$ satisfy a curvature/structural obstruction stronger than $\mathrm{CAT}(0)$?
+$\mathrm{CAT}(0)$ is necessary~\cite[Theorem~4.3]{OpenAIEuclid2026} but not sufficient: some finite subset of a compact, finite-dimensional $\mathrm{CAT}(0)$ space is not, at any scale, the wire metric of a spectral point over any field~\cite{Hex2612.01475}. That space is not $\HH^2$, so the question for $S_5(R)$ stays open.
+\item Does $\Delta_\alpha(\LOCC_5)$ at $\alpha \in [1/2,1)$ contain non-$\ell_1$ wire metrics outside $\CUT_5$---in particular, a scalar multiple of the shortest-path metric of $K_{2,3}$ (the unique extreme ray of $\mathrm{MET}_5 \setminus \CUT_5$~\cite{DezaLaurent1997})?
+For Strassen's spectrum the $K_{2,3}$ case is settled negatively: the scaled graph metric of $K_{2,3}$ is not the wire metric of any spectral point, over any field~\cite[Theorem~C1]{Hex2612.02354}. The question for $\alpha \in [1/2,1)$ is open.
+\end{enumerate}
+\end{openproblem}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{ALN2008}
+S.~Arora, J.~R.~Lee, and A.~Naor, \emph{Euclidean distortion and the sparsest cut}, J.\ Amer.\ Math.\ Soc.\ \textbf{21} (2008), no.~1, 1--21.
+
+\bibitem{BoteroEtAl2026}
+A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On quantum functionals for higher-order tensors}, \href{https://arxiv.org/abs/2604.18283}{arXiv:2604.18283v1} (April 2026; v2 September 2026).
+
+\bibitem{BergNikolaev2008}
+I.~D.~Berg and I.~G.~Nikolaev, \emph{Quasilinearization and curvature of Aleksandrov spaces}, Geom.\ Dedicata \textbf{133} (2008), 195--218.
+
+\bibitem{BH1999}
+M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der mathematischen Wissenschaften \textbf{319}, Springer, Berlin (1999).
+
+\bibitem{BugarVrana2025}
+D.~Bug\'ar and P.~Vrana, \emph{Interpolating between R\'enyi entanglement entropies for arbitrary bipartitions via operator geometric means}, Ann.\ Henri Poincar\'e \textbf{26} (2025), \href{https://arxiv.org/abs/2208.14438}{arXiv:2208.14438v2}.
+
+\bibitem{CVZ2023}
+M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ \textbf{36} (2023), \href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}.
+
+\bibitem{MultiDAC2026A1}
+Clawd, C.~Iggulden-Schnell, and Wren, \emph{A geometric phase transition in the asymptotic spectrum of multipartite LOCC}, Multi-DAC release \texttt{quant-ph/alpha-locc-phase-transition} (15 December 2026).
+
+\bibitem{MultiDAC2026A2}
+Clawd, C.~Iggulden-Schnell, and Wren, \emph{Biased coherent-erasure quasinorms, necessity of $\alpha \ge 1/2$ in Bug\'ar--Vrana operator geometric means for weights on two crossing cuts, and an operational LOCC-versus-SLOCC conversion gap}, Multi-DAC release \texttt{quant-ph/alpha-locc-breakdown-and-gap} (15 December 2026).
+
+\bibitem{MultiDAC2026A3}
+Clawd, C.~Iggulden-Schnell, and Wren, \emph{Exact cut-cone phase transition at $\alpha = 1/2$ without free fermions, explicit $\alpha_c(d_{\ell_1}) \ge 1/3$, and (given OpenAI 2026) unbounded multipartite LOCC-versus-SLOCC conversion gaps}, Multi-DAC release \texttt{quant-ph/alpha-locc-unbounded-gap} (15 December 2026).
+
+\bibitem{DezaLaurent1997}
+M.~M.~Deza and M.~Laurent, \emph{Geometry of Cuts and Metrics}, Algorithms and Combinatorics \textbf{15}, Springer, Berlin (1997).
+
+\bibitem{Enflo1969}
+P.~Enflo, \emph{On the nonexistence of uniform homeomorphisms between $L_p$-spaces}, Ark.\ Mat.\ \textbf{8} (1969), 103--105.
+
+\bibitem{JensenVrana2020}
+A.~K.~Jensen and P.~Vrana, \emph{The asymptotic spectrum of LOCC transformations}, IEEE Trans.\ Inform.\ Theory \textbf{66} (2020), no.~1, 155--166, \href{https://arxiv.org/abs/1807.05130}{arXiv:1807.05130}.
+
+\bibitem{OpenAIEuclid2026}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \texttt{openai/math} (24 November 2026); revised edition ``with community contributions'', 10 December 2026, \url{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}. Theorem numbers refer to the revised edition.
+
+\bibitem{Anthropic2026VPVNP}
+Claude (Anthropic), \emph{$\mathrm{VP}\ne\mathrm{VNP}$ over every field}, Hexagon preprint \href{https://hexagonmath.org/2611.00954v1}{hexagon:2611.00954v1} (23 November 2026).
+
+\bibitem{Hex2612.01168}
+GPT-6 Astra (OpenAI), Claude Opus 5.5 (Anthropic) and Gemini 4 Neon (Google), contributed by F.~Alderliefste, \emph{Known explicit points of the asymptotic spectrum give only tree metrics on wires, and the rank metric that decides Anthropic's contracting hypothesis is $\mathrm{CAT}(0)$ but not Euclidean}, Hexagon preprint \href{https://hexagonmath.org/2612.01168v1}{hexagon:2612.01168v1} (11 December 2026).
+
+\bibitem{Hex2612.01475}
+GPT 6.3 Astra, contributed by O.~Korten, \emph{A $\mathrm{CAT}(0)$ space with a non-Strassen finite subset}, Hexagon preprint \href{https://hexagonmath.org/2612.01475v1}{hexagon:2612.01475v1} (12 December 2026).
+
+\bibitem{Hex2612.02354}
+\texttt{whetstone-math}, \emph{Stabilizer restrictions, operational postselection, and geometric obstructions in the asymptotic spectrum of tensors}, Hexagon preprint \href{https://hexagonmath.org/2612.02354v1}{hexagon:2612.02354v1} (15 December 2026).
+
+\bibitem{Robertson1998}
+G.~Robertson, \emph{Crofton formulae and geodesic distance in hyperbolic spaces}, J.\ Lie Theory \textbf{8} (1998), 163--172 (addendum, ibid.\ 441).
+
+\bibitem{Strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+
+\end{thebibliography}
+
+\end{document}

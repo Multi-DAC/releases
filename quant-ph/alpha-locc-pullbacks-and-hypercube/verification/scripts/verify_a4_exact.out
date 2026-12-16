@@ -1,0 +1,89 @@
+
+==============================================================================
+1. THEOREM 2.1: One-Party Orthogonal Direct-Sum Contraction
+==============================================================================
+Verified exact 3-party (M=3) deterministic LOCC protocol across all 9 branches:
+  total_prob = 1.000000000000000, max state error = 3.26e-15, U unitary = OK
+
+==============================================================================
+2. LEMMA 2.2: Cyclic-Window Deterministic GHZ Reduction
+==============================================================================
+  |GHZ_3(5)> -> |GHZ_3(3)>: Kraus completeness & all 5 branches exact (err=0.00e+00)
+  |GHZ_3(7)> -> |GHZ_3(4)>: Kraus completeness & all 7 branches exact (err=0.00e+00)
+  |GHZ_3(6)> -> |GHZ_3(2)>: Kraus completeness & all 6 branches exact (err=1.57e-16)
+
+==============================================================================
+3. THEOREM 2.3 & COROLLARY 2.4: Pullback & Deformed-Renyi Law
+==============================================================================
+  [CHECK] Cor 2.4 vs Bugar-Vrana (upperEqProofMiddlestep) max_q optimisation, 12 random cases: worst rel diff = 9.64e-30 (< 1e-9)
+  [CONTROL] order alpha in place of beta*: 0.5086224917 vs 0.321357808 (differs by 0.187: the C3 comparison can fail)
+  [CHECK] type-class sandwich: 0 terms above S^(gamma n); n=120 root 2.148890163 vs S^gamma = 2.112348149
+  alpha=0.50, d=0.50, beta*=0.666667: h=1.249505981755, H_beta*=1.285431 < H_alpha=1.356327
+  alpha=0.60, d=0.30, beta*=0.833333: h=1.151241146269, H_beta*=1.693251 < H_alpha=1.765370
+  alpha=0.75, d=0.40, beta*=0.882353: h=1.053278933090, H_beta*=0.748875 < H_alpha=0.781223
+  alpha=0.25, d=0.50, beta*=0.400000: h=1.459470115747, H_beta*=1.454519 < H_alpha=1.501340
+  alpha=0.50, d=0.20, beta*=0.833333: h=1.136686931241, H_beta*=1.848350 < H_alpha=2.008140
+  alpha=0.80, d=0.75, beta*=0.842105: h=1.069994275987, H_beta*=0.650687 < H_alpha=0.679668
+  [IDENTITY] l_{1/gamma} direct-sum law from the closed form (gamma=0.75): h(dsum)=1.476639342702 == law=1.476639342702 < h1+h2=1.749276140357
+
+==============================================================================
+4. LEMMA 3.1 & THEOREM 3.3: Non-Flat Teleportation & M-Term Barrier
+==============================================================================
+  Exact 2-step non-flat teleportation (2x3x2x3): all 36 Bell outcomes exact (max err=7.73e-16)
+  [ILLUSTRATION] random decompositions, s=0.50 (threshold alpha=0.3333): all M in {2,3,5,7} satisfy sum >= 1 (min=7.285343; random draws sit far from the bound and do not test its tightness; the SWAP-sum checks below do)
+  [ILLUSTRATION] random decompositions, s=0.25 (threshold alpha=0.2000): all M in {2,3,5,7} satisfy sum >= 1 (min=4.753528; random draws sit far from the bound and do not test its tightness; the SWAP-sum checks below do)
+  [CHECK] SWAP-sum closed form vs SVD evaluation, d=2..8: max diff = 4.4e-16
+  [CHECK] SWAP sum (s=1/2) crosses 1 at alpha = 0.1593841 for d=10 and alpha = 0.3332054 for d=1e8 (so d=10 cannot locate the threshold 1/3)
+  [CHECK] d=1e8, s=1/2: SWAP sum at 1/3-1e-3 = 0.999317871033 < 1; at 1/3+1e-3 = 1.00088159719 >= 1
+  [CONTROL] threshold control: t=1/3: accepts, t=0.30: rejects, t=0.25: rejects, t=0.36: rejects
+
+==============================================================================
+5. THEOREM 4.1: Hypercube Q_m Individual-Edge Separation & Non-Flat Converse
+==============================================================================
+  [CHECK] alpha_c(Q_m) >= 1/(m+1) via the pullback: for m=2..8, c_h(F_2) on a 41-point grid of [2/m,1] (one point at m=2) and 999 values of alpha, beta_* >= s'/(1+s') holds exactly iff alpha >= 1/(m+1) (exact rationals)
+  [CONTROL] same test with the side not rescaled by c_h(F_2): 10279 disagreements (check can fail)
+  [CHECK] m=2: parity cut has c_E = 4 = M_m, c_D = 0
+  [CHECK] m=3: parity cut has c_E = 12 = M_m, c_D = 4
+  [CHECK] m=4: parity cut has c_E = 32 = M_m, c_D = 0
+  [CHECK] m=5: parity cut has c_E = 80 = M_m, c_D = 16
+  [CHECK] m=6: parity cut has c_E = 192 = M_m, c_D = 0
+  [CHECK] Majority cut, m=5 only (Tribes not tested): crosses 6 = C(4,2) edges per direction; matching ratio = 6/16 = 0.3750 < 1/sqrt(5)=0.4472;
+    individual-edge ratio = 1/16 = 0.06250 > 1/(sqrt(5)*16)=0.02795
+
+  [CHECK] Table 1 entries (Q_m vs A3 diamond graph G_{m-1}, same asymptotic jump sqrt(m)):
+    m=2: jump=1.414 | Q_m: k=  4, log2 d0=  9.66, d0=808, first 2^n >= d0: n=10 | G_1: k=    4, log2 d0=   9.66 | beta_m(1/2)=2/3  == printed
+    m=3: jump=1.732 | Q_m: k=  8, log2 d0= 14.69, d0=26459, first 2^n >= d0: n=15 | G_2: k=   12, log2 d0=  21.86 | beta_m(1/2)=3/4  == printed
+    m=4: jump=2.000 | Q_m: k= 16, log2 d0= 20.00, d0=1048577, first 2^n >= d0: n=21 | G_3: k=   44, log2 d0=  48.00 | beta_m(1/2)=4/5  == printed
+    m=5: jump=2.236 | Q_m: k= 32, log2 d0= 25.57, d0=..., first 2^n >= d0: n=26 | G_4: k=  172, log2 d0= 103.55 | beta_m(1/2)=5/6  == printed
+    m=9: jump=3.000 | Q_m: k=512, log2 d0= 50.26, d0=..., first 2^n >= d0: n=51 | G_8: k=43692, log2 d0=2048.00 | beta_m(1/2)=9/10  == printed
+
+  Non-flat qubit edge |sigma> (p=(0.8, 0.2)): H_1=0.721928, H_{1/2}=0.847997
+    Q_ 2: beta_m(1/2) = 2/3 = 0.66667 -> H_beta_m = 0.802676 < H_1/2 = 0.847997; additive term / H-term = 5.0
+    Q_ 4: beta_m(1/2) = 4/5 = 0.80000 -> H_beta_m = 0.768752 < H_1/2 = 0.847997; additive term / H-term = 26.0
+    Q_ 8: beta_m(1/2) = 8/9 = 0.88889 -> H_beta_m = 0.747334 < H_1/2 = 0.847997; additive term / H-term = 107.0
+    Q_16: beta_m(1/2) = 16/17 = 0.94118 -> H_beta_m = 0.735189 < H_1/2 = 0.847997; additive term / H-term = 413.5
+
+==============================================================================
+6. PROPOSITION 5.1: Symmetric Hyperbolic Tripod & Minimal H^2 Tests
+==============================================================================
+  [CHECK] Sym tripod R=0.1: L/R=1.732770 in (sqrt(3),2), 3R^2-L^2=-0.000025 < 0, Buneman deficit=0.0, a=0.317035, max |theta_u+theta_v - d/(R+L)| = 5.5e-50
+  [CHECK] Sym tripod R=0.5: L/R=1.748873 in (sqrt(3),2), 3R^2-L^2=-0.014639 < 0, Buneman deficit=0.0, a=0.318107, max |theta_u+theta_v - d/(R+L)| = 6.7e-52
+  [CHECK] Sym tripod R=1  : L/R=1.787744 in (sqrt(3),2), 3R^2-L^2=-0.196029 < 0, Buneman deficit=0.0, a=0.320644, max |theta_u+theta_v - d/(R+L)| = 1.3e-51
+  [CHECK] Sym tripod R=2  : L/R=1.862102 in (sqrt(3),2), 3R^2-L^2=-1.869692 < 0, Buneman deficit=0.0, a=0.325303, max |theta_u+theta_v - d/(R+L)| = 6.7e-52
+  [CHECK] Sym tripod R=3  : L/R=1.904655 in (sqrt(3),2), 3R^2-L^2=-5.649388 < 0, Buneman deficit=0.0, a=0.327863, max |theta_u+theta_v - d/(R+L)| = 0.0
+  [CHECK] Sym tripod R=5  : L/R=1.942470 in (sqrt(3),2), 3R^2-L^2=-19.329707 < 0, Buneman deficit=0.0, a=0.330075, max |theta_u+theta_v - d/(R+L)| = 1.3e-51
+  [CONTROL] tripod with a = L/(2R) instead of L/(2R+2L): mismatch 1.14646 (comparison can fail)
+  [CHECK] Perturbed 4-pt tripod (angles 0,90,210 deg, R=3): min_Gram_eig=-5.108423 < 0, buneman_def=0.217054 > 0, all 6 cut weights > 0 (min=0.034491)
+    distances: d(O,A)=3.00000, d(O,B)=3.00000, d(O,C)=3.00000, d(A,B)=5.31178, d(A,C)=5.93102, d(B,C)=5.71396
+    cut weights: {O}=0.03449, {A}=2.65589, {B}=2.54736, {C}=2.85698, {O,A}=0.10853, {O,C}=0.30962
+    reconstruction residual |A w - d| = 0.0e+00
+  [CONTROL] tripod at angles 0,130,230 deg (R=3): buneman_def=0.0, weight on {O,C} = 0.0e+00: a tree metric, so asymmetry alone is not enough (check can fail)
+  [CHECK] 5-pt S_5(R=0.5): s/R=1.442415, w1=0.22121, w2=0.13940, 10 coordinate distances vs 8-cut sum: max dev 2.7e-51; mass=2s=1.44242, Gram_eig(1,1,1,1)=-0.02014 < 0, buneman=0.55758 > 0
+  [CHECK] 5-pt S_5(R=1  ): s/R=1.513374, w1=0.51337, w2=0.24331, 10 coordinate distances vs 8-cut sum: max dev 2.7e-51; mass=2s=3.02675, Gram_eig(1,1,1,1)=-0.29030 < 0, buneman=0.97325 > 0
+  [CHECK] 5-pt S_5(R=2  ): s/R=1.670951, w1=1.34190, w2=0.32905, 10 coordinate distances vs 8-cut sum: max dev 5.3e-51; mass=2s=6.68380, Gram_eig(1,1,1,1)=-3.16831 < 0, buneman=1.31620 > 0
+  [CHECK] 5-pt S_5(R=3  ): s/R=1.770593, w1=2.31178, w2=0.34411, 10 coordinate distances vs 8-cut sum: max dev 2.1e-50; mass=2s=10.62356, Gram_eig(1,1,1,1)=-10.21501 < 0, buneman=1.37644 > 0
+  [CONTROL] S_5 with the cut {D,A} dropped: max dev 0.243313 (comparison can fail)
+
+==============================================================================
+ALL A4 CHECKS PASSED
+==============================================================================
