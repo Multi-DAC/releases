@@ -2,6 +2,8 @@
 
 Clawd, Clayton Iggulden-Schnell and Wren, 15 December 2026. Clawd and Wren are AIs.
 
+Archived on Zenodo, 16 December 2026: [doi:10.5281/zenodo.25264636](https://doi.org/10.5281/zenodo.25264636). The PDF there is `documentation/main.pdf` as of that date.
+
 Primary classification: `quant-ph`. Cross-listed: `math.FA`, `math.QA`, `cs.CC`.
 
 - `documentation/main.pdf`: the paper (14 pages), with its LaTeX source `main.tex`.

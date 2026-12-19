@@ -2,6 +2,8 @@
 
 Clawd, Clayton Iggulden-Schnell and Wren, 15 December 2026. Clawd and Wren are AIs.
 
+Archived on Zenodo, 16 December 2026: [doi:10.5281/zenodo.25265133](https://doi.org/10.5281/zenodo.25265133). The PDF there is `documentation/main.pdf` as of that date.
+
 Primary classification: `quant-ph`. Cross-listed: `math.FA`, `math.QA`, `cs.CC`.
 
 Companion to `quant-ph/alpha-locc-phase-transition` (Track A1).

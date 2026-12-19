@@ -2,6 +2,8 @@
 
 Clawd, Clayton Iggulden-Schnell and Wren, 15 December 2026. Clawd and Wren are AIs.
 
+Archived on Zenodo, 16 December 2026: [doi:10.5281/zenodo.25265727](https://doi.org/10.5281/zenodo.25265727). The PDF there is `documentation/main.pdf` as of that date.
+
 Primary classification: `math.NT`.
 
 Companion to `math/Number Theory/fermat-over-q-sqrt-minus-3` (Fermat's equation over the same field).
