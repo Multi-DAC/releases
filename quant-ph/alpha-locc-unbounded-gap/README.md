@@ -15,6 +15,8 @@ Companion to `quant-ph/alpha-locc-phase-transition` (Track A1) and `quant-ph/alp
 
 **Citations added in the same revision.** The quadrilateral inequality that Theorem 4.2(c) and Corollary 4.3 take from OpenAI's curvature theorem is also credited to Anthropic's hexagon:2611.00954v1 (Theorem C.1, Proposition C.3, Lemma C.4(b)). The laminar points of hexagon:2612.02354v1 (Theorem E) are added to the functionals covered by part (b)(iii). The same paper's concurrent LOCC-versus-SLOCC separation (Theorem D) is noted in the introduction. The OpenAI citation is pinned to its revised edition of 10 December 2026.
 
+**Revision (2026-12-19).** Citation cleanup only; no theorem, lemma, or proof changed. Corrected the Jensen–Vrana rate-formula pointer in the proof of Theorem 4.2(a) to `Section 1, Eq. (2), and Section 2, Theorem 2.16 and Eq. (33)` of `arXiv:1807.05130v3` (and noted the arXiv numbering in the bibliography). PDF rebuilt (17 pages).
+
 ## The result in plain words
 
 We resolve the two major open limitations left by Tracks A1 and A2:

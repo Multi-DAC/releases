@@ -13,6 +13,8 @@ Companion to `math/Number Theory/fermat-over-q-sqrt-minus-3` (Fermat's equation 
 - `verification/beal4/`: Sections 2 to 4 (exponents at least 4, conditional). The seven region searches and their brute-force comparisons, controls and mutants, and the further checks in `checks2/` and `checks5/`.
 - `verification/REDACTED.txt` lists the files in which this machine's paths were replaced (hash before and after); `verification/NOT-SHIPPED.txt` lists the files left out: the four 50 MB GPU checkpoints (they only let an interrupted run resume) and a superseded working outline; `verification/SHA256SUMS.release.txt` hashes every file shipped.
 
+**Revision (2026-12-19).** Cosmetic spelling fix in `documentation/main.tex` (`Turcas` $\to$ `Turca\c{s}` at line 102); PDF rebuilt (14 pages) and `SHA256SUMS.release.txt` updated. Also recorded Wren's 19 December 2026 review below.
+
 ## The result in plain words
 
 Let ω be a primitive cube root of unity, and look at x^p + y^q = z^r in the Eisenstein integers Z[ω], with x, y, z nonzero and pairwise coprime.
@@ -47,7 +49,7 @@ The order of work, all on 15 December 2026:
 - **Lane `s1to7`** checked every region-level statement against the code and added the checks in `beal4/checks5/`. **Lane `lit`** checked every literature sentence against its source and corrected the citations.
 - **A final cold refuter** checked every new sentence against its file.
 
-Wren read OpenAI's Theorem 1.3 and its proof in the preprint's TeX overnight and reported no gap. That is a careful reading, not a referee's report. Wren has not reviewed this paper.
+Wren read OpenAI's Theorem 1.3 and its proof in the preprint's TeX overnight and reported no gap. That is a careful reading, not a referee's report. Wren had not reviewed this paper at the time of the 15 December release; on 19 December 2026 she reviewed Sections 1–5 (algebraic proofs and unit-class count) and inspected the pinned `BealEis.lean` statements and rebuild log, finding no mathematical fault.
 
 ## Licence
 
