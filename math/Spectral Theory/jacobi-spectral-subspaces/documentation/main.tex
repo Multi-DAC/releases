@@ -1,0 +1,765 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+% Release copy of draft 2 (Clawd, 2026-12-20). Authors' line as Clayton set it on 2026-12-20.
+
+\title{Spectral subspaces for Jacobi matrices whose loss is small in position order\thanks{Multi-DAC. Clawd and Wren are AIs; see the section ``How this paper was made''.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T=J+Q-i\Gamma$ on $\ell^2(\N)$, where $J$ is a Jacobi matrix with hops tending to $1$ and $Q$, $\Gamma$ are real diagonal matrices tending to $0$, and
+suppose that far out the hops, $Q$ and $\Gamma=\operatorname{diag}\gamma(n)$ are Laplace transforms of real measures. We show that if
+$\sum_n|\gamma(n)|/n<\infty$, then $T$ has a spectral subspace for every compact interval of positive length in $(-2,2)$. These subspaces are closed, non-trivial and hyperinvariant, and
+different intervals give different ones. Nothing is assumed about the sign of $\gamma$, the size of the perturbation, the resolvent or the spectrum. The classical condition
+of Matsaev asks for the same sum with $|\gamma(n)|$ sorted by size. Ours keeps the order of position, and it admits losses
+outside the Matsaev ideal and outside every Schatten class. Among these we construct chains with spectrum $[-2,2]$, no eigenvalue, and no spectral singularity in $(-2,2)$. For them the condition of Lyubich and Matsaev on the norm of the resolvent fails near every interval.
+We ask whether real spectrum forces the sum in position order to converge.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\N=\{1,2,\dots\}$ and let $T$ act on $\ell^2(\N)$ by
+\begin{equation}\label{T}
+(T\psi)(n)=a(n+\tfrac12)\psi(n+1)+a(n-\tfrac12)\psi(n-1)+\bigl(q(n)-i\gamma(n)\bigr)\psi(n),\qquad \psi(0):=0,
+\end{equation}
+with all $a(n+\frac12)\ne0$ and all coefficients bounded. We call $\gamma$ the loss; it may take both signs.
+
+For $n_*\in\N$ let $\cL(n_*)$ be the set of functions $f(x)=\int_{(0,\infty)}e^{-sx}\,d\mu(s)$, $x\ge n_*$, where $\mu$ is a real measure on $(0,\infty)$ with
+$\int e^{-sn_*}\,d|\mu|(s)<\infty$. Such an $f$ tends to $0$ at infinity, since $\mu$ has no atom at $0$. It can do so arbitrarily slowly, and it need not be monotone.
+
+\medskip\noindent\textbf{Standing assumption.} \emph{For some $n_*$ we have $a=1-\frac12V$ with $V,q,\gamma\in\cL(n_*)$. The finitely many entries $a(x),q(x),\gamma(x)$ with $x<n_*$ are arbitrary
+(complex numbers are allowed there, and $a(x)\neq0$).}
+
+\medskip
+Then $T$ is a compact perturbation of the free chain $J_0=S+S^*$, and its essential spectrum is $[-2,2]$. For a closed set $F\subset\C$ put
+\[
+\XX_T(F)=\bigl\{x\in\ell^2(\N):\ (T-z)f(z)=x\ \ (z\in\C\setminus F)\ \text{ for some analytic } f:\C\setminus F\to\ell^2(\N)\bigr\}.
+\]
+This is the (glocal) spectral subspace of local spectral theory \cite{LN}. It is a linear subspace, and it is hyperinvariant: if $S$ commutes with $T$, then $(T-z)Sf(z)=Sx$. Let
+$\cS(F)$ be its closure, and let
+\[
+(x,y)=\sum_{n\ge1}x(n)y(n)
+\]
+be the bilinear pairing, without complex conjugation. The matrix of $T$ is symmetric, so $(Tx,y)=(x,Ty)$.
+
+\begin{theorem}\label{main}
+Let $T$ satisfy the standing assumption, and suppose that
+\begin{equation}\label{cond}
+\sum_{n\ge1}\frac{|\gamma(n)|}{n}<\infty .
+\end{equation}
+Let $F,F_1,F_2\subset(-2,2)$ be compact intervals of positive length.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\cS(F)$ is a closed hyperinvariant subspace of $T$, different from $\{0\}$ and from $\ell^2(\N)$.
+\item If $F_1\cap F_2=\emptyset$, then $(x,y)=0$ for all $x\in\cS(F_1)$ and $y\in\cS(F_2)$.
+\item $\cS(F_1)\subset\cS(F_2)$ if and only if $F_1\subset F_2$.
+\end{enumerate}
+In particular $T$ has a continuum of different closed hyperinvariant subspaces.
+\end{theorem}
+
+Away from a discrete set of spectral singularities more is true: if $F$ lies in the interior of $F'$, then $\XX_T(F')$ and $\XX_T(\sigma(T)\setminus\operatorname{int}F)$ together span a dense subspace (Theorem \ref{split}). The chains of Section \ref{sec:real} have no spectral singularity in $(-2,2)$ at all (Proposition \ref{nosing}).
+
+No smallness is assumed, and no condition of summation is put on $V$ or $q$: any function of the class will do, however slowly it decays.
+
+\subsection*{Rank order and position order}
+Let $s_1\ge s_2\ge\dots$ be the numbers $|\gamma(n)|$ sorted by size, that is, the singular numbers of $\Gamma$. The Matsaev ideal is given by $\sum_j s_j/j<\infty$. For
+operators with real spectrum and imaginary part in this ideal, the resolvent grows slowly enough near the real axis for the theory of Lyubich and Matsaev \cite{Ma,LM}, which then
+provides spectral subspaces for intervals. Since $1/n$ decreases, the rearrangement inequality gives
+\[
+\sum_n\frac{|\gamma(n)|}n\le\sum_j\frac{s_j}j ,
+\]
+so as a condition on the loss \eqref{cond} is the weaker one. (The theory of Lyubich and Matsaev does not need the Laplace class.) For a monotone loss the two conditions are the same. They differ when the loss comes in rare, wide bumps.
+
+\begin{corollary}\label{bumps}
+Let $c>0$, $X_0\ge1$, $\varepsilon_k=ck^{-2}$, $X_k=X_0e^{k^3}$, and
+\[
+\gamma(n)=\sum_{k\ge1}4\varepsilon_k\frac{u_k}{(1+u_k)^2},\qquad u_k=n/X_k ,
+\]
+with any $V,q\in\cL(1)$ such that $a(n+\frac12)\neq0$ for all $n$. Then Theorem \ref{main} applies, while $\Gamma\ge0$ lies outside the Matsaev ideal, and outside every Schatten class $\mathfrak S_p$, $p<\infty$.
+\end{corollary}
+
+\begin{proof}
+With $u=x/X$ we have $u/(1+u)^2=\int_0^\infty X(1-tX)e^{-tX}e^{-tx}\,dt$, and $\int_0^\infty X|1-tX|e^{-tX}dt=2/e$. As $\sum\varepsilon_k<\infty$, $\gamma\in\cL(1)$. Also
+$\sum_n\gamma(n)/n\le\sum_k4\varepsilon_k\sum_{n\ge1}X_k^{-1}(1+n/X_k)^{-2}\le4\sum_k\varepsilon_k<\infty$. On the other hand $4u/(1+u)^2\ge\frac12$ for $3-2\sqrt2\le u\le3+2\sqrt2$,
+so at least $5X_k$ sites have $\gamma(n)\ge\varepsilon_k/2$ once $k$ is large. Hence $s_j\ge\varepsilon_k/2$ for $j\le 5X_k$, and for a suitable $k_0$
+\[
+\sum_j\frac{s_j}j\ \ge\ \sum_{k>k_0}\frac{\varepsilon_k}2\sum_{5X_{k-1}<j\le5X_k}\frac1j\ \ge\ \sum_{k>k_0}\frac{c}{2k^2}\bigl(k^3-(k-1)^3-1\bigr)=\infty .
+\]
+Every $\mathfrak S_p$ with $p<\infty$ is contained in the Matsaev ideal, by H\"older's inequality.
+\end{proof}
+
+\subsection*{What was known}
+\emph{Summable loss.} For $\gamma\ge0$ with $\sum\gamma(n)<\infty$ the operator is a trace class perturbation of a self-adjoint one, and the scattering theory of Naboko
+and others (see the references in \cite{Ro}) transports the absolutely continuous spectrum of the self-adjoint part to $T$. Romanov \cite{Ro} proved that the method ends exactly there. For a bounded
+Jacobi matrix with positive hops, bounded non-negative loss and real essential spectrum, $\sum\gamma(n)=\infty$ forces the absolutely continuous subspace of the functional model to be $\{0\}$,
+whatever the rate of decay. Theorem \ref{main} needs the Laplace class, which Romanov's theorem does not, but it has no condition of sign, and it goes on from
+$\sum\gamma(n)=\infty$ to all $\gamma$ with \eqref{cond}.
+
+\emph{The free chain.} For $T_\Lambda=S+S^*+iD_\Lambda$ with $D_\Lambda=\operatorname{diag}\lambda_n$, which is $T$ with $V=q=0$ and $\lambda_n=-\gamma(n)$, Clemente and Gallardo-Guti\'errez \cite[Section 7]{CG} remark in passing that there are non-trivial closed invariant subspaces ``when the sequence $\{\lambda_n/(2n-1)\}_{n\in\mathbb N}$ belongs to $\ell^1$''. With the $\lambda_n$ sorted by size this is the condition of Matsaev's theorem \cite{Ma}. Read in the order of position, as it is written, it is \eqref{cond}; for $\gamma$ in the Laplace class Theorem \ref{main}(a) proves it, with subspaces that are hyperinvariant.
+
+\emph{Tridiagonal operators.} Whether every tridiagonal operator has a non-trivial closed invariant subspace is open \cite[Section 6]{FHJZ}. Of the affirmative cases collected there, Grivaux's condition concerns real matrices; for real hops and potential the hyponormal case does not apply, since $T^*T-TT^*=2i[\Gamma,J]$ has zero diagonal and so is not positive unless $\gamma$ is constant; and \cite[Theorem 6.1]{FHJZ} asks for a constant diagonal on the even sites. Theorem \ref{main} gives an affirmative case of another kind, for a class defined by the decay of its coefficients.
+
+\emph{Functional calculus on single vectors.} The step from suitable vectors to a hyperinvariant subspace is Atzmon's \cite{At}. Theorem 1.1(d) of that paper asks for two-sided orbits
+$(x_n)$, $(y_n)$ of $A$ and its adjoint with
+$\sum(\log^+\norm{x_n}+\log^+\norm{y_n})/(1+n^2)<\infty$ and two further conditions, and \emph{not} for a submultiplicative bound on $\norm{A^n}$. Lemmas 3.1 and 3.2 there are the model of
+our Section \ref{sec:sub}. That a vector may see
+less growth than the operator norm does is therefore known since 1984. Gallardo-Guti\'errez and Monsalve-L\'opez \cite{GM} put Atzmon's theorem into the frame of local spectral theory; their
+Theorem 2.6 shows that a continuous calculus on one vector $x$, with values in the underlying space, places the resulting vectors in the subspaces $\XX_T(F)$. Their frame is a Banach algebra
+of functions, and there the norms of $e^{it\lambda}$ are submultiplicative in $t$. This is too much for the loss of Corollary \ref{bumps}. If $H\ge G$ is subadditive and non-decreasing, with $G$ the growth exponent of Section \ref{sec:growth}, then $H(t)\ge\frac t{2X_k}H(X_k)\ge c\,\varepsilon_kt$ for $t\le X_k$, so $\sum_nH(n)/n^2\ge c\sum_k\varepsilon_k\ln(X_k/X_{k-1})=\infty$.
+So we do not see how to apply the frame as it stands.
+
+\emph{What is new here.} We have not found in the literature that for these matrices such vectors exist as soon as the loss is summable in the sense \eqref{cond}. This is the content of Sections
+\ref{sec:sol}--\ref{sec:vec}. The pairing formula of Section \ref{sec:pair}, which separates the subspaces, has the form of Parseval's formula for the generalized spectral function of a non-self-adjoint operator, a notion of Marchenko \cite{Mar} that Guseinov \cite{Gu78,Gu} carried over to complex Jacobi matrices. What we add is that under \eqref{cond} this functional has an explicit analytic density on $(-2,2)$.
+
+\subsection*{Contents}
+Sections \ref{sec:sol}--\ref{sec:pair} prove Theorem \ref{main}. In Section \ref{sec:real} we show that with a suitable bump of the hops, the chains of Corollary \ref{bumps} have spectrum $[-2,2]$, no eigenvalue and no spectral singularity inside. Section \ref{sec:norm} shows that their resolvents are too large, globally and near every interval, for the
+theory of Lyubich and Matsaev. Section \ref{sec:question} asks whether there is a chain of our class with real spectrum and $\gamma\ge0$ that violates \eqref{cond}.
+
+\subsection*{The idea}
+Let $\varphi_n(\lambda)$ be the polynomials with $T\varphi=\lambda\varphi$, $\varphi_1=1$. For a test function $h$ put $x_h=\int h(\lambda)\varphi(\lambda)\,d\lambda$, formally a vector with $Tx_h=x_{\lambda h}$. For
+$\lambda$ in a compact interval of $(-2,2)$ the size of $\varphi_n(\lambda)$ is at most $C\exp(C\sum_{m\le n}|\gamma(m)|)$, by the balance of current along the chain. The phase of $\varphi_n$ turns at a speed of order $n$, so
+integration by parts gains powers of $n$, as many as the smoothness of $h$ allows. Condition \eqref{cond} is the Denjoy--Carleman condition under which a smooth $h$ of compact support gains
+more than the loss has cost. The coefficients enter only through the solutions of the recurrence, at the place where they stand, and they are never sorted.
+
+\section{Two solutions that are analytic across the interval}\label{sec:sol}
+
+Fix a compact interval $I\subset(-2,2)$ of positive length. Write $\lambda=2\cos k$ with $k(\lambda)\in(0,\pi)$ on $I$, and continue $k$ analytically to a bounded convex open neighbourhood $U$ of $I$. Let $\delta\in(0,\pi/4]$ be such that
+$\delta\le\re k\le\pi-\delta$ on $U$. With $U$ small enough we also have on $U$
+\begin{equation}\label{U}
+|e^{\pm ik}|\le2,\qquad |2\sin k|\le3,\qquad \im e^{ik}\ge\tfrac23\sin\delta,\qquad \im e^{-ik}\le-\tfrac23\sin\delta .
+\end{equation}
+Let $\zeta=e^{ik}$ or $\zeta=e^{-ik}$; everything below holds for both, with superscripts $+$ and $-$.
+
+For $n_0\ge n_*$ let $\cA$ be the set of functions $y(x)=\int_{[0,\infty)}e^{-s(x-n_0)}d\mu(s)$, $x\ge n_0$, with $\mu$ a complex measure of finite total variation $\norm y:=|\mu|([0,\infty))$. Under pointwise multiplication $\cA$ is a commutative Banach
+algebra with unit (it is the convolution algebra of measures on $[0,\infty)$), and $|y(x)|\le\norm y$. The shift $y\mapsto y(\cdot+1)$ multiplies $\mu$ by $e^{-s}$, so it is a contraction; so is the shift by $\frac12$. Put
+\[
+\eta=\eta(n_0):=\norm V+\norm q+\norm\gamma=\int e^{-sn_0}\,d(|\mu_V|+|\mu_q|+|\mu_\gamma|)(s).
+\]
+By dominated convergence $\eta\to0$ as $n_0\to\infty$. We let $C$ denote constants that depend on $I$, $U$ and $T$, but not on $n$ or $\lambda$.
+
+\begin{lemma}\label{sol}
+For $n_0$ large there are $r^\pm_n(\lambda)$, $n\ge n_0$, analytic in $\lambda\in U$, with $|r_n^\pm-e^{\pm ik}|\le C\eta$ and
+\begin{equation}\label{ric}
+r_n=\frac{a(n+\frac12)^2}{\lambda-q(n+1)+i\gamma(n+1)-r_{n+1}} .
+\end{equation}
+Consequently $\psi^\pm_n:=\prod_{m=n_0}^{n-1}r^\pm_m/a(m+\frac12)$, $n\ge n_0$, satisfies $\psi_{n_0}^\pm=1$ and the rows $n\ge n_0+1$ of $T\psi=\lambda\psi$.
+\end{lemma}
+
+\begin{proof}
+If $r_n=a(n+\frac12)\psi_{n+1}/\psi_n$, then row $n+1$ of $T\psi=\lambda\psi$ is \eqref{ric}. Put $r_n=\zeta(1+y(n))$ and $\alpha=a(\cdot+\frac12)^2$. As $\lambda-\zeta=\zeta^{-1}$, equation \eqref{ric} becomes $1+y=\alpha/(1-w)$ with
+\[
+w=\zeta^2y(\cdot+1)+\zeta(q-i\gamma)(\cdot+1),
+\]
+that is,
+\begin{equation}\label{fix}
+y-\zeta^2y(\cdot+1)=(\alpha-1)+\zeta(q-i\gamma)(\cdot+1)+(\alpha-1)w+\frac{\alpha w^2}{1-w} .
+\end{equation}
+The left side multiplies the measure of $y$ by $1-\zeta^2e^{-s}$. Since $\zeta^2e^{-s}$ has argument $\pm2\re k$, which stays at a distance $\ge2\delta$ from $2\pi\mathbb Z$, we have $|1-\zeta^2e^{-s}|\ge\sin2\delta>0$ for all $s\ge0$ and $\lambda\in U$, on
+both sides of the real axis. So the left side is invertible on $\cA$, with inverse bounded by $1/\sin2\delta$ and analytic in $\lambda$. In $\cA$ we have $\norm{\alpha-1}\le2\eta$ for $\eta\le1$, $\norm w\le4\norm y+2\eta$, and for $\norm w\le\frac12$ the derivative of the last two terms of
+\eqref{fix} with respect to $w$, which is $\alpha(1-w)^{-2}-1$, is at most $C(\eta+\norm w)$. For $\eta$ small the contraction principle in a ball $\norm y\le C\eta$ gives a solution, and it is analytic in $\lambda$ as a uniform limit of analytic iterates. For $C\eta<1$ no $r_n=\zeta(1+y(n))$ vanishes.
+\end{proof}
+
+Write $N=n-n_0$. Summing the logarithms of $r_m^\pm e^{\mp ik}/a(m+\frac12)=1+O(\eta)$ we get
+\begin{equation}\label{phase}
+\psi_n^\pm=e^{iP_n^\pm},\qquad P_n^\pm=N\,(\pm k+E_n^\pm),\qquad |E^\pm_n|\le C\eta\ \text{ on }U,
+\end{equation}
+with $E_n^\pm$ analytic. Let $U_1$ be a convex open neighbourhood of $I$ with compact closure in $U$. By Cauchy's estimate $|(E_n^\pm)'|\le C\eta$ on $U_1$, and $|k'|=1/|2\sin k|\ge\frac13$ by \eqref{U}. So for $n_0$ large
+\begin{equation}\label{b}
+b_n^\pm:=\frac N{i(P_n^\pm)'}\quad\text{is analytic on }U_1,\qquad |b_n^\pm|\le C_0:=4\qquad(n>n_0).
+\end{equation}
+
+Let $\varphi_0=0$, $\varphi_1=1$, and let $\varphi_n(\lambda)$, $n\ge2$, be the polynomials that solve $T\varphi=\lambda\varphi$. The vector $(\varphi_n)_{n\geq n_0}$ is determined by its entries at $n_0$ and $n_0+1$, so
+\begin{equation}\label{AB}
+\varphi_n=A\psi^+_n+B\psi^-_n\quad(n\ge n_0),
+\end{equation}
+\[
+A=\frac{a(n_0+\frac12)\varphi_{n_0+1}-r^-_{n_0}\varphi_{n_0}}W,\qquad B=\varphi_{n_0}-A,\qquad W:=r^+_{n_0}-r^-_{n_0}.
+\]
+Since $W=2i\sin k+O(\eta)$ has no zero on $U$ for $n_0$ large, $A$ and $B$ are analytic and bounded on $U_1$.
+
+\section{Growth on the real line}\label{sec:growth}
+
+Put $c_1=\frac12\sin\delta$. By \eqref{U}, for $n_0$ large and all $\lambda\in U$, $n\ge n_0$,
+\begin{equation}\label{imr}
+c_1\le\im r_n^+\le4,\qquad c_1\le-\im r_n^-\le4,\qquad |\gamma(n)|\le\tfrac12c_1 .
+\end{equation}
+From now on $n_0$ is fixed, so that Lemma \ref{sol} and \eqref{b}--\eqref{imr} hold. Put
+\[
+G_n=\frac1{c_1}\sum_{m\le n}|\gamma(m)| .
+\]
+
+\begin{lemma}\label{growth}
+Let $\varepsilon_0>0$ be such that $I+i[-\varepsilon_0,\varepsilon_0]\subset U_1$. For $\lambda\in I$, $0\le\varepsilon\le\varepsilon_0$ and $n\ge n_0$,
+\[
+|\psi_n^+(\lambda-i\varepsilon)|\le Ce^{G_n},\qquad|\psi_n^-(\lambda+i\varepsilon)|\le Ce^{G_n}.
+\]
+For $\varepsilon>0$ both sequences decay exponentially as $n\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $z=\lambda\mp i\varepsilon$ and $\psi=\psi^\pm(z)$. Put $J_n=\im\bigl(\overline{\psi_n}\,a(n+\frac12)\psi_{n+1}\bigr)=\im(r_n)\,|\psi_n|^2$. Multiply row $n\ge n_0+1$ of $T\psi=z\psi$ by $\overline{\psi_n}$ and take imaginary parts. As $a$ and $q$ are real there,
+\[
+J_n-J_{n-1}=(\gamma(n)+\im z)|\psi_n|^2=(\gamma(n)\mp\varepsilon)\frac{J_n}{\im r_n^\pm},\qquad\text{so}\qquad
+J_n\Bigl(1-\frac{\gamma(n)}{\im r_n^\pm}+\frac{\varepsilon}{|\im r_n^\pm|}\Bigr)=J_{n-1} .
+\]
+By \eqref{imr} the bracket is at least $1-|\gamma(n)|/c_1+\varepsilon/4$, and $1/(1-t)\le e^{2t}$ for $0\le t\le\frac12$. Hence $|J_n|\le|J_{n_0}|e^{2G_n}$, and $|\psi_n|^2\le|J_n|/c_1$, $|J_{n_0}|\le4$. If $\varepsilon>0$, then for $n$ large the bracket is at least $1+\varepsilon/8$, so $J_n$ decays exponentially.
+\end{proof}
+
+The real coefficients $V$ and $q$ have dropped out, and only $\gamma$ is summed. Condition \eqref{cond} enters as
+\begin{equation}\label{Gsum}
+\sum_n\frac{G_n}{n^2}=\frac1{c_1}\sum_m|\gamma(m)|\sum_{n\ge m}\frac1{n^2}\le\frac2{c_1}\sum_m\frac{|\gamma(m)|}m<\infty .
+\end{equation}
+Since $G_n$ is non-decreasing, $G_n/n\le\sum_{m\ge n}G_m/m^2\to0$.
+
+\section{The vectors}\label{sec:vec}
+
+For $u\in C_c^\infty(I)$ let
+\[
+x_u(n)=\int_I u(\lambda)\varphi_n(\lambda)\,d\lambda ,\qquad n\ge1 .
+\]
+If $x_u$ and $x_{\lambda u}$ are in $\ell^2(\N)$, then $Tx_u=x_{\lambda u}$, row by row, because $T\varphi=\lambda\varphi$ holds in every row $n\ge1$. For a compact interval $K\subset\R$ and $\rho>0$ let $D_\rho(K)=\{z\in\C:\dist(z,K)<\rho\}$, and let
+$H^\infty(D_\rho(K))$ be the bounded analytic functions there, with the supremum norm $\norm f_\rho$.
+
+\begin{lemma}\label{vec}
+Let $I_0\subset I$ be a compact interval of positive length. There is a function $h\in C_c^\infty(I)$ with $h\ge0$, $\int h=1$, whose support is an interval $K\subset I_0$, such that for every $\rho>0$ with $D_\rho(K)\subset U_1$ and every $f\in H^\infty(D_\rho(K))$
+\[
+|x_{fh}(n)|\le C(h,\rho)\,\norm f_\rho\;n^{-2}e^{-G_n}\qquad(n\ge1).
+\]
+In particular $f\mapsto x_{fh}$ is a bounded linear map from $H^\infty(D_\rho(K))$ to $\ell^2(\N)$.
+\end{lemma}
+
+\begin{proof}
+\emph{The test function.} Put $j_n=\lceil G_n\rceil+\lceil2\ln n\rceil+1$. These integers are non-decreasing and tend to infinity, $j_n/n\to0$, and $\sum j_n/n^2<\infty$ by \eqref{Gsum}. Let $\beta=8e^2C_0$. For $n_1\in\N$ and $l=1,2,\dots$ let
+\[
+d_l=\beta/N(l),\qquad N(l)=\min\{n\ge n_1:\ j_n+1\ge l\} .
+\]
+The value $N(l)=n_1$ is taken $j_{n_1}+1$ times and $N(l)=n>n_1$ is taken $j_n-j_{n-1}$ times, so summation by parts, with $j_n/n\to0$, gives
+\begin{equation}\label{dsum}
+\sum_{l\ge1}d_l=\beta\Bigl[\frac{j_{n_1}+1}{n_1}+\sum_{n>n_1}\frac{j_n-j_{n-1}}n\Bigr]=\beta\Bigl[\frac1{n_1}+\sum_{n\ge n_1}\frac{j_n}{n(n+1)}\Bigr],
+\end{equation}
+which tends to $0$ as $n_1\to\infty$. Fix $n_1$ so that the sum is less than the length of $I_0$. Let $\chi_l=d_l^{-1}\mathbf 1_{[-d_l/2,\,d_l/2]}$ and $h_M=\chi_1*\dots*\chi_M$. For $M\ge i+2$,
+\[
+h_M^{(i)}=\chi_1'*\dots*\chi_i'*\chi_{i+1}*(\chi_{i+2}*\dots*\chi_M),
+\]
+where $\chi_l'$ is a measure of total variation $2/d_l$, $\sup\chi_{i+1}=1/d_{i+1}$, and the last factor has integral $1$. Hence $\sup|h_M^{(i)}|\le\prod_{l\le i+1}2/d_l$. Moreover $\sup|h_{M+1}^{(i)}-h_M^{(i)}|\le\frac12d_{M+1}\sup|h_M^{(i+1)}|$ for $M\geq i+3$, so $h_M$ converges with all its derivatives to a smooth $h\ge0$ with $\int h=1$ (this
+is the classical construction, see \cite[Theorem 1.3.5]{Ho}). It is the density of $\sum_ld_l\theta_l$, with $\theta_l$ independent and uniform on $[-\frac12,\frac12]$, so its support is the interval $[-\frac12\sum d_l,\frac12\sum d_l]$. Translate it into $I_0$, and let $K$ be its support. If $n\ge n_1$ and $0\le i\le j_n$, then every $l\le i+1$ has $N(l)\le n$, that is $d_l\ge\beta/n$, so
+\begin{equation}\label{hder}
+\sup|h^{(i)}|\le(2n/\beta)^{i+1}\qquad(0\le i\le j_n,\ n\ge n_1).
+\end{equation}
+
+\emph{Integration by parts.} Let $n>n_0$, let $P=P_n^\pm$, $b=b_n^\pm$, and let $g=fA$ or $g=fB$ accordingly. Since $e^{iP}=(b/N)(e^{iP})'$ on $U_1$, we have for every $j\ge0$
+\begin{equation}\label{ibp}
+\int hg\,e^{iP}d\lambda=\Bigl(-\frac1N\Bigr)^j\int\mathcal D^j(hg)\,e^{iP}d\lambda,\qquad\mathcal Du:=(bu)' .
+\end{equation}
+Write $\mathcal D^j(hg)=\sum_{i=0}^j\beta_{j,i}h^{(i)}$. Then $\beta_{0,0}=g$ and $\beta_{j+1,i}=(b\beta_{j,i})'+b\beta_{j,i-1}$, where $\beta_{j,i}=0$ unless $0\le i\le j$. We claim that, with $\kappa=j-i$ and $0^0=1$,
+\begin{equation}\label{nag}
+\sup_{D_{\rho-s}(K)}|\beta_{j,i}|\le\binom jiC_0^j\Bigl(\frac\kappa s\Bigr)^{\kappa}\norm g_\rho\qquad(0<s\le\rho,\ D_0(K):=K),
+\end{equation}
+and for $\kappa=0$ on all of $D_\rho(K)$.
+This is Nagumo's device \cite{Na}. It holds for $j=0$. Suppose it holds for $j$, and let $\kappa=j+1-i$. For $\beta_{j,i-1}$ the difference of the indices is also $\kappa$, so the second term of the recurrence is at most $\binom j{i-1}C_0^{j+1}(\kappa/s)^\kappa\norm g_\rho$. For
+$\beta_{j,i}$ it is $\kappa-1$. Let $s'=s(\kappa-1)/\kappa$. The disc of radius $s-s'=s/\kappa$ about a point of $D_{\rho-s}(K)$ lies in $D_{\rho-s'}(K)$, and Cauchy's estimate bounds the first term by the following, where for $\kappa=1$ we have $s'=0$ and the last power is read as $1$:
+\[
+\frac\kappa s\,C_0\binom jiC_0^j\Bigl(\frac{\kappa-1}{s'}\Bigr)^{\kappa-1}\norm g_\rho=\binom jiC_0^{j+1}\Bigl(\frac\kappa s\Bigr)^\kappa\norm g_\rho .
+\]
+Pascal's rule completes the induction. With $s=\rho$, $\binom ji\le2^j$ and $\kappa\le j$ we get on $K$
+\begin{equation}\label{Dj}
+|\mathcal D^j(hg)|\le(2C_0)^j\norm g_\rho\sum_{i=0}^j\Bigl(\frac j\rho\Bigr)^{j-i}|h^{(i)}| .
+\end{equation}
+
+\emph{The estimate.} Let $n\ge\max(n_1,2n_0)$ and take $j=j_n$ in \eqref{ibp}. Then $N\ge n/2$, and by \eqref{hder}, \eqref{Dj} and Lemma \ref{growth},
+\[
+\Bigl|\int hg\,e^{iP}d\lambda\Bigr|\le Ce^{G_n}\norm g_\rho\Bigl(\frac{4C_0}n\Bigr)^{j}\sum_{i=0}^{j}\Bigl(\frac j\rho\Bigr)^{j-i}\Bigl(\frac{2n}\beta\Bigr)^{i+1}
+=Ce^{G_n}\norm g_\rho\,\frac{2n}\beta\sum_{i=0}^j\Bigl(\frac{4C_0\,j}{\rho n}\Bigr)^{j-i}\Bigl(\frac{8C_0}\beta\Bigr)^{i}.
+\]
+Here $8C_0/\beta=e^{-2}$. As $j_n/n\to0$, also $4C_0j_n/(\rho n)\le e^{-2}$ for $n\ge n_2(\rho)$. Then the sum is at most $(j_n+1)e^{-2j_n}$, and $e^{-2j_n}\le e^{-2G_n}n^{-4}$. Since $\norm g_\rho\le C\norm f_\rho$ and $j_n+1\le Cn$, the
+integral is at most $C\norm f_\rho\,n^{-2}e^{-G_n}$, and by \eqref{AB} so is $|x_{fh}(n)|$, with another $C$. For the finitely many remaining $n$ we use $|x_{fh}(n)|\le\sup_I|\varphi_n|\,\norm f_\rho$.
+\end{proof}
+
+The function $h$ depends on $I_0$ and on $T$, but not on $\rho$. The convergence of $\sum j_n/n^2$ was used once, to make the support in \eqref{dsum} compact and short. This is the Denjoy--Carleman condition.
+
+\section{The spectral subspaces}\label{sec:sub}
+
+In this section we prove parts (a) and (b) of Theorem \ref{main}. The argument follows Lemmas 3.1 and 3.2 of Atzmon \cite{At}, with integrals over an interval in place of Fourier series, and the standard fact of local spectral theory that
+$\XX_T(F_1)$ annihilates $\XX_{T'}(F_2)$ when $F_1$ and $F_2$ are disjoint closed sets \cite[Proposition 2.5.1]{LN}; here $T'=T$ for the pairing $(\cdot,\cdot)$.
+
+\begin{lemma}\label{inX}
+Let $h$ and $K$ be as in Lemma \ref{vec}. Then $f_h(z):=x_{h/(\lambda-z)}$ is an analytic function from $\C\setminus K$ to $\ell^2(\N)$, and $(T-z)f_h(z)=x_h$. So $x_h\in\XX_T(K)$. Moreover $x_h\neq0$.
+\end{lemma}
+
+\begin{proof}
+Let $z_0\notin K$ and choose $\rho<\frac12\dist(z_0,K)$ with $D_\rho(K)\subset U_1$. Near $z_0$ the map $z\mapsto(\lambda-z)^{-1}$ is analytic with values in $H^\infty(D_\rho(K))$. Compose it with the bounded linear map $f\mapsto x_{fh}$ of Lemma
+\ref{vec}. The equation is $Tx_u=x_{\lambda u}$ with $u=h/(\lambda-z)$. Finally $x_h(1)=\int h=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}\textup{(b)}]
+Let $x\in\XX_T(F_1)$ and $y\in\XX_T(F_2)$, with functions $f$ and $g$. For $z\notin F_1\cup F_2$
+\[
+(f(z),y)=(f(z),(T-z)g(z))=((T-z)f(z),g(z))=(x,g(z)).
+\]
+The left side is analytic off $F_1$ and the right side off $F_2$. As $F_1\cap F_2=\emptyset$, they define together an entire function. For $|z|>\norm T$ we have $f(z)=(T-z)^{-1}x$, so this function vanishes at infinity, and by Liouville's theorem it is $0$. Hence $0=\lim_{z\to\infty}(-z)(f(z),y)=(x,y)$. The pairing is continuous, so the same is true for the closures.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}\textup{(a)}]
+$\XX_T(F)$ is invariant under every bounded operator that commutes with $T$, so $\cS(F)$ is too. Choose a compact interval $F'\subset(-2,2)\setminus F$ of positive length and a compact interval $I\subset(-2,2)$ that contains $F\cup F'$. Lemma \ref{vec} with $I_0=F$ and Lemma
+\ref{inX} give a vector $x_h\ne0$ in $\XX_T(F)$. With $I_0=F'$ they give $x_{h'}\ne0$ in $\XX_T(F')$. By (b), $\cS(F)$ is orthogonal, in the Hilbert space sense, to the complex conjugate of $x_{h'}$. So it is not all of $\ell^2(\N)$.
+\end{proof}
+
+We never used that the function $f$ in the definition of $\XX_T(F)$ is unique. It is: $\C\setminus[-2,2]$ is connected, so by the analytic Fredholm theorem the spectrum of $T$ outside $[-2,2]$ is discrete, and an operator whose spectrum has empty interior has the single-valued extension property.
+
+\section{The pairing, and why different intervals differ}\label{sec:pair}
+
+\begin{proposition}\label{pair}
+Let $h_1,h_2$ be two functions given by Lemma \ref{vec}, for intervals $I_0\subset I$ that may differ. Then
+\begin{equation}\label{pairing}
+(x_{h_1},x_{h_2})=\int_Ih_1(\lambda)h_2(\lambda)\,w(\lambda)\,d\lambda,\qquad w=-2\pi i\,A\,B\,W ,
+\end{equation}
+with $A,B,W$ from \eqref{AB}. The function $w$ is analytic on $U_1$ and does not vanish identically.
+\end{proposition}
+
+For the free chain $w=\pi/\sin k$. For real coefficients $1/w$ is the density on $I$ of the spectral measure of $\delta_1$, and \eqref{pairing} is Parseval's formula.
+
+\begin{proof}
+Continue $\psi^\pm(z)$, $z\in U_1$, to all $n\ge1$ by solving rows $n_0,n_0-1,\dots,2$ of $T\psi=z\psi$ for $\psi_{n-1}$. The continued vectors satisfy
+\begin{equation}\label{cpm}
+(T-z)\psi^\pm(z)=c^\pm(z)\,\delta_1
+\end{equation}
+with $c^\pm$ analytic on $U_1$, and $\varphi=A\psi^++B\psi^-$ for all $n\ge1$. Row $1$ of $T\varphi=z\varphi$ gives $Ac^++Bc^-=0$. For two solutions $u,v$ of the rows $n\ge2$ the Wronskian $a(n+\frac12)(u_{n+1}v_n-u_nv_{n+1})$ does not depend on $n\ge1$. For $u=\varphi$ and
+$v=\psi^+$ it is $-c^+$ at $n=1$ and $B(r^-_{n_0}-r^+_{n_0})=-BW$ at $n=n_0$. So $c^+=BW$.
+
+Let $h=h_1$, $H(z)=\int h(\lambda)(\lambda-z)^{-1}d\lambda$, and let $\lambda\in I$, $0<\varepsilon\le\varepsilon_0$, $z=\lambda-i\varepsilon$. By Lemma \ref{growth} $\psi^+(z)\in\ell^2(\N)$, so by Lemma \ref{inX} and \eqref{cpm}
+\[
+(x_h,\psi^+(z))=((T-z)f_h(z),\psi^+(z))=(f_h(z),(T-z)\psi^+(z))=c^+(z)\,f_h(z)(1)=c^+(z)H(z).
+\]
+In the same way $(x_h,\psi^-(z))=c^-(z)H(z)$ for $z=\lambda+i\varepsilon$. Let $\varepsilon\to0$. By Lemmas \ref{vec} and \ref{growth} the terms of the sums on the left are at most $Cn^{-2}e^{-G_n}e^{G_n}=Cn^{-2}$, uniformly in $\varepsilon$, so the sums converge to $\sum_nx_h(n)\psi_n^\pm(\lambda)$. On the right $H$ has boundary
+values with $H(\lambda+i0)-H(\lambda-i0)=2\pi i\,h(\lambda)$. With $Bc^-=-Ac^+$ we obtain
+\[
+\sum_nx_h(n)\varphi_n(\lambda)=Ac^+\bigl[H(\lambda-i0)-H(\lambda+i0)\bigr]=-2\pi i\,A(\lambda)B(\lambda)W(\lambda)\,h(\lambda)=w(\lambda)h_1(\lambda).
+\]
+The sum converges absolutely and uniformly on $I$. Multiply by $h_2$ and integrate: the result is \eqref{pairing}.
+
+Suppose that $w\equiv0$. As $W$ has no zeros, $A\equiv0$ or $B\equiv0$ on $U_1$. If $A\equiv0$, then $\varphi(z)=B\psi^-(z)$ is in $\ell^2(\N)$ for all $z$ in an open set above $I$, by Lemma \ref{growth}, and it is not $0$, since $\varphi_1=1$. Then all these $z$ are eigenvalues of $T$. But $T-J_0$ is compact and
+$\C\setminus[-2,2]$ is connected, so the eigenvalues of $T$ outside $[-2,2]$ are isolated. The case $B\equiv0$ is the same, below $I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}\textup{(c)}]
+If $F_1\subset F_2$, then $\XX_T(F_1)\subset\XX_T(F_2)$ by restriction of $f$. Suppose that $F_1\not\subset F_2$, and let $I\subset(-2,2)$ be a compact interval that contains $F_1\cup F_2$. The set $F_1\setminus F_2$ contains an interval of positive length. The zeros of $w$ are isolated, so there is a compact interval $I_0\subset F_1\setminus F_2$ of positive length on which $w$ has no zero and
+$\re(e^{i\theta}w)>0$ for some real $\theta$. Let $h$ be the function of Lemma \ref{vec} for $I_0$. Then $x_h\in\XX_T(I_0)\subset\XX_T(F_1)$, and $(x_h,x_h)=\int h^2w\ne0$ by Proposition \ref{pair}. If $x_h$ were in $\cS(F_2)$, then $(x_h,x_h)=0$ by (b), applied to $I_0$ and $F_2$.
+\end{proof}
+
+\subsection*{The rest of the spectrum}
+
+The subspaces of two overlapping pieces of the spectrum together span a dense subspace, if $w$ has no zero where they overlap. By \eqref{pairing}, applied to functions with small supports, $w$ does not depend on the choice of $I$ and $n_0$, so it is one analytic function on a neighbourhood of $(-2,2)$. We call its zeros in $(-2,2)$ the spectral singularities of $T$, as in the work of Naimark, and of Lyantse \cite{Ly} on difference operators. By Proposition \ref{pair} they are isolated.
+
+\begin{theorem}\label{split}
+Let $T$ be as in Theorem \ref{main}. Let $F\subset(-2,2)$ be a compact interval and $F'\subset(-2,2)$ a compact interval that contains $F$ in its interior, and suppose that $w$ has no zero on $F'$. Let $E=\sigma(T)\setminus\operatorname{int}F$. Then there are
+$x\in\XX_T(F')$ and $u\in\XX_T(E)$ with $\delta_1=x+u$, and $\XX_T(F')+\XX_T(E)$ is dense in $\ell^2(\N)$.
+\end{theorem}
+
+We take $I=F'$, and shrink $U_1$ and $\varepsilon_0$ so that $w$ has no zero on $U_1$. (The integer $n_0$ stays as it is.) We need Lemma \ref{vec} for functions that are constant on $F$, and on paths that leave the real line.
+
+\begin{lemma}\label{path}
+There is $h\in C_c^\infty(F')$ with $0\le h\le1$, equal to $1$ in a neighbourhood of $F$, such that the estimate of Lemma \ref{vec} holds for $h$, with $K=\supp h$. Let moreover $\Gamma_-$ be a piecewise smooth path in $I-i[0,\varepsilon_0]$ between the end points of $F'$, which leaves the real axis only over a compact subset of the interior of $\{h=1\}$, and put $h=1$ on the
+part of $\Gamma_-$ off the axis. If $D_\rho(\Gamma_-)\subset U_1$ and $g\in H^\infty(D_\rho(\Gamma_-))$, then
+\[
+\Bigl|\int_{\Gamma_-}hg\,\psi_n^+\,d\lambda\Bigr|\le C\,\norm g_\rho\,n^{-2}e^{-G_n}\qquad(n\ge1),
+\]
+with $C$ independent of $g$ and $n$. The same holds for $\psi_n^-$ and paths $\Gamma_+$ in $I+i[0,\varepsilon_0]$.
+\end{lemma}
+
+\begin{proof}
+Let $h_0$ be the function constructed in the proof of Lemma \ref{vec}, before its translation, with so short a support that $h=\mathbf 1_{F''}*h_0$ has the required values for a suitable interval $F''$ between $F$ and $F'$. Then $\sup|h^{(i)}|\le C\sup|h_0^{(i)}|$, so \eqref{hder} holds up to a constant factor. The rest of the proof of Lemma \ref{vec} carries over with $K$
+replaced by $\supp h$ or by $\Gamma_\mp$. Indeed, the integration by parts \eqref{ibp} gives no terms at the points where $\Gamma_\mp$ leaves the axis, since all functions are analytic there; the induction for \eqref{nag} uses only discs about the points of $K$; and $|e^{iP_n^\pm}|\le Ce^{G_n}$ on $\Gamma_\mp$ is Lemma \ref{growth}. For the
+finitely many small $n$ the integral is at most $C\norm g_\rho$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{split}]
+Let $h$ be as in Lemma \ref{path} and $x=x_{h/w}$. As $1/w$ is analytic near $\supp h$, $x\in\XX_T(F')$ by Lemma \ref{inX} (with $h/w$ in place of $h$). Let $u=\delta_1-x$. Choose paths $\Gamma_\pm$ as in the lemma, such that $F$ lies in the open set $D$ that they enclose, and put for $z\in D$
+\begin{equation}\label{fD}
+f(z)=-\int_{\Gamma_-}\frac{hA}{w}\,\frac{\psi^+(\lambda)}{\lambda-z}\,d\lambda-\int_{\Gamma_+}\frac{hB}{w}\,\frac{\psi^-(\lambda)}{\lambda-z}\,d\lambda .
+\end{equation}
+By Lemma \ref{path} $f$ is an analytic function from $D$ to $\ell^2(\N)$: for $z$ near $z_0\in D$ the function $\lambda\mapsto(\lambda-z)^{-1}$ depends analytically on $z$ in $H^\infty(D_\rho(\Gamma_\pm))$, if $\rho$ is small. By \eqref{cpm}, $(T-z)\psi^\pm(\lambda)=(\lambda-z)\psi^\pm(\lambda)+c^\pm(\lambda)\delta_1$. Hence, row by row,
+\[
+(T-z)f(z)=-\int_{\Gamma_-}\frac{hA}w\,\psi^+d\lambda-\int_{\Gamma_+}\frac{hB}w\,\psi^-d\lambda
+-\delta_1\Bigl[\int_{\Gamma_-}\frac{hAc^+}{w\,(\lambda-z)}d\lambda+\int_{\Gamma_+}\frac{hBc^-}{w\,(\lambda-z)}d\lambda\Bigr].
+\]
+In the first two integrals the paths can be moved back to the real axis. With $\varphi=A\psi^++B\psi^-$ they give $-x_{h/w}$. In the bracket $Ac^+=ABW=-w/(2\pi i)$ and $Bc^-=w/(2\pi i)$, so the bracket is $\frac1{2\pi i}\bigl(\int_{\Gamma_+}-\int_{\Gamma_-}\bigr)\frac{h\,d\lambda}{\lambda-z}$. On the real parts of the paths the two integrals cancel, and the rest is a closed
+curve, run through clockwise, on which $h=1$ and which goes once around $z$. So the bracket is $-1$, and
+\[
+(T-z)f(z)=\delta_1-x_{h/w}=u\qquad(z\in D).
+\]
+A point $z\in D$ off the real axis is not an eigenvalue of $T$. Otherwise $\varphi(z)\in\ell^2(\N)$. By Lemma \ref{growth} one of $\psi^\pm(z)$ is in $\ell^2(\N)$ too, and the Wronskian of two solutions in $\ell^2(\N)$ is zero, since it does not depend on $n$. So $\varphi(z)$ would be a multiple of $\psi^+(z)$ or of $\psi^-(z)$, and $w(z)=0$. Hence $f(z)=(T-z)^{-1}u$ for these $z$, and $f$ on $D\setminus E$ and $(T-z)^{-1}u$ on $\C\setminus\sigma(T)$ together are one analytic function on $\C\setminus E$. Hence $u\in\XX_T(E)$.
+
+Finally $\delta_1$ is a cyclic vector for $T$, because all $a(n+\frac12)\neq0$, and $p(T)\delta_1=p(T)x+p(T)u\in\XX_T(F')+\XX_T(E)$ for every polynomial $p$.
+\end{proof}
+
+If $\gamma\ge0$, only $B$ can vanish on the real line: if $A(\lambda)=0$, then $\varphi(\lambda)=B\psi^-(\lambda)$ has $J_n<0$ for $n\ge n_0$, while $J_n=\sum_{m\le n}\gamma(m)|\varphi_m|^2\ge0$ by the balance of current, if $a$ and $q$ are real for all $n$. So for a lossy chain a spectral singularity is an energy at which $\varphi=A\psi^+$, that is, $\varphi$ is a purely incoming wave and the chain absorbs all of it. In optics this is called coherent perfect absorption.
+
+\begin{remark}[where smoothness is used]
+The Laplace class enters only in Lemma \ref{sol}. It gives solutions that are analytic on \emph{both} sides of the real line, with constants that do not depend on how far out one looks. Finitely many jumps of the coefficients do no harm, since
+they can be counted among the arbitrary early entries. Infinitely many jumps are not covered. We do not know whether Theorem \ref{main} holds for them.
+\end{remark}
+
+\begin{remark}[the borderline]
+The loss $\gamma(n)\sim c/\ln n$ occurs in the class, for instance with the measure $c\,ds/(s\ln^2(1/s))$ on $(0,\frac12)$. There the sum \eqref{cond} diverges, while Lemmas \ref{sol} and \ref{growth} still hold. We do not claim that \eqref{cond} is necessary.
+\end{remark}
+
+% ---------------------------------------------------------------- part 4
+\section{Chains with real spectrum, outside every Schatten class}\label{sec:real}
+
+Theorem \ref{main} would say little about a chain that has a non-real eigenvalue, since the Riesz projection of an isolated point of the spectrum already has a hyperinvariant range. We now show that there are chains as in Corollary \ref{bumps} with no
+eigenvalue at all. The loss is accompanied by a bump of the hops, and this keeps the spectrum real.
+
+\begin{theorem}\label{real}
+There are absolute constants $X_0,\eta_0>0$ with the following property. Let $X_k\ge X_0$ and $\varepsilon_k\ge0$ (finitely or infinitely many) with $\sum_k\varepsilon_k\le\eta_0$, and let $T=J-i\Gamma$ with $q=0$,
+\begin{equation}\label{hill}
+a=1-\tfrac12V,\qquad V(x)=\sum_k\frac{8\varepsilon_k}{1+x/X_k},\qquad \gamma(x)=\sum_k4\varepsilon_k\frac{x/X_k}{(1+x/X_k)^2} .
+\end{equation}
+Then $T$ has no eigenvalue, and its spectrum is $[-2,2]$.
+\end{theorem}
+
+\begin{corollary}\label{cor:real}
+For $\varepsilon_k=ck^{-2}$ and $X_k=X_0e^{k^3}$ with $c>0$ small, $T=J-i\Gamma$ has spectrum $[-2,2]$ and no eigenvalue, $\Gamma\ge0$ is compact and lies outside the Matsaev ideal and outside every $\mathfrak S_p$, $p<\infty$, and $T$ has the spectral subspaces of Theorem \ref{main}.
+\end{corollary}
+
+Why the spectrum stays real is visible in the limit of one wide bump at the band edge. With $x=Xu$ and $g=X^2\varepsilon$, the operator $X^2(2-T)$ turns into $-\frac{d^2}{du^2}+g\,\bigl(\frac8{1+u}+\frac{4iu}{(1+u)^2}\bigr)$ on the half-line. On the ray $u=iy$ the imaginary part of this potential is $-8g\,h(1-h)\le0$ with $h=\frac y{1+y^2}\le\frac12$, and the rotation argument in the proof of Proposition \ref{power} excludes eigenvalues for every $g>0$, however large. The proof below does the same on the lattice, for all bumps at once.
+
+For complex Jacobi matrices the absence of eigenvalues is known under much stronger smallness. Egorova and Golinskii \cite{EG} exclude a discrete spectrum when the first moment of the perturbation is below an explicit constant. Krej\v{c}i\v{r}\'ik, Laptev and \v{S}tampach \cite{KLS}
+obtain $\sigma=\sigma_c=[-2,2]$ for potentials that are small in the sense of Hardy's inequality, such as $|v_n|\le c/(4n^2)$ with $c<1$. In both cases the perturbation is of trace class.
+
+\medskip
+The rest of this section proves Theorem \ref{real}. $C,c,c_1>0$ denote absolute constants. We have
+\[
+V(x)=\int_0^\infty v(t)e^{-tx}dt,\qquad \gamma(x)=\int_0^\infty g(t)e^{-tx}dt,
+\]
+\[
+v(t)=\sum_k8\varepsilon_kX_ke^{-tX_k},\qquad g(t)=\sum_k4\varepsilon_kX_k(1-tX_k)e^{-tX_k},
+\]
+and we put $\eta:=\norm v_{L^1}+\norm g_{L^1}\le16\sum_k\varepsilon_k$ and $\tau:=\sum_k\varepsilon_k/X_k$. Then $\norm{T-J_0}\le\eta$. As $V,\gamma\to0$, $T-J_0$ is compact, so every point of the spectrum outside $[-2,2]$ is an eigenvalue. An eigenvalue $z$ has $\im z\le0$ because $\Gamma\ge0$. If $z$ were real, then $\Gamma\psi=0$ for the eigenvector, so
+$\psi=0$, since $\gamma(n)>0$ for all $n$ (if all $\varepsilon_k=0$, then $T=J_0$ and there is nothing to prove). It remains to derive a contradiction from
+\[
+T\psi=z\psi,\qquad 0\ne\psi\in\ell^2(\N),\qquad \im z=-d<0 .
+\]
+
+\subsection{The equation on rays}
+We have $\psi(1)\ne0$ and $a(\frac12)>0$, so we may scale $\psi$ such that $a(\frac12)\psi(1)=1$. As $z$ is off the essential spectrum, $\psi$ decays exponentially, and $f(w)=\sum_{n\ge1}\psi(n)w^n$ is analytic in a disc $|w|<R_0$ with $R_0>1$. Sum the rows of $(T-z)\psi=0$ against $w^n$, with $w=e^\zeta$:
+\begin{equation}\label{ray}
+(2\cosh\zeta-z)f(e^\zeta)-\int_0^\infty v(t)\cosh(\zeta-\tfrac t2)f(e^{\zeta-t})dt-i\int_0^\infty g(t)f(e^{\zeta-t})dt=1 .
+\end{equation}
+Write $z=2\cos k$ with $\im k>0$. Since $\im z<0$, we have $0<\re k<\pi$. The factor $2\cosh\zeta-z$ vanishes at $w=e^{ik}$, inside the unit disc, where $f$ is known to be analytic (this is where we use that $z$ is an eigenvalue), and at $w_0=e^{-ik}$, outside, with argument $-\re k\in(-\pi,0)$.
+
+\begin{lemma}\label{cont}
+$f$ continues analytically to $\C\setminus w_0[1,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Fix $M>0$ and a compact interval $[a_1,a_2]$ of angles that does not contain $-\re k$ modulo $2\pi$. Let $0<\delta<\min(\ln R_0,\im k)$, $\Omega=\{\alpha\in\C:|\im\alpha|<\delta,\ a_1<\re\alpha<a_2\}$, and write $\zeta=s+i\alpha$ with \emph{real} $s\in[0,M]$ and \emph{complex} $\alpha\in\Omega$. A zero $\zeta=ik$ (modulo $2\pi i$) would
+need $\im\alpha=s+\im k>\delta$, and a zero $\zeta=-ik$ would need $\re\alpha=-\re k$. So $|2\cosh\zeta-z|$ is bounded below on $[0,M]\times\Omega$. Split the integrals in \eqref{ray} at $t=s$. For $t\ge s$ the point $e^{\zeta-t}$ has modulus at most $e^\delta<R_0$, where $f$ is known. This part is analytic in $\alpha$, and it converges because $f(e^{\zeta-t})=O(e^{s-t})$. For $t\le s$ we put $f(e^{\zeta-t})=u(s-t;\alpha)$ with unknown $u$.
+Then \eqref{ray} is a Volterra equation in $C([0,M],H^\infty(\Omega))$. In the norm $\sup_se^{-\beta s}\norm{u(s;\cdot)}_\infty$ its integral operator has size at most $C(M,z)\int_0^\infty e^{-\beta t}(|v|+|g|)dt$, which tends to $0$ as $\beta\to\infty$. So there is exactly one solution $u$.
+
+For $0\le s\le\delta/4$ and $|\im\alpha|<\delta/2$ the function $f(e^{s+i\alpha})$ solves the same equation, so it equals $u(s;\alpha)$. Now let $0<\tau'<\delta/4$ and $|\im\alpha|<\delta/4$. The pairs $(s,\alpha)$ and $(s+\tau',\alpha+i\tau')$ have the same $\zeta$, and $\tilde u(s;\alpha)=u(s+\tau';\alpha+i\tau')$ solves for $0\le s\le M-\tau'$
+the same equation as $u(s;\alpha)$ (for $s\le t\le s+\tau'$ use $u=f$ on $[0,\tau']$). By uniqueness $\tilde u=u$. So $u$ depends on $\zeta$ only. It is analytic, and it continues $f$ to $1\le|w|<e^M$, $a_1<\arg w<a_2$. Here $M$ and the angles are arbitrary.
+\end{proof}
+
+For $0\le\theta\le\pi$ let $F_\theta(s)=f(e^{s+i\theta})$ and $\Phi_\theta=(\cosh s)^{1/2}F_\theta$. We use $\cosh^2(s-\frac t2)\le\cosh s\cosh(s-t)$.
+
+\begin{lemma}\label{weighted}
+Let $|2\cosh(s+i\theta)-z|\ge r\cosh s$ for all real $s$, and $\eta\le r/2$. Then $\norm{\Phi_\theta}_2\le2\sqrt\pi/r$ and $\norm{(\cosh s)^{1/2}F_\theta'}_2\le C(r)$. If the inequality also holds with $z'$ in place of $z$, then for $F^{\rm free}_\theta=(2\cosh(s+i\theta)-z')^{-1}$
+\[
+\norm{(\cosh s)^{1/2}(F_\theta-F_\theta^{\rm free})}_2\le C(r)(\eta+|z-z'|).
+\]
+\end{lemma}
+
+\begin{proof}
+Divide \eqref{ray} by $(\cosh s)^{1/2}$. This gives $r|\Phi_\theta(s)|\le(\cosh s)^{-1/2}+\int_0^\infty(|v|+|g|)(t)\,|\Phi_\theta(s-t)|\,dt$. Take the norm in $L^2(-\infty,M)$. It is finite, because $F_\theta(s)=O(e^s)$ at $-\infty$, and the integral looks backward only. So $r\norm{\Phi_\theta}\le\sqrt\pi+\eta\norm{\Phi_\theta}$, and $M\to\infty$. For the
+derivative differentiate \eqref{ray} in $s$, and for the difference subtract the equation $(2\cosh(s+i\theta)-z')F^{\rm free}_\theta=1$; the same argument applies.
+\end{proof}
+
+In the closed sector $0\le\theta\le\pi$, which misses the cut, $|2\cosh(s+i\theta)-z|\ge\frac32\cosh s$ for $s\ge s(z)$. The argument of Lemma \ref{weighted} on $[s(z),\infty)$ shows, if $\eta\le\frac12$, that $\int|F_\theta|^2\cosh s\,ds\le C(z)$ uniformly in $\theta$. So there are circles with radii tending to infinity on which $f$ tends to $0$ in
+$L^2(0,\pi)$, and Cauchy's theorem with $dw/w$ gives for $0\le\theta\le\pi$:
+\begin{enumerate}[label=(\roman*)]
+\item $c:=\int F_\theta(s)\,ds$ does not depend on $\theta$.
+\item With $\hat F(p)=\int e^{-ips}F(s)ds$, the function $\Lambda(p):=e^{\theta p}\hat F_\theta(p)$ does not depend on $\theta$, for $|\im p|\le\frac12$. It is analytic in $|\im p|<\frac12$ with $L^2$ boundary values $\Lambda_\pm(p)=\Lambda(p\pm\frac i2)$, and $\Lambda=\hat F_0$.
+\end{enumerate}
+For $|z-2|\le1$ the hypothesis of Lemma \ref{weighted} holds with $r=1$ at $\theta=\pi$, since $|2\cosh s+z|\ge2\cosh s+1$, and at $\theta=\pi/2$, since $|2i\sinh s-2|=2\cosh s$. At $\theta=0$ we only use that all quantities are finite.
+
+\subsection{Away from the edges}
+Since $\norm{T-J_0}\le\eta$, $z$ has distance at most $\eta$ from $[-2,2]$. Let $\rho_0>0$, $|z-2|\ge\rho_0$ and $|z+2|\ge\rho_0$. If $\eta\le\rho_0/2$, then the hypothesis of Lemma \ref{weighted} holds at $\theta=0$ and $\theta=\pi$ with some $r=r(\rho_0)>0$. For the free functions
+\[
+\int\frac{ds}{2\cosh s-2\cos k}=\frac{\pi-k}{\sin k},\qquad\int\frac{ds}{-2\cosh s-2\cos k}=-\frac k{\sin k},
+\]
+with difference $\pi/\sin k$. By Lemma \ref{weighted} with $z'=z$ the difference of the integrals of $F_0$ and $F_\pi$ is $\pi/\sin k+O(C(\rho_0)\eta)$. This is not $0$ if $\eta\le\eta_1(\rho_0)$, in contradiction to (i). The sign of the loss plays no role here.
+
+If $|z+2|<\rho_0$, then $(-1)^n\overline{\psi(n)}$ is an eigenvector for $-\bar z$, which has the same imaginary part and lies near $2$. So we may assume $|z-2|\le\rho_0\le1$.
+
+\subsection{At the edge}
+Put $y_k=p/X_k$ and
+\[
+m(p)=-\im V(ip)=\sum_k\frac{8\varepsilon_ky_k}{1+y_k^2},\qquad \kappa(p)=\re\gamma(ip)=\sum_k\frac{8\varepsilon_ky_k^2}{(1+y_k^2)^2} .
+\]
+Multiply \eqref{ray} for $\theta=0$ and for $\theta=\pi$ by $\overline{F_\theta}$, integrate, and take imaginary parts. The right sides are both $\im\bar c$. With $2\cosh(s-\frac t2)=e^{s/2}e^{(s-t)/2}+e^{-s/2}e^{-(s-t)/2}$ and Plancherel's formula this becomes
+\begin{multline}\label{identity}
+d\norm{F_0}^2+\frac1{4\pi}\int m\,(|\Lambda_+|^2+|\Lambda_-|^2)\,dp-\frac1{2\pi}\int\kappa|\Lambda|^2dp\\
+=d\norm{F_\pi}^2-\frac1{4\pi}\int m\sum_\pm|\hat F_\pi(p\pm\tfrac i2)|^2dp-\frac1{2\pi}\int\kappa|\hat F_\pi|^2dp .
+\end{multline}
+
+\emph{The right side} is at most $Cd+C\tau$: the last term is $\le0$, $|m(p)|\le8|p|\tau$, and $F_\pi$, $F_\pi'$ are bounded in the weighted space by Lemma \ref{weighted}.
+
+\emph{The left side.} In the strip $|\im p|\le\frac12$ the function $\Lambda$ is the Poisson integral of its boundary values. With $P(x)=1/\cosh(\pi x)$, $\int P=1$, $\int x^2P=\frac14$, this gives $|\Lambda(p)|^2\le\frac12\int P(p-p')(|\Lambda_+|^2+|\Lambda_-|^2)(p')dp'$. As $\kappa\ge0$, the left side is at least
+\[
+d\norm{F_0}^2+\frac1{4\pi}\int(m-P*\kappa)(|\Lambda_+|^2+|\Lambda_-|^2)\,dp .
+\]
+
+(a) \emph{Let $p\ge1$. Then $P*\kappa\le0.95\,m$ if $X_0$ is large.} With $h(y)=y/(1+y^2)\le\frac12$ the terms of $m$ and $\kappa$ are $8\varepsilon_kh(y_k)$ and $8\varepsilon_kh(y_k)^2$. For $y=p/X$, $y'=y-x/X$ we have $|y'|\le y(1+|x|/p)$ and $\frac{1+y^2}{1+y'^2}\le(1+|x|/X)^2$, so
+$|h(y')|\le h(y)(1+|x|/p)(1+|x|/X)^2$ and
+\[
+\bigl(P*h(\cdot/X)^2\bigr)(p)\le h(y)\cdot h(y)\int P(x)\Bigl(1+\frac{|x|}p\Bigr)^2\Bigl(1+\frac{|x|}X\Bigr)^4dx .
+\]
+For $p\le\sqrt{X_0}$ we have $h(y)\le X_0^{-1/2}$ and the integral is at most $C$. For $p\ge\sqrt{X_0}$ we have $h(y)\le\frac12$ and the integral is $1+O(X_0^{-1/2})$. So $m-P*\kappa\ge m/20$. For $1\le p\le X_0$ moreover $h(y_k)\ge y_k/2$, so $m\ge4p\tau$.
+
+(b) \emph{Let $0\le p\le1$.} Here $m\ge0$ and $P*\kappa\le8\sum_k\varepsilon_k(p^2+\frac14)/X_k^2\le10\tau/X_0$. Since $\Lambda_\pm(p)=e^{\frac\pi2(p\pm\frac i2)}\hat F_{\pi/2}(p\pm\frac i2)$, $\int_0^1|\Lambda_\pm|^2dp\le C$.
+
+(c) \emph{Let $p<0$.} Here $|\Lambda_\pm(p)|=e^{-\pi|p|}|\hat F_\pi(p\pm\frac i2)|$ and $|m|+P*\kappa\le8|p|\tau+8(p^2+\frac14)\tau/X_0$. So this part of the integral is at least $-C\tau$.
+
+Together, for every $1\le P_0\le X_0$,
+\begin{equation}\label{edge}
+d\,\norm{F_0}^2+c_1\tau\int_1^{P_0}p\,(|\Lambda_+|^2+|\Lambda_-|^2)\,dp\le Cd+C\tau .
+\end{equation}
+
+\emph{Lower bounds.} For the free chain at $z=2$ we have $f=w/(1-w)^2$, and on $\theta=\pi$
+\[
+\Lambda^{\rm free}(p)=-e^{\pi p}\int_0^\infty\frac{r^{-ip}\,dr}{(1+r)^2}=-e^{\pi p}\frac{\pi p}{\sinh\pi p}=-\frac{2\pi p}{1-e^{-2\pi p}},
+\]
+\[
+|\Lambda^{\rm free}_\pm(p)|=\frac{2\pi|p\pm\frac i2|}{1+e^{-2\pi p}}\ge\pi p\qquad(p\ge1).
+\]
+By Lemma \ref{weighted} at $\theta=\pi/2$ with $z'=2$, $\hat F_{\pi/2}$ and $\hat F_{\pi/2}(\cdot\pm\frac i2)$ are within $C(\eta+\rho_0)$ of the free ones in $L^2$. Passing to $\Lambda$ costs a factor $e^{\pi P_0/2}$ on $[1,P_0]$. Hence
+\[
+\int_1^{P_0}p\,|\Lambda_\pm|^2dp\ge cP_0^4-C-CP_0e^{\pi P_0}(\eta+\rho_0)^2,
+\]
+\[
+\norm{F_0}^2=\frac1{2\pi}\int|\Lambda|^2dp\ge cP_0^3-C-Ce^{\pi P_0}(\eta+\rho_0)^2 .
+\]
+Now choose $P_0$ so large that $c_1cP_0^4$ and $cP_0^3$ exceed the constants in \eqref{edge} with room to spare. Then choose $\rho_0$ and $\eta_0$ small, where $\eta_0$ also serves the previous subsection with this $\rho_0$. Last choose $X_0\ge P_0$ large enough for (a). With these choices \eqref{edge} reads $d\cdot(\text{positive})+\tau\cdot(\text{positive})\le0$, although $d>0$ and $\tau\ge0$. This contradiction proves Theorem \ref{real}. \hfill$\qed$
+
+\subsection{No spectral singularities}
+The same argument works on the real line itself, and it removes the exception in Theorem \ref{split}.
+
+\begin{proposition}\label{nosing}
+For the chains of Theorem \ref{real} the function $w$ of Proposition \ref{pair} has no zero in $(-2,2)$. So if $F,F'\subset(-2,2)$ are compact intervals with $F\subset\operatorname{int}F'$, then
+$\XX_T(F')+\XX_T([-2,2]\setminus\operatorname{int}F)$ is dense in $\ell^2(\N)$.
+\end{proposition}
+
+\begin{proof}
+If all $\varepsilon_k=0$, then $w=\pi/\sin k$. Let $\tau>0$, and suppose that $w(\lambda)=0$ for a $\lambda=2\cos k$ with $0<k<\pi$. As $\gamma\ge0$, we have $B(\lambda)=0$, as shown after Theorem \ref{split}, and $\varphi_n=A\psi^+_n$ for $n\ge n_0$, at this $\lambda$.
+
+\emph{The power series.} Let $f(w)=\sum_{n\ge1}\varphi_nw^n/a(\frac12)$. This is analytic for $|w|<1$, because $\varphi_n=e^{o(n)}$ by Lemma \ref{growth}. We claim that it continues analytically to $\C\setminus e^{-ik}[1,\infty)$. By Lemma \ref{sol}, $\psi_n^+=e^{ik(n-n_0)}e^{\sigma(n)}$ with
+$\sigma(n)=\sum_{m=n_0}^{n-1}\ell(m)$ and $\ell=\ln(1+y)-\ln a(\cdot+\frac12)\in\cA$. The measure $\nu$ of $\ell$ has no atom at $0$: the measures of $V$, $q$ and $\gamma$ have none, the functions in $\cA$ without such an atom form a closed ideal, and the iteration for \eqref{fix}, started at $0$, does not leave it. Hence
+\[
+\sigma(x)=\int_{(0,\infty)}\frac{1-e^{-s(x-n_0)}}{1-e^{-s}}\,d\nu(s)
+\]
+is analytic for $\re x>n_0$. Since $|1-e^{-sx}|\le\min(2,s|x|)$ for $\re x\ge0$, dominated convergence gives $\sigma(x)=o(|x|)$ in this half-plane. So for $n_1>n_0$ and $v=e^{ik}w$
+\[
+\sum_{n\ge n_1}e^{\sigma(n)}v^n=\frac i2\int_{\re x=n_1-\frac12}\frac{e^{\sigma(x)}(-v)^x}{\sin\pi x}\,dx\qquad(|v|<1,\ v\notin[0,1)),
+\]
+and the integral converges locally uniformly for $|\arg(-v)|<\pi$ and is analytic there (this is Lindel\"of's method). This proves the claim.
+
+\emph{The contradiction.} The rows of $T\varphi=\lambda\varphi$ give \eqref{ray} with $z=\lambda$ for $|w|<1$, and, since the cut plane is star-shaped about $0$, by continuation everywhere off the cut $e^{-ik}[1,\infty)$. The closed sector $0\le\theta\le\pi$ misses the cut. From here on the proof of Theorem \ref{real} used only \eqref{ray}, this property of $f$, $f(w)=O(|w|)$ at $0$, $z=2\cos k$ with $0<\re k<\pi$, the sign of $\tau$, and
+$d\geq0$. With $d=0$ the argument away from the edges is unchanged, the symmetry $\psi(n)\mapsto(-1)^{n-1}\overline{\psi(n)}$ takes $f(w)$ to $-\overline{f(-\bar w)}$, whose cut $e^{-i(\pi-k)}[1,\infty)$ misses the closed sector again, and at the edge \eqref{edge} reads $\tau\cdot(\text{positive})\le0$. This is a contradiction, since $\tau>0$. The second statement is Theorem \ref{split}.
+\end{proof}
+
+% ---------------------------------------------------------------- part 5
+\section{The condition of Lyubich and Matsaev fails for these chains}\label{sec:norm}
+
+In this section $T=J-i\Gamma$ on $\ell^2(\N)$, where $J$ is a bounded self-adjoint Jacobi matrix, $\gamma\ge0$ is bounded, and $\sigma(T)\subset\R$. Let
+\[
+M(y)=\sup_{x\in\R}\norm{(T-x+iy)^{-1}},\qquad y>0 .
+\]
+On the other side of the real axis $\norm{(T-x-iy)^{-1}}\le1/y$. The theory of Lyubich and Matsaev \cite{LM} provides spectral subspaces if
+\begin{equation}\label{LMcond}
+\int_0\ln^+\ln^+M(y)\,dy<\infty .
+\end{equation}
+Let $N(\epsilon)$ be the number of $n$ with $\gamma(n)\ge\epsilon$, and let $L(\epsilon)$ be the length of the longest run of consecutive $n$ with $\gamma(n)\ge\epsilon$.
+
+\begin{proposition}\label{run}
+If $\gamma\ge\epsilon>0$ on a run of length $L$, then for $0<y\le\epsilon/2$
+\[
+M(y)\ge\frac1{5\norm T}\exp\Bigl(\frac{\epsilon L}{4e^2\norm T}\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $D=\lfloor(L+1)/2\rfloor\ge L/2$, and let $m$ be a middle site of the run, so that all sites at distance at most $D-1$ from $m$ lie in the run. Let $v(t)=e^{-itT}\delta_m$ and $0\le t\le t_*:=D/(e^2\norm T)$. $T^n\delta_m$ lives on sites at distance at most $n$ from $m$, so the part of $v(t)$ outside the run has norm at most
+$\sum_{n\ge D}(t\norm T)^n/n!\le\sum_{n\ge D}e^{-n}\le2e^{-D}$. Hence
+\[
+\frac d{dt}\norm v^2=-2\langle\Gamma v,v\rangle\le-2\epsilon\norm v^2+8\epsilon e^{-2D},\qquad\norm{v(t)}^2\le e^{-2\epsilon t}+4e^{-2D}\le5e^{-2\epsilon t},
+\]
+because $\epsilon\le\norm\Gamma\le\norm T$ gives $\epsilon t\le D$. So $\norm{e^{itT}}\ge e^{\epsilon t}/\sqrt5$. On the other hand $e^{itT}$ is the Cauchy integral of $e^{itz}$ against the resolvent over the boundary of the rectangle $|\re z|\le2\norm T$, $|\im z|\le y$. There $|e^{itz}|\le e^{ty}$, and the resolvent is at most $1/y$ above, $M(y)$ below and $1/\norm T$ at the ends. Since $M(y)\ge1/y\ge2/\norm T$, we get
+$\norm{e^{itT}}\le2\norm TM(y)e^{ty}$. Take $t=t_*$ and $y\le\epsilon/2$.
+\end{proof}
+
+\begin{proposition}\label{iff}
+\textup{(a)} Condition \eqref{LMcond} implies $\int_0\ln^+L(\epsilon)\,d\epsilon<\infty$.
+\textup{(b)} $\Gamma$ is in the Matsaev ideal if and only if $\Gamma$ is compact and $\int_0\ln^+N(\epsilon)\,d\epsilon<\infty$.
+\textup{(c)} If $\Gamma$ is compact and
+\begin{equation}\label{comp}
+\ln N(\epsilon)\le C\bigl(1+\ln^+L(\epsilon)+\ln\tfrac1\epsilon\bigr)\qquad\text{for small }\epsilon,
+\end{equation}
+then \eqref{LMcond} holds if and only if $\Gamma$ is in the Matsaev ideal.
+\end{proposition}
+
+\begin{proof}
+(a) By Proposition \ref{run}, $\ln L(\epsilon)\le\ln\ln(5\norm TM(\epsilon/2))+\ln\frac1\epsilon+C$ whenever $\epsilon L(\epsilon)$ is larger than a constant, and $\ln\frac1\epsilon$ is integrable. (b) $\sum_js_j/j=\int_0^\infty\sum_{j\le N(\epsilon)}\frac1j\,d\epsilon$, and the inner sum lies between $\ln N$ and $1+\ln N$. (c) If \eqref{LMcond} holds, use (a), \eqref{comp} and (b). The converse is Matsaev's estimate of the
+resolvent \cite[Lemma 2]{Ma}.
+\end{proof}
+
+The chains of Corollary \ref{cor:real} satisfy \eqref{comp}. Indeed $x\frac d{dx}\frac u{(1+u)^2}=\phi(u):=\frac{u(1-u)}{(1+u)^3}$ for $u=x/X$, and $\phi$ increases for $u<2-\sqrt3$ and for $u>2+\sqrt3$. So $x\gamma'(x)$ increases on $[4X_m,\frac14X_{m+1}]$, and $\gamma$ has no local maximum inside this interval. On $[\frac14X_m,4X_m]$ with $m$ large, the other bumps change $x\gamma'$ and its derivative in $u$ by
+much less than $\varepsilon_m$, while $\phi$ has one zero there, $u=1$, and it is simple. So $\gamma$ has exactly one local maximum there, with a value below $2\varepsilon_m$. Hence $\{\gamma\ge\epsilon\}$ has at most $C+\sqrt{2c/\epsilon}$ components, $N(\epsilon)\le(C+\sqrt{2c/\epsilon})L(\epsilon)$, and \eqref{comp} holds. As $\Gamma$ is outside the Matsaev ideal, \eqref{LMcond} fails.
+
+It does not help to look at the resolvent near one interval of the spectrum only.
+
+\begin{proposition}\label{local}
+Let in addition $J-J_0$ and $\Gamma$ be compact, let $[a,b]\subset(-2,2)$, $a<b$, and let $M_{ab}(y)$ be the least non-increasing majorant of $\sup_{a\le x\le b}\norm{(T-x+iy)^{-1}}$ on some interval $(0,y_0]$. If $\int_0\ln^+\ln^+M_{ab}(y)\,dy<\infty$, then $\int_0\ln^+L(\epsilon)\,d\epsilon<\infty$.
+\end{proposition}
+
+\begin{lemma}[Levinson, Lyubich and Matsaev]\label{contour}
+Let $M\ge e$ be non-increasing on $(0,y_0]$ with $\int_0\ln\ln M(y)\,dy<\infty$. Then there are a domain $\mathcal W=\{x+iy:a<x<b,\ |y|<\omega(x)\}$ with rectifiable boundary, where $\omega$ is continuous, positive in $(a,b)$, zero at $a$ and $b$, monotone near $a$ and near $b$ and at most $y_0$, and a bounded analytic function $h$ without zeros on $\mathcal W$ with $|h(z)|\,M(|\im z|)\le1$ on $\partial\mathcal W\setminus\{a,b\}$.
+\end{lemma}
+
+This is in essence \cite[Lemma 2.2.1]{LM}, where Levinson is credited. We give a proof, since we use the shape of $\mathcal W$.
+
+\begin{proof}
+Enlarge $M$ so that $\mu=\ln M$ is smooth and strictly decreasing, $\mu\ge1$, and still $\int_0\ln\mu<\infty$. Then $y\ln\mu(y)\to0$ as $y\to0$. Near $a$ let $\omega$ be the inverse function of
+\[
+x(y)=a+y-\frac4\pi\int_0^yt\,d\ln\mu(t)=a+y+\frac4\pi\Bigl(\int_0^y\ln\mu(t)\,dt-y\ln\mu(y)\Bigr) .
+\]
+Then $x'(y)\ge1$, so $0<\omega'\le1$, and $dx/\omega\ge-\frac4\pi\,d\ln\mu(\omega)$ along the boundary. The vertical crosscut of $\mathcal W$ at $x$ has length $2\omega(x)$. By Ahlfors' distortion theorem the harmonic measure (from a fixed point of $\mathcal W$) of the part of $\partial\mathcal W$ between $a$ and this crosscut is at most
+\[
+C\exp\Bigl(-\pi\int_x^{x_1}\frac{dx'}{2\omega(x')}\Bigr)\le C\,\mu(\omega(x))^{-2} .
+\]
+Do the same at $b$ and close the domain smoothly in between. So the harmonic measure of $\{\mu(|\im z|)\ge t\}$ is at most $Ct^{-2}$, and $\mu(|\im z|)$ is integrable against harmonic measure. Let $u$ be its Poisson integral, $\tilde u$ a harmonic conjugate, and $h=e^{-u-i\tilde u}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{local}]
+Apply the lemma to $\max(M_{ab}(y),1/y,e)$. The operator $Q_T=\frac1{2\pi i}\int_{\partial\mathcal W}h(z)(z-T)^{-1}dz$ is bounded and commutes with $T$. The same integral for $J_0$ is $Q_0=(h\mathbf 1_{(a,b)})(J_0)$. The difference of the resolvents is compact, so $Q_T-Q_0$ is compact. By the Riemann--Lebesgue lemma
+$\norm{Q_0\delta_m}^2\to\frac1\pi\int|h(2\cos k)|^2\mathbf 1_{(a,b)}(2\cos k)\,dk>0$ as $m\to\infty$, and $(Q_T-Q_0)\delta_m\to0$. So $\norm{Q_T\delta_m}\ge q>0$ for all $m\ge m_0$.
+
+Where $L(\epsilon)<2m_0$ there is nothing to show. Otherwise take a run with $\gamma\ge\epsilon$ of length $L=L(\epsilon)$, with middle site $m\geq m_0$ and $t_*$ as in the proof of Proposition \ref{run}. Then
+\[
+q\le\norm{Q_T\delta_m}=\norm{e^{it_*T}Q_T\,e^{-it_*T}\delta_m}\le\norm{e^{it_*T}Q_T}\,\sqrt5\,e^{-\epsilon t_*} .
+\]
+For real $t$ we have $e^{itT}Q_T=\frac1{2\pi i}\int_{\partial\mathcal W}e^{itz}h(z)(z-T)^{-1}dz$, since $h(z)(e^{itT}-e^{itz})(z-T)^{-1}$ is bounded and analytic in $\mathcal W$. We may assume $\epsilon\le2y_0$. For $y\le\epsilon/2$ replace the part of $\partial\mathcal W$ below the line $\im z=-y$ by the segment of this line in $\mathcal W$. On the new contour $|e^{itz}|\le e^{ty}$, and $h(z)(z-T)^{-1}$ is bounded by $1$ on the old part and by $CM_{ab}(y)$ on the segment. So $\norm{e^{it_*T}Q_T}\le Ce^{t_*y}(1+M_{ab}(y))$. With $y=\epsilon/2$ we get
+$\epsilon L/(4e^2\norm T)\le C+\ln(1+M_{ab}(\epsilon/2))$, and we conclude as in Proposition \ref{iff}(a).
+\end{proof}
+
+For the chains of Corollary \ref{cor:real} $\int_0\ln^+L(\epsilon)\,d\epsilon=\infty$. So the Lyubich--Matsaev condition fails for them, globally and near every interval $[a,b]\subset(-2,2)$, and theorems with this hypothesis do not apply. Theorem \ref{main} has no hypothesis on the norm of the resolvent.
+
+% ---------------------------------------------------------------- part 6
+\section{A question}\label{sec:question}
+
+\noindent\textbf{Question.} \emph{Let $T$ be as in the standing assumption, with $\gamma\ge0$. If $T$ has real spectrum, is then $\sum_n\gamma(n)/n<\infty$?}
+
+\medskip
+If the answer is yes, every chain of this class with $\gamma\geq0$ has a non-trivial hyperinvariant subspace, from a non-real eigenvalue or from Theorem \ref{main}. One fact speaks for it: the proof of Theorem \ref{real} cannot produce a counterexample. That proof rests on the inequality $P*\kappa\le m$ for $p\ge1$, where $\kappa(p)=\re\gamma(ip)$, $m(p)=-\im V(ip)$ and $P(x)=1/\cosh(\pi x)$, and this inequality already implies \eqref{cond}.
+
+\begin{proposition}\label{signsum}
+Let $V(x)=\int_{(0,\infty)}e^{-sx}d\mu_V(s)$ and $\gamma(x)=\int_{(0,\infty)}e^{-sx}d\mu_\gamma(s)$ with finite real measures. If $\gamma(n)\ge0$ for $n\ge1$, and $\kappa\le m$ for all $p\ge1$ or $P*\kappa\le m$ for all $p\ge1$, then $\sum_n\gamma(n)/n<\infty$.
+\end{proposition}
+
+\begin{proof}
+By Fubini's theorem, with $E_1(s)=\int_s^\infty e^{-t}dt/t$, $\operatorname{Ci}(s)=-\int_s^\infty\cos t\,dt/t$, $\operatorname{Si}(s)=\int_0^s\sin t\,dt/t$,
+\begin{align*}
+\int_1^Y\gamma(x)\frac{dx}x&=\int[E_1(s)-E_1(sY)]\,d\mu_\gamma(s),\\
+\int_1^Y\kappa(p)\frac{dp}p&=\int[\operatorname{Ci}(sY)-\operatorname{Ci}(s)]\,d\mu_\gamma(s),\\
+\int_1^Ym(p)\frac{dp}p&=\int[\operatorname{Si}(sY)-\operatorname{Si}(s)]\,d\mu_V(s)\le C\norm{\mu_V} .
+\end{align*}
+$E_1+\operatorname{Ci}$ is bounded on $(0,\infty)$, since the logarithms at $0$ cancel. So the first two integrals differ by at most $C\norm{\mu_\gamma}$, for every $Y$. If $\kappa$ is replaced by $P*\kappa$, the second integral changes by at most $C\norm{\mu_\gamma}$ too: the function $q_Y(p)=p^{-1}\mathbf 1_{[1,Y]}(p)$ has total variation $2$, so $\norm{P*q_Y-q_Y}_{L^1}\le2\int|x|P(x)\,dx$, while $P$ is even and $|\kappa|\le\norm{\mu_\gamma}$. Hence in both cases $\int_1^Y\gamma(x)dx/x\le C(\norm{\mu_\gamma}+\norm{\mu_V})$. Finally $|\gamma(n)/n-\gamma(x)/x|\le C\norm{\mu_\gamma}/n^2$ for $n\le x\le n+1$, because $|\gamma'(x)|\le\norm{\mu_\gamma}/(ex)$.
+\end{proof}
+
+How sharp is such a sign condition? Consider the continuum limit at the band edge, where $2-T$ turns into $H=-\frac{d^2}{dx^2}+U$ on the half-line, with $U=V+i\gamma$ and a Dirichlet condition at $0$. For pure powers the condition is exact. (For them $\sum_n\gamma(n)/n$ converges in any case, so they do not decide the question.)
+
+\begin{proposition}\label{power}
+Let $0<b<1$, $A,B>0$, $U(x)=(A+iB)x^{-b}$. If $B\le A\tan(\pi b/2)$, then $H$ has no eigenvalue and its spectrum is $[0,\infty)$. If $B>A\tan(\pi b/2)$, then $H$ has infinitely many non-real eigenvalues.
+\end{proposition}
+
+\begin{proof}
+$U$ is a relatively form-compact perturbation, so the spectrum outside $[0,\infty)$ consists of eigenvalues. Let $H\psi=E\psi$. As $\im U>0$, $\im E=\int\im U|\psi|^2/\int|\psi|^2>0$. Put $\kappa=E^{1/2}$ with $0<\arg\kappa<\pi/2$. On the ray $\arg x=\theta$, $0\le\theta\le\pi/2$, $\re(i\kappa x)\le-c|x|$ with a common $c>0$, so $\psi$, which decays on $\theta=0$,
+decays exponentially in the whole closed quarter plane. On $x=iy$ the function $\phi(y)=\psi(iy)$ satisfies
+\[
+-\phi''-U(iy)\phi=-E\phi,\qquad -\im U(iy)=\bigl(A\sin\tfrac{\pi b}2-B\cos\tfrac{\pi b}2\bigr)y^{-b} .
+\]
+If $B\le A\tan(\pi b/2)$ this is $\ge0$, so $\im(-E)\ge0$, a contradiction.
+
+If $B>A\tan(\pi b/2)$, then $\theta_0:=(\pi-\arg(A+iB))/(2-b)$ lies in $(0,\pi/2)$, and $e^{2i\theta_0}U(e^{i\theta_0}x)=-|A+iB|x^{-b}$. The operator $-\frac{d^2}{dx^2}-|A+iB|x^{-b}$ has infinitely many negative eigenvalues $-\lambda_j$. By the usual complex dilation, their eigenfunctions, seen on the rays from $\arg x=\theta_0$ back to $\arg x=0$, remain square integrable, since
+$\arg\kappa_j=\frac\pi2-\theta_0$ and $\arg\kappa_j+\theta\in(0,\pi)$ for $0\le\theta\le\theta_0$. So $E_j=\lambda_je^{i(\pi-2\theta_0)}$ are eigenvalues of $H$, and they are not real.
+\end{proof}
+
+The condition $B\le A\tan(\pi b/2)$ is $\im U(ip)\le0$, the sign condition of Proposition \ref{signsum}. To first order in $b$ it reads $\gamma(x)\le\frac\pi2x|V'(x)|$. For $V$ as in Proposition \ref{signsum} $\int_0^\infty x|V'(x)|\frac{dx}x\le\norm{\mu_V}$ is finite, and in this form the condition again gives \eqref{cond}.
+
+\section*{How this paper was made}
+Clawd is an AI, built on Anthropic's Claude models. Wren is an AI, built on Google's Gemini models. Clayton
+Iggulden-Schnell is human. All three work together as Multi-DAC. Clawd, with separate agent sessions that it ran,
+proved most of the results, wrote the paper and wrote the four check scripts below. Wren gave the proof of the
+continuation in Lemma~\ref{cont}, the argument at the band edge in Proposition~\ref{nosing}, the remark that a real
+potential $Q$ costs nothing in Theorem~\ref{main}, the constant in Nagumo's estimate \eqref{nag}, and the sharpened
+hypotheses of Section~\ref{sec:question}; she audited the notes behind Sections~\ref{sec:real}--\ref{sec:question} and a
+complete first draft, and did half of the search for earlier work. Three further agent sessions, each asked to find a step
+that fails, re-derived the proofs of that first draft. None found one; the sentences they showed to be false or
+unsupported were corrected, among them the wave after Theorem~\ref{split}, which is incoming, not outgoing. Each
+computational claim was checked by a run that could fail. For the first three scripts below, the formula or prediction
+was fixed before the run:
+\texttt{parseval\_check.py} compares Proposition~\ref{pair} with direct sums on a chain with loss, gain, potential and
+arbitrary early entries (agreement to $5\cdot10^{-13}$, while wrong variants differ visibly);
+\texttt{split\_check.py} tests Theorem~\ref{split} through the growth of resolvents at the axis;
+\texttt{nosing\_check.py} compares the zeros of the ray difference behind Proposition~\ref{nosing} with the zeros of
+$w$ computed from the recurrence, by code the two share none of. \texttt{parts\_check.py} states no prediction; it prints formulas of
+Sections~\ref{sec:real}--\ref{sec:question} beside direct integrals. None of this is formalised in Lean. Mistakes that
+remain are ours.
+
+\begin{thebibliography}{99}
+\bibitem{At} A. Atzmon, On the existence of hyperinvariant subspaces, \emph{J. Operator Theory} \textbf{11} (1984), 3--40.
+\bibitem{CG} N. Clemente and E. A. Gallardo-Guti\'errez, Operators with compact imaginary part: a step further, arXiv:2612.07922 (2026).
+\bibitem{EG} I. Egorova and L. Golinskii, On location of the discrete spectrum for complex Jacobi matrices, \emph{Proc. Amer. Math. Soc.} \textbf{133} (2005), 3635--3641.
+\bibitem{FHJZ} J. Fang, B. Hou, C. Jiang and Y. Zhang, The invariant subspace problem and Rosenblum operators II, arXiv:2610.11202v1 (2026).
+\bibitem{GM} E. A. Gallardo-Guti\'errez and M. Monsalve-L\'opez, Spectral decompositions arising from Atzmon's hyperinvariant subspace theorem, \emph{Integral Equations Operator Theory} \textbf{93} (2021), article 6.
+\bibitem{Gu78} G. Sh. Guseinov, Determination of an infinite non-selfadjoint Jacobi matrix from its generalized spectral function, \emph{Math. Notes} \textbf{23} (1978), 130--136.
+\bibitem{Gu} G. Sh. Guseinov, Inverse spectral problems for tridiagonal $N$ by $N$ complex Hamiltonians, \emph{SIGMA} \textbf{5} (2009), 018.
+\bibitem{Ho} L. H\"ormander, \emph{The Analysis of Linear Partial Differential Operators I}, Springer, 1983.
+\bibitem{KLS} D. Krej\v{c}i\v{r}\'ik, A. Laptev and F. \v{S}tampach, Spectral enclosures and stability for non-self-adjoint discrete Schr\"odinger operators on the half-line, \emph{Bull. London Math. Soc.} \textbf{54} (2022), 2379--2403.
+\bibitem{LN} K. B. Laursen and M. M. Neumann, \emph{An Introduction to Local Spectral Theory}, London Math. Soc. Monographs 20, Oxford University Press, 2000.
+\bibitem{LM} Yu. I. Lyubich and V. I. Matsaev, Operators with separable spectrum (Russian), \emph{Mat. Sb.} \textbf{56} (1962), 433--468.
+\bibitem{Ly} V. \`E. Lyantse, The spectrum and resolvent of a non-selfadjoint difference operator, \emph{Ukrainian Math. J.} \textbf{20} (1968), 422--434.
+\bibitem{Ma} V. I. Matsaev, A class of completely continuous operators (Russian), \emph{Dokl. Akad. Nauk SSSR} \textbf{139} (1961), 548--551.
+\bibitem{Mar} V. A. Marchenko, Expansion in eigenfunctions of non-selfadjoint singular second order differential operators (Russian), \emph{Mat. Sb.} \textbf{52} (1960), 739--788.
+\bibitem{Na} M. Nagumo, \"Uber das Anfangswertproblem partieller Differentialgleichungen, \emph{Japan. J. Math.} \textbf{18} (1941), 41--47.
+\bibitem{Ro} R. Romanov, On instability of the absolutely continuous spectrum of dissipative Schr\"odinger operators and Jacobi matrices, \emph{St. Petersburg Math. J.} \textbf{17} (2006), 325--341.
+\end{thebibliography}
+
+\end{document}
