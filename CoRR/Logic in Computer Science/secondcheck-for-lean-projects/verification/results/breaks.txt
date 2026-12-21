@@ -1,0 +1,120 @@
+NOTICED reading back says yes: ['a statement written wrongly'], 29 s
+NOTICED a changed export passes: ['an export that changes'], 29 s
+NOTICED core's own test says yes: ['a comparison that sees nothing'], 29 s
+NOTICED ready: declared anywhere: ['Quot after the theorems'], 28 s
+NOTICED a crash on the fault is fine: ['killed on the fault, one of them', 'killed on the fault'], 28 s
+NOTICED nanoda alone will do: ['a proof of False for nanoda, alone', 'nanoda alone'], 30 s
+NOTICED nanoda never counts: ['nanoda and another'], 26 s
+NOTICED any panic is a refusal: ['nanoda panics over a right one'], 26 s
+NOTICED a place ends at the first chance: ['a name like a place'], 25 s
+NOTICED a right proof for a fault: ['a name like a place', 'the fault'], 27 s
+NOTICED AnTT's every no is a refusal: ['two universe variables under one name'], 45 s
+NOTICED another statement passes: ['another statement for AnTT'], 53 s
+NOTICED only for u ≥ 1: ['false for Prop only', 'false for Prop only, AnTT alone'], 44 s
+NOTICED the 0 isn't put in: ['true for Prop too'], 35 s
+NOTICED only one 0 at a time: ['eight universe variables', 'true for Prop too'], 51 s
+NOTICED nobody looks at what was added: ["a 0 that isn't put in"], 45 s
+NOTICED any number of universe variables: ['nine universe variables'], 46 s
+NOTICED asked for the theorem itself: ['true for Prop too'], 43 s
+NOTICED nothing was written, no reason: ['nothing written down'], 45 s
+NOTICED what AnTT read isn't compared: ['a file that names things twice', 'one of them', 'a lookalike name', 'a lookalike name, AnTT alone'], 38 s
+NOTICED the translator's reason is lost: ['false for Prop only'], 53 s
+NOTICED what AnTT read, the statement alone: ['what AnTT reads, changed'], 39 s
+NOTICED its own test says yes: ["AnTT's reading, never compared"], 31 s
+NOTICED a mark on a function passes: ["a false mark on one of Lean's", 'a false mark'], 44 s
+NOTICED no mark is right: ['marks that Lean makes'], 30 s
+NOTICED a mark on a casesOn passes: ['a home-made casesOn'], 48 s
+NOTICED only a marked casesOn is looked at: ['a casesOn without a mark, AnTT alone'], 42 s
+NOTICED Lean's casesOn for a structure in Prop is unknown: ['an honest casesOn by hand'], 29 s
+NOTICED a casesOn's universes aren't looked at: ['a casesOn with its universes in another order'], 45 s
+NOTICED no casesOn is right: ['marks that Lean makes'], 32 s
+NOTICED a name that AnTT has passes: ['an honest name that AnTT has itself', 'an honest lemma that AnTT has itself', 'a name that AnTT has itself'], 53 s
+NOTICED a body that AnTT replaces passes: ['an honest private lemma', "a private name with a body of AnTT's"], 50 s
+NOTICED a lemma stops it too: ['an honest private lemma', 'an honest lemma that AnTT has itself'], 47 s
+NOTICED a lemma is no reason: ['a refusal that may be about a lemma'], 45 s
+NOTICED asked for AnTT's own: ['asked for a lemma that AnTT has itself'], 47 s
+NOTICED names that look the same pass: ['what AnTT reads, changed'], 35 s
+NOTICED lean gets the plain fault: ['Quot in its proof, z1', 'Quot in its proof, B2', 'added names, Quot beside the fault', 'added names, Quot after the fault', 'Quot in its proof, z2', 'Quot in its proof, B3'], 32 s
+NOTICED the fault may fail for any reason: ['refused for another reason'], 30 s
+NOTICED a nested type alone, no reason: ['a nested type, alone'], 49 s
+NOTICED any misfit will do: ['refused for another misfit'], 23 s
+NOTICED the fault has to be printed: ["a statement that Lean can't print"], 21 s
+NOTICED the fault without Quot: ['Quot in its proof, z2', 'Quot in its proof, B2', 'Quot in its proof, z1', 'Quot in its proof, B3'], 25 s
+NOTICED the fault without text: ['a statement that needs text'], 26 s
+NOTICED lean gets the plain project: ['Quot.lift without Quot', 'added names, Quot after the fault', 'added names, Quot beside the fault'], 38 s
+NOTICED both additions always: ['added names, Quot after the fault', 'added names, Quot beside the fault'], 35 s
+NOTICED the fault not needed: ['one takes the fault', 'all take the fault'], 28 s
+NOTICED refusal anywhere will do: ['one takes the fault'], 24 s
+NOTICED stale or not, up to date: ['stale'], 23 s
+NOTICED the fault counts always: ['a notice, declined', 'false', 'sorry'], 47 s
+NOTICED an unread statement passes: ['too long to write out'], 24 s
+NOTICED odd axioms unseen: ['hidden axiom', 'sorry'], 49 s
+NOTICED the reason is lost: ['a refusal with its reason'], 21 s
+NOTICED the Lean isn't compared: ['an altered Lean'], 21 s
+NOTICED unseen letters in names pass: ['a line break in a name', 'a letter that shows nothing'], 24 s
+NOTICED levels always left out: ['two levels'], 22 s
+NOTICED printing first: ['rewrites the export'], 27 s
+NOTICED syntax may stand in a statement: ['two proofs, each for one checker', 'two pieces of syntax are one', 'all syntax is one, AnTT alone'], 62 s
+NOTICED nothing under a statement is looked at: ['swapped rules', 'no sense: sub', 'swapped rules, AnTT alone', 'a wrong flag'], 65 s
+NOTICED only the real Lean.Syntax counts: ['all numbers are one'], 62 s
+NOTICED any second copy that differs is bad: ['two right proofs'], 42 s
+NOTICED second copies aren't looked at: ['two proofs, the first is none'], 51 s
+NOTICED what only AnTT saw isn't looked at: ['two proofs, the first from a falsehood', 'two proofs, the first from an axiom'], 42 s
+NOTICED any axiom that only AnTT saw passes: ['two proofs, the first from an axiom'], 52 s
+NOTICED a name may look like another: ['an axiom that looks like a theorem'], 43 s
+NOTICED the second look: its own test says yes: ['what only AnTT saw, left out'], 44 s
+NOTICED types: its own test says yes: ['a change of a type that it misses'], 63 s
+NOTICED the second look takes everything: ['two proofs, the first is none', 'two right proofs'], 63 s
+NOTICED recursors aren't compared: ['swapped rules, AnTT alone', 'a true one by those rules'], 63 s
+NOTICED unsafe or partial passes: ['a thing marked partial'], 50 s
+NOTICED any list of fields passes: ['a wrong list of fields'], 51 s
+NOTICED types: never counted: ['what stands under it, left out'], 51 s
+NOTICED out of stack is a refusal: ['too deep for Lean'], 35 s
+NOTICED a name that AnTT splits by passes: ['a lemma that AnTT splits by'], 42 s
+NOTICED Mathlib's own is another: ['declined for something else'], 49 s
+NOTICED one of con-leche's words is lost: ['on a constant marked partial'], 23 s
+NOTICED con-leche's other word is lost: ['a notice, declined'], 21 s
+NOTICED out of time is a failure: ['out of time on the false one', 'out of time on the fault'], 23 s
+NOTICED the copy's name is taken to be free: ["named like this program's copies"], 35 s
+NOTICED AnTT's time limit is unseen: ['AnTT out of time'], 44 s
+NOTICED a statement needn't make sense: ['no sense: sub'], 41 s
+NOTICED a theorem under a statement needn't have a proof: ['no sense: leans'], 43 s
+NOTICED what a file says of an expression is believed: ['no sense, by a universe that the file hides'], 43 s
+NOTICED what a file says of an expression isn't compared: ['rules stored oddly'], 43 s
+NOTICED what a file says of a universe isn't compared: ['two proofs, the first stored oddly'], 50 s
+NOTICED a name's hash isn't compared: ['stored oddly: named'], 50 s
+NOTICED a number is taken as it is stored: ['stored oddly: one', 'stored oddly: inside', 'stored oddly: three'], 53 s
+NOTICED a word is taken as it is stored: ['sense', 'stored oddly: named'], 54 s
+NOTICED a type's rules may be stored in any form: ['rules stored oddly'], 53 s
+NOTICED a second copy may be stored in any form: ['two proofs, the first stored oddly'], 46 s
+NOTICED the sense of a statement: its own test goes unheard: ['a statement without sense that it misses'], 45 s
+NOTICED found again by what it looks like: ['stored oddly, after a right one: level', 'stored as Lean does, twice'], 40 s
+NOTICED a variable's name isn't looked at: ['stored oddly, after a right one: binder'], 51 s
+NOTICED what a second copy needs isn't looked at: ['two right proofs'], 42 s
+NOTICED an axiom may say anything: ['two right proofs'], 44 s
+NOTICED a proof may stand on itself: ['a proof that is its own reason'], 44 s
+NOTICED the controls get the project's Mathlib: ['a Mathlib with a name of the controls'], 39 s
+NOTICED a home-made recOn passes: ['a home-made recOn'], 49 s
+NOTICED theorems go by their own names in AnTT's script: ["another's file", "names that are no files' names", "a theorem that AnTT's script knows by name"], 44 s
+NOTICED a number may be another theorem's name: ["a number that is another theorem's name"], 41 s
+NOTICED a binder may be of any kind: ['stored oddly: a binder'], 43 s
+NOTICED a let may have any mark: ['stored oddly: a let'], 46 s
+NOTICED a folded statement passes: ['another statement for AnTT, folded'], 44 s
+NOTICED any module's name will do: ["no module's name"], 18 s
+NOTICED what isn't found is fine: ["what AnTT proved isn't found"], 45 s
+NOTICED memory that wasn't measured is 0: ['out of time'], 24 s
+NOTICED a time below 0 isn't read: ['a clock that steps back'], 46 s
+NOTICED memory up to the time limit is all of it: ['AnTT out of time'], 40 s
+NOTICED names in the drafts aren't looked at: ["a theorem called like this program's numbers"], 37 s
+NOTICED a recOn in Prop: its universes aren't counted: ['a casesOn in Prop with one universe of two'], 43 s
+NOTICED a recOn in Prop: what it takes apart isn't looked at: ['a recOn in Prop that takes apart a number'], 50 s
+NOTICED what it was made along with isn't looked at: ['made along with a forged name: a theorem', 'made along with a forged name: a definition'], 52 s
+NOTICED any hint will do: ['a hint that Lean never makes'], 48 s
+NOTICED a mark that Lean never makes is taken for safe: ['a definition marked 3, the comparison blind to it'], 39 s
+NOTICED a module's list isn't compared with what it stores: ['a name stored otherwise than listed'], 39 s
+NOTICED the form of a module's names isn't looked at: ['a name that is no word, listed so'], 36 s
+NOTICED an axiom may have more universes: ['two right proofs'], 39 s
+NOTICED false theorem not needed: ['killed on the false one'], 21 s
+NOTICED a universe is built anew each time it is met: ['a universe of eight million maxes, shared'], 70 s
+NOTICED true theorem not needed: ['killed on the true one'], 18 s
+not noticed: none

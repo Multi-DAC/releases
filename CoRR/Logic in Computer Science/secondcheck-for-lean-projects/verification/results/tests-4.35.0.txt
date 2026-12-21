@@ -1,0 +1,271 @@
+ok   no checker, 0 s
+ok   bad skip, 0 s
+ok   a def, 6 s
+ok   not there, 6 s
+ok   stale, 8 s
+ok   proofs that fit each other, two, 9 s
+ok   spoof, 9 s
+ok   out of time on the fault, 8 s
+ok   killed, 9 s
+ok   on a constant marked partial, 7 s
+ok   out of time on the false one, 7 s
+ok   nanoda alone, 5 s
+ok   killed on the fault, 6 s
+ok   a proof of False for nanoda, 5 s
+ok   nanoda and another, 5 s
+ok   killed on the fault, one of them, 5 s
+ok   a proof of False for nanoda, alone, 7 s
+ok   nanoda panics over a right one, 6 s
+ok   a name like a place, 6 s
+ok   no time, 0 s
+ok   killed on the false one, 9 s
+ok   the same, proved another way, 10 s
+ok   text further down, 9 s
+ok   too heavy to refuse, 17 s
+ok   false after text, 9 s
+ok   text in a definition, 10 s
+ok   altered core, 0 s
+ok   false with text, 16 s
+ok   true with text, 16 s
+ok   a spoilt list, 0 s
+ok   hidden axiom, 9 s
+ok   own core, 5 s
+ok   altered meaning, 5 s
+ok   clean beside it, 8 s
+ok   altered meaning, unseen, 6 s
+ok   who made it, 7 s
+ok   axiom with a known name, 6 s
+ok   axiom behind a namesake, 5 s
+ok   not a name, 0 s
+ok   namesakes, 5 s
+ok   private, 4 s
+ok   a constructor, 4 s
+ok   called killed, 6 s
+ok   looks like <, 7 s
+ok   called declined, 6 s
+ok   the fault, 6 s
+ok   a Lean of its own, 0 s
+ok   a Lean inside it, 0 s
+ok   a fork of Lean, 0 s
+ok   deep, 10 s
+ok   a number in a name, 0 s
+ok   an altered Lean, 14 s
+ok   not a letter, 0 s
+ok   looks like a T, 18 s
+ok   a false definition, 11 s
+ok   an axiom's words, 8 s
+ok   an unbound variable, 7 s
+ok   a colon in a folder, 0 s
+ok   names in quotes, 53 s
+ok   x = x inside, 47 s
+ok   left out, 60 s
+ok   too deep for Lean, 83 s
+ok   a line break in a folder, 0 s
+ok   nested type, 47 s
+ok   a notice first, 6 s
+ok   a notice, all right, 6 s
+ok   a notice, declined, 6 s
+ok   a line break in a name, 6 s
+ok   a namesake library, 6 s
+ok   a line break in a variable, 6 s
+ok   text, any universe, 25 s
+ok   prints the wrong way round, 6 s
+ok   prints another number, 6 s
+ok   sorry, 107 s
+ok   false, 107 s
+ok   halves, 108 s
+ok   Greek variables and text, 6 s
+ok   a home-made instance, 6 s
+ok   a lemma made on demand, 5 s
+ok   a constant called Prop, 5 s
+ok   two levels, 6 s
+ok   a constant called 5, 7 s
+ok   a letter that shows nothing, 6 s
+ok   rewrites the export, 12 s
+ok   letters that run leftwards, 7 s
+ok   Quot.lift without Quot, 6 s
+ok   a false one with Quot.lift, 6 s
+ok   Quot.lift in a definition, 6 s
+ok   cut in the report, 7 s
+ok   too long to write out, 8 s
+ok   added names, Quot first, 7 s
+ok   added names, text first, 8 s
+ok   added names, Quot after the fault, 6 s
+ok   added names, Quot beside the fault, 6 s
+ok   Quot in its proof, z1, 6 s
+ok   Quot in its proof, z2, 6 s
+ok   Quot in its proof, z3, 6 s
+ok   text that writes in the report, 22 s
+ok   Quot in its proof, B2, 6 s
+ok   Quot in its proof, B3, 6 s
+ok   a definition after the fault, last, 5 s
+ok   a definition after the fault, last2, 6 s
+ok   added names, text after the fault, 18 s
+ok   a definition after the fault, last3, 6 s
+ok   Quot.lift beside the fault, b, 6 s
+ok   Quot.lift beside the fault, k, 6 s
+ok   Quot.lift beside the fault, p, 6 s
+ok   added names, all, 17 s
+ok   x = x by another name, 34 s
+ok   one takes the fault, 6 s
+ok   refused for another misfit, 5 s
+ok   refused for another reason, 6 s
+ok   all take the fault, 7 s
+ok   a statement that Lean can't print, 5 s
+ok   a statement that needs text, 6 s
+ok   proofs that fit each other, 5 s
+ok   an error of its own, 2 s
+ok   x = x in other forms, 36 s
+ok   no names, 0 s
+ok   a folder that isn't its own, 0 s
+ok   statements that fit each other, 6 s
+ok   a comparison that sees nothing, 5 s
+ok   a statement written wrongly, 6 s
+ok   an export that changes, 6 s
+ok   a comparison that breaks down, 5 s
+ok   no folder, 0 s
+ok   no names file, 0 s
+ok   Quot after the theorems, 6 s
+ok   killed on the true one, 7 s
+ok   out of time, 7 s
+ok   no such module, 5 s
+ok   an ambiguous name, 7 s
+ok   a refusal with its reason, 7 s
+ok   levels, a let and a projection, 7 s
+ok   odd files, 8 s
+ok   two lakefiles, 9 s
+ok   AnTT's reading, never compared, 20 s
+ok   a lookalike name, 28 s
+ok   a lookalike name, AnTT alone, 27 s
+ok   one of them, 27 s
+ok   lookalikes of a nested type, 27 s
+ok   a file that names things twice, 27 s
+ok   a false mark, 27 s
+ok   a nested type, alone, 34 s
+ok   AnTT, its own Lean, 45 s
+ok   what AnTT reads, changed, 46 s
+ok   a false mark, AnTT alone, 29 s
+ok   a false mark on one of Lean's, 27 s
+ok   a false mark on one of Lean's, AnTT alone, 27 s
+ok   a private name with a body of AnTT's, 27 s
+ok   a private name with a body of AnTT's, AnTT alone, 27 s
+ok   a name that AnTT has itself, AnTT alone, 27 s
+ok   a name that AnTT has itself, 30 s
+ok   a home-made casesOn, 30 s
+ok   a home-made casesOn, AnTT alone, 30 s
+ok   an honest name that AnTT has itself, 26 s
+ok   a casesOn without a mark, 30 s
+ok   a casesOn without a mark, AnTT alone, 28 s
+ok   asked for a lemma that AnTT has itself, 28 s
+ok   false for Prop only, 44 s
+ok   false for Prop only, AnTT alone, 43 s
+ok   an honest private lemma, 49 s
+ok   a 0 that isn't put in, 29 s
+ok   nine universe variables, 31 s
+ok   an honest lemma that AnTT has itself, 61 s
+ok   true for Prop too, 48 s
+ok   eight universe variables, 46 s
+ok   two universe variables under one name, 38 s
+ok   nothing written down, 44 s
+ok   a casesOn with its universes in another order, 31 s
+ok   another statement for AnTT, 41 s
+ok   a clock that steps back, 42 s
+ok   another body for AnTT, 42 s
+ok   marks that Lean makes, 36 s
+ok   an honest casesOn by hand, 51 s
+ok   swapped rules, the recursor itself, 41 s
+ok   swapped rules, AnTT alone, 43 s
+ok   swapped rules, 46 s
+ok   a refusal that may be about a lemma, 59 s
+ok   a wrong list of fields, 35 s
+ok   swapped rules, elsewhere, 49 s
+ok   a thing marked partial, 29 s
+ok   a wrong flag, 49 s
+ok   the rules as they were, 50 s
+ok   a true one by those rules, 52 s
+ok   what stands under it, left out, 44 s
+ok   a change of a type that it misses, 44 s
+ok   the right fields, 48 s
+ok   named like this program's copies, 33 s
+ok   what only AnTT saw, left out, 47 s
+ok   a lemma that AnTT splits by, 30 s
+ok   all syntax is one, 27 s
+ok   AnTT out of time, 44 s
+ok   all syntax is one, AnTT alone, 27 s
+ok   syntax is a type with one member, 27 s
+ok   two pieces of syntax are one, 27 s
+ok   declined for something else, 42 s
+ok   Mathlib's, word for word, 44 s
+ok   a true statement about syntax, 24 s
+ok   a number called _auto, 24 s
+ok   all numbers are one, 30 s
+ok   two proofs, each for one checker, 27 s
+ok   syntax in a proof, 44 s
+ok   syntax in a definition, 34 s
+ok   two proofs, the first from a falsehood, 40 s
+ok   a proof that is its own reason, 39 s
+ok   two proofs, the first is none, 43 s
+ok   two right proofs, 48 s
+ok   a circle by a proof with one copy, 44 s
+ok   two proofs in a circle, 46 s
+ok   an axiom that looks like a theorem, 44 s
+ok   no sense: arg, 46 s
+ok   no sense: eta, 49 s
+ok   two proofs, the first from an axiom, 51 s
+ok   no sense: inj, 55 s
+ok   no sense: some, 55 s
+ok   no sense: sub, 54 s
+ok   no sense, by a universe that the file hides, 55 s
+ok   no sense: leans, 56 s
+ok   no sense: fin, 56 s
+ok   no sense: inside, 75 s
+ok   no sense, all five, 50 s
+ok   a statement without sense that it misses, 50 s
+ok   sense, by whose word, 52 s
+ok   stored oddly: one, 56 s
+ok   sense, 56 s
+ok   stored oddly: three, 55 s
+ok   stored oddly: word, 40 s
+ok   stored oddly: inside, 55 s
+ok   stored oddly: named, 55 s
+ok   two proofs, the first stored oddly, 57 s
+ok   large numbers and other letters, 59 s
+ok   rules stored oddly, 58 s
+ok   stored oddly, all five, 67 s
+ok   stored oddly, after a right one: sort, 48 s
+ok   stored oddly, after a right one: level, 48 s
+ok   stored oddly, after a right one: binder, 48 s
+ok   no module's name, 0 s
+ok   stored as Lean does, twice, 50 s
+ok   two proofs, the first from what makes no sense, 57 s
+ok   a note that Lean never makes, 57 s
+ok   a home-made recOn, 39 s
+ok   a theorem that AnTT's script knows by name, 44 s
+ok   names that are no files' names, 36 s
+ok   a number that is another theorem's name, 41 s
+ok   what AnTT proved isn't found, 46 s
+ok   another statement for AnTT, folded, 46 s
+ok   a Mathlib with a name of the controls, 65 s
+ok   Lean's own recOn, 70 s
+ok   a theorem called like this program's numbers, 33 s
+ok   another's file, 39 s
+ok   a recOn in Prop without its universes, 28 s
+ok   a casesOn in Prop with one universe of two, 25 s
+ok   a recOn in Prop that takes apart a number, 25 s
+ok   stored oddly: a let, 47 s
+ok   stored oddly: a binder, 48 s
+ok   Lean's casesOn in Prop, with a universe, 40 s
+ok   a name stored otherwise than listed, 31 s
+ok   names stored otherwise than listed, 31 s
+ok   a name that is no word, listed so, 31 s
+ok   a definition marked 3, 23 s
+ok   a hint that Lean never makes, 36 s
+ok   made along with a forged name: a theorem, 41 s
+ok   a definition marked 3, the comparison blind to it, 36 s
+ok   hints as Lean makes them, 38 s
+ok   made along with a forged name: a definition, 54 s
+ok   AnTT, nothing planted, 35 s
+ok   a universe of eight million maxes, shared, 37 s
+ok   readback.py by hand: /home/clawd/rattle-1218/sc-tests/two-levels/project.ndjson: 11 read back the same, 0 not, 0 longer than 30,000 letters and not tried; 0 pairs differ and have one text
+ok   a stranger's folder is left alone
+270 of 270 as expected

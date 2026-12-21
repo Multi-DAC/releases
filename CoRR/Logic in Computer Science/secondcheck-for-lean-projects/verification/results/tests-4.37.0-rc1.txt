@@ -1,0 +1,141 @@
+lean4#15643 is fixed in Lean 4.37.0-rc1, and AnTT can't read it, so those cases are expected to come out otherwise
+ok   bad skip, 0 s
+ok   no checker, 0 s
+ok   a def, 10 s
+ok   not there, 10 s
+ok   stale, 10 s
+ok   out of time on the fault, 10 s
+ok   killed, 11 s
+ok   halves, 11 s
+ok   false, 11 s
+ok   spoof, 11 s
+ok   proofs that fit each other, two, 11 s
+ok   sorry, 11 s
+ok   a proof of False for nanoda, alone, 6 s
+ok   nanoda panics over a right one, 7 s
+ok   a proof of False for nanoda, 7 s
+ok   out of time on the false one, 8 s
+ok   on a constant marked partial, 8 s
+ok   nanoda alone, 7 s
+ok   nanoda and another, 7 s
+ok   killed on the fault, 8 s
+ok   no time, 0 s
+ok   killed on the fault, one of them, 8 s
+ok   a name like a place, 5 s
+ok   the same, proved another way, 7 s
+ok   killed on the false one, 6 s
+ok   false after text, 6 s
+ok   text further down, 7 s
+ok   text in a definition, 7 s
+ok   true with text, 7 s
+ok   altered core, 0 s
+ok   false with text, 7 s
+ok   a spoilt list, 1 s
+ok   own core, 3 s
+ok   hidden axiom, 5 s
+ok   altered meaning, 4 s
+ok   clean beside it, 5 s
+ok   altered meaning, unseen, 6 s
+ok   axiom with a known name, 6 s
+ok   not a name, 0 s
+ok   too heavy to refuse, 16 s
+ok   private, 7 s
+ok   a constructor, 5 s
+ok   names in quotes, 8 s
+ok   namesakes, 9 s
+ok   axiom behind a namesake, 10 s
+ok   left out, 13 s
+ok   who made it, 13 s
+ok   a Lean of its own, 0 s
+ok   a Lean inside it, 0 s
+ok   a fork of Lean, 0 s
+ok   a number in a name, 0 s
+ok   the fault, 6 s
+ok   called declined, 7 s
+ok   not a letter, 0 s
+ok   x = x inside, 6 s
+ok   deep, 6 s
+ok   called killed, 10 s
+ok   a colon in a folder, 0 s
+ok   looks like <, 12 s
+ok   nested type, 8 s
+ok   an altered Lean, 7 s
+ok   a line break in a folder, 0 s
+ok   looks like a T, 9 s
+ok   an axiom's words, 7 s
+ok   a false definition, 7 s
+ok   a notice first, 6 s
+ok   an unbound variable, 7 s
+ok   a notice, all right, 7 s
+ok   a notice, declined, 6 s
+ok   a namesake library, 7 s
+ok   a line break in a name, 5 s
+ok   text, any universe, 11 s
+ok   a line break in a variable, 5 s
+ok   prints the wrong way round, 6 s
+ok   prints another number, 6 s
+ok   Greek variables and text, 6 s
+ok   a home-made instance, 6 s
+ok   a lemma made on demand, 5 s
+ok   x = x by another name, 5 s
+ok   a constant called Prop, 5 s
+ok   a constant called 5, 6 s
+ok   two levels, 5 s
+ok   a letter that shows nothing, 4 s
+ok   x = x in other forms, 5 s
+ok   rewrites the export, 13 s
+ok   letters that run leftwards, 6 s
+ok   Quot.lift without Quot, 6 s
+ok   a false one with Quot.lift, 6 s
+ok   Quot.lift in a definition, 5 s
+ok   cut in the report, 7 s
+ok   added names, Quot first, 8 s
+ok   added names, Quot after the fault, 7 s
+ok   text that writes in the report, 14 s
+ok   added names, text first, 8 s
+ok   added names, Quot beside the fault, 7 s
+ok   added names, text after the fault, 13 s
+ok   Quot in its proof, B2, 7 s
+ok   Quot in its proof, z3, 7 s
+ok   Quot in its proof, z2, 9 s
+ok   Quot in its proof, z1, 10 s
+ok   Quot in its proof, B3, 8 s
+ok   added names, all, 13 s
+ok   too deep for Lean, 69 s
+ok   too long to write out, 20 s
+ok   a definition after the fault, last, 11 s
+ok   Quot.lift beside the fault, k, 7 s
+ok   Quot.lift beside the fault, p, 7 s
+ok   Quot.lift beside the fault, b, 7 s
+ok   a definition after the fault, last3, 7 s
+ok   a definition after the fault, last2, 8 s
+ok   refused for another misfit, 7 s
+ok   a statement that Lean can't print, 5 s
+ok   all take the fault, 10 s
+ok   refused for another reason, 8 s
+ok   one takes the fault, 10 s
+ok   a comparison that sees nothing, 4 s
+ok   a statement written wrongly, 4 s
+ok   proofs that fit each other, 5 s
+ok   no names, 0 s
+ok   a statement that needs text, 6 s
+ok   a folder that isn't its own, 0 s
+ok   statements that fit each other, 6 s
+ok   an error of its own, 2 s
+ok   a comparison that breaks down, 4 s
+ok   an export that changes, 5 s
+ok   no folder, 0 s
+ok   no names file, 0 s
+ok   Quot after the theorems, 5 s
+ok   AnTT on a newer Lean, 0 s
+ok   no such module, 5 s
+ok   killed on the true one, 7 s
+ok   out of time, 7 s
+ok   levels, a let and a projection, 6 s
+ok   a refusal with its reason, 7 s
+ok   an ambiguous name, 6 s
+ok   odd files, 7 s
+ok   two lakefiles, 12 s
+ok   readback.py by hand: /home/clawd/rattle-1218/sc-tests-437/two-levels/project.ndjson: 11 read back the same, 0 not, 0 longer than 30,000 letters and not tried; 0 pairs differ and have one text
+ok   a stranger's folder is left alone
+139 of 139 as expected
