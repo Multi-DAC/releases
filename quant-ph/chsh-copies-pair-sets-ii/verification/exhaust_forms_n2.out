@@ -1,0 +1,35 @@
+spanned sets of 1, 2, 3 wings: 6, 90, 51678 (must be 6, 90, 51678)
+
+form md, q = 2401/2700 (CHSH 4q = 3.557037037)
+  spanned sets evaluated: 55720396530 (must be 55720396530)
+  negative values: 0 ; zero values: 1 (the empty set gives one)
+  smallest K(1_S, 1_S) over the non-empty sets: 1/1296000 = 7.716049e-07, at 32 sets ; sizes |S|: 32 (32)
+  one such set, blocks by the last wing: 3300000033000000 0000000033003300 3300330000000000 0000330000003300 ; from the definition: same value, spanned
+  sets recomputed from the definition: 4996, all equal
+  (iii') HOLDS ON EVERY SPANNED SET
+
+form nb, q = 2716/2925 (CHSH 4q = 3.714188034)
+  spanned sets evaluated: 55720396530 (must be 55720396530)
+  negative values: 0 ; zero values: 1 (the empty set gives one)
+  smallest K(1_S, 1_S) over the non-empty sets: 49/91260000 = 5.369275e-07, at 64 sets ; sizes |S|: 64 (64)
+  one such set, blocks by the last wing: 00cc00aa00cc00aa 55cc000055cc0000 000033aa000033aa 5500330055003300 ; from the definition: same value, spanned
+  sets recomputed from the definition: 4996, all equal
+  (iii') HOLDS ON EVERY SPANNED SET
+
+CONTROL md_above, q = 89/100 (CHSH 4q = 3.560000000)
+  spanned sets evaluated: 55720396530 (must be 55720396530)
+  negative values: 1312 ; zero values: 1 (the empty set gives one)
+  smallest K(1_S, 1_S) over the non-empty sets: -46829/77760000 = -6.022248e-04, at 128 sets ; sizes |S|: 96 (128)
+  one such set, blocks by the last wing: 000035ac000035ac 55aa35accc33ac35 0000000033cc33cc 55aa0000ffffaa55 ; from the definition: same value, spanned
+  sets recomputed from the definition: 4996, all equal
+  FAILS (iii') AS IT MUST
+
+CONTROL nb_above, q = 302/325 (CHSH 4q = 3.716923077)
+  spanned sets evaluated: 55720396530 (must be 55720396530)
+  negative values: 3312 ; zero values: 1 (the empty set gives one)
+  smallest K(1_S, 1_S) over the non-empty sets: -3271/5265000 = -6.212726e-04, at 16 sets ; sizes |S|: 64 (16)
+  one such set, blocks by the last wing: aa000a0aa0a000aa cc000c0cc0c000cc 3300030330300033 5500050550500055 ; from the definition: same value, spanned
+  sets recomputed from the definition: 4996, all equal
+  FAILS (iii') AS IT MUST
+
+ALL AS REQUIRED: True

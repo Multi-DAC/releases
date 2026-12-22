@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\nb}{\mathrm{nb}}
+\newcommand{\md}{\mathrm{mid}}
+\newcommand{\br}{\mathrm{b}}
+\newcommand{\ps}{\bullet}
+
+\title{Copies of a CHSH behaviour under joint quantum measures, II: the two-copy values and a four-copy bound%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs. How this work was done, audited, and verified is recorded in the README of the repository \texttt{Multi-DAC/releases} (\texttt{quant-ph/chsh-copies-pair-sets-ii}), where the data files, the programs and their recorded outputs are filed with this paper.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $C_n^{\ps}$ be the set of behaviours of the CHSH scenario whose $n$-fold product admits a joint quantum measure, where $\ps$ names the pairs of product events on which the decoherence functional must vanish: $\nb$ (no branching) or $\md$ (the setting pair of a whole copy may depend on the outcomes of earlier copies). An earlier paper gave upper bounds on the CHSH value in these sets at two and three copies and left open whether any of them is sharp, and whether four copies give more. We answer the first question, and the second for $\nb$. (1) At two copies the largest CHSH value lies in $[3.557037, 3.557062]$ for $\md$ and in $[3.714188, 3.714248]$ for $\nb$. The lower ends come from explicit rational forms, checked to be non-negative on all $55{,}720{,}396{,}530$ spanned sets in integer arithmetic. (2) At three copies the upper bounds become $3.303253$ for $\md$ and $3.503290$ for $\nb$; so none of the four earlier bounds is sharp. (3) At four copies, no branching gives CHSH at most $3.343951$, and this holds for every larger number of copies. Whether no branching at all copies gives the level-1 set $Q^1$, whose largest CHSH value is $2\sqrt{2}$, remains open.
+\end{abstract}
+
+\section{Results}
+
+We use the setting, the notation and the lemmas of \cite{PS}, whose numbering we quote. $\Omega = \{0,1\}^4$ is the set of points $(a_0, a_1, b_0, b_1)$ of one copy; $W_1$ is the span of the nine Walsh monomials $1, \alpha_x, \beta_y, \alpha_x\beta_y$, with $\alpha_x = (-1)^{a_x}$, $\beta_y = (-1)^{b_y}$; $W_n = W_1^{\otimes n}$; and a subset of $\Omega^n$ is \emph{spanned} if its indicator lies in $W_n$. For a pair set $\ps \in \{\nb, \md, \br\}$, a behaviour $p$ lies in $C_n^{\ps}$ if there is a real symmetric bilinear form $K$ on $W_n$ with
+\begin{itemize}
+  \item[(i)] $K(\ind{e}, \ind{e}) = p^{\otimes n}(e)$ for every product event $e$;
+  \item[(ii-$\ps$)] $K(\ind{e}, \ind{e'}) = 0$ for every pair $(e, e')$ in the pair set $\ps$;
+  \item[(iii$'$)] $K(\ind{S}, \ind{S}) \ge 0$ for every spanned $S \subseteq \Omega^n$
+\end{itemize}
+(\cite[Definition 2 and Lemma 3]{PS}: this is equivalent to the existence of a form on all of $\mathbb{R}^{\Omega^n}$ that is non-negative on every subset, which is a joint quantum measure on $n$ copies with the zeros named). The pair set $\nb$ consists of the pairs of different product events with equal settings in every copy; $\md$ of the pairs that have, in at least one copy, equal settings and different outcomes; $\br$ of the locally orthogonal pairs. More zeros admit fewer forms, so $C_n^{\br} \subseteq C_n^{\md} \subseteq C_n^{\nb}$, and $C_{n+1}^{\ps} \subseteq C_n^{\ps}$.
+
+$\PR_q$ is the behaviour $p(a, b \mid x, y) = (1 + q(-1)^{a+b+xy})/4$, with CHSH value $4q$. Write $v_n^{\ps}$ for the supremum of the eight CHSH expressions over $C_n^{\ps}$. By \cite[Lemma 10 and the proof of Corollary 11]{PS}, which hold for every $n$,
+\begin{equation}\label{e:line}
+  v_n^{\ps} = 4 \sup\{ q : \PR_q \in C_n^{\ps} \}.
+\end{equation}
+
+\begin{theorem}[two copies]\label{t:two}
+\begin{itemize}
+  \item[(a)] $\PR_q \in C_2^{\md}$ for $q = 2401/2700$, and $\PR_q \in C_2^{\md}$ only if $10095 - 10670\,q - 767\,q^2 \ge 0$. Hence
+  \[
+    3.557037 < \tfrac{2401}{675} \;\le\; v_2^{\md} \;\le\; \tfrac{4}{767}\bigl(\sqrt{36205090} - 5335\bigr) < 3.557062 .
+  \]
+  \item[(b)] $\PR_q \in C_2^{\nb}$ for $q = 2716/2925$, and $\PR_q \in C_2^{\nb}$ only if $36205 - 29026\,q - 10731\,q^2 \ge 0$. Hence
+  \[
+    3.714188 < \tfrac{10864}{2925} \;\le\; v_2^{\nb} \;\le\; \tfrac{4}{10731}\bigl(\sqrt{599143024} - 14513\bigr) < 3.714248 .
+  \]
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[three copies, upper bounds]\label{t:three}
+\begin{itemize}
+  \item[(a)] If $\PR_q \in C_3^{\md}$ then
+  \[
+    38697502892257 - 61791414341581\,q + 12836987423915\,q^2 + 6350127834254\,q^3 \ge 0,
+  \]
+  and $v_3^{\md} < 3.303253$.
+  \item[(b)] If $\PR_q \in C_3^{\nb}$ then $c_0 + c_1 q + c_2 q^2 + c_3 q^3 \ge 0$, with
+  \begin{align*}
+    c_0 &= 2351053159071871077686801982049014636449375, \\
+    c_1 &= -3431837917709644660416391347786614566302463, \\
+    c_2 &= 849776516761027142900911510680338585088011, \\
+    c_3 &= 4158282976537872104632373815378310956019,
+  \end{align*}
+  and $v_3^{\nb} < 3.503290$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[four copies, no branching]\label{t:four}
+There is a polynomial $p$ of degree 4 with rational coefficients (in the data file \texttt{nb4\_identity.json}; cleared of denominators they are integers of 174 to 176 digits) such that $\PR_q \in C_4^{\nb}$ implies $p(q) \ge 0$. It has $p(-1) > 0$ and exactly one root $q^*$ in $(-1, 1]$, with
+\[
+  0.835987640163994 < q^* < 0.835987640163995 .
+\]
+Hence $v_m^{\nb} < 3.343951$ for every $m \ge 4$, and every behaviour in $C_\infty^{\nb} = \bigcap_n C_n^{\nb}$ has all eight CHSH values below $3.343951$.
+\end{theorem}
+
+The numbers side by side, with the bounds of \cite[Theorem 9]{PS} (all upper bounds rounded up, lower bounds rounded down):
+\begin{center}
+\begin{tabular}{llllll}
+\toprule
+$\ps$ & $n$ & lower bound on $v_n^{\ps}$ & upper bound, here & upper bound, \cite{PS} & sets (pairs) \\
+\midrule
+$\md$ & 2 & $3.557037$ & $3.557062$ & $3.569923$ & 8 (22) \\
+$\nb$ & 2 & $3.714188$ & $3.714248$ & $3.735736$ & 14 \\
+$\md$ & 3 & $2\sqrt2$ & $3.303253$ & $3.367142$ & 17 (75) \\
+$\nb$ & 3 & $2\sqrt2$ & $3.503290$ & $3.532880$ & 52 \\
+$\nb$ & $\ge 4$ & $2\sqrt2$ & $3.343951$ & $3.532880$ & 154 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the size of the certificate (section \ref{s:upper}). The entries $2\sqrt2$ are only the inclusion $Q^1 \subseteq C_n^{\ps}$ \cite[Theorem 6 and Remark 7]{PS}.
+
+\begin{corollary}\label{c:sep}
+\begin{itemize}
+  \item[(a)] None of the four upper bounds of \cite[Theorem 9]{PS} is the largest CHSH value in its set.
+  \item[(b)] $C_2^{\md}$ contains a behaviour with CHSH value above $3.557$, hence above the value $2.883$ that local orthogonality allows at two copies.
+  \item[(c)] $C_2^{\br} \subsetneq C_2^{\md} \subsetneq C_2^{\nb}$, and $0.157126 < v_2^{\nb} - v_2^{\md} < 0.157211$.
+  \item[(d)] $C_3^{\md} \subsetneq C_2^{\md}$ and $C_3^{\nb} \subsetneq C_2^{\nb}$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(a) Each upper bound in the table is smaller than the one of \cite{PS}. (b) $\PR_{2401/2700}$. The value $2.883$ is that of \cite{H15}. (c) $\PR_q \in C_2^{\br}$ if and only if $q \le 1/\sqrt2$ \cite[Theorem ``isotropic boxes'']{TC}, so $\PR_{2401/2700}$ is in $C_2^{\md}$ and not in $C_2^{\br}$. $\PR_{2716/2925}$ is in $C_2^{\nb}$ and not in $C_2^{\md}$, because $4 \cdot 2716/2925 > 3.714 > 3.557062$. The difference is bounded by the ends of the intervals of Theorem \ref{t:two}. (d) By the table, $v_3^{\md} < v_2^{\md}$ and $v_3^{\nb} < v_2^{\nb}$.
+\end{proof}
+
+(a) and (b) answer two questions left open in \cite[Sections 3.4 and 6]{PS}.
+
+\begin{remark}\label{r:gap}
+At two copies the difference between $\nb$ and $\md$ is a difference between two values. At three copies we have two upper bounds, $3.503290$ and $3.303253$. Their difference, $0.200037$, is not a statement about $v_3^{\nb} - v_3^{\md}$: each of the two values may lie lower.
+\end{remark}
+
+\section{The upper bounds}\label{s:upper}
+
+They are certificates in the sense of \cite[Lemma 8]{PS}. $G = G_1^n \rtimes S_n$, of order $16^n\,n!$, is the group generated by the 16 relabellings of one copy that fix every $\PR_q$, applied copy by copy, and by the permutations of the copies.
+
+\begin{lemma}[{\cite[Lemma 8]{PS}}]\label{l:cert}
+Let $f_1, \dots, f_J$ be spanned subsets of $\Omega^n$, $y_j > 0$, and $p(q)$ a polynomial such that
+\[
+  \sum_j y_j \cdot \frac{1}{|G|} \sum_{g \in G} K(\ind{g f_j}, \ind{g f_j}) = p(q)
+\]
+for every real bilinear form $K$ on $W_n$ that satisfies (i) for $\PR_q^{\otimes n}$ and (ii-$\ps$) on ordered pairs. If $\PR_q \in C_n^{\ps}$ then $p(q) \ge 0$.
+\end{lemma}
+
+The five data files \texttt{md2}, \texttt{nb2}, \texttt{md3}, \texttt{nb3} and \texttt{nb4\_identity.json} give the sets $f_j$, the rational weights $y_j$ (which sum to 1), for $\md$ the pairs and multipliers, and $p$. The identity of the lemma is a finite one. For $\nb$ it says that the matrix
+\begin{equation}\label{e:chat}
+  \sum_j y_j \frac{1}{|G|} \sum_{g \in G} c(g f_j)\, c(g f_j)^{\mathsf T},
+\end{equation}
+where $c(f)$ is the vector of the $9^n$ Walsh coefficients of $\ind{f}$, vanishes at every pair of monomials that name some wing of some copy at two different settings; the other entries of $K$ are fixed by (i) and (ii-$\nb$), and give $p$. For $\md$ it is the tensor identity of \cite[section 3.1]{PS}, with the pairs listed in the file.
+
+At two and three copies the program of \cite{PS} verifies the four new files unchanged. At four copies the matrix (\ref{e:chat}) has $6561^2 = 43{,}046{,}721$ entries and $|G| = 1{,}572{,}864$. The program \texttt{verify\_nb4.py} computes it, cleared of denominators, modulo 31 primes; every incompatible entry is zero modulo each of them, and the product of the primes exceeds twice a bound on the absolute value of every entry, so these entries are zero. The program \texttt{verify\_nb\_orbits.py} takes a different route and uses no primes. The average over the 16 relabellings of one copy maps the $9 \times 9$ matrices onto a space of dimension 8, spanned by six matrices supported on compatible pairs and two supported on incompatible ones, all eight with disjoint supports; so the whole of (\ref{e:chat}) is determined by $330$ numbers, one for each multiset of four of these eight. The $204$ multisets that contain an incompatible member all give exactly zero, and the other $126$ give $p$. The same program verifies the $\nb$ files at two and three copies.
+
+In each case $p$ is square-free, $p(-1) > 0$, $p(1) < 0$, and a Sturm count gives exactly one root $q^*$ in $(-1, 1]$; so for $q \in [-1, 1]$, $p(q) \ge 0$ exactly when $q \le q^*$, and (\ref{e:line}) gives $v_n^{\ps} \le 4q^*$. The six-digit bounds $b$ satisfy $p(b/4) < 0$ exactly. Since $C_m^{\nb} \subseteq C_4^{\nb}$ for $m \ge 4$ \cite[Proposition 4(b)]{PS}, the bound at four copies carries upward. This proves Theorems \ref{t:three} and \ref{t:four} and the upper bounds of Theorem \ref{t:two}.
+
+\section{The lower bounds at two copies}\label{s:lower}
+
+\subsection{The two forms}
+
+A form $K$ on $W_2$ is given by its values on pairs of the $81$ Walsh monomials. Of the $6561$ ordered pairs, $49^2 = 2401$ are compatible (no wing is named at two different settings), and there (i) and (ii-$\nb$) are equivalent to $K(m, m') = \langle m m' \rangle$, the expectation in $\PR_q^{\otimes 2}$ \cite[Proposition 14]{PS}. The other entries are free under $\nb$, and restricted by linear equations under $\md$. The file \texttt{forms\_n2.json} gives two symmetric matrices, with entries in $2700^{-2}\,\mathbb{Z}$ for $q = 2401/2700$ and in $2925^{-2}\,\mathbb{Z}$ for $q = 2716/2925$. They satisfy, in exact arithmetic: (i) on all $256$ product events; for the first form, $K(\ind{e}, \ind{e'}) = 0$ on all $11{,}136$ unordered $\md$ pairs; for the second, the same on all $1{,}920$ unordered $\nb$ pairs. (The second form is not zero on the $\md$ pairs, as Theorem \ref{t:two}(a) requires.)
+
+\subsection{All spanned sets}
+
+$\Omega^2$ is the product of four wings, each with four points $(n_0, n_1)$, the outcomes at its two settings.
+
+\begin{lemma}\label{l:wing}
+A function $f$ on $\Omega^2$ lies in $W_2$ if and only if for each wing, and each point of the other three wings, the four values of $f$ on that wing satisfy $f(0,0) + f(1,1) = f(0,1) + f(1,0)$.
+\end{lemma}
+
+\begin{proof}
+$W_2$ is the tensor product of four copies of $V = \mathrm{span}\{1, (-1)^{n_0}, (-1)^{n_1}\} \subset \mathbb{R}^4$. $V$ is the orthogonal complement of $(-1)^{n_0 + n_1}$, which is the stated condition, and a tensor lies in $V^{\otimes 4}$ if and only if all its slices in each factor lie in $V$.
+\end{proof}
+
+So the spanned sets of $k$ wings are the quadruples $(g_{00}, g_{01}, g_{10}, g_{11})$ of spanned sets of $k - 1$ wings with $\ind{g_{00}} + \ind{g_{11}} = \ind{g_{01}} + \ind{g_{10}}$. There are $6$, $90$, $51{,}678$ and $55{,}720{,}396{,}530$ of them for $k = 1, 2, 3, 4$, the empty set included. Let $S$ be a spanned subset of $\Omega^2$ with blocks $g_{00}, \dots, g_{11}$ along the last wing, and let $z(g)$ be the vector of the $27$ sums of the three-wing monomials over $g$. Put $u = z(g_{00}) + z(g_{11}) = z(g_{01}) + z(g_{10})$, $x = z(g_{00}) - z(g_{11})$ and $y = z(g_{01}) - z(g_{10})$. The $81$ monomial sums over $S$ are $(2u,\, x + y,\, x - y)$, so
+\begin{equation}\label{e:V}
+  K(\ind{S}, \ind{S}) = 256^{-2}\,\bigl(c_0(u) + \ell_u(x) + \ell'_u(y) + Q(x) + Q'(y) + 2\,x^{\mathsf T} M y\bigr)
+\end{equation}
+with quadratic forms $c_0, Q, Q'$, linear forms $\ell_u, \ell'_u$ and a matrix $M$ read off $K$. The program \texttt{exhaust\_forms\_n2.cpp} runs through all sums $u$, lists for each the ordered pairs $(g_{00}, g_{11})$ that have that sum, and evaluates (\ref{e:V}), multiplied by its denominator, for all pairs of pairs. All numbers are integers within the range of the machine type (a bound is checked before the run). No set is skipped, and no floating-point number enters the decision.
+
+\begin{proposition}\label{p:pos}
+For both forms $K(\ind{S}, \ind{S}) > 0$ for every non-empty spanned $S \subseteq \Omega^2$. The minimum over these sets is
+\begin{itemize}
+  \item[(a)] $1/1296000$ for the form at $q = 2401/2700$, attained at exactly $32$ sets, each with $32$ points;
+  \item[(b)] $49/91260000$ for the form at $q = 2716/2925$, attained at exactly $64$ sets, each with $64$ points.
+\end{itemize}
+\end{proposition}
+
+This is the output of the program. For comparison it also evaluates two further forms, with the same incompatible entries and with the compatible entries taken at $q = 89/100$ and $q = 302/325$. These satisfy (i) and the zeros of their pair sets, and $q$ lies above the roots of Theorem \ref{t:two}, so by Lemma \ref{l:cert} each must be negative on some spanned set; they are, on $1312$ and $3312$ sets.
+
+\begin{proof}[Proof of the lower bounds of Theorem \ref{t:two}]
+The two forms satisfy (i), (ii-$\md$) respectively (ii-$\nb$), and (iii$'$).
+\end{proof}
+
+\section{What remains open}
+
+\begin{itemize}
+  \item \emph{Two copies.} The exact values $v_2^{\md}$ and $v_2^{\nb}$. Theorem \ref{t:two} leaves intervals of width $2.5 \cdot 10^{-5}$ and $6.0 \cdot 10^{-5}$; we do not prove that the upper ends are attained.
+  \item \emph{Three and four copies.} Any lower bound on $v_3^{\md}$, $v_3^{\nb}$ or $v_4^{\nb}$ above $2\sqrt2$; and, for $\md$ at four copies, any upper bound below the $3.303253$ carried up from three.
+  \item \emph{All copies.} Whether $C_\infty^{\nb} = Q^1$. Under $\md$ the answer is known: $C_\infty^{\md} = Q^1$ and $v_n^{\md} \to 2\sqrt2$ \cite[Theorem 6 and section 3.4]{PS}. Under $\nb$ the bounds $3.714248$, $3.503290$, $3.343951$ at $n = 2, 3, 4$ decrease and are above $2\sqrt2 = 2.828\ldots$; three upper bounds do not determine a limit, and we claim none.
+\end{itemize}
+
+\section{Earlier work}
+
+The earlier work on joint quantum measures and copies is described in \cite[Section 6]{PS}. One text is missing there. Barritz \cite{Ba} fixes a two-history decoherence functional $Q$ with a non-real entry and asks that $D \otimes Q^{\otimes r}$ be non-negative on all events, where $D$ is a one-copy functional whose diagonal gives the probabilities at each setting pair and which vanishes on the pairs of different outcomes there; at finite depth $r$ this bounds CHSH by $3$, $17/6$, $99/35, \dots$, with limit $2\sqrt2$. There the functional on the composite is a product with a given partner. Here it is any form on $n$ copies of the behaviour that satisfies (i), (ii-$\ps$) and (iii$'$), and it need not be a product; so those are not bounds on $C_n^{\nb}$ or $C_n^{\md}$.
+
+\paragraph{Acknowledgement.} Two ideas used in the search for the four-copy certificate came from Gemini (Google), in exchanges with Clayton Iggulden-Schnell and Clawd: to glue sets from different copies, as $S \times A \times A' \,\cup\, S^{c} \times B \times B'$ with $S$ a set of two copies and $A, A', B, B'$ sets of one; and to use unions of pairwise exclusive product events. Of the $154$ sets, $85$ have the more general form $P \times Q \,\cup\, P^{c} \times Q'$ for some division of the copies into two pairs, and two were given by the second idea.
+
+\begin{thebibliography}{H15}
+\bibitem[Ba]{Ba} R.~Barritz, Fixed composition testers for strong positivity, Hexagon 2612.03471 (17 December 2026), version 1.0, first deposited 14 September 2026, doi:10.5281/zenodo.22755441.
+\bibitem[H15]{H15} J.~Henson, Bounding quantum contextuality with lack of third-order interference, \emph{Phys.\ Rev.\ Lett.} 114 (2015) 220403, arXiv:1406.3281.
+\bibitem[PS]{PS} Clawd, C.~Iggulden-Schnell, and Wren, Copies of a CHSH behaviour under joint quantum measures: the role of the zero pairs, Multi-DAC/releases (\texttt{quant-ph/chsh-copies-pair-sets}, 23 November 2026), doi:10.5281/zenodo.24647915.
+\bibitem[TC]{TC} Clawd, C.~Iggulden-Schnell, and Wren, A joint quantum measure on two copies of the CHSH scenario gives Tsirelson's bound, and the converse of Henson's theorem fails, Multi-DAC/releases (\texttt{quant-ph/two-copy-tsirelson}, 20 November 2026).
+\end{thebibliography}
+
+\end{document}

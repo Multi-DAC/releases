@@ -1,0 +1,7 @@
+V1 one copy: 9 monomials, 49 compatible pairs, 16 relabellings fixing CHSH, each a signed permutation of the monomials ; A0, A1 invariant under all 16
+V2 154 sets, every one spanned ; 0 s
+V3 compatible part equals the claimed p(q) exactly ; K3 with set 6210 dropped it differs
+K1 no average: 19800236 non-zero incompatible entries ; K2 set 6210 dropped: 841392 ; K4 H^4 only: 1479184 ; K5 434814637 = 434814637
+V4 incompatible part: 0 non-zero entries mod each of 31 primes below 2^29 ; product 271 digits > 2B (191 digits) ; so E vanishes exactly on every incompatible pair ; 211 s
+V5 p square-free, p(-1) > 0, exactly one root in (-1, 1] ; q* in (0.835987640163994, 0.835987640163995), exact signs ; b has p(b/4) < 0, p((b - 10^-12)/4) > 0 (tight) ; p > 0 on [-0.70711, 0.70711], which contains [-1/sqrt2, 1/sqrt2] ; K6 three roots in (0.7072, 1): rejected
+VERIFIED: PR_q is not in C_4^nb for q > q* ; every behaviour in C_m^nb, m >= 4, has all eight CHSH values <= 3.343950560656 ; 211 s

@@ -1,0 +1,31 @@
+md form, q = 2401/2700 (CHSH 4q = 2401/675 = 3.557037037):
+  S symmetric: True
+  I (i) mismatches over 256 events: 0
+  C (i) against q + 1/d: mismatches 256 (must be > 0)
+  NB nb pairs 1920, nonzero 0
+  MD md pairs 11136, nonzero 0
+  P listed sets 62: smallest K(1_S, 1_S) = 179/116640000 = 1.534636e-06 ; <= 0: 0
+  AS REQUIRED: True
+nb form, q = 2716/2925 (CHSH 4q = 10864/2925 = 3.714188034):
+  S symmetric: True
+  I (i) mismatches over 256 events: 0
+  C (i) against q + 1/d: mismatches 256 (must be > 0)
+  NB nb pairs 1920, nonzero 0
+  MD md pairs 11136, nonzero 9216
+  P listed sets 156: smallest K(1_S, 1_S) = 49/91260000 = 5.369275e-07 ; <= 0: 0
+  AS REQUIRED: True
+md_above form, q = 89/100 (CHSH 4q = 89/25 = 3.560000000):
+  S symmetric: True
+  I (i) mismatches over 256 events: 0
+  C (i) against q + 1/d: mismatches 256 (must be > 0)
+  NB nb pairs 1920, nonzero 0
+  MD md pairs 11136, nonzero 0
+  AS REQUIRED: True
+nb_above form, q = 302/325 (CHSH 4q = 1208/325 = 3.716923077):
+  S symmetric: True
+  I (i) mismatches over 256 events: 0
+  C (i) against q + 1/d: mismatches 256 (must be > 0)
+  NB nb pairs 1920, nonzero 0
+  MD md pairs 11136, nonzero 9216
+  AS REQUIRED: True
+ALL AS REQUIRED: True

@@ -1,0 +1,53 @@
+one-copy relabellings: 128 ; fixing PR_q: 16
+FILE md2_identity.json (mid n=2): 8 sets, 22 pairs, weights sum 1
+  G  |G| = 512 equals the file's group_size: True ; coordinate rule against literal images: 0 of 512 differ
+  K4 one sign of one relabelling changed: 32 of 512 rows differ (must be > 0)
+  S  sets spanned and weights > 0: True
+  E  every stored pair is equal or a middle pair: True
+  I  non-zero entries (left side minus right side): 0
+  P  p(q) = (10095 , -10670 , -767) / 33400 ; equals the file's poly: True
+     bracket 0.889265399011 .. 0.889265399011 ; p(lower) > 0: True ; p(upper) < 0: True ; p(1) < 0: True ; roots in (upper, 1]: 0
+     p(-1) > 0: True ; p(0) > 0: True ; square-free: True ; roots in (-1, 1]: 1
+     CHSH bound, 4 q* rounded UP to six decimals: 3.557062 ; p(bound / 4) < 0 and p((bound - 1e-6) / 4) > 0: True
+  K1 first weight + 1/1000: non-zero entries 417 ; poly equal True (one must fail): control FAILS AS IT MUST
+  K2 first set with point 0 flipped: spanned check False: control FAILS AS IT MUST
+  K3 one pair replaced by a pair outside the pair set: pair check False: control FAILS AS IT MUST
+  RESULT mid n=2: VERIFIED, controls fail as they must ; 0 s
+FILE nb2_identity.json (nb n=2): 14 sets, no pairs, weights sum 1
+  G  |G| = 512 equals the file's group_size: True ; coordinate rule against literal images: 0 of 512 differ
+  K4 one sign of one relabelling changed: 32 of 512 rows differ (must be > 0)
+  S  sets spanned and weights > 0: True
+  I  non-zero entries (incompatible pairs of Chat): 0
+  P  p(q) = (36205 , -29026 , -10731) / 114056 ; equals the file's poly: True
+     bracket 0.928561943623 .. 0.928561945623 ; p(lower) > 0: True ; p(upper) < 0: True ; p(1) < 0: True ; roots in (upper, 1]: 0
+     p(-1) > 0: True ; p(0) > 0: True ; square-free: True ; roots in (-1, 1]: 1
+     CHSH bound, 4 q* rounded UP to six decimals: 3.714248 ; p(bound / 4) < 0 and p((bound - 1e-6) / 4) > 0: True
+  K1 first weight + 1/1000: non-zero entries 104 ; poly equal False (one must fail): control FAILS AS IT MUST
+  K2 first set with point 0 flipped: spanned check False: control FAILS AS IT MUST
+  RESULT nb n=2: VERIFIED, controls fail as they must ; 0 s
+FILE nb3_identity.json (nb n=3): 52 sets, no pairs, weights sum 1
+  G  |G| = 24576 equals the file's group_size: True ; coordinate rule against literal images: 0 of 2004 differ
+  S  sets spanned and weights > 0: True
+  I  non-zero entries (incompatible pairs of Chat): 0
+  P  p(q) = (2351053159071871077686801982049014636449375 , -3431837917709644660416391347786614566302463 , 849776516761027142900911510680338585088011 , 4158282976537872104632373815378310956019) / 15275175164039289288079876071150582313729248 ; equals the file's poly: True
+     bracket 0.875822370638 .. 0.875822370638 ; p(lower) > 0: True ; p(upper) < 0: True ; p(1) < 0: True ; roots in (upper, 1]: 0
+     p(-1) > 0: True ; p(0) > 0: True ; square-free: True ; roots in (-1, 1]: 1
+     CHSH bound, 4 q* rounded UP to six decimals: 3.503290 ; p(bound / 4) < 0 and p((bound - 1e-6) / 4) > 0: True
+  K1 first weight + 1/1000: non-zero entries 12084 ; poly equal False (one must fail): control FAILS AS IT MUST
+  K2 first set with point 0 flipped: spanned check False: control FAILS AS IT MUST
+  RESULT nb n=3: VERIFIED, controls fail as they must ; 20 s
+FILE md3_identity.json (mid n=3): 17 sets, 75 pairs, weights sum 1
+  G  |G| = 24576 equals the file's group_size: True ; coordinate rule against literal images: 0 of 2004 differ
+  S  sets spanned and weights > 0: True
+  E  every stored pair is equal or a middle pair: True
+  I  non-zero entries (left side minus right side): 0
+  P  p(q) = (38697502892257 , -61791414341581 , 12836987423915 , 6350127834254) / 208851239501608 ; equals the file's poly: True
+     bracket 0.825813027280 .. 0.825813027280 ; p(lower) > 0: True ; p(upper) < 0: True ; p(1) < 0: True ; roots in (upper, 1]: 0
+     p(-1) > 0: True ; p(0) > 0: True ; square-free: True ; roots in (-1, 1]: 1
+     CHSH bound, 4 q* rounded UP to six decimals: 3.303253 ; p(bound / 4) < 0 and p((bound - 1e-6) / 4) > 0: True
+  K1 first weight + 1/1000: non-zero entries 35821 ; poly equal True (one must fail): control FAILS AS IT MUST
+  K2 first set with point 0 flipped: spanned check False: control FAILS AS IT MUST
+  K3 one pair replaced by a pair outside the pair set: pair check False: control FAILS AS IT MUST
+  RESULT mid n=3: VERIFIED, controls fail as they must ; 54 s
+AS STATED BEFORE THE RUN: True
+DONE-VERIFY

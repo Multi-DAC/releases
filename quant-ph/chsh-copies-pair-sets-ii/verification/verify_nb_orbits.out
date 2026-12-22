@@ -1,0 +1,24 @@
+O  one copy: 128 relabellings, 16 fix PR_q ; orbit matrices: 6 on compatible pairs, 2 on incompatible pairs
+
+== nb2_identity.json : nb, n = 2, 14 sets
+S  every set spanned, weights positive with sum 1: True
+I  multisets with an incompatible member: 15 ; nonzero sums: 0 ; the others: 21
+P  equals the file's polynomial: True ; square-free: True ; roots in (-1, 1]: 1 ; bound 3.714248 with exact signs: True
+K  controls: K1 nonzero sums 4 ; K2 spanned after a flip: False ; K3 nonzero sums without copy permutations 26 ; fail as they must: True
+=> VERIFIED : CHSH <= 3.714248 (0 s)
+
+== nb3_identity.json : nb, n = 3, 52 sets
+S  every set spanned, weights positive with sum 1: True
+I  multisets with an incompatible member: 64 ; nonzero sums: 0 ; the others: 56
+P  equals the file's polynomial: True ; square-free: True ; roots in (-1, 1]: 1 ; bound 3.503290 with exact signs: True
+K  controls: K1 nonzero sums 32 ; K2 spanned after a flip: False ; K3 nonzero sums without copy permutations 294 ; fail as they must: True
+=> VERIFIED : CHSH <= 3.503290 (0 s)
+
+== nb4_identity.json : nb, n = 4, 154 sets
+S  every set spanned, weights positive with sum 1: True
+I  multisets with an incompatible member: 204 ; nonzero sums: 0 ; the others: 126
+P  equals the file's polynomial: True ; square-free: True ; roots in (-1, 1]: 1 ; bound 3.343951 with exact signs: True
+K  controls: K1 nonzero sums 144 ; K2 spanned after a flip: False ; K3 nonzero sums without copy permutations 2798 ; fail as they must: True
+=> VERIFIED : CHSH <= 3.343951 (13 s)
+
+ALL VERIFIED: True
