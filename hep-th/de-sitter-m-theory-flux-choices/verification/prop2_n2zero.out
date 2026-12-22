@@ -1,0 +1,7 @@
+START 2026-12-22 00:25:33 cmd: python prop2_n2zero.py
+A1 d/d d_y : 0
+A1 d/dlnX, d/dlnY : 0 0
+A1 n2=0: (1+dw^2) 4N2 = (1+dw^2)^2 l^2 dy^2 : 0
+A2 n2=0 : tried 1358359, feasible 0, max |P3|/l 0.5000 (claim <=1/2), max (1+dw^2)n2/(l^2 dx^2/4D) 0.2500 (claim <=1/4)
+A2 control, n2 free: tried 1358743, feasible 218830
+DONE exit=0 2026-12-22 00:25:35 total=2s

@@ -1,0 +1,7 @@
+START 2026-12-22 00:26:14 cmd: python list_minima.py smallest
+published sector: n1=n2=2/3, |g_eff|=79966, allowed sign [1] ([1] has +)
+n1=202/3 n2=2/3 g_eff=-64466: V/M4^4 = 6.145e-39 (linear estimate 6.649e-39), |Cas| 8.888e-32, force left 5e-12, lowest eigenvalue/D 0.149, lengths 1.816e+06 6732 176.9 128.9 1174 107.2 192.8
+n1=162/3 n2=2/3 g_eff=-68906: V/M4^4 = 7.429e-38 (linear estimate 7.465e-38), |Cas| 7.683e-32, force left 1e-13, lowest eigenvalue/D 0.149, lengths 1.806e+06 7140 179.5 127.9 1197 104.2 194.5
+n1=22/3 n2=2/3 g_eff=+79586: V/M4^4 = 1.026e-37 (linear estimate 1.026e-37), |Cas| 8.241e-32, force left 3e-12, lowest eigenvalue/D 0.134, lengths 1.642e+06 8155 183.3 121.9 1234 92.44 194.9
+n1=314/3 n2=2/3 g_eff=-51282: V/M4^4 = 1.629e-37 (linear estimate 1.649e-37), |Cas| 2.024e-31, force left 6e-12, lowest eigenvalue/D 0.140, lengths 1.728e+06 5525 166.5 128.6 1093 112.3 185
+DONE exit=0 2026-12-22 00:26:22 total=8s

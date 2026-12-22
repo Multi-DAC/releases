@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\emergencystretch=3em
+
+\title{Flux choices in one de Sitter family of M theory: how small the vacuum energy gets%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs. How this work was done and checked is described in the README of
+the repository \texttt{Multi-DAC/releases}, where the scripts for every computed figure are filed with this paper.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+De Luca, Silverstein and Torroba recently gave an explicit candidate for a de Sitter minimum of M theory, with vacuum energy $7.0\times10^{-35}$ in four-dimensional Planck units. We keep its geometry, planes and wall bundle, vary its quantized fluxes, and ask how small the vacuum energy can be in the authors' reference potential. Three results. Without magnetic flux on the $E_8$ wall the potential has no de Sitter minimum. With it, the Casimir energy is at least $10^{-32.4}M_4^4$ at every stationary point of zero energy without shears, whatever the ratios of the seven lengths, and at least $10^{-32.6}M_4^4$ with shears as small as those of the minima we found; the reason is that the wall flux and one component of the four-form flux are both quantized. Finally we follow one branch of minima through the flux class of the published model. It has about $12\,000$ de Sitter minima, whose energies near zero are at least $4.7\times10^{-36}M_4^4$ apart at fixed other fluxes. The smallest positive energy is $6.1\times10^{-39}M_4^4$. The corrections to the reference potential, as estimated by its authors for the published fluxes, are larger than these spacings. So the list shows roughly how many minima the branch has and how dense they lie, not which one is lowest. Nothing in it comes near the observed vacuum energy, about $10^{-120}M_4^4$.
+\end{abstract}
+
+\section*{1. The family}
+The model of [1] compactifies M theory on a seven-dimensional twisted torus divided by reflections, with four OM5 planes of negative tension, one $E_8$ wall, four-form flux and the Casimir energy of the short circles. Its authors note that changing one flux by one step moves the vacuum energy by about $5\times10^{-36}M_4^4$ and through zero, and name mapping more of the landscape as a target. We do this for the fluxes, with everything else kept: twist $N=4$, the charges of the planes, and the $E_7\times SU(2)$-preserving wall bundle.
+
+We use the reference potential of [1] with the wall modulus $b$ at zero. In units of the eleven-dimensional Planck length, with $q=(2\pi)^3$ and $\kappa^2=(2\pi)^8/2$, it is a function of seven lengths $X,Y,U,V,F,W,Z$ and three shears $d_x,d_y,d_w$:
+\begin{align}
+\mathcal E={}&\tfrac14(a-\ell)^2+\tfrac14\ell^2(d_x^2+d_y^2+d_w^2)+\tfrac14\Big(\frac{qn_1}{XVWZ}-\ell d_wd_x\Big)^2+\tfrac14\Big(\frac{qn_2}{YUWZ}+\ell d_wd_y\Big)^2\notag\\
+&+\tfrac14\Big(\frac{qg}{XYFZ}-\ell d_xd_y\Big)^2+\frac{2qk^2}{3Z(XU)^2}-D,\qquad a=\frac{4F}{XY},\quad \ell=\frac{8q}{UVFZ}.\tag{1}
+\end{align}
+Here $g$ stands for the $g_{\rm eff}$ of [1], and $k$ is the number of units of wall flux; [1] has $k=1$. $D(U,V,F,W,Z,d_w)>0$ is minus the Casimir energy. It is homogeneous of degree $-11$ in the five lengths, and $X$ and $Y$ do not enter. The vacuum energy is
+\begin{equation}
+\frac{V}{M_4^4}=\kappa^2\,\frac{\mathcal E}{V_7},\qquad V_7=\frac{XYUVFWZ}{16}.\tag{2}
+\end{equation}
+
+{\bfseries Flux classes.} By [1, App.\ A.5] the fluxes come in two classes, and in both each of the coefficients $p_1,p_2,p_1',p_2',g$ of [1] moves in steps of $8$. In the class of the published model, $n_1$ and $n_2$ are odd multiples of $2/3$. In the other class they are multiples of $4/3$. So $|n_2|\ge2/3$ unless $n_2=0$.
+
+\section*{2. Without wall flux there is no de Sitter minimum}
+{\bfseries Proposition 1.} Let $k=0$ in (1), with any $n_1,n_2,g$. Every stationary point of $\mathcal E/V_7$ in the seven lengths and three shears with $\mathcal E\ge0$ has a direction in which the second derivative is negative.
+
+The method, rescaling the lengths along one well-chosen direction, is that of Bento and Montero [2], who prove such statements for Riemann-flat shapes. The shears need an extra step, a lower bound on the curvature of $D$ in $d_w$.
+
+\emph{Proof.} Let $P_1,P_2,P_3$ be the three brackets in (1) with $n_1$, $n_2$ and $g$. Put $x=a-\ell$ and
+\begin{equation*}
+S=\tfrac14\ell^2d_w^2,\quad B=\tfrac14(P_1^2+P_2^2+\ell^2d_x^2+\ell^2d_y^2),\quad G=\tfrac14P_3^2,\quad E:=\mathcal E=\tfrac14x^2+S+B+G-D .
+\end{equation*}
+\emph{The curve.} Consider
+\begin{equation*}
+(X,Y)\to\lambda^{5+s}(X,Y),\quad (U,V,F,W,Z)\to\lambda^2(U,V,F,W,Z),\quad (d_x,d_y)\to\lambda^{-3-s}(d_x,d_y),
+\end{equation*}
+with $d_w$ fixed for now. Every bracket scales as one power: $a\sim\lambda^{-8-2s}$, $\ell\sim\lambda^{-8}$, $S\sim\lambda^{-16}$, $B\sim\lambda^{-22-2s}$, $G\sim\lambda^{-28-4s}$, $D\sim\lambda^{-22}$ and $V_7\sim\lambda^{20+2s}$. The first derivative vanishes for every $s$. With $M=x^2+4S$ this and the definition of $E$ give
+\begin{equation}
+G=\tfrac14M-7E,\qquad xa=-(2B+M-26E),\qquad D=B+\tfrac12M-8E .\tag{3}
+\end{equation}
+As $G\ge0$, $0\le E\le M/28$. If $x=0$, then $2B+M=26E\le\frac{26}{28}M$, so $B=M=E=0$ and $D=0$, which is false. So $x\ne0$, and we measure in units of $x^2$:
+\begin{equation*}
+\beta=\frac B{x^2},\quad\sigma=\frac{4S}{x^2},\quad e=\frac E{x^2},\quad\mu=1+\sigma-26e,\quad A=2\beta+\mu .
+\end{equation*}
+Then $\mu>0$ and $xa=-Ax^2$. As $a>0$, this gives $x<0$, $a=A|x|$ and $\ell=(A+1)|x|$. The second derivative of $V_7(1)\,\mathcal E/V_7$ in $\ln\lambda$ is
+\begin{equation}
+(18M-2016E)+(24B+24M-816E)\,s+(2a^2+2M-64E)\,s^2 .\tag{4}
+\end{equation}
+
+\emph{Letting $d_w$ respond.} Now move $d_w$ as well, at rate $\delta$ in $\ln\lambda$. Write $S_w=\frac12\ell^2d_w$ and $B_w=\frac12\ell(d_yP_2-d_xP_1)$, so that $\partial D/\partial d_w=S_w+B_w$ by stationarity. This adds $2\delta(6S_w-2sB_w)+\delta^2\,\mathcal E_{ww}$ to (4), with $\mathcal E_{ww}=\frac12\ell^2(1+d_x^2+d_y^2)-D_{ww}$. We need an upper bound on $\mathcal E_{ww}$. In the winding sum (9) below, $d_w$ enters through factors $e^{-t(f^2+W^2j_s^2)}$ with $f=F(j+c)+Wd_wj_s$. As $\partial_f^2e^{-tf^2}\ge-2t\,e^{-tf^2}$, $D_{ww}$ is at least the derivative of $D$ in $\ln W$ at fixed $f$, which is $\partial D/\partial\ln W-d_w\,\partial D/\partial d_w$. Stationarity in $\ln W$ makes this equal to $-\frac12(P_1^2+P_2^2)-E-2S$. The shears $d_x,d_y$ cancel, and
+\begin{equation*}
+\mathcal E_{ww}\le H:=\tfrac12\ell^2+2B+2S+E .
+\end{equation*}
+Take $\delta=-6S_w/H$. The addition is then at most $-36\ell^2S/H+24\,s\,S_wB_w/H$. For the last term, stationarity in $d_x$ and $d_y$ gives
+\begin{equation*}
+B_w=-\frac{\ell d_w}2\,\frac{\ell(P_1^2+P_2^2)-2P_1P_2P_3}{\ell^2-P_3^2},\qquad 0\le-S_wB_w\le\frac{4SB}{1-|P_3|/\ell}\le8SB .
+\end{equation*}
+Here $|P_3|\le\ell/2$, because $P_3^2=(1+\sigma-28e)x^2$ and $\ell/|x|\ge1+(1+\sigma-28e)$.
+
+\emph{The inequality.} For $s\le0$ the second derivative divided by $x^2$ is therefore at most $c_0+c_1s+c_2s^2$ with
+\begin{gather*}
+c_0=18\Big[1-112e+\frac{\sigma u}N\Big],\qquad c_1=12\,[A+1-42e+\sigma(1-2\theta)],\qquad c_2=2P,\\
+u=4\beta+\sigma+2e,\qquad N=(A+1)^2+u=A^2+4A-\mu+28e,\\
+P=A^2+1+\sigma-32e,\qquad 0\le\theta\le4\beta/N .
+\end{gather*}
+The term with $\theta$ is the one with $S_wB_w$. If $c_0<0$, take $s=0$. Let $c_0\ge0$. As $u<N$, $112e\le1+\sigma$, so $A\ge\mu\ge\frac{43}{56}(1+\sigma)$ and $P>0$. From $4\beta=2(A-\mu)$, $4\mu(A-\mu)\le A^2$ and $N\ge A^2+3A$,
+\begin{equation}
+2\sigma\theta\le\frac\sigma\mu\,\frac A{A+3} .\tag{5}
+\end{equation}
+So $2\sigma\theta<\frac{56}{43}$ and $c_1/12\ge(\frac{43}{56}+1-\frac38)(1+\sigma)-\frac{56}{43}>0$. The best $s$ is negative, and the value there is $\frac{18}{P}$ times $-\Delta$, where $\Delta=(c_1/12)^2-Pc_0/18$. As $P\le N$ (indeed $N-P=4A-2-2\sigma+86e>0$),
+\begin{equation*}
+\Delta\ \ge\ 2A+\sigma(3+\sigma-26e)+e\,(112A^2-84A+60-1820e)-4\sigma\theta\,(A+1-42e) .
+\end{equation*}
+By (5) the last term is at most $2A\sigma/\mu$, and $1820e\le21.2A$. If $e\le1/26$, then $\sigma\le\mu$ and the last term is at most $2A$, and at most $0$ if $\sigma=0$; the rest is positive. If $e>1/26$, then $1+\sigma>112/26$ and $\mu>43/13$, so $2A(\sigma/\mu-1)=2A(26e-1)/\mu<15.8\,eA$, and $112A^2-121A+60>0$. In both cases $\Delta>0$. $\square$
+
+{\bfseries Remarks.} (i) For large $a^2/D$ the second derivative is $-2016\,E$ to leading order. At $E=0$ the margin comes from a higher order, $D^3/a^4$, and is small. (ii) We also solved numerically for stationary points of (1) with $k=0$ and $n_1=n_2$, treating the fluxes as continuous. At $a^2/D=1760$ the lowest eigenvalue of the Hessian, in units of $D$, is about $-5.5\times10^{-5}$ at $E=0$ and $-2.15\times10^{-3}$ at $E/D=7.3\times10^{-5}$; the other nine are above $1$. With $d_w$ held fixed the curve above would show nothing at $E=0$: its second derivative there is $+0.16$. (iii) The wall term scales as $\lambda^{-16}$, more slowly than $D$. This is what allows a minimum in [1].
+
+\section*{3. Flux quantization bounds the Casimir energy}
+{\bfseries Proposition 2.} Let $k\ge1$ be an integer and let $n_2$ be allowed by the quantization. At every stationary point of $\mathcal E/V_7$ with $\mathcal E=0$
+\begin{equation*}
+\kappa^2\frac{D}{V_7}\ \ge\ 10^{-32.4}\ \text{ if the shears are zero,}\qquad \kappa^2\frac{D}{V_7}\ \ge\ 10^{-32.6}\ \text{ if }|d_w|\le0.017.
+\end{equation*}
+
+So at the flux value where a minimum passes through zero energy, the Casimir energy has a floor that no choice of length ratios can lower.
+
+\emph{Proof for zero shears.} \emph{Shares.} Let $\hat x=x^2/4D$, and let $\hat w,\hat n_1,\hat n_2,\hat g$ be the energies of wall, $n_1$, $n_2$ and $g$ divided by $D$. The derivatives in $\ln X$ and $\ln Y$ differ only in the terms $n_1$, $w$ and $n_2$, so $\hat n_2=\hat n_1+\hat w$. The derivative along $(5,5,2,2,2,2,2)$ gives, with $\mathcal E=0$, $\hat g=\hat w+\hat x$. The sum of all shares is $1$. So
+\begin{equation}
+\hat n_2=\tfrac12(1-\hat w-2\hat x)\ge\hat w .\tag{6}
+\end{equation}
+In particular $n_2=0$ is excluded, since it would need $\hat w=0$.
+
+\emph{Size.} Let $\rho=\ell/a$. The derivative in $\ln X$ gives $xa=-2D(1+\hat w)$, and with $x^2=4\hat xD$ and (6)
+\begin{equation*}
+\rho=1-\frac xa=1+\frac{2\hat x}{1+\hat w}=\frac{2(1-\hat n_2)}{1+\hat w}.
+\end{equation*}
+As $a=4F/XY$, we have $XY=\rho F^2UVZ/2q$. The product $\hat w\hat n_2$ contains $X$ and $Y$ only as $XY$, and
+\begin{equation}
+C:=F^4U^6V^2W^2Z^5D^2=\frac{2k^2n_2^2q^5}{3\,\hat w\,\hat n_2\,\rho^2}.\tag{7}
+\end{equation}
+Since $D$ is homogeneous of degree $-11$, $C$ falls as the third power of an overall length. So (7) fixes the size of the space for given ratios, and the size is bounded above because $k\ge1$ and $|n_2|\ge2/3$.
+
+\emph{All ratios.} With $V_7=\rho F^3U^2V^2WZ^2/32q$ and (7),
+\begin{equation}
+\kappa^2\frac D{V_7}=\frac{32q\kappa^2\,C^7}{\rho\,\Phi^{13}}=\frac{32q\kappa^2}{\Phi^{13}}\Big(\frac{2k^2n_2^2q^5}3\Big)^7\frac1{(\hat w\hat n_2)^7\rho^{15}},\qquad \Phi=D\,U^{44/13}V^{16/13}F^{31/13}W^{15/13}Z^{37/13}.\tag{8}
+\end{equation}
+The last factor is at least $9^7$. For fixed $\hat n_2$ the function $\hat w^7\rho^{15}$ grows with $\hat w$ as long as $\hat w<7/8$, and by (6) $\hat w\le\hat n_2$ and $\hat w\le1-2\hat n_2$. If $\hat n_2\ge1/3$, take $\hat w=1-2\hat n_2$; then $\rho=1$ and $\hat w\hat n_2\le1/9$. If $\hat n_2\le1/3$, take $\hat w=\hat n_2=n$; the logarithmic derivative of $n^{14}(2(1-n)/(1+n))^{15}$ is $14/n-30/(1-n^2)\ge42-33.75>0$, so the largest value is again at $n=1/3$.
+
+The exponents in $\Phi$ add up to $11$, so $\Phi$ depends only on ratios, and each exceeds $1$. The winding sum for $D$ in [1] is
+\begin{equation}
+D=\frac{256\kappa^2}{2\pi^{11/2}}\sum_{j_s}\int_0^\infty\frac{dt}t\,t^{11/2}\,\vartheta_{\frac12}(tU^2)\,\vartheta_{\frac12}(tV^2)\,\vartheta_{\frac12}(tZ^2)\,\vartheta_{c_w(j_s)}(tF^2)\,e^{-tW^2j_s^2},\tag{9}
+\end{equation}
+with $\vartheta_c(y)=\sum_{j\in\mathbb Z}e^{-y(j+c)^2}$, $j_s\in\mathbb Z+\frac12$, $c_w(j_s)=c(j_s)+(Wd_w/F)j_s$ and $c(j_s)=\frac12-\frac56j_s$. Here $d_w=0$. The offset $c$ has period $6$ in $j_s$ and is never an integer. So $D$ is a sum of six integrals of five factors, one for each length. Multiply each length into its factor, $L^{a_L}=t^{-a_L/2}(tL^2)^{a_L/2}$, and use H\"older's inequality with exponents $p=(3,18,4,9,4)$ for $(U,V,F,W,Z)$, whose reciprocals add up to $1$. The measure $dt/t$ is scale invariant, so every length drops out of the norms. The norms are finite because every $a_L>1$ and every offset is nonzero. Evaluating them gives $\Phi\le8.614\times10^9$. With $k\ge1$ and $|n_2|\ge2/3$ in (8) this gives $\kappa^2D/V_7\ge10^{-32.38}$. $\square$
+
+\emph{Proof with shears.} Now let $\hat n_1$ and $\hat n_2$ stand for $\frac14(P_1^2+\ell^2d_x^2)/D$ and $\frac14(P_2^2+\ell^2d_y^2)/D$, and let $\hat\sigma=S/D$. For the derivative in $\ln X$ let $d_x$ scale as $1/X$, for that in $\ln Y$ let $d_y$ scale as $1/Y$, and in place of the direction $(5,5,2,2,2,2,2)$ take the curve of Section 2 with $s=0$, where $d_x$ and $d_y$ scale as $\lambda^{-3}$. Then these terms and $G$ scale as before. So $\hat n_2=\hat n_1+\hat w$, $\hat g=\hat w+\hat x+\hat\sigma$ and $xa=-2D(1+\hat w)$, and therefore
+\begin{equation*}
+\hat n_2=\tfrac12(1-\hat w-2\hat x-2\hat\sigma)\ge\hat w,\qquad \rho=\frac{2(1-\hat n_2-\hat\sigma)}{1+\hat w}\le\frac{2(1-\hat n_2)}{1+\hat w}.
+\end{equation*}
+Here too $n_2\ne0$. For suppose $n_2=0$. Stationarity in $d_y$ then reads $\ell(1+d_w^2)d_y=P_3d_x$, so $(1+d_w^2)\hat n_2\le(P_3/\ell)^2\,\hat n_1$. The derivative in $\ln Y$ gives $a|x|=4D(\hat n_2+\hat g)\ge P_3^2$, and $x<0$, so $\ell=a+|x|\ge2\sqrt{a|x|}\ge2|P_3|$. Hence $\hat n_2\le\frac14\hat n_1$, which contradicts $\hat n_2=\hat n_1+\hat w$.
+
+The smallest value of $(c+\ell d_wd_y)^2+\ell^2d_y^2$ over $d_y$ is $c^2/(1+d_w^2)$, so in (7) the right side becomes a lower bound after division by $1+d_w^2$. Hence (8) holds as a lower bound with the extra factor $(1+d_w^2)^{-7}$ and with $\Phi$ at the actual $d_w$, and the last factor in (8) is still at least $9^7$. For $\Phi$ we use, with $0<h<1$,
+\begin{equation*}
+\big(F(j+c)+Wd_wj_s\big)^2+W^2j_s^2\ \ge\ (1-h)F^2(j+c)^2+\big(1-(\tfrac1h-1)d_w^2\big)W^2j_s^2 .
+\end{equation*}
+So $D$ is at most its value at zero shears for slightly shorter $F$ and $W$, and
+\begin{equation*}
+\Phi\ \le\ 8.614\times10^9\,(1-h)^{-31/26}\big(1-(\tfrac1h-1)d_w^2\big)^{-15/26}.
+\end{equation*}
+For $|d_w|\le0.017$ and $h=0.0119$ this is at most $8.87\times10^9$, and (8) gives $\kappa^2D/V_7\ge10^{-32.55}$. $\square$
+
+In the list below $|d_w|<0.017$ throughout, so the second bound covers every crossing on it. The bounds are close to optimal for the ratios: the largest $\Phi$ we found numerically is $8.349\times10^9$ without shears, and $8.7\times10^9$ for $|Wd_w/F|\le0.0027$, the range on the list.
+
+Both integers matter: (8) contains them as $(k^2n_2^2)^7$, and the wall flux forces $n_2\ne0$. Relaxing one is what would make $V$ small. If $k$ is treated as continuous and lowered from $1$ to $0.1$, the solution of [1] at $V=0$ persists, with $\hat w$ staying at $0.333$, and $|{\rm Cas}|/M_4^4$ falls from $10^{-31.1}$ to $10^{-45.1}$, as $k^{14}$.
+
+{\bfseries Windings around the long circles.} Like [1], (1) leaves out images that wind around $x$ and $y$. They add to $D$. We have a bound for $y$ only. Using straight-line distances as in [1], for $n_2=2/3$, $|d_w|\le0.017$ and any $d_x,d_y$, the $y$ windings add at most the fraction
+\begin{equation*}
+\frac{1.28\times10^3}{FY^2}+\frac{8.7\times10^2}{FV^2}
+\end{equation*}
+of $D$. An image that winds $n\ne0$ times around $y$ is also displaced along two other circles. Along $F$ the displacement is $4n$ times the position on the circle $x$. Averaged over that position, the sum over the windings of $F$ is $\sqrt{\pi/(tF^2)}$, whatever the offset. Along $V$ the offset becomes $\frac12-n\big(\frac12-\frac YVd_y\big)$, which without shear is an integer for odd $n$. So the factor of $V$ can only be bounded by $\vartheta_c(y)\le\vartheta_0(y)=1+(\vartheta_0(y)-1)$. The two parts give the two terms, by H\"older as above with four equal exponents and, in the second, $\vartheta_0(y)-1\le0.7855/y$ for the factor of $Y$. On the list below the bound lies between $4.4\times10^{-5}$ and $9.9\times10^{-4}$. The true fractions are far smaller: about $5\times10^{-12}$ at the published solution.
+
+\section*{4. The minima}
+For given $n_1,n_2,k$ the minimum energy rises with $|g|$. We solved for the value $g_0$ at which it is zero, by Newton's method in the ten variables of (1) and $g$ together, followed from the published solution in steps of $n_1$. The allowed $g$ next to $g_0$ then give the energies near zero. As a control, the four energies printed in [1] are reproduced: $7.02\times10^{-35}$ at $g=79968$ (coefficient, $g_{\rm eff}=79966$), a rise of $4.55\times10^{-36}$ to $79976$, and $-1.15\times10^{-36}$ and $4.42\times10^{-36}$ at $79856$ and $79864$.
+
+In the class of the published model, with $k=1$ and $n_2=2/3$, solutions with $V=0$ exist for $201$ values of $n_1$, from $2/3$ to $802/3$. Along them $g_0$ falls from $79856$ to $2776$. Above each $g_0$ de Sitter minima exist up to a largest $g$, where they merge with the barrier. Adding up these ranges, interpolated from five values of $n_1$ in one calculation and from fifteen in an independent one, gives about $12\,000$ de Sitter minima, both signs of $g$ counted. At each crossing neighbouring energies differ by at least $4.7\times10^{-36}$ per step of $8$ in $g$. The smallest positive energies are:
+
+\begin{center}
+\begin{tabular}{rrrrr}
+$n_1$ & $n_2$ & $g_{\rm eff}$ & $V/M_4^4$ & $|{\rm Cas}|/M_4^4$\\\hline
+$202/3$ & $2/3$ & $-64466$ & $6.145\times10^{-39}$ & $8.89\times10^{-32}$\\
+$162/3$ & $2/3$ & $-68906$ & $7.429\times10^{-38}$ & $7.68\times10^{-32}$\\
+$22/3$ & $2/3$ & $79586$ & $1.026\times10^{-37}$ & $8.24\times10^{-32}$\\
+$314/3$ & $2/3$ & $-51282$ & $1.629\times10^{-37}$ & $2.02\times10^{-31}$
+\end{tabular}
+\end{center}
+
+All are minima in the eleven variables including $b$. Changing the signs of $n_1$, $g$ and $d_x$ together is a symmetry of (1), so each energy occurs more than once. If the offsets of $g_0$ from the allowed values were random, the expected smallest energy would be $3.5\times10^{-38}$. So $6.1\times10^{-39}$ is mild luck and not a structure.
+
+Other choices do worse, in line with Proposition 2. The smallest positive energies are $1.1\times10^{-32}$ in the other flux class with $n_2=4/3$, $1.0\times10^{-33}$ for $k=2$ (where we have not shown that the wall is stable), and $1.2\times10^{-30}$ for $n_2=2$ in the published class.
+
+\section*{5. What the list does and does not say}
+{\bfseries Corrections.} The authors of [1] estimate that the corrections change the energy by at most $279$ parts per million of $|{\rm Cas}|$ near the published solution. We take this size for the other fluxes too, which is an assumption. One step of $8$ in $g$ is worth about $66$ to $192$ parts per million on the list. So the true energies near zero are shifted by up to a few steps, by amounts that differ between minima. The sector with $n_1=202/3$ is therefore not predicted to be the lowest, and $6.1\times10^{-39}$ is not a prediction for any vacuum. What a smooth shift leaves unchanged is the density of energies near zero, about one per $3.5\times10^{-38}M_4^4$. The number of minima can change: there are about $30$ at each of the $402$ crossings, counting both signs of $g$, and up to four steps can move through zero. By the density, a vacuum energy near the observed one would take some $10^{82}$ times more minima than the branch has.
+
+{\bfseries Scope.} We keep $N=4$, the plane charges, the wall bundle and the period $p_3'=20/3$ of [1]. Its other allowed values, $20/3+8m_3$, are equivalent to this one or to $44/3$. For $44/3$ the offsets $c(j_s)$ change, the same H\"older step gives $\Phi\le2.76\times10^9$, and by (8) the Casimir energy is at least $10^{-26}M_4^4$ without shears. The largest $\Phi$ we find numerically, $2.24\times10^9$, would give $10^{-24.8}M_4^4$. There is one branch of solutions in the list. From $18$ converged random starts out of $128$, and $15$ out of $64$ in an independent run, none reached a different minimum; this is not a proof that there is none. Proposition 2 needs $|d_w|\le0.017$; for larger $|d_w|$ the proof gives a weaker bound. Nothing here addresses the decay of these vacua, and we have not checked the assumptions of [1] beyond its reference potential.
+
+\section*{References}
+\begin{enumerate}
+\item{} G. B. De Luca, E. Silverstein and G. Torroba, A Frontier de Sitter model in M theory, arXiv:2612.30255.
+\item{} B. V. Bento and M. Montero, de Sitter no-go's for Riemann-flat manifolds and a link to semidefinite optimisation, arXiv:2510.18945.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,9 @@
+START 2026-12-22 00:25:33 cmd: python vref.py
+D at the paper lengths 2.578930e-17 (paper: D*=2.58348e-17)
+g=79968: V/M4^4 = 7.0188e-35  (paper 7.02e-35) steps 3, |G| 9e-12, lowest eig/D 0.11
+   lengths 1.68236e+06 8276.37 185.307 122.617 1243.52 93.2368 196.492 shears [ 8.83046625e-08  9.94630635e-06 -6.03952678e-04] |Cas|/M4^4 6.9594e-32
+g=79976: V/M4^4 = 7.4736e-35  (paper 7.02e-35+4.55e-36=7.475e-35) steps 3, |G| 6e-12, lowest eig/D 0.109
+g=79856: V/M4^4 = -1.1509e-36  (paper -1.15e-36) steps 5, |G| 2e-13, lowest eig/D 0.133
+g=79864: V/M4^4 = 4.4228e-36  (paper +4.42e-36) steps 3, |G| 2e-12, lowest eig/D 0.132
+V=0 at g_eff = 79855.6432 ; 7.9 s
+DONE exit=0 2026-12-22 00:25:42 total=9s

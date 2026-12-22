@@ -1,0 +1,20 @@
+START 2026-12-22 00:28:30 cmd: python -B signs.py 2
+(G) 40 random fields, N_s 1..4, m in (0.1,1.9): largest relative error with R^-1 4.4e-11; with R in place of R^-1 (control) smallest error for N_s>2 1.8e-02
+N_s 2 m 1.4 L 7 signs (-1, 1), 2 fields: (11) error max 6.9e-13; unsigned (control) error median 1.4e-01
+N_s 2 m 1.4 L 7 signs (1, 1), 2 fields: (11) error max 5.8e-13; unsigned (control) error median 2.8e-14
+N_s 2 m 1.4 L 7 signs (-1, -1), 1 fields: (11) error max 4.5e-15; unsigned (control) error median 3.2e-15
+N_s 2 m 1.4 L 7 signs (1, -1), 1 fields: (11) error max 4.0e-15; unsigned (control) error median 6.7e-02
+N_s 2 m 1.7 L 8 signs (1, 1), 3 fields: (11) error max 1.4e-12; unsigned (control) error median 1.8e-14
+N_s 2 m 1.7 L 8 signs (1, -1), 3 fields: (11) error max 4.8e-13; unsigned (control) error median 1.9e-01
+N_s 3 m 1.4 L 10 signs (1, 1, -1), 1 fields: (11) error max 1.5e-13; unsigned (control) error median 4.8e-01
+N_s 3 m 1.4 L 10 signs (-1, 1, 1), 1 fields: (11) error max 1.0e-13; unsigned (control) error median 2.1e-01
+N_s 3 m 1.4 L 10 signs (1, -1, 1), 1 fields: (11) error max 7.8e-13; unsigned (control) error median 2.0e-01
+N_s 3 m 1.4 L 10 signs (-1, -1, -1), 1 fields: (11) error max 7.8e-14; unsigned (control) error median 6.5e-14
+N_s 3 m 1.4 L 10 signs (-1, 1, -1), 2 fields: (11) error max 1.2e-12; unsigned (control) error median 2.1e-01
+N_s 3 m 1.6 L 11 signs (-1, 1, 1), 2 fields: (11) error max 3.6e-12; unsigned (control) error median 1.7e-01
+N_s 3 m 1.6 L 11 signs (-1, 1, -1), 1 fields: (11) error max 3.0e-13; unsigned (control) error median 2.2e-01
+N_s 3 m 1.6 L 11 signs (1, -1, -1), 1 fields: (11) error max 1.9e-12; unsigned (control) error median 1.5e-01
+N_s 3 m 1.6 L 11 signs (-1, -1, 1), 1 fields: (11) error max 1.8e-13; unsigned (control) error median 1.4e-01
+N_s 3 m 1.6 L 11 signs (1, 1, -1), 1 fields: (11) error max 3.6e-14; unsigned (control) error median 1.2e-01
+N_s 2 m 0.7 L 7 signs (1, 1), 6 fields: (11) error max 2.8e-14; unsigned (control) error median 5.1e-15
+DONE exit=0 2026-12-22 00:28:42 total=12s

@@ -1,0 +1,12 @@
+START 2026-12-22 00:25:33 cmd: python prop1_curve.py
+a     scales as lam^(-2*s - 8): True
+l     scales as lam^(-8): True
+l dx  scales as lam^(-s - 11): True
+l dy  scales as lam^(-s - 11): True
+l dw  scales as lam^(-8): True
+P1    scales as lam^(-s - 11): True
+P2    scales as lam^(-s - 11): True
+P3    scales as lam^(-2*s - 14): True
+G = -7*E + M/4 ; D = B - 8*E + M/2 ; x a = -2*B + 26*E - M
+c0 - (18M-2016E) = 0 ; c1 - (24B+24M-816E) = 0 ; c2 - (2a^2+2M-64E) = 0
+DONE exit=0 2026-12-22 00:25:34 total=1s

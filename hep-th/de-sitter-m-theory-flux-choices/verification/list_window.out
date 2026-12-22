@@ -1,0 +1,8 @@
+START 2026-12-22 00:26:14 cmd: python list_minima.py window
+n1=0.67: de Sitter minima for |g_eff| from 79855.6 to 80203.8, 87.0 allowed values, both classes; highest V/M4^4 1.73e-34
+n1=67.33: de Sitter minima for |g_eff| from 64466.0 to 64823.6, 89.4 allowed values, both classes; highest V/M4^4 1.87e-34
+n1=134.00: de Sitter minima for |g_eff| from 40943.2 to 41213.8, 67.7 allowed values, both classes; highest V/M4^4 1.03e-33
+n1=200.67: de Sitter minima for |g_eff| from 19433.8 to 19582.9, 37.3 allowed values, both classes; highest V/M4^4 5.03e-32
+n1=254.00: de Sitter minima for |g_eff| from 5375.5 to 5416.2, 10.2 allowed values, both classes; highest V/M4^4 1.44e-28
+interpolated and summed over the 201 values of n1: 12009 minima, 29.9 for each of the 402 crossings
+DONE exit=0 2026-12-22 00:26:54 total=40s

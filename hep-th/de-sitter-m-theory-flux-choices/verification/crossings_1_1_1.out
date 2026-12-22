@@ -1,0 +1,14 @@
+START 2026-12-22 00:25:33 cmd: python crossings.py 1 1 1
+CONTROL lean grid against full grid: V=0 at g_eff 79855.64323 and 79855.64325
+n2=0.667 wall 1 coset 1: |g_eff| mod 8 in [2, 6]; 201 values of n1, stops: n1=268.67: step 4e-01 lowest eig -0.059 g 2372.0 (39 s)
+   n1   0.67  g0 79855.6432  |Cas|/M4^4 1e-31.077  dV per 8 in g 5.596e-36  lowest eig/D 0.133
+   n1  38.00  g0 73732.0242  |Cas|/M4^4 1e-31.142  dV per 8 in g 4.769e-36  lowest eig/D 0.147
+   n1  75.33  g0 61697.4812  |Cas|/M4^4 1e-30.996  dV per 8 in g 6.792e-36  lowest eig/D 0.148
+   n1 112.67  g0 48434.5146  |Cas|/M4^4 1e-30.584  dV per 8 in g 1.853e-35  lowest eig/D 0.138
+   n1 150.00  g0 35477.1651  |Cas|/M4^4 1e-29.904  dV per 8 in g 9.628e-35  lowest eig/D 0.12
+   n1 187.33  g0 23441.4813  |Cas|/M4^4 1e-28.870  dV per 8 in g 1.168e-33  lowest eig/D 0.0971
+   n1 224.67  g0 12670.2630  |Cas|/M4^4 1e-27.172  dV per 8 in g 6.805e-32  lowest eig/D 0.0661
+   n1 262.00  g0 3695.8915  |Cas|/M4^4 1e-22.997  dV per 8 in g 1.453e-27  lowest eig/D 0.0205
+   n1 267.33  g0 2775.6227  |Cas|/M4^4 1e-21.169  dV per 8 in g 1.303e-25  lowest eig/D 0.00915
+   smallest positive energies (linear in g): [('6.65e-39', 'n1=67.33', '|g_eff|=64466'), ('7.46e-38', 'n1=54.00', '|g_eff|=68906'), ('1.03e-37', 'n1=7.33', '|g_eff|=79586'), ('1.65e-37', 'n1=104.67', '|g_eff|=51282')]
+DONE exit=0 2026-12-22 00:26:14 total=41s

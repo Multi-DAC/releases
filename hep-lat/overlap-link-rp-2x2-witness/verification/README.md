@@ -28,6 +28,11 @@ Section 2 of the paper. What they share is that definition and the design of the
 
 Both runs here reproduce, digit for digit, the enclosures the two programs gave in their earlier recorded runs.
 
+## The Lean proof (Theorem 1 and Proposition 2)
+
+`lean/`, added on 22 December 2026, is a Lean 4 project with a README of its own. It does not use the two programs
+above. Its `tie.py` reads `certify_2x2_iv.py` to compare the two kernels, entry by entry.
+
 ## Floating-point checks (Section 4 and cross-checks)
 
 - `fd_table.py`: the Hankel structure, f(d) for d = 1..7, the 4 x 4 Gram matrices, and the positive control with

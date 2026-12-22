@@ -1,0 +1,9 @@
+START 2026-12-22 00:28:30 cmd: python -B paper_check.py
+(5) worst rel err 4.5e-13; Step 2: 94 fields with det X<0, largest |det D| 3.0e-14; symmetry 3.9e-14; only the holonomy matters 2.3e-14
+(8) 8.1e-16; (6) 4.3e-16; f = max over Phi 8.3e-15
+Corollary 2: violations 0 ; L_0 from (4) at m = {np.float64(0.1): 20, np.float64(0.3): 8, np.float64(0.5): 5, np.float64(0.7): 4, np.float64(1.0): 3, np.float64(1.3): 4, np.float64(1.5): 4, np.float64(1.9): 20}
+free field: det D = 0 at Phi = pi only (24 angles, L=3,4, three masses)
+a_n [1.0, np.float64(1.7071067812), np.float64(3.2586324025), np.float64(6.4383077674), np.float64(12.8174713975), np.float64(25.4816251155), np.float64(50.4923164728)]
+(9) 496 rings: worst rel err 3.3e-13
+2N choose N >= 2^N; 4N choose 2N >= (2N choose N)^2: True
+DONE exit=0 2026-12-22 00:28:32 total=3s

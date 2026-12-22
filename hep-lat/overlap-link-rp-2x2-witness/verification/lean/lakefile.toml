@@ -1,0 +1,27 @@
+name = "overlapWitness"
+version = "0.1.0"
+defaultTargets = ["Theorem"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Violation"
+globs = ["Check", "Det", "Floor", "InvSqrt", "Kernel", "Mean", "Num", "Op", "Period", "Point", "Roots", "Sound", "Symm", "Trig", "Twist", "Violation"]
+
+[[lean_lib]]
+name = "Theorem"
+globs = ["Lattice", "Gauge", "Haar", "Bounds", "Null", "Limit", "Peak", "Positive", "Theorem"]
+
+[[lean_lib]]
+name = "Points"
+srcDir = "points"
+globs = ["P00_0", "P00_1", "P00_2", "P00_3", "P00_4", "P01_0", "P01_1", "P01_2", "P01_3", "P01_4"]

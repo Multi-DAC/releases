@@ -1,0 +1,271 @@
+START 2026-12-22 00:28:30 cmd: bash run_paths.sh
+== follow.py 2 0.7 8 1
+Ns 2 m 0.70 L 8: start |T|^2 16.00, lifted angles equal to 2e-15, constraint 7e-14 (0 s)
+  direction +1: OK, turned 258.4 deg in 49 points, smallest |T|^2 on the path 16.000 (must be > 2), tr(T1^T T0) -4.93 (1 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 4.8e-03
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.7e-12
+== follow.py 2 1.3 8 2
+Ns 2 m 1.30 L 8: start |T|^2 146.30, lifted angles equal to 3e-13, constraint 3e-12 (0 s)
+  direction +1: stopped, turned 91.2 deg in 38 points, smallest |T|^2 on the path 3.032 (must be > 2), tr(T1^T T0) -1.95 (2 s)
+  direction -1: stopped, turned -38.9 deg in 232 points, smallest |T|^2 on the path 2.009 (must be > 2), tr(T1^T T0) -0.46 (7 s)
+== follow.py 2 0.4 9 3
+Ns 2 m 0.40 L 9: start |T|^2 174.63, lifted angles equal to 6e-15, constraint 2e-13 (0 s)
+  direction +1: stopped, turned 0.3 deg in 5409 points, smallest |T|^2 on the path 136.666 (must be > 2), tr(T1^T T0) 168.15 (60 s)
+  direction -1: stopped, turned -2.2 deg in 3382 points, smallest |T|^2 on the path 137.389 (must be > 2), tr(T1^T T0) 158.23 (95 s)
+== follow.py 3 0.7 12 1
+Ns 3 m 0.70 L 12: start |T|^2 140.47, lifted angles equal to 6e-13, constraint 9e-12 (0 s)
+  direction +1: stopped, turned 54.8 deg in 1612 points, smallest |T|^2 on the path 23.527 (must be > 2), tr(T1^T T0) 70.24 (60 s)
+  direction -1: OK, turned -181.0 deg in 37 points, smallest |T|^2 on the path 3.946 (must be > 2), tr(T1^T T0) -16.90 (61 s)
+  index of the pair over 1500 crossing links: (array([-3]), array([1500])) smallest |eig| 3.3e-04
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.3e-12
+== follow.py 3 1.0 12 2
+Ns 3 m 1.00 L 12: start |T|^2 54.51, lifted angles equal to 1e-13, constraint 2e-11 (1 s)
+  direction +1: stopped, turned 12.8 deg in 123 points, smallest |T|^2 on the path 3.259 (must be > 2), tr(T1^T T0) 81.56 (12 s)
+  direction -1: stopped, turned -19.6 deg in 17 points, smallest |T|^2 on the path 54.505 (must be > 2), tr(T1^T T0) 458.52 (14 s)
+== follow.py 3 1.5 12 3
+Ns 3 m 1.50 L 12: start |T|^2 16.00, lifted angles equal to 5e-14, constraint 3e-13 (6 s)
+  direction +1: stopped, turned 109.2 deg in 83 points, smallest |T|^2 on the path 2.032 (must be > 2), tr(T1^T T0) 2.86 (11 s)
+  direction -1: stopped, turned -44.3 deg in 21 points, smallest |T|^2 on the path 3.419 (must be > 2), tr(T1^T T0) 1.30 (13 s)
+== follow.py 4 0.7 16 1
+Ns 4 m 0.70 L 16: start |T|^2 16.00, lifted angles equal to 5e-13, constraint 2e-12 (13 s)
+  direction +1: OK, turned 177.1 deg in 113 points, smallest |T|^2 on the path 4.595 (must be > 2), tr(T1^T T0) -16.31 (22 s)
+  index of the pair over 1500 crossing links: (array([4]), array([1500])) smallest |eig| 1.2e-04
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.9e-11
+== follow.py 2 1.3 12 1
+Ns 2 m 1.30 L 12: start |T|^2 16.00, lifted angles equal to 5e-13, constraint 4e-12 (0 s)
+  direction +1: stopped, turned 57.8 deg in 96 points, smallest |T|^2 on the path 2.801 (must be > 2), tr(T1^T T0) 20.99 (6 s)
+  direction -1: OK, turned -187.6 deg in 16 points, smallest |T|^2 on the path 3.027 (must be > 2), tr(T1^T T0) -252.66 (7 s)
+  index of the pair over 1500 crossing links: (array([0]), array([1500])) smallest |eig| 7.9e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 5.2e-12
+== follow.py 2 1.3 16 2
+Ns 2 m 1.30 L 16: start |T|^2 134.49, lifted angles equal to 1e-12, constraint 7e-11 (1 s)
+  direction +1: OK, turned 177.4 deg in 6 points, smallest |T|^2 on the path 21.350 (must be > 2), tr(T1^T T0) -7.39 (1 s)
+  index of the pair over 1500 crossing links: (array([1]), array([1500])) smallest |eig| 8.6e-07
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.3e-11
+== follow.py 2 1.0 12 3
+Ns 2 m 1.00 L 12: start |T|^2 6.35, lifted angles equal to 2e-10, constraint 2e-10 (2 s)
+  direction +1: stopped, turned 106.0 deg in 21 points, smallest |T|^2 on the path 2.427 (must be > 2), tr(T1^T T0) 21.19 (3 s)
+  direction -1: stopped, turned -101.8 deg in 253 points, smallest |T|^2 on the path 2.745 (must be > 2), tr(T1^T T0) 25.57 (14 s)
+== follow.py 2 1.6 14 4
+Ns 2 m 1.60 L 14: start |T|^2 16.00, lifted angles equal to 1e-13, constraint 1e-12 (1 s)
+  direction +1: stopped, turned 16.6 deg in 26 points, smallest |T|^2 on the path 16.000 (must be > 2), tr(T1^T T0) 104.74 (3 s)
+  direction -1: OK, turned -179.5 deg in 40 points, smallest |T|^2 on the path 2.540 (must be > 2), tr(T1^T T0) -8.31 (4 s)
+  index of the pair over 1500 crossing links: (array([-2]), array([1500])) smallest |eig| 1.0e-04
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.0e-11
+== follow.py 2 0.4 14 5
+Ns 2 m 0.40 L 14: start |T|^2 141.12, lifted angles equal to 5e-14, constraint 1e-12 (0 s)
+  direction +1: OK, turned 177.2 deg in 55 points, smallest |T|^2 on the path 3.802 (must be > 2), tr(T1^T T0) -14.51 (2 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 1.5e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 6.2e-12
+== follow.py 3 1.3 20 6
+Ns 3 m 1.30 L 20: start |T|^2 43.95, lifted angles equal to 2e-12, constraint 2e-11 (2 s)
+  direction +1: OK, turned 176.6 deg in 25 points, smallest |T|^2 on the path 2.475 (must be > 2), tr(T1^T T0) -10.54 (7 s)
+  index of the pair over 1500 crossing links: (array([3]), array([1500])) smallest |eig| 5.4e-06
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.8e-10
+== follow.py 3 1.0 20 7
+Ns 3 m 1.00 L 20: start |T|^2 24.54, lifted angles equal to 2e-10, constraint 8e-10 (20 s)
+  direction +1: stopped, turned -0.1 deg in 11 points, smallest |T|^2 on the path 24.520 (must be > 2), tr(T1^T T0) 24.53 (23 s)
+  direction -1: stopped, turned -0.2 deg in 11 points, smallest |T|^2 on the path 23.878 (must be > 2), tr(T1^T T0) 24.23 (27 s)
+== follow.py 2 1.3 20 8
+Ns 2 m 1.30 L 20: start |T|^2 72.58, lifted angles equal to 1e-11, constraint 1e-09 (2 s)
+  direction +1: stopped, turned 0.1 deg in 7 points, smallest |T|^2 on the path 72.231 (must be > 2), tr(T1^T T0) 72.40 (4 s)
+  direction -1: stopped, turned -1.2 deg in 2 points, smallest |T|^2 on the path 72.575 (must be > 2), tr(T1^T T0) 76.36 (6 s)
+== follow.py 2 1.0 16 9
+Ns 2 m 1.00 L 16: start |T|^2 9.11, lifted angles equal to 6e-11, constraint 3e-10 (4 s)
+  direction +1: stopped, turned 102.6 deg in 20 points, smallest |T|^2 on the path 2.284 (must be > 2), tr(T1^T T0) 21.46 (7 s)
+  direction -1: stopped, turned -74.0 deg in 173 points, smallest |T|^2 on the path 2.201 (must be > 2), tr(T1^T T0) 271.26 (19 s)
+== follow.py 2 0.4 20 10
+Ns 2 m 0.40 L 20: start |T|^2 478.13, lifted angles equal to 2e-15, constraint 5e-12 (1 s)
+  direction +1: OK, turned 181.1 deg in 82 points, smallest |T|^2 on the path 3.417 (must be > 2), tr(T1^T T0) -375.81 (7 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 6.8e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.1e-10
+== follow_guarded.py 2 1.3 12 1
+Ns 2 m 1.30 L 12: start |T|^2 16.00, lifted angles equal to 5e-13, constraint 4e-12 (0 s)
+  direction +1: stopped, turned 63.4 deg in 22 points, smallest |T|^2 on the path 16.000 (must be > 2), tr(T1^T T0) 498.00 (2 s)
+  direction -1: stopped, turned -187.4 deg in 98 points, smallest |T|^2 on the path 3.027 (must be > 2), tr(T1^T T0) 422.99 (6 s)
+== follow_guarded.py 2 1.3 14 2
+Ns 2 m 1.30 L 14: start |T|^2 16.01, lifted angles equal to 1e-14, constraint 4e-13 (2 s)
+  direction +1: stopped, turned 90.3 deg in 28 points, smallest |T|^2 on the path 16.010 (must be > 2), tr(T1^T T0) -12.90 (4 s)
+  direction -1: stopped, turned -99.9 deg in 115 points, smallest |T|^2 on the path 16.010 (must be > 2), tr(T1^T T0) -25.51 (11 s)
+== follow_guarded.py 2 1.3 16 3
+Ns 2 m 1.30 L 16: start |T|^2 16.00, lifted angles equal to 1e-13, constraint 6e-13 (3 s)
+  direction +1: stopped, turned 199.3 deg in 74 points, smallest |T|^2 on the path 4.338 (must be > 2), tr(T1^T T0) 1404.44 (8 s)
+  direction -1: stopped, turned -72.9 deg in 620 points, smallest |T|^2 on the path 4.914 (must be > 2), tr(T1^T T0) 30.36 (49 s)
+== follow_guarded.py 2 1.0 12 4
+Ns 2 m 1.00 L 12: start |T|^2 17.21, lifted angles equal to 4e-13, constraint 5e-12 (0 s)
+  direction +1: stopped, turned 52.2 deg in 789 points, smallest |T|^2 on the path 17.205 (must be > 2), tr(T1^T T0) 16.77 (28 s)
+  direction -1: stopped, turned -83.3 deg in 58 points, smallest |T|^2 on the path 15.749 (must be > 2), tr(T1^T T0) 2.88 (31 s)
+== follow_guarded.py 2 1.0 14 5
+Ns 2 m 1.00 L 14: start |T|^2 16.01, lifted angles equal to 5e-13, constraint 4e-12 (3 s)
+  direction +1: OK, turned 203.2 deg in 61 points, smallest |T|^2 on the path 2.239 (must be > 2), tr(T1^T T0) -4.36 (5 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 7.5e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 3.2e-12
+== follow_guarded.py 2 1.2 14 6
+Ns 2 m 1.20 L 14: start |T|^2 12.20, lifted angles equal to 2e-12, constraint 9e-12 (1 s)
+  direction +1: stopped, turned 187.7 deg in 33 points, smallest |T|^2 on the path 3.815 (must be > 2), tr(T1^T T0) 2093.45 (3 s)
+  direction -1: stopped, turned -52.2 deg in 45 points, smallest |T|^2 on the path 12.204 (must be > 2), tr(T1^T T0) 45.82 (7 s)
+== follow_guarded.py 2 1.5 12 7
+Ns 2 m 1.50 L 12: start |T|^2 16.00, lifted angles equal to 2e-12, constraint 7e-12 (0 s)
+  direction +1: stopped, turned 23.8 deg in 61 points, smallest |T|^2 on the path 16.000 (must be > 2), tr(T1^T T0) 46.14 (3 s)
+  direction -1: stopped, turned -79.5 deg in 31 points, smallest |T|^2 on the path 3.467 (must be > 2), tr(T1^T T0) 8.86 (5 s)
+== follow_guarded.py 3 1.6 18 8
+Ns 3 m 1.60 L 18: start |T|^2 8.12, lifted angles equal to 2e-13, constraint 1e-13 (1 s)
+  direction +1: stopped, turned 99.2 deg in 28 points, smallest |T|^2 on the path 3.687 (must be > 2), tr(T1^T T0) -1.19 (5 s)
+  direction -1: stopped, turned -201.3 deg in 57 points, smallest |T|^2 on the path 3.090 (must be > 2), tr(T1^T T0) 6.96 (14 s)
+== follow_guarded.py 3 1.3 18 9
+no start found
+== follow_guarded.py 2 1.8 14 10
+Ns 2 m 1.80 L 14: start |T|^2 9.91, lifted angles equal to 1e-12, constraint 2e-12 (0 s)
+  direction +1: stopped, turned 15.3 deg in 39 points, smallest |T|^2 on the path 3.374 (must be > 2), tr(T1^T T0) 10.36 (2 s)
+  direction -1: stopped, turned -7.3 deg in 129 points, smallest |T|^2 on the path 9.912 (must be > 2), tr(T1^T T0) 14.72 (9 s)
+== follow_guarded.py 3 1.5 16 11
+Ns 3 m 1.50 L 16: start |T|^2 16.00, lifted angles equal to 3e-13, constraint 1e-12 (20 s)
+  direction +1: stopped, turned 119.5 deg in 56 points, smallest |T|^2 on the path 2.068 (must be > 2), tr(T1^T T0) -16.51 (28 s)
+  direction -1: stopped, turned -131.9 deg in 28 points, smallest |T|^2 on the path 6.224 (must be > 2), tr(T1^T T0) -11.20 (33 s)
+== follow_guarded.py 2 1.1 14 12
+Ns 2 m 1.10 L 14: start |T|^2 8.73, lifted angles equal to 9e-13, constraint 4e-12 (0 s)
+  direction +1: OK, turned 177.7 deg in 15 points, smallest |T|^2 on the path 3.915 (must be > 2), tr(T1^T T0) -32.81 (1 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 7.5e-06
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.9e-11
+== follow_guarded.py 2 3.3 8 1
+Ns 2 m 3.30 L 8: start |T|^2 16.00, lifted angles equal to 3e-15, constraint 5e-14 (0 s)
+  direction +1: stopped, turned 60.1 deg in 2130 points, smallest |T|^2 on the path 12.552 (must be > 2), tr(T1^T T0) 10.28 (28 s)
+  direction -1: OK, turned -179.0 deg in 78 points, smallest |T|^2 on the path 5.218 (must be > 2), tr(T1^T T0) -8.95 (29 s)
+  index of the pair over 1500 crossing links: (array([-2]), array([1500])) smallest |eig| 1.6e-02
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.5e-12
+== follow_guarded.py 2 3.6 14 2
+Ns 2 m 3.60 L 14: start |T|^2 106.29, lifted angles equal to 2e-14, constraint 3e-13 (0 s)
+  direction +1: OK, turned 176.4 deg in 338 points, smallest |T|^2 on the path 68.959 (must be > 2), tr(T1^T T0) -156.11 (17 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 1.3e-03
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.3e-12
+== follow_guarded.py 3 3.3 12 3
+Ns 3 m 3.30 L 12: start |T|^2 16.00, lifted angles equal to 1e-14, constraint 1e-13 (0 s)
+  direction +1: OK, turned 180.7 deg in 98 points, smallest |T|^2 on the path 6.735 (must be > 2), tr(T1^T T0) -18.22 (3 s)
+  index of the pair over 1500 crossing links: (array([3]), array([1500])) smallest |eig| 3.0e-03
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 3.6e-12
+== follow_guarded.py 3 3.2 15 4
+Ns 3 m 3.20 L 15: start |T|^2 7.37, lifted angles equal to 7e-13, constraint 7e-13 (2 s)
+  direction +1: OK, turned 220.7 deg in 122 points, smallest |T|^2 on the path 3.698 (must be > 2), tr(T1^T T0) -3.08 (9 s)
+  index of the pair over 1500 crossing links: (array([3]), array([1500])) smallest |eig| 6.3e-06
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.6e-11
+== follow_guarded.py 2 2.4 14 5
+Ns 2 m 2.40 L 14: start |T|^2 50.31, lifted angles equal to 4e-11, constraint 2e-10 (0 s)
+  direction +1: stopped, turned 191.1 deg in 43 points, smallest |T|^2 on the path 7.119 (must be > 2), tr(T1^T T0) 58.77 (3 s)
+  direction -1: stopped, turned 0.7 deg in 2 points, smallest |T|^2 on the path 48.428 (must be > 2), tr(T1^T T0) 49.35 (4 s)
+== follow_guarded.py 3 3.4 12 6
+Ns 3 m 3.40 L 12: start |T|^2 226.22, lifted angles equal to 2e-13, constraint 3e-12 (0 s)
+  direction +1: OK, turned 176.8 deg in 352 points, smallest |T|^2 on the path 3.933 (must be > 2), tr(T1^T T0) -31.73 (11 s)
+  index of the pair over 1500 crossing links: (array([3]), array([1500])) smallest |eig| 1.0e-03
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 8.2e-12
+== follow_guarded.py 2 2.9 14 7
+Ns 2 m 2.90 L 14: start |T|^2 34.15, lifted angles equal to 3e-14, constraint 8e-13 (1 s)
+  direction +1: stopped, turned 54.9 deg in 47 points, smallest |T|^2 on the path 34.151 (must be > 2), tr(T1^T T0) 802.58 (4 s)
+  direction -1: stopped, turned -240.3 deg in 67 points, smallest |T|^2 on the path 3.064 (must be > 2), tr(T1^T T0) 624.96 (8 s)
+== follow_guarded.py 3 3.1 14 8
+Ns 3 m 3.10 L 14: start |T|^2 8.48, lifted angles equal to 5e-13, constraint 2e-12 (1 s)
+  direction +1: OK, turned 189.2 deg in 220 points, smallest |T|^2 on the path 2.725 (must be > 2), tr(T1^T T0) -10.41 (13 s)
+  index of the pair over 1500 crossing links: (array([3]), array([1500])) smallest |eig| 5.2e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.3e-10
+== follow.py 2 0.7 8 2
+Ns 2 m 0.70 L 8: start |T|^2 16.00, lifted angles equal to 3e-14, constraint 1e-13 (0 s)
+  direction +1: stopped, turned 188.0 deg in 6745 points, smallest |T|^2 on the path 2.208 (must be > 2), tr(T1^T T0) -1.38 (60 s)
+  direction -1: OK, turned -179.0 deg in 66 points, smallest |T|^2 on the path 8.580 (must be > 2), tr(T1^T T0) -14.90 (61 s)
+  index of the pair over 1500 crossing links: (array([-2]), array([1500])) smallest |eig| 6.1e-03
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 4.9e-12
+== follow.py 2 1.3 8 3
+Ns 2 m 1.30 L 8: start |T|^2 16.00, lifted angles equal to 2e-14, constraint 1e-13 (0 s)
+  direction +1: stopped, turned 84.2 deg in 26 points, smallest |T|^2 on the path 3.013 (must be > 2), tr(T1^T T0) -1.68 (1 s)
+  direction -1: stopped, turned -48.7 deg in 75 points, smallest |T|^2 on the path 9.607 (must be > 2), tr(T1^T T0) -10.56 (2 s)
+== follow.py 2 0.4 9 4
+Ns 2 m 0.40 L 9: start |T|^2 15.99, lifted angles equal to 3e-14, constraint 4e-14 (0 s)
+  direction +1: stopped, turned 71.5 deg in 5866 points, smallest |T|^2 on the path 15.991 (must be > 2), tr(T1^T T0) 47.20 (60 s)
+  direction -1: stopped, turned -84.9 deg in 3389 points, smallest |T|^2 on the path 15.247 (must be > 2), tr(T1^T T0) 15.84 (95 s)
+== follow.py 3 0.7 12 5
+Ns 3 m 0.70 L 12: start |T|^2 16.00, lifted angles equal to 1e-13, constraint 1e-12 (0 s)
+  direction +1: OK, turned 177.2 deg in 433 points, smallest |T|^2 on the path 3.209 (must be > 2), tr(T1^T T0) -26.99 (13 s)
+  index of the pair over 1500 crossing links: (array([3]), array([1500])) smallest |eig| 2.0e-03
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 2.3e-12
+== follow.py 3 1.0 12 6
+Ns 3 m 1.00 L 12: start |T|^2 45.74, lifted angles equal to 4e-12, constraint 1e-11 (5 s)
+  direction +1: stopped, turned 113.4 deg in 692 points, smallest |T|^2 on the path 35.694 (must be > 2), tr(T1^T T0) -555.08 (57 s)
+  direction -1: stopped, turned -82.8 deg in 50 points, smallest |T|^2 on the path 17.862 (must be > 2), tr(T1^T T0) 10.74 (61 s)
+== follow.py 3 1.5 12 7
+Ns 3 m 1.50 L 12: start |T|^2 16.00, lifted angles equal to 4e-14, constraint 3e-13 (0 s)
+  direction +1: OK, turned 178.5 deg in 40 points, smallest |T|^2 on the path 2.978 (must be > 2), tr(T1^T T0) -6.64 (2 s)
+  index of the pair over 1500 crossing links: (array([3]), array([1500])) smallest |eig| 2.0e-06
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.2e-09
+== follow.py 4 0.7 16 8
+Ns 4 m 0.70 L 16: start |T|^2 51.21, lifted angles equal to 2e-14, constraint 2e-13 (0 s)
+  direction +1: stopped, turned 122.2 deg in 575 points, smallest |T|^2 on the path 23.020 (must be > 2), tr(T1^T T0) -27.98 (60 s)
+  direction -1: OK, turned -250.3 deg in 291 points, smallest |T|^2 on the path 15.846 (must be > 2), tr(T1^T T0) -3.47 (86 s)
+  index of the pair over 1500 crossing links: (array([-4]), array([1500])) smallest |eig| 3.3e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.5e-12
+== follow.py 2 1.3 12 11
+Ns 2 m 1.30 L 12: start |T|^2 113.95, lifted angles equal to 1e-14, constraint 5e-13 (0 s)
+  direction +1: OK, turned -204.9 deg in 65 points, smallest |T|^2 on the path 37.209 (must be > 2), tr(T1^T T0) -28.52 (2 s)
+  index of the pair over 1500 crossing links: (array([0]), array([1500])) smallest |eig| 4.8e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 3.6e-10
+== follow.py 2 1.3 16 12
+Ns 2 m 1.30 L 16: start |T|^2 16.00, lifted angles equal to 3e-12, constraint 3e-12 (1 s)
+  direction +1: stopped, turned 189.0 deg in 58 points, smallest |T|^2 on the path 2.331 (must be > 2), tr(T1^T T0) 24.00 (5 s)
+  direction -1: stopped, turned -135.4 deg in 83 points, smallest |T|^2 on the path 5.071 (must be > 2), tr(T1^T T0) -0.63 (10 s)
+== follow.py 2 1.0 12 13
+Ns 2 m 1.00 L 12: start |T|^2 23.15, lifted angles equal to 3e-12, constraint 7e-12 (1 s)
+  direction +1: OK, turned 247.6 deg in 38 points, smallest |T|^2 on the path 2.200 (must be > 2), tr(T1^T T0) -16.18 (1 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 1.0e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 5.0e-11
+== follow.py 2 1.6 14 14
+Ns 2 m 1.60 L 14: start |T|^2 95.83, lifted angles equal to 2e-11, constraint 1e-10 (1 s)
+  direction +1: stopped, turned 2.3 deg in 20 points, smallest |T|^2 on the path 95.829 (must be > 2), tr(T1^T T0) 188.00 (2 s)
+  direction -1: stopped, turned 2.0 deg in 8 points, smallest |T|^2 on the path 31.264 (must be > 2), tr(T1^T T0) 54.72 (3 s)
+== follow.py 2 0.4 14 15
+Ns 2 m 0.40 L 14: start |T|^2 39.07, lifted angles equal to 2e-14, constraint 3e-13 (0 s)
+  direction +1: stopped, turned 169.2 deg in 2617 points, smallest |T|^2 on the path 7.097 (must be > 2), tr(T1^T T0) -114.63 (60 s)
+  direction -1: stopped, turned -78.3 deg in 1678 points, smallest |T|^2 on the path 19.424 (must be > 2), tr(T1^T T0) 12.40 (95 s)
+== follow.py 3 1.3 20 16
+Ns 3 m 1.30 L 20: start |T|^2 11.88, lifted angles equal to 2e-12, constraint 7e-12 (13 s)
+  direction +1: OK, turned 200.6 deg in 16 points, smallest |T|^2 on the path 4.635 (must be > 2), tr(T1^T T0) -61.26 (15 s)
+  index of the pair over 1500 crossing links: (array([1]), array([1500])) smallest |eig| 3.7e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 8.4e-12
+== follow.py 3 1.0 20 17
+no start found
+== follow.py 2 1.3 20 18
+Ns 2 m 1.30 L 20: start |T|^2 239.48, lifted angles equal to 2e-12, constraint 9e-10 (0 s)
+  direction +1: stopped, turned 3.9 deg in 19 points, smallest |T|^2 on the path 82.462 (must be > 2), tr(T1^T T0) 148.63 (4 s)
+  direction -1: stopped, turned -74.2 deg in 26 points, smallest |T|^2 on the path 28.492 (must be > 2), tr(T1^T T0) 38.69 (9 s)
+== follow.py 2 1.0 16 19
+Ns 2 m 1.00 L 16: start |T|^2 791.05, lifted angles equal to 1e-14, constraint 4e-11 (0 s)
+  direction +1: stopped, turned 48.2 deg in 21 points, smallest |T|^2 on the path 662.651 (must be > 2), tr(T1^T T0) 38027.50 (3 s)
+  direction -1: stopped, turned -178.5 deg in 55 points, smallest |T|^2 on the path 3.829 (must be > 2), tr(T1^T T0) 27.70 (8 s)
+== follow.py 2 0.4 20 20
+Ns 2 m 0.40 L 20: start |T|^2 124.94, lifted angles equal to 1e-13, constraint 1e-12 (1 s)
+  direction +1: OK, turned 176.6 deg in 144 points, smallest |T|^2 on the path 58.988 (must be > 2), tr(T1^T T0) -1373.64 (15 s)
+  index of the pair over 1500 crossing links: (array([2]), array([1500])) smallest |eig| 5.5e-05
+  diagonal along the path: index values [0] ; |det X| / prod_x formula - 1: largest 1.2e-10
+== wallcheck.py
+free_2_0.4_14_5.npy points 55 zeros of b crossed: 0 []
+free_2_0.4_20_10.npy points 82 zeros of b crossed: 0 []
+free_2_0.4_20_20.npy points 144 zeros of b crossed: 0 []
+free_2_0.7_8_1.npy points 49 zeros of b crossed: 0 []
+free_2_0.7_8_2.npy points 66 zeros of b crossed: 0 []
+free_2_1.3_12_1.npy points 16 zeros of b crossed: 2 [(14, 1, 1), (14, 11, 1)]
+free_2_1.3_12_11.npy points 65 zeros of b crossed: 4 [(15, 11, 1), (31, 1, 1), (31, 10, 1), (63, 10, 1)]
+free_2_1.3_16_2.npy points 6 zeros of b crossed: 1 [(3, 6, 1)]
+free_2_1.6_14_4.npy points 40 zeros of b crossed: 0 []
+free_2_1_12_13.npy points 38 zeros of b crossed: 0 []
+free_3_0.7_12_1.npy points 37 zeros of b crossed: 0 []
+free_3_0.7_12_5.npy points 433 zeros of b crossed: 0 []
+free_3_1.3_20_16.npy points 16 zeros of b crossed: 4 [(5, 7, 1), (8, 19, 1), (14, 7, 1), (14, 16, 1)]
+free_3_1.3_20_6.npy points 25 zeros of b crossed: 2 [(22, 8, 1), (22, 19, 1)]
+free_3_1.5_12_7.npy points 40 zeros of b crossed: 0 []
+free_4_0.7_16_1.npy points 113 zeros of b crossed: 0 []
+free_4_0.7_16_8.npy points 291 zeros of b crossed: 0 []
+guarded_2_1.1_14_12.npy points 15 zeros of b crossed: 0 []
+guarded_2_1_14_5.npy points 61 zeros of b crossed: 0 []
+guarded_2_3.3_8_1.npy points 78 zeros of b crossed: 0 []
+guarded_2_3.6_14_2.npy points 338 zeros of b crossed: 0 []
+guarded_3_3.1_14_8.npy points 220 zeros of b crossed: 0 []
+guarded_3_3.2_15_4.npy points 122 zeros of b crossed: 0 []
+guarded_3_3.3_12_3.npy points 98 zeros of b crossed: 0 []
+guarded_3_3.4_12_6.npy points 352 zeros of b crossed: 0 []
+DONE exit=0 2026-12-22 00:34:52 total=382s

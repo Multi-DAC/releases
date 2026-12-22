@@ -1,0 +1,4 @@
+START 2026-12-22 00:28:30 cmd: python -B gram_limit.py
+3 64 limit, 5 fields: lowest normalised eigenvalue -0.3158451899269518
+3 128 limit, 5 fields: lowest normalised eigenvalue -0.31584518992695054
+DONE exit=0 2026-12-22 00:28:32 total=2s

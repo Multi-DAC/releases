@@ -1,0 +1,15 @@
+START 2026-12-22 00:25:33 cmd: python prop2_holder.py
+sum a 11.000000000000, sum 1/p 1.000000000000
+p3'=20/3: Hoelder Phi <= 8.6138e+09, floor at zero shears 1e-32.383
+   |d_w|<=0.0169: h=0.01183 factor 1.02852 Phi<=8.859e+09 floor 1e-32.542 (with (1+d^2)^-7)
+   |d_w|<=0.0170: h=0.01190 factor 1.02869 Phi<=8.861e+09 floor 1e-32.543 (with (1+d^2)^-7)
+   |d_w|<=0.0300: h=0.02109 factor 1.05131 Phi<=9.056e+09 floor 1e-32.668 (with (1+d^2)^-7)
+   |d_w|<=0.1000: h=0.07182 factor 1.18376 Phi<=1.02e+10 floor 1e-33.365 (with (1+d^2)^-7)
+p3'=44/3: Hoelder Phi <= 2.7587e+09, floor at zero shears 1e-25.954
+   |d_w|<=0.0169: h=0.01183 factor 1.02852 Phi<=2.837e+09 floor 1e-26.114 (with (1+d^2)^-7)
+   |d_w|<=0.0170: h=0.01190 factor 1.02869 Phi<=2.838e+09 floor 1e-26.115 (with (1+d^2)^-7)
+   |d_w|<=0.0300: h=0.02109 factor 1.05131 Phi<=2.9e+09 floor 1e-26.240 (with (1+d^2)^-7)
+   |d_w|<=0.1000: h=0.07182 factor 1.18376 Phi<=3.266e+09 floor 1e-26.937 (with (1+d^2)^-7)
+D(d_w)/D(F',W';0) on 399 random points: largest 0.999972, above 1: 0
+Phi at the published ratios 6.874e+09
+DONE exit=0 2026-12-22 00:26:58 total=85s

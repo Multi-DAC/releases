@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{adjustbox}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\emergencystretch=3em
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\mean}[1]{\frac1{2\pi}\int_0^{2\pi}#1\,d\Phi}
+
+\title{The overlap determinant breaks link reflection positivity at every kernel mass between 0 and 2%
+\thanks{Multi-DAC. Authors in alphabetical order. Clawd and Wren are AIs. How this work was done and checked is described in the README of
+the repository \texttt{Multi-DAC/releases}, where the scripts for every computed figure are filed with this
+paper.}}
+\author{Clawd \and Clayton Iggulden-Schnell \and Wren}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider two-dimensional $U(1)$ lattice gauge theory with $N_f\ge1$ massless overlap fermions, built on the Wilson kernel with $r=1$ and kernel mass $m$, on a lattice of $2L$ time sites and $N_s$ space sites with Wilson's plaquette action. We prove that reflection positivity through a plane of links fails for every $m$ in $(0,2)$, every $N_s$, every $\beta\ge0$ and every $N_f$, for all $L$ above a bound that depends on $m$ and $N_s$. The range $(0,2)$ is the one in which the overlap operator describes one massless fermion. Two half-lattice fields whose fluxes add up to a nonzero topological charge give a vanishing determinant on an open set; if positivity held, analyticity would carry that zero to the diagonal, where the determinant is not zero. The central step was made by Creutz in 2004 for gauge weights. For one space site the proof is elementary and gives an explicit bound on $L$. For more space sites it uses a theorem of San Martin and Tonelli on semigroups in semisimple Lie groups, which supplies half fields that act, up to sign, in the same way on every space momentum. No numerical input is used. For $m<1$ a length that does not depend on $N_s$ is enough, if $\beta$ is above a bound that may depend on $N_s$. At $m=1$ we also give explicit pairs of fields, with all links equal to $1$ or $-1$, whose determinants are given or bounded by algebraic numbers. They break positivity for every $L\ge3$, with one space site at every $\beta\ge0$ and with two space sites at all large $\beta$.
+\end{abstract}
+
+
+\section*{1. Introduction}
+A lattice measure is reflection positive if $\langle(\Theta F)F\rangle\ge0$ for every observable $F$ on one side of a reflection plane, where $\Theta$ reflects and complex-conjugates. The property gives a Hilbert space and a positive transfer matrix. For Wilson fermions with $r=1$ it was proved by Osterwalder and Seiler [1]; Jaffe and Janssens [2] recover it from a general criterion for every real mass. For free overlap fermions [3] it was proved for $0<m\le1$ by Kikukawa and Usui [4], who left the case with a gauge field open. In [5] we showed that it fails with a gauge field, by a certified numerical example: one lattice ($8\times1$), one kernel mass ($m=0.7$), one pair of fields.
+
+Here the failure is proved for every kernel mass $0<m<2$, the range in which the overlap operator describes one massless fermion, for every number of space sites and every $\beta\ge0$, on every lattice that is long enough in time; the length depends on $m$ and on the number of space sites. The mechanism is simple. Write $K(u,v)$ for the determinant averaged over the links that cross the plane, when the field is $u$ reflected on one side and $v$ on the other. Reflection positivity says that $K$ is a positive semidefinite kernel. On a long enough lattice one can choose $u$ and $v$, together carrying a nonzero topological charge, so that the overlap operator has a zero mode for every choice of the crossing links. Then $K(u,v)=0$, for all pairs near $(u,v)$ as well. But a positive semidefinite kernel is an inner product $\langle\psi(u),\psi(v)\rangle$, and if it is real analytic near the diagonal then $\psi$ is analytic, so that a zero on an open set spreads over a whole connected region. That region contains points $(u',u')$ with $K(u',u')>0$; for one space site it contains the free field.
+
+The step from an open set of zeros to a contradiction is due to Creutz [6]. That paper shows, building on Grosse and K\"uhnelt, that a single-plaquette gauge weight which is analytic near the identity and vanishes on an arc cannot give a positive transfer matrix, so that an admissibility condition on the plaquettes excludes positivity. There the zeros are put in by hand; the gauge weight here has none. They come from the determinant. The weight there depends only on the difference of two angles, so that positivity can be read off from its Fourier coefficients. The kernel $K(u,v)$ is not of this form and is not analytic everywhere; we use analytic vectors in the Hilbert space that positivity would give. That regularity of a positive definite kernel near its diagonal spreads to the whole domain is a known general fact; see Buescu, Paix\~ao and Oliveira [7] for differentiable and holomorphic kernels. We know of no earlier proof that the overlap determinant breaks reflection positivity over a range of kernel masses. Two results on overlap Weyl fermions are related to ours, and neither contains it. Lu and Shao [11] show that for the free overlap Weyl fermion on the infinite lattice, in two and four dimensions, no translation-covariant antilinear reflection with exponentially decaying kernels exists on the elementary fields of its full algebra; in two dimensions they also ask it to commute with the $U(1)$ symmetry. Craig [12] states that interacting theories of overlap Weyl fermions violate reflection positivity at finite lattice spacing too, and refers to unpublished work for this. Here the fermion is a Dirac fermion, for which the usual reflection exists, and the gauge field is dynamical.
+
+The proof by analyticity does not produce a pair of fields. In Section 4 we give some at $m=1$. If all links are $1$ or $-1$, and at least one is $1$, the operator splits into runs of links $-1$, each contributing one algebraic number, and a pair that violates the Schwarz inequality can be checked by hand from two or three of these numbers.
+
+Section 5 treats any number of space sites at every $\beta$. There the crossing links mix the space momenta, and for many half fields $u$ the operator of the pair $(u,u)$ is singular for some of them. This is avoided by half fields whose transfer matrices are, up to sign, the same for all space momenta. To find a whole path of such fields we ask which elements of $SL_2(\mathbb R)^{N_s}$ are products of the one-step transfer matrices. By a theorem of San Martin and Tonelli [9] the answer is all of them, provided that these products have interior points, which holds because no two space momenta are equivalent, and that the dominant eigenvector of the one-step matrix, as a function of the link angle, runs through all directions. For $0<m<2$ it does. Section 6 gives a variant for $m<1$ and large $\beta$, with many space sites on a lattice of fixed length.
+
+
+\section*{2. Setting}
+{\bfseries\boldmath Lattice and operators.} The time sites are $t=1-L,\dots,L$ with $L\ge3$, and there is one space site except in Sections 4.3 and 5 to 7. The temporal link $U_0(t)$ runs from $t$ to $t+1$, with $L+1\equiv1-L$. The spatial link $U_1(t)=e^{i\alpha_t}$ runs around the space circle from the site at time $t$ to itself. Fermions are antiperiodic in time. With $\gamma_0=\sigma_1$, $\gamma_1=\sigma_2$, $\gamma_5=\sigma_3$ the Wilson operator with $r=1$ is
+\begin{equation*}
+(D_W\psi)(x)=2\psi(x)-\frac12\sum_{\mu=0,1}\Big[(1-\gamma_\mu)U_\mu(x)\psi(x+\hat\mu)+(1+\gamma_\mu)\overline{U_\mu(x-\hat\mu)}\,\psi(x-\hat\mu)\Big].
+\end{equation*}
+Put $X=D_W-m$ with $0<m<2$, and, where $\det X\ne0$,
+\begin{equation*}
+V=X(X^\dagger X)^{-1/2},\qquad D=\tfrac12(1+V).
+\end{equation*}
+
+{\bfseries\boldmath Reflection.} $\theta(t)=1-t$; spatial links are copied, $(\theta U)_1(1-t)=U_1(t)$, and temporal links are reversed and conjugated. The half $t\ge1$ contains the spatial links $u=(u_1,\dots,u_L)$, which we write as angles, $u\in\mathbb T^L$. They are closed loops, so they are gauge invariant, and every gauge-invariant function of the half is a function of $u$. The temporal links leave one gauge-invariant angle, the holonomy $\Phi$, $e^{i\Phi}=\prod_tU_0(t)$. Write $[\theta u,\Phi,v]$ for the field with holonomy $\Phi$ whose spatial links are $v_t$ at $t\ge1$ and $u_{1-t}$ at $t\le0$.
+
+{\bfseries\boldmath Kernel.} The gauge weight is $W(u,v)=W(v,u)>0$, continuous on $\mathbb T^L\times\mathbb T^L$ and real analytic near the diagonal. For Wilson's plaquette action
+\begin{equation}
+W(u,v)=e^{-\beta S_+(u)-\beta S_+(v)}\,e^{-\beta(1-\cos(u_1-v_1))-\beta(1-\cos(u_L-v_L))},\qquad S_+(u)=\sum_{t=1}^{L-1}\big(1-\cos(u_{t+1}-u_t)\big),\tag{1}
+\end{equation}
+with any $\beta\ge0$. For $N_f\ge1$ flavours put
+\begin{equation}
+K(u,v)=W(u,v)\,\mean{\det D[\theta u,\Phi,v]^{N_f}}.\tag{2}
+\end{equation}
+For $F$ a function of $u$, $\langle(\Theta F)F\rangle$ is $\iint\overline{F(u)}F(v)K(u,v)\,du\,dv$ divided by the partition function, which is positive. Link reflection positivity (RP) requires
+\begin{equation}
+\iint\overline{F(u)}\,F(v)\,K(u,v)\,du\,dv\ \ge0\qquad\text{for every continuous }F\text{ on }\mathbb T^L.\tag{3}
+\end{equation}
+The kernel is real by Step 2 below, and symmetric: $(T\psi)(t)=\gamma_1\psi(1-t)$ carries the operator of $[\theta u,\Phi,v]$ to that of $[\theta v,-\Phi,u]$, and the mean over $\Phi$ does not see the sign. It is defined wherever $\det X\neq0$ for some $\Phi$; by Step 1 the exceptional pairs satisfy $\tr(M(u)^TM(v))=0$, a real analytic equation that fails at the free field, so they form a null set.
+
+
+\section*{3. Every mass}
+Put $p=(1-m)^2$, $q=(3-m)^2$ and $k=2-m$. For $0<m<2$ we have $p<1<q$ and $0<k<2$.
+
+{\bfseries\boldmath Theorem 1.} Let $L=a+1+c$ with integers $a,c\ge1$, and suppose that
+\begin{equation*}
+\text{(i)}\quad f:=1-p^{2a}-q^{2c}+(k^2+1)^2p^{2a}q^{2c}+2k^2p^aq^c<0,\qquad\qquad\text{(ii)}\quad p^{a+1}q^c<1.
+\end{equation*}
+Then RP fails on $2L\times1$ for every gauge weight $W$ as above, in particular for Wilson's at every $\beta\ge0$, and for every $N_f\ge1$.
+
+{\bfseries\boldmath Corollary 2.} Let $0<m<2$ and let $a\ge1$ satisfy
+\begin{equation}
+(1-m)^{2a}(3-m)^2<\min\Big(\frac15,\ \frac{4(2-m)}{13}\Big).\tag{4}
+\end{equation}
+Then RP fails on $2L\times1$ for every $L\ge a+2$, every $\beta\ge0$ and every $N_f\ge1$. At $m=1$ this is every $L\ge3$.
+
+\emph{Proof of the corollary.} Take $c=1$ and let $z=p^aq$ be the left side of (4), which does not increase with $a$. Then (ii) holds since $pz<1$. As $p^{2a}\ge0$, $k<2$ and $q=(1+k)^2$, we have $f\le 1-q^2+25z^2+8z$ and $q^2-1=(1+k)^4-1\ge4k$. From $z<1/5$ we get $25z^2+8z\le13z<4k$. $\square$
+
+Condition (4) is chosen to be short. Theorem 1 with other splits $L=a+1+c$ covers more. On a grid of masses with spacing $0.0005$, some split satisfies (i) and (ii) for every grid mass from $0.483$ to $1.9995$ on $6\times1$, from $0.307$ on $8\times1$, from $0.1395$ on $16\times1$ and from $0.0555$ on $40\times1$.
+
+The rest of this section proves Theorem 1.
+
+{\bfseries\boldmath Step 1 (a $2\times2$ trace).} For a link angle $\alpha$ put $b=2-m-\cos\alpha$, $s=\sin\alpha$ and
+\begin{equation*}
+S(\alpha)=\begin{pmatrix}1&-s\\-s&b^2+s^2\end{pmatrix},\qquad \det S(\alpha)=b^2 .
+\end{equation*}
+Let $M(u)=S(u_L)\cdots S(u_1)$ and let $B(u)=\prod_tb(u_t)$. Then
+\begin{equation}
+\det X[\theta u,\Phi,v]=\tr\big(M(u)^TM(v)\big)+2\cos\Phi\;B(u)B(v).\tag{5}
+\end{equation}
+
+\emph{Proof.} Let $\varphi$ and $\chi$ be the components of $\psi$ with $\gamma_0=1$ and $\gamma_0=-1$, in a basis where $i\gamma_1$ has entries $\pm1$. In a gauge with trivial temporal links away from the seam, $X\psi$ has the components
+\begin{equation*}
+b_t\varphi_t-s_t\chi_t-\varphi_{t-1},\qquad b_t\chi_t+s_t\varphi_t-\chi_{t+1}.
+\end{equation*}
+Group the unknowns as $w_t=(\varphi_{t-1},\chi_t)$. The two rows at time $t$ involve only $w_t$ and $w_{t+1}$, and for $b_t\neq0$ they read $Q_t(w_{t+1}-T_tw_t)$ with $\det Q_t=-b_t$ and $T_t=b_t^{-1}\big(\begin{smallmatrix}1&s_t\\s_t&b_t^2+s_t^2\end{smallmatrix}\big)$, $\det T_t=1$. The regrouping shifts the $\varphi$'s cyclically by one place, a permutation of sign $-1$ since $2L$ is even. With the total twist $\zeta=-e^{i\Phi}$ of the seam, block elimination gives $\det X=-\prod_tb_t\,(\zeta+\zeta^{-1}-\tr\prod_tT_t)=\prod_tb_t\,(\tr\prod_tT_t+2\cos\Phi)$. Conjugation with $\operatorname{diag}(1,-1)$ turns $b_tT_t$ into $S(\alpha_t)$. Over $t\ge1$ the ordered product is $M(v)$. Over $t\le0$ the links are $u_L,\dots,u_1$ in the order of time, and the product is $S(u_1)\cdots S(u_L)=M(u)^T$, because each $S$ is symmetric. Both sides of (5) are polynomials in the $b_t$ and $s_t$, so (5) also holds when some $b_t=0$. $\square$
+
+{\bfseries\boldmath Step 2 ($\det X<0$ forces $\det D=0$).} Since $\gamma_5X\gamma_5=X^\dagger$, $\det X$ is real and $\gamma_5V\gamma_5=V^\dagger$. The spectrum of the unitary matrix $V$ is therefore symmetric under complex conjugation. Non-real eigenvalues come in pairs, each contributing $|1+\lambda|^2/4\in[0,1]$ to $\det D$. So $\det D$ is real and $0\le\det D\le1$. Moreover $\det V=(-1)^n$, with $n$ the multiplicity of the eigenvalue $-1$, and $\det V$ has the sign of $\det X$. If $\det X<0$, then $n$ is odd and $\det D=0$.
+
+{\bfseries\boldmath Step 3 (where $K$ is continuous, and where analytic).} By (5), $\det X[\theta u,\Phi,v]$ is $A+C\cos\Phi$. Unless it vanishes for every $\Phi$, it has at most two zeros in $\Phi$; $\det D$ is continuous away from them and bounded by $1$, so $K$ is continuous at $(u,v)$ by dominated convergence. Let $U\subset\mathbb T^L$ be the set of $u$ with $\det X[\theta u,\Phi,u]\ne0$ for every $\Phi$. It is open, since $\Phi$ runs over a compact set, and $K$ is real analytic near $(u,u)$ for each $u\in U$. For $u=v$ (5) reads $|M|^2+2\cos\Phi\,\det M$ with $|M|^2=\tr M^TM$ and $\det M(u)=B(u)^2\ge0$, and
+\begin{equation}
+|M|^2-2\det M=(M_{11}-M_{22})^2+(M_{12}+M_{21})^2.\tag{6}
+\end{equation}
+So $u\in U$ unless $M_{11}=M_{22}$ and $M_{12}=-M_{21}$, and $\det X[\theta u,\Phi,u]>0$ for every $\Phi$ if $u\in U$.
+
+{\bfseries\boldmath Step 4 (RP makes $K$ an inner product of analytic vectors).} Assume RP. Let $H$ be the Hilbert space obtained from the continuous functions on $\mathbb T^L$ with the form (3). For $u\in U$ let $\rho_\varepsilon\ge0$ be continuous with integral $1$ and support shrinking to $u$. As $K$ is continuous at $(u,u)$, $\langle\rho_\varepsilon,\rho_\delta\rangle\to K(u,u)$ when $\varepsilon,\delta\to0$, so $\rho_\varepsilon$ converges in $H$ to a vector $\psi(u)$, and
+\begin{equation}
+\langle\psi(u),\psi(v)\rangle=K(u,v)\qquad\text{for }u,v\in U\text{ whenever }K\text{ is continuous at }(u,v).\tag{7}
+\end{equation}
+The map $\psi$ is real analytic on $U$. Fix $u\in U$. Near $(u,u)$, $K(u+x,u+y)=\sum_{j,l}c_{jl}\,x^jy^l$ with multi-indices $j,l$ and $|c_{jl}|\le C\rho^{-|j|-|l|}$ for some $\rho>0$. The difference quotients of $\psi$ at $u$ converge in $H$ because those of $K$ at $(u,u)$ do, so $\psi_j=\partial^j\psi(u)/j!$ exists, $\langle\psi_j,\psi_l\rangle=c_{jl}$ and $\|\psi_j\|^2\le C\rho^{-2|j|}$. Hence $\Sigma(x)=\sum_jx^j\psi_j$ converges absolutely in $H$ for $\max_t|x_t|<\rho$. Both $\langle\psi(u+x),\Sigma(x)\rangle$ and $\langle\Sigma(x),\Sigma(x)\rangle$ are the power series of $K$ at the point $(x,x)$, so for small $x$
+\begin{equation*}
+\|\psi(u+x)-\Sigma(x)\|^2=K(u+x,u+x)-2K(u+x,u+x)+K(u+x,u+x)=0 .
+\end{equation*}
+It follows that $g(u,v)=\langle\psi(u),\psi(v)\rangle$ is real analytic on all of $U\times U$, although $K$ itself may jump there.
+
+{\bfseries\boldmath Step 5 (an open set of zeros).} Consider the fields
+\begin{equation*}
+w(\alpha)=(\underbrace{0,\dots,0}_{a},\,\alpha,\,\underbrace{\pi,\dots,\pi}_{c}).
+\end{equation*}
+As $S(0)=\operatorname{diag}(1,p)$ and $S(\pi)=\operatorname{diag}(1,q)$, with $x=p^a$, $y=q^c$, $b=k-\cos\alpha$ and $s=\sin\alpha$,
+\begin{equation}
+M(w(\alpha))=\begin{pmatrix}1&-sx\\-sy&(b^2+s^2)xy\end{pmatrix}.\tag{8}
+\end{equation}
+At $u=w(-\pi/2)$ and $v=w(\pi/2)$ this gives $\tr(M(u)^TM(v))=1-x^2-y^2+(k^2+1)^2x^2y^2$ and $2|B(u)B(v)|=2k^2xy$. So the largest value of $\det X[\theta u,\Phi,v]$ over $\Phi$ is $f$. By (i), $\det X<0$ for every $\Phi$, and this remains true for all pairs in a neighbourhood of $(u,v)$. By Step 2, $K=0$ in that neighbourhood, and $K$ is continuous there. (In the order of time the angles of $[\theta u,\Phi,v]$ are $-\pi,\dots,-\pi/2,0,\dots,0,\pi/2,\pi,\dots$: the field carries one unit of flux.)
+
+{\bfseries\boldmath Step 6 (a path to the free field).} By (6) and (8), $w(\alpha)\notin U$ requires $s(x+y)=0$, hence $\alpha\in\{0,\pi\}$, and $M_{11}=M_{22}$, which is $p^{a+1}q^c=1$ at $\alpha=0$ and $p^aq^{c+1}=1$ at $\alpha=\pi$. These statements hold for all $a\ge1$, $c\ge0$.
+
+From $w(-\pi/2)$ to $w(\pi/2)$ go through $\alpha=0$; by (ii) this path lies in $U$. Its midpoint $w(0)=(0^{a+1},\pi^c)$ is the field at $\alpha=\pi$ of the family with $(a+1,c-1)$ in place of $(a,c)$. Turn that link from $\pi$ to $0$. At $\alpha=\pi$ the excluded case is again $p^{a+1}q^c=1$, and at $\alpha=0$ it is $p^{a+2}q^{c-1}=1$; the left side is smaller than $p^{a+1}q^c<1$, as $p<1<q$. So the path stays in $U$. Repeat this $c$ times. The end is the free field $1=(0,\dots,0)$. So $w(-\pi/2)$, $w(\pi/2)$ and $1$ lie in one connected component $U_0$ of the open set $U$.
+
+{\bfseries\boldmath Step 7 (contradiction).} By (7) and Step 5, $g=K=0$ on a nonempty open subset of $U_0\times U_0$. This set is connected and $g$ is real analytic on it, so $g=0$ on $U_0\times U_0$, and $K(1,1)=g(1,1)=0$. But for the free field with holonomy $\Phi$ the operator is diagonal in the time momentum $\omega$, and $X(\omega)=1-\cos\omega-m+i\gamma_0\sin\omega$. So $V(\omega)$ has the eigenvalue $-1$ only if $\sin\omega=0$ and $1-\cos\omega<m$, that is, only at $\omega=0$. This momentum occurs for one value of $\Phi$ only, $\Phi=\pi$. So $\det D[1,\Phi,1]>0$ for all other $\Phi$, and $K(1,1)>0$. This contradiction proves Theorem 1. $\blacksquare$
+
+{\bfseries\boldmath Small fermion masses.} Theorem 1 is about massless fermions; with a mass $\mu>0$, $\det((1-\mu)D+\mu)$ does not vanish at $\det X<0$. But if RP fails then some finite set of points of $U$ at whose pairs $K$ is continuous has a Gram matrix with a negative eigenvalue: otherwise $\sum_{i,j}\overline{F(u_i)}F(u_j)K(u_i,u_j)\ge0$ for almost all $(u_1,\dots,u_n)$, and averaging over independent uniform points and letting $n\to\infty$ gives (3). At fixed $L$, $\beta$ and $N_f$ that eigenvalue stays negative for all sufficiently small $\mu$. The kernel with mass $\mu$ is continuous at the same pairs, so RP fails for these $\mu$ too.
+
+
+\section*{4. Explicit fields at kernel mass 1}
+\subsection*{4.1 Links 1 and $-1$}
+Let $m=1$ and let every spatial link be $1$ or $-1$. All sines vanish, $X$ commutes with $\gamma_0$, and $b_t=1-\cos\alpha_t$ is $0$ for a link $1$ and $2$ for a link $-1$. If at least one link is $1$, the determinant then depends only on $\Phi$ and on the lengths of the runs of $-1$.
+
+{\bfseries\boldmath The numbers $a_n$.} For $n\ge0$ let $C_n$ be the linear map from $\mathbb R^{n+1}$ with orthonormal basis $e_0,\dots,e_n$ to $\mathbb R^{n+1}$ with orthonormal basis $e_1,\dots,e_{n+1}$ given by
+\begin{equation*}
+C_ne_0=-e_1,\qquad C_ne_j=2e_j-e_{j+1}\quad(1\le j\le n).
+\end{equation*}
+It is invertible, since its matrix is triangular with entries $-1$ on the diagonal. Let $V_n=C_n(C_n^TC_n)^{-1/2}$, let $T_n$ be the $n\times n$ matrix $\langle e_i,V_ne_j\rangle$ with $1\le i,j\le n$, and let
+\begin{equation*}
+a_n=\det(1+T_n),\qquad a_0=1 .
+\end{equation*}
+For $n=1$, $V_1e_0=-(e_1+e_2)/\sqrt2$ and $V_1e_1=(e_1-e_2)/\sqrt2$, a rotation by $45^\circ$, and $a_1=1+1/\sqrt2$. The values needed below, to twelve digits, are
+\begin{equation*}
+a_2=3.25863240246,\quad a_4=12.8174713975,\quad a_5=25.4816251155,\quad a_6=50.4923164728 .
+\end{equation*}
+
+{\bfseries\boldmath Lemma 3.} Let $m=1$ and let the $2L$ spatial links, in cyclic order of time, be $1$ or $-1$, with at least one link $1$. Let $n_1,\dots,n_r$ be the lengths of the runs of links $-1$. Then $\det X\ne0$ for every $\Phi$ and
+\begin{equation}
+\det D=4^{-2L}\,|1+e^{i\Phi}|^2\,\prod_{i=1}^ra_{n_i}^2 .\tag{9}
+\end{equation}
+
+\emph{Proof.} On $\gamma_0=1$ the operator $X$ is $X_+$, $X_+e_t=b_te_t-e_{t+1}$, with a phase factor on the hop across the seam; on $\gamma_0=-1$ it is $X_+^\dagger$. A gauge transformation moves the seam to any hop, and we put it on a hop into a site with link $1$. So $\det D=|\det\frac12(1+V_+)|^2$ with $V_+$ the unitary polar factor of $X_+$. As some $b_t$ is $0$, $|\det X_+|=1$.
+
+The inner product of $X_+e_t$ and $X_+e_{t+1}$ is $-b_{t+1}$ up to a phase, which is $0$ if the link at $t+1$ is $1$. So $X_+^\dagger X_+$ is block diagonal, one block for each site $t_0$ with link $1$: the block is spanned by $e_{t_0}$ and the $n\ge0$ sites with links $-1$ that follow it. On it $X_+$ acts as $C_n$ and $V_+$ as $V_n$, up to the phase of the seam on the last vector $e_{t_0+n+1}$. It maps the span of $e_{t_0},\dots,e_{t_0+n}$ to the span of $e_{t_0+1},\dots,e_{t_0+n+1}$, and $e_{t_0+n+1}$ is the first vector of the next block.
+
+\emph{$1+T_n$ is invertible.} Suppose $T_ny=-y$ with $y\neq0$ in the span of $e_1,\dots,e_n$. Since $V_n$ preserves lengths, $V_ny$ has no component along $e_{n+1}$, so $V_ny=-y$ and $V_n^Ty=-y$. With $P=(C_n^TC_n)^{1/2}>0$ we have $C_n^T=PV_n^T$, so $\langle y,C_ny\rangle=\langle C_n^Ty,y\rangle=-\langle Py,y\rangle<0$. But $\langle y,C_ny\rangle=2|y|^2-\sum_{j=1}^{n-1}y_jy_{j+1}\ge|y|^2$, a contradiction.
+
+So the sites with links $-1$ can be eliminated from $1+V_+$, block by block. This contributes the factor $\prod_ia_{n_i}$ and leaves, on the $\ell$ sites with link $1$, the matrix $1-R$, where $R$ maps each of these sites to the next one with a real coefficient $\tau$, and has the phase of the seam at one place. Each $\tau$ has modulus $1$: for a vector $x$ on the first site of a block there is a $y$ on its other sites such that $-V_n(x+y)=y+\tau x'$, where $x'$ is $x$ moved to the next site with link $1$, and $V_n$ preserves lengths. Hence $\det(1+V_+)=\prod_ia_{n_i}\,(1+\sigma e^{\pm i\Phi})$ with $\sigma=\pm1$. At $\Phi=\pi$ the twist of the seam is $1$, $X_+$ is a real matrix of even size $2L$ and $\det X_+=\prod_tb_t-1=-1$. So $V_+$ is real orthogonal with determinant $-1$, its eigenvalue $-1$ has odd multiplicity, and $\det(1+V_+)=0$. This fixes $\sigma=1$. $\square$
+
+\subsection*{4.2 One space site}
+By (1), if $u_1=v_1$ and $u_L=v_L$ then $W(u,v)^2=W(u,u)W(v,v)$, so the ratio
+\begin{equation}
+r=\frac{K(u,v)^2}{K(u,u)\,K(v,v)}\tag{10}
+\end{equation}
+does not depend on $\beta$. RP implies $r\le1$ if $K$ is continuous at $(u,v)$, $(u,u)$ and $(v,v)$: take $F$ to be a combination of two bumps shrinking to $u$ and to $v$.
+
+{\bfseries\boldmath Theorem 4.} Let $m=1$, $\beta\ge0$ and $N_f\ge1$. In terms of the links $e^{iu_t}$:
+
+(a) on $6\times1$, $u=(-1,1,-1)$ and $v=(-1,-1,-1)$ have
+\begin{equation*}
+r\ \ge\ \binom{2N_f}{N_f}\Big(\frac{a_5^4}{4^6a_2^4}\Big)^{N_f}\ \ge\ (1.825)^{N_f};
+\end{equation*}
+
+(b) on $2L\times1$ with $L\ge4$, $u=(-1,-1,1,1,\dots,1)$ and $v=(-1,-1,-1,1,\dots,1)$ have
+\begin{equation*}
+r=\Big(\frac{a_5^2}{a_4a_6}\Big)^{2N_f}\ >\ (1.0065)^{N_f}.
+\end{equation*}
+
+So RP fails on every $2L\times1$ with $L\ge3$, with the same two fields for every $\beta$ and $N_f$.
+
+\emph{Proof.} The mean of $|1+e^{i\Phi}|^{2N}$ over $\Phi$ is $\binom{2N}{N}$. (a) In $[\theta u,\Phi,v]$ one link is $1$ and the other five form one run. In $[\theta u,\Phi,u]$ there are two runs of length $2$. So, leaving out $W$, Lemma 3 gives $K(u,v)=\binom{2N_f}{N_f}(a_5^2/4^6)^{N_f}$ and $K(u,u)=\binom{2N_f}{N_f}(a_2^4/4^6)^{N_f}$. In $[\theta v,\Phi,v]$ no link is $1$ and Lemma 3 does not apply, but $K(v,v)\le1$ by Step 2. There $\det X_+=2^6+e^{\pm i\Phi}\neq0$, so $X$ is invertible for every $\Phi$ at all three pairs and $K$ is continuous at them. Finally $\binom{2N_f}{N_f}\ge2^{N_f}$ and $2a_5^4/(4^6a_2^4)=1.8257\ldots$ (b) The three rings each have one run, of lengths $5$, $4$ and $6$, and at least one link $1$. So $r=(a_5^4/(a_4^2a_6^2))^{N_f}$, and $a_5^2/(a_4a_6)=1.00329\ldots$ $\square$
+
+In (a) the inequality is not close, and its origin is visible in (9). A ring with at least one link $1$ has $\prod_tb_t=0<1$ and a zero of $\det D$ at $\Phi=\pi$. The ring of $v$ with itself has $\prod_tb_t=2^6>1$ and no zero. The factor $|1+e^{i\Phi}|^2$, of mean $2$, therefore enters $K(u,v)^2$ twice and $K(u,u)K(v,v)$ once. The value of $r$ itself for $N_f=1$ is $2.2354$. For $u=(-1,1,\dots,1,-1)$ and $v=(-1,\dots,-1)$ on $2L\times1$ it is $2.3044$, $2.3486$, $2.3751$ and $2.4087$ for $L=4,5,6,16$ (floating point).
+
+\subsection*{4.3 Two space sites, large $\beta$}
+{\bfseries\boldmath Theorem 5.} Let $m=1$, $L\ge3$ and $N_f\ge1$, and take Wilson's plaquette action on $2L$ time sites by $2$ space sites, periodic in space. There is a $\beta_0(L,N_f)$ such that link reflection positivity fails for every $\beta\ge\beta_0(L,N_f)$.
+
+\emph{Proof.} The half $t\ge1$ now has the links $U_1(t,x)$, $1\le t\le L$, and $U_0(t,x)$, $1\le t\le L-1$, with $x\in\{0,1\}$. For two such half fields $A$, $A'$ let $K_\beta(A,A')$ be the integral of $\det D^{N_f}e^{-\beta S}$ over the links that cross the two planes, for the field $\theta A$ on $t\le0$ and $A'$ on $t\ge1$. RP requires that this kernel be positive semidefinite. It does not change under gauge transformations of $A$ and of $A'$ separately, which can be absorbed in the crossing links, so averaging a test function over the gauge group does not change the value of the form, and we may use bumps that are not gauge invariant.
+
+For links $u=(u_1,\dots,u_L)$ let $A_u$ be the half field with $U_1(t,x)=u_t$ for both $x$ and trivial temporal links. We use
+\begin{align*}
+&u=(-1,1,\dots,1,-1),& &v=(-1,\dots,-1)& &\text{if }L=3,4;\\
+&u=(-1,-1,\underbrace{1,\dots,1}_{L-3},-1),& &v=(-1,-1,-1,\underbrace{1,\dots,1}_{L-4},-1)& &\text{if }L\ge5.
+\end{align*}
+Let the crossing links be $e^{i\alpha_x}$ in one plane and $e^{i\gamma_x}$ in the other. As $u_1=v_1$ and $u_L=v_L$, the plaquettes that cross the planes contribute, for each of the pairs $(A_u,A_v)$, $(A_u,A_u)$ and $(A_v,A_v)$, the same action
+\begin{equation*}
+S_{\rm cross}=2\big(1-\cos(\alpha_0-\alpha_1)\big)+2\big(1-\cos(\gamma_0-\gamma_1)\big),
+\end{equation*}
+and the other plaquettes give factors that cancel in $r_\beta=K_\beta(A_u,A_v)^2/(K_\beta(A_u,A_u)K_\beta(A_v,A_v))$.
+
+As $\beta\to\infty$ the probability measure proportional to $e^{-\beta S_{\rm cross}}$ concentrates on $\alpha_0=\alpha_1$, $\gamma_0=\gamma_1$. There the field does not depend on $x$, and the operator splits over the space momenta $0$ and $\pi$ into two operators with one space site and the same holonomy $\Phi=\alpha_0+\gamma_0$. The first has the given spatial links, the second has them multiplied by $-1$. By Lemma 3, and by $\det X_+=2^{2L}+e^{\pm i\Phi}$ for a ring without a link $1$, $X$ is invertible on this set for all three pairs, so $\det D$ is continuous near it. So $r_\beta\to r_\infty$, the same ratio formed with the mean over $\Phi$ of the product of the two determinants to the power $N_f$. It remains to show that $r_\infty>1$. Write $N=N_f$.
+
+\emph{$L\ge5$.} All rings, before and after multiplication by $-1$, contain a link $1$ and a link $-1$, so by Lemma 3 all three means contain the same factor, the mean of $|1+e^{i\Phi}|^{4N}$. At momentum $0$ the rings of $(u,v)$, $(u,u)$ and $(v,v)$ have a run of $2$ at the far plane and a run of $5$, $4$ and $6$ at the near one. At momentum $\pi$ no run touches a plane; with $j=L-3$, their runs are $j,j-1$, then $j,j$, then $j-1,j-1$, and the numbers $a_j$ and $a_{j-1}$ cancel in the ratio. So
+\begin{equation*}
+r_\infty=\Big(\frac{a_5^2}{a_4a_6}\Big)^{2N}>1 .
+\end{equation*}
+
+\emph{$L=3,4$.} At momentum $0$ the ring of $(u,v)$ has one run of $L+2$, the ring of $(u,u)$ two runs of $2$, and the determinant for $(v,v)$ is at most $1$. At momentum $\pi$ they have one run of $L-2$, two runs of $L-2$, and none. By Lemma 3 the three means are
+\begin{equation*}
+\binom{4N}{2N}\Big(\frac{a_{L+2}^2a_{L-2}^2}{4^{4L}}\Big)^{N},\qquad
+\binom{4N}{2N}\Big(\frac{a_2^4a_{L-2}^4}{4^{4L}}\Big)^{N},\qquad
+\text{at most}\ \binom{2N}{N}4^{-2LN},
+\end{equation*}
+\begin{equation*}
+r_\infty\ \ge\ \binom{4N}{2N}\binom{2N}{N}^{-1}\Big(\frac{a_{L+2}^4}{4^{2L}a_2^4}\Big)^N .
+\end{equation*}
+The last bracket is $0.91286\ldots$ for $L=3$ and $0.87958\ldots$ for $L=4$. As $\binom{4N}{2N}=\sum_j\binom{2N}{j}^2\ge\binom{2N}{N}^2$ and $\binom{2N}{N}\ge2^N$, $r_\infty\ge(1.75)^N>1$.
+
+So $r_\beta>1$ for all large $\beta$. At such a $\beta$ the kernel $K_\beta$ is continuous at the three pairs, because $\det X$ as a function of the crossing links is a trigonometric polynomial that is not identically zero and vanishes on a null set, and $0\le\det D\le1$. Two bumps then give a test function with a negative value. $\square$
+
+For $N_f=1$ the limits are $r_\infty=3.3664$ for $L=3$ and $3.4604$ for $L=4$. With the crossing links integrated numerically at finite $\beta$, the pair for $L=3$ has $r=2.35$, $3.24$, $3.35$, $3.36$, $3.37$ and $3.37$ at $\beta=0,1,2,4,8,16$ (the first of these is uncertain by about $0.02$). As far as these numbers go, the restriction to large $\beta$ comes from the proof and not from the lattice.
+
+
+\section*{5. Every number of space sites, every $\beta$}
+Take Wilson's plaquette action at any $\beta\ge0$ on $2L$ time sites by $N_s$ space sites, periodic in space, and link reflection as before. For links $u\in\mathbb T^L$ let $A_u$ be the half field with $U_1(t,x)=e^{iu_t}$ for every $x$ and trivial temporal links, and let $K_\beta(A,A')$ be the kernel defined in the proof of Theorem 5, now with $N_s$ space sites.
+
+{\bfseries\boldmath Theorem 6.} Let $0<m<2$ and $N_s\ge1$. There is an $L_1(m,N_s)$ such that link reflection positivity fails on $2L\times N_s$ for every $L\ge L_1$, every $\beta\ge0$ and every $N_f\ge1$.
+
+The proof is again that of Theorem 1. With more than one space site the crossing links mix the space momenta, and for many half fields $A$, for three or more space sites a large part of them, $\det X[\theta A,\cdot,A]$ vanishes for some of them. We avoid this by half fields that act in the same way on every space momentum. For such fields $\det X$ is a product of $N_s$ factors of the form (5), for all crossing links. That there are enough of them is a statement about control on a Lie group.
+
+{\bfseries\boldmath Step 1 (the determinant).} Let $\eta$ run over the space momenta $0,2\pi/N_s,\dots,2\pi(N_s-1)/N_s$, and let $b(\xi)=k-\cos\xi$. We use only links in the open set $J$ of angles $\xi$ with $b(\xi+\eta)\ne0$ for all $\eta$. This is the whole circle if $m<1$, and otherwise the circle without finitely many points. For $u\in J^n$ let
+\begin{equation*}
+T_\eta(u)=\frac{S(u_n+\eta)}{|b(u_n+\eta)|}\cdots\frac{S(u_1+\eta)}{|b(u_1+\eta)|}\in SL_2(\mathbb R),\qquad B_\eta(u)=\prod_tb(u_t+\eta).
+\end{equation*}
+Each factor is symmetric and positive definite with determinant $1$. Let $\sigma(u)$ be the matrix that is diagonal in the space momentum with the entries $\operatorname{sgn}B_\eta(u)$; for $m\le1$ it is $1$. Let the crossing links be $e^{i\alpha_x}$ and $e^{i\gamma_x}$, and let $R_\alpha$ and $R_\gamma$ be the unitary matrices that multiply by them in position space. If $T_\eta(u)=T$ and $T_\eta(v)=T'$ for every $\eta$, and $\sigma(u)=\sigma(v)=\sigma$, then
+\begin{equation}
+\det X[\theta A_u,(\alpha,\gamma),A_v]=\prod_\eta B_\eta(u)B_\eta(v)\ \prod_{j=1}^{N_s}\big(\tr(T^TT')+2\cos\theta_j\big),\tag{11}
+\end{equation}
+where $e^{i\theta_1},\dots,e^{i\theta_{N_s}}$ are the eigenvalues of the unitary matrix $W=R_\gamma^{-1}\sigma R_\alpha^{-1}\sigma$. If $\sigma=\pm1$, they are the numbers $e^{-i(\alpha_x+\gamma_x)}$.
+
+\emph{Proof.} In the space momentum $\eta$ the two rows at time $t$ are those of Step 1 of Section 3 with $\alpha_t$ replaced by $u_t+\eta$, so the block elimination goes through with $w_t\in\mathbb C^2\otimes\mathbb C^{N_s}$. The one-step matrices are $S/b$ and not $S/|b|$, so their products are $\mathbf P(u)=\bigoplus_\eta\operatorname{sgn}B_\eta(u)\,T_\eta(u)$. The only factors that mix the momenta are $R_\alpha$ and $R_\gamma$, and the result is
+\begin{equation*}
+\det X=\prod_\eta B_\eta(u)B_\eta(v)\;e^{i\sum_x(\alpha_x+\gamma_x)}\det\big(1+R_\gamma^{-1}\mathbf P(v)R_\alpha^{-1}\mathbf P(u)^T\big).
+\end{equation*}
+Under the assumptions $\mathbf P(u)=\sigma\otimes T$ and $\mathbf P(v)=\sigma\otimes T'$. The matrices $\sigma$ and $R$ act on $\mathbb C^{N_s}$ only and commute with $T$ and $T'$, though not with each other. So the last determinant is $\det(1+W\otimes T'T^T)=\prod_j\det(1+e^{i\theta_j}T'T^T)=\prod_je^{i\theta_j}(\tr(T^TT')+2\cos\theta_j)$, and $\prod_je^{i\theta_j}=\det W=e^{-i\sum_x(\alpha_x+\gamma_x)}$, since $\sigma^2=1$. $\square$
+
+{\bfseries\boldmath Step 2 (control).} {\bfseries\boldmath Lemma 7.} Let $\tau\mapsto T(\tau)$, $0\le\tau\le1$, be a continuous path in $SL_2(\mathbb R)$. For every large enough $n$ there is a continuous path $\tau\mapsto w(\tau)\in J^n$ such that $T_\eta(w(\tau))=T(\tau)$ for all $\tau$ and all $\eta$. If $T(\tau)$ is smooth, $w(\tau)$ can be chosen smooth.
+
+\emph{Proof.} Let $G=PSL_2(\mathbb R)^{N_s}$ with one factor for each $\eta$, let $\mathbf S(\xi)\in G$ have the components $S(\xi+\eta)/|b(\xi+\eta)|$, and let $\mathcal S\subset G$ be the semigroup generated by the $\mathbf S(\xi)$, $\xi\in J$. For a word $u\in J^n$ write $\mathbf T(u)=\mathbf S(u_n)\cdots\mathbf S(u_1)$.
+
+We need two facts about $S$. First, $S(\xi)$ is symmetric with trace $\ge1$, and it is not a multiple of $1$, since that needs $\sin\xi=0$ and $b(\xi)^2=1$, while $b(0)^2=p<1<q=b(\pi)^2$. So its larger eigenvalue is simple; let $e(\xi)$ be the unit eigenvector, up to sign. Second, \emph{the lines $\mathbb Re(\xi)$ fill the projective line}. The part of $S(\xi)$ without trace has the entries $\frac12(1-b^2-\sin^2\xi)=\frac12(2k\cos\xi-k^2)$ on the diagonal and $-\sin\xi$ off it. The angle of $e(\xi)$ is therefore half the angle of the vector $(2k\cos\xi-k^2,-2\sin\xi)$. This vector runs once around an ellipse with centre $(-k^2,0)$ and half axes $2k$ and $2$. The origin lies inside, as $k<2$. So the vector turns once around the origin, and $e(\xi)$ turns through all lines. (This is where $m>0$ enters.)
+
+\emph{(a) Some word has a derivative of full rank.} Consider the image of $d\mathbf T(u)$, moved to the identity by left translation: it is spanned by the vectors $\operatorname{Ad}(\mathbf T(u_1,\dots,u_{t-1}))^{-1}\,\zeta(u_t)$ with $\zeta(\xi)=\mathbf S(\xi)^{-1}\mathbf S'(\xi)$. Choose a word $u$ for which its dimension is largest among all words of all lengths, and call it $\mathfrak k$. For any further word $u'$ the image for $(u,u')$ contains $\mathfrak k$, so it is $\mathfrak k$. Hence $\operatorname{Ad}(\mathbf T(u,u'))^{-1}\zeta(\xi)\in\mathfrak k$ for all $u'$ and $\xi\in J$. Let $\mathfrak m\subset\operatorname{Ad}(\mathbf T(u))\mathfrak k$ be the span of $\operatorname{Ad}(g)^{-1}\zeta(\xi)$ with $g\in\mathcal S$ and $\xi\in J$. Each $\operatorname{Ad}(\mathbf S(\xi))^{-1}$ maps it into itself and, being invertible on a space of finite dimension, onto itself. So it is invariant under the group $\Gamma$ generated by $\mathcal S$. We show that $\mathfrak m$ is the whole Lie algebra $\bigoplus_\eta\mathfrak{sl}_2$. Its elements $\operatorname{Ad}(g)^{-1}\zeta(\xi)$ have nonzero components for all but finitely many $\xi$ in each summand. So it is enough that the summands are irreducible under $\Gamma$ and pairwise not isomorphic.
+
+\emph{Irreducible.} Otherwise there is an invariant line in $\mathfrak{sl}_2$, since the orthogonal complement of an invariant plane under the Killing form is an invariant line. The eigenvectors of $\operatorname{Ad}(S(\xi)/|b(\xi)|)$ are the logarithm of this matrix and two nilpotent matrices whose kernels are the eigenlines of $S(\xi)$. A fixed line cannot be spanned by one of these for all $\xi$, as $e(\xi)$ is not constant.
+
+\emph{Not isomorphic.} An isomorphism between the summands of $\eta$ and $\eta+\delta$ would give equal traces, $f(\xi+\eta,\xi'+\eta)=f(\xi+\eta+\delta,\xi'+\eta+\delta)$ with
+\begin{equation*}
+f(\xi,\xi')=\frac{\big(\tr S(\xi)S(\xi')\big)^2}{b(\xi)^2b(\xi')^2}.
+\end{equation*}
+A short calculation gives, with $b=b(\xi)$ and $b'=b(\xi')$,
+\begin{equation*}
+\frac{\tr S(\xi)S(\xi')}{bb'}=4k^2-2+2k(2-k^2)\Big(\frac1b+\frac1{b'}\Big)+\frac{(2-k^2)^2-2+2\cos(\xi-\xi')}{bb'} .
+\end{equation*}
+For $k^2\ne2$ the function $f(\xi,\xi)$ has poles exactly at the complex zeros of $k-\cos\xi$. As $k>0$, this set is not invariant under a real translation $\delta\notin2\pi\mathbb Z$. For $k^2=2$ all $b$ are positive and the right side is $6-2(1-\cos(\xi-\xi'))/(bb')$. It is positive, since $S(\xi)$ and $S(\xi')$ are positive definite, so it is invariant under the translation if $f$ is. Then $bb'$ is invariant, and with $\xi'\to\xi$ so is $b$, which is false.
+
+\emph{(b) $\mathcal S=G$.} By (a), $\mathcal S$ has interior points. Suppose $\mathcal S\ne G$. By a theorem of San Martin and Tonelli [9], in the form given in [10, Section 2], there is then a minimal flag manifold of $G$ on which the closed, $\mathcal S$-invariant and nonempty set called the invariant control set lies in an open Bruhat cell. The minimal flag manifolds of $G$ are the projective lines of its factors, and the open cells are the complements of points. So for some $\eta$ there is a closed nonempty set $C$ of lines in $\mathbb R^2$, not all lines, that is mapped into itself by all $S(\xi+\eta)$, $\xi\in J$. For a line $\ell\in C$ and $\xi\in J$ the lines $S(\xi+\eta)^n\ell$ converge to $\mathbb Re(\xi+\eta)$, unless $\ell$ is orthogonal to it, which happens for finitely many $\xi$. As $C$ is closed it contains $\mathbb Re(\xi)$ for all $\xi$, and so all lines, a contradiction.
+
+\emph{(c) Lifting.} Let $\widetilde G$ be the universal cover of $G$, a product of copies of $\widetilde{SL}_2$. The positive definite matrices in $SL_2(\mathbb R)$ form a contractible set, so they have a continuous lift to $\widetilde{SL}_2$ that sends $1$ to $1$. This lifts $\mathbf S(\xi)$ to $\widetilde{\mathbf S}(\xi)$ and $\mathbf T(u)$ to $\widetilde{\mathbf T}(u)=\widetilde{\mathbf S}(u_n)\cdots\widetilde{\mathbf S}(u_1)$. Transposition lifts to an anti-automorphism of $\widetilde G$ that fixes every $\widetilde{\mathbf S}(\xi)$, so reversing a word transposes $\widetilde{\mathbf T}$. The kernel of $\widetilde{SL}_2\to PSL_2(\mathbb R)$ is generated by the lift of the rotation by $\pi$, which transposition inverts.
+
+By (a) and (b) there is a word $r_0$ with $\mathbf T(r_0)=1$ at which $d\mathbf T$ has full rank: take a word as in (a) followed by a word for the inverse. Then $\widetilde{\mathbf T}(r_0)=z$ lies in the kernel, the reversed word has $z^{-1}$, and the word $r$ formed by both has $\widetilde{\mathbf T}(r)=1$ and full rank. So there are a neighbourhood $V=V^{-1}$ of $1$ in $\widetilde G$ and a smooth map $\rho:V\to J^{|r|}$ with $\widetilde{\mathbf T}(\rho(g))=g$. As $\widetilde G$ is connected, every element is a product of elements of $V$, and so is $\widetilde{\mathbf T}$ of some word.
+
+Let $\widetilde T(\tau)$ be a lift of the path $T(\tau)$ to $\widetilde{SL}_2$, and let $g(\tau)\in\widetilde G$ have all components equal to $\widetilde T(\tau)$. Choose a word $w_0$ with $\widetilde{\mathbf T}(w_0)=g(0)$. For a large integer $N$ the elements $v_i(\tau)=g(\frac{i}N\tau)\,g(\frac{i-1}N\tau)^{-1}$, $1\le i\le N$, lie in $V$ for all $\tau$, and $w(\tau)=(w_0,\rho(v_1(\tau)),\dots,\rho(v_N(\tau)))$ has $\widetilde{\mathbf T}(w(\tau))=v_N(\tau)\cdots v_1(\tau)g(0)=g(\tau)$.
+
+It remains to reach every large length. Let $d$ be the greatest common divisor of the lengths of the words with $\widetilde{\mathbf T}=1$. If two words have the same $\widetilde{\mathbf T}$, their lengths agree modulo $d$, as one sees by adding a word for the inverse. So the length modulo $d$ is a function on $\widetilde G$. It is locally constant, because a word for $g$ followed by $\rho(v)$ reaches every element near $g$ and $d$ divides $|r|$. So it is constant, and as there are words of lengths $1$ and $2$, $d=1$. Hence words with $\widetilde{\mathbf T}=1$ exist for all large lengths, and one of them can be put in front of $w_0$. $\square$
+
+{\bfseries\boldmath Step 3 (the fields).} Let $T_0=\operatorname{diag}(e,e^{-1})$, let $R(\vartheta)$ be the rotation by $\vartheta$, and take a smooth path $w(\tau)\in J^L$ as in Lemma 7 for $T(\tau)=R(\pi\tau)T_0$. As no $b(w_t(\tau)+\eta)$ vanishes, the signs $\sigma(w(\tau))$ do not depend on $\tau$, and (11) holds for all pairs of fields on the path:
+\begin{equation}
+\det X[\theta A_{w(\tau)},(\alpha,\gamma),A_{w(\tau')}]=C\prod_{j=1}^{N_s}2\big(\cosh2\,\cos\pi(\tau-\tau')+\cos\theta_j\big),\qquad C>0 .\tag{12}
+\end{equation}
+Let $\mathcal U$ be the open set of half fields $A$ with $\det X[\theta A,(\alpha,\gamma),A]\ne0$ for all crossing links. By (12) with $\tau=\tau'$ all $A_{w(\tau)}$ lie in $\mathcal U$, and so in one connected component $\mathcal U_0$.
+
+{\bfseries\boldmath Step 4 (an open set of zeros).} We show that $\det D[\theta A_{w(1)},(\alpha,\gamma),A_{w(0)}]=0$ for all crossing links. Let $Y=\gamma_5X$, which is Hermitian, so that $\gamma_5V=\operatorname{sgn}Y$. As $\gamma_5$ maps the eigenspace of $V$ for $\lambda$ to that for $\bar\lambda$, only the eigenvalues $\pm1$ contribute to $\tr\gamma_5=0$ and to $\tr\gamma_5V$, and so $\tr\operatorname{sgn}Y=-2\tr\gamma_5|_{\ker(1+V)}$. It is enough to show that $\tr\operatorname{sgn}Y\ne0$.
+
+By (12) $Y$ is invertible for all crossing links at $\tau=1$, $\tau'=0$. So $\tr\operatorname{sgn}Y$ does not depend on them, and we may take $\alpha_x=0$ and $\gamma_x=\pi/2$. Then the momenta $\eta$ decouple, and each gives an operator $Y_\eta(\tau)$ with one space site for the pair $(w(\tau),w(0))$. By (12), here with $\cos\theta_j=0$, its determinant is a nonzero multiple of $\cos\pi\tau$. At $\tau=0$ the map $\psi(t)\mapsto\gamma_1\psi(1-t)$ of Section 2 carries $Y_\eta$ at holonomy $\Phi$ to $-Y_\eta$ at $-\Phi$, and $\det Y_\eta\ne0$ for all $\Phi$, so $\tr\operatorname{sgn}Y_\eta(0)=0$. On the way to $\tau=1$ one simple eigenvalue passes through zero, at $\tau=\frac12$. We show that it does so in the same direction for all $\eta$. Then $\tr\operatorname{sgn}Y=\pm2N_s$ at $\tau=1$.
+
+In the components $\varphi$, $\chi$ of Step 1 of Section 3 $\gamma_5$ is the exchange of $\varphi$ and $\chi$, up to a sign that does not depend on $\eta$. So, up to this sign, $\langle\psi,Y\psi\rangle=\sum_t\big[2b_t\operatorname{Re}\bar\varphi_t\chi_t+s_t(|\varphi_t|^2-|\chi_t|^2)-2\operatorname{Re}\bar\varphi_{t-1}\chi_t\big]$. Let $Y\psi=0$ and let a dot be the derivative with respect to $\tau$. With $w_t=(\varphi_{t-1},\chi_t)$, $w_{t+1}=T_tw_t$ and $[w,w']=\bar w_1w'_2-\bar w_2w'_1$ one finds
+\begin{equation*}
+[w_{t+1},\dot T_tw_t]=2\dot b_t\operatorname{Re}\bar\varphi_t\chi_t+\dot s_t(|\varphi_t|^2-|\chi_t|^2).
+\end{equation*}
+So $\langle\psi,\dot Y\psi\rangle=\pm\sum_t[w_{t+1},\dot T_tw_t]$. The form $[\cdot,\cdot]$ is invariant under $SL_2(\mathbb R)$ and under phases, so the sum is $[w,\dot PP^{-1}w]$, where $P$ is the product of the $T_t$ over the half $t\le0$, on which alone the links depend on $\tau$, and $w=w_1$. The $T_t$ differ from $S/b$ by conjugation with $\operatorname{diag}(1,-1)$, so $P=\pm\operatorname{diag}(1,-1)\,T(\tau)^T\operatorname{diag}(1,-1)=\pm T_0R(\pi\tau)$, since $T_0$ is diagonal. With $y=T_0^{-1}w\ne0$ and $R(\vartheta)=e^{\vartheta\mathcal J}$, $\mathcal J=\big(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\big)$, we get $[w,\dot PP^{-1}w]=\pi[y,\mathcal Jy]=\pi|y|^2$. So $\langle\psi,\dot Y\psi\rangle=\pm\pi|y|^2$ with the sign from $\gamma_5$ above. It is not zero, and its sign is the same for all $\eta$.
+
+As $Y$ is invertible for all crossing links, this remains true, with the same value of $\tr\operatorname{sgn}Y$, for all pairs $(A,A')$ in a neighbourhood of $(A_{w(1)},A_{w(0)})$. So $K_\beta=0$ there.
+
+{\bfseries\boldmath Step 5 (contradiction).} Suppose RP holds for some $\beta$ and $N_f$. The kernel $K_\beta$ is continuous at $(A,A')$ unless $\det X[\theta A,\cdot,A']$, a trigonometric polynomial in the crossing links, vanishes identically, and it is real analytic near $(A,A)$ for $A\in\mathcal U$. Step 4 of Section 3 applies word for word and gives a real analytic function $g$ on $\mathcal U\times\mathcal U$ that equals $K_\beta$ wherever $K_\beta$ is continuous. By the previous step $g=0$ on a nonempty open subset of $\mathcal U_0\times\mathcal U_0$, so $g=0$ on $\mathcal U_0\times\mathcal U_0$. We show that $K_\beta(A,A)>0$ for some $A$ near $A_{w(0)}$.
+
+For $v\in\mathbb T^L$ take the field $[\theta A_v,1,A_v]$ whose crossing links are all $1$. By (5) its $\det X$ is $\prod_\eta(|M(v+\eta)|^2+2B(v+\eta)^2)$, which is positive unless $M(v+\eta)=0$ for some $\eta$. As $S(\xi)$ is never zero, that needs two different $t$ with $b(v_t+\eta)=0$. So the exceptional $v$ lie in finitely many subtori of codimension two, and the others form a connected set. This set is open. It contains $w(0)$, and it contains $v=0$, since a power of a symmetric matrix that is not zero is not zero. On this set $v\mapsto\det D[\theta A_v,1,A_v]$ is real analytic. At $v=0$, the free field, it is positive: $V$ has the eigenvalue $-1$ only at momenta $(\omega,\eta)$ with $\sin\omega=\sin\eta=0$ and $2-\cos\omega-\cos\eta<m$, that is, only at $\omega=\eta=0$, and $\omega=0$ is excluded by the antiperiodic boundary condition. So it does not vanish identically near any point of the set, and there are $v$ as close to $w(0)$ as we like with $\det D[\theta A_v,1,A_v]>0$. For $v$ close enough to $w(0)$ also $A_v\in\mathcal U_0$. As $\det D\ge0$ everywhere, $K_\beta(A_v,A_v)>0$. This contradiction proves Theorem 6. $\blacksquare$
+
+The proof uses only that the gauge weight is positive, gauge invariant, symmetric under the reflection and real analytic. A boundary phase $e^{i\vartheta}$ in space shifts all $\eta$ by $\vartheta/N_s$; this changes nothing, except that for $0<m<2$ and $\vartheta\notin2\pi\mathbb Z$ the free field in Step 5 has no zero mode at any $\Phi$.
+
+{\bfseries\boldmath Kernel masses between 2 and 4.} Theorem 6 also holds for $2<m<4$, where the free operator has three massless fermions. Write $X_m[U_1,U_0]$ for $X$ and let $(G\psi)(t,x)=(-1)^t\psi(t,x)$. Then $G\,X_m[U_1,U_0]\,G=-X_{4-m}[-U_1,U_0]$, and $G$ commutes with $\gamma_5$. So $\det X$ is the same for $m$ with $U_1$ and for $4-m$ with $-U_1$, and $\operatorname{tr}\operatorname{sgn}Y$ has the opposite sign. The path of Step 3 for the mass $4-m$, with $\pi$ added to all its angles, therefore has for $m$ the properties shown in Steps 3 and 4. Step 5 is as before, except that the eigenvalue $-1$ now belongs to the momenta $(\omega,\eta)=(0,0)$, $(\pi,0)$ and, for even $N_s$, $(0,\pi)$. Neither $\omega=0$ nor $\omega=\pi$ is allowed by the antiperiodic boundary condition on $2L$ time sites. A boundary phase in space again changes nothing in the proof.
+
+{\bfseries\boldmath A check in floating point.} We followed such paths numerically, with a $T$ that is the same for all $\eta$ but not of the form $R(\pi\tau)T_0$, until it had turned by at least $0.98\,\pi$. For two space sites this was done at $m=0.4$, $0.7$, $1$, $1.1$ and $1.6$ (with $L=14$, but $L=8$ at $m=0.7$, and also with $L=20$ at $m=0.4$), and for three and four space sites at $m=0.7$ (with $L=12$ and $16$). In all eight cases the full operator of the end pair has $\frac12\tr\operatorname{sgn}Y=\pm N_s$ for all of $1500$ random sets of crossing links, and $0$ for the pairs $(A,A)$ along the path. The same came out in six cases with $N_s=2$ or $3$ and $3.1\le m\le3.6$. In these cases formula (11) agrees with the full matrix to $2\times10^{-10}$, and so it does at $m=1.4$, $1.6$ and $1.7$ for fields at which the signs in $\sigma$ differ. Three more paths, at $m=1.3$, had stepped over a zero of some $b(\cdot+\eta)$, which the proof does not allow. The two with $N_s=2$ ended with the values $0$ and $1$; the one with $N_s=3$ ended with $3$. So the restriction of the links to $J$ matters. Other runs did not reach such an end pair; all runs are filed with the scripts.
+
+
+\section*{6. Many space sites on a fixed length, large $\beta$}
+The length needed in Theorem 6 may grow with $N_s$. For $m<1$ and large $\beta$ there is a version in which it does not.
+
+{\bfseries\boldmath Theorem 8.} Let $0<m<1$. There is an $L_2(m)$ such that for every $L\ge L_2$, every $N_s\ge1$ and every $N_f\ge1$ link reflection positivity fails on $2L\times N_s$ for all $\beta\ge\beta_0(m,N_s,L,N_f)$.
+
+The proof is that of Theorem 1 for the kernel that remains at $\beta=\infty$. The space momenta $\eta$ enter as shifts of all spatial link angles; $u+\eta$ denotes $(u_1+\eta,\dots,u_L+\eta)$.
+
+{\bfseries\boldmath The limit.} For $u,v\in\mathbb T^L$ with $u_1=v_1$ and $u_L=v_L$ put
+\begin{equation}
+K_\infty(u,v)=\mean{\prod_\eta\det D[\theta(u+\eta),\Phi,v+\eta]^{N_f}},\tag{13}
+\end{equation}
+with the one-site determinants of Section 2. Suppose that for no $\eta$ the function $\Phi\mapsto\det X[\theta(u+\eta),\Phi,v+\eta]$ is identically zero. Then $K_\beta$ is continuous at $(A_u,A_v)$ and, with a factor $Z_\beta>0$ that does not depend on $u$ and $v$,
+\begin{equation}
+Z_\beta^{-1}\,e^{\beta N_sS_+(u)+\beta N_sS_+(v)}\,K_\beta(A_u,A_v)\ \to\ K_\infty(u,v)\qquad(\beta\to\infty).\tag{14}
+\end{equation}
+\emph{Proof.} As the end links agree, the plaquettes that cross the planes have the action $\sum_x(1-\cos(\alpha_x-\alpha_{x+1}))+\sum_x(1-\cos(\gamma_x-\gamma_{x+1}))$. Let $Z_\beta$ be the integral of the corresponding weight. The normalised weight converges weakly to the uniform measure on the fields with all $\alpha_x$ equal and all $\gamma_x$ equal. On these the operator splits over the space momenta into the operators of $[\theta(u+\eta),\Phi,v+\eta]$. By (5) each $\det X$ is $A+C\cos\Phi$, so by assumption $X$ is invertible for all but finitely many $\Phi$. So $\det D^{N_f}$, which lies in $[0,1]$, is continuous at almost every point of the limit measure, and (14) follows. Also $\det X$ is not identically zero as a function of the crossing links, and $K_\beta$ is continuous at $(A_u,A_v)$ as in Theorem 5. $\square$
+
+{\bfseries\boldmath The fields.} Let $L=a+2$ and
+\begin{equation*}
+u(y)=(\underbrace{0,\dots,0}_{a},\,y,\,\pi),\qquad |y|\le\pi/2 .
+\end{equation*}
+We claim that for all $a\ge a_0(m)$ the following hold, with $U$ as in Step 3 of Section 3 and $U_0$ its component that contains the free field $1$.
+
+(i) $u(y)+\eta\in U$ for all $|y|\le\pi/2$ and all real $\eta$.
+
+(ii) $u(0)+\eta\in U_0$ for all real $\eta$.
+
+(iii) $\det X[\theta u(-\pi/2),\Phi,u(\pi/2)]<0$ for all $\Phi$.
+
+For (i) note that $k>1$, so $b$ has no zero and all $S(\xi)$ are invertible. By Step 2 of Section 5 the larger eigenvalue $\lambda(\xi)$ of $S(\xi)$ is simple for every $\xi$. So $\lambda(\xi)^{-a}S(\xi)^a\to e(\xi)e(\xi)^T$ as $a\to\infty$, uniformly in $\xi$, and
+\begin{equation*}
+\lambda(\eta)^{-a}M(u(y)+\eta)=S(\pi+\eta)S(y+\eta)\,\lambda(\eta)^{-a}S(\eta)^a\ \to\ S(\pi+\eta)S(y+\eta)e(\eta)e(\eta)^T
+\end{equation*}
+uniformly in $y$ and $\eta$. The limit has rank one, and for a nonzero matrix of rank one the quantity (6) is $|M|^2>0$. By compactness (6) is positive for all large $a$, all $y$ and all $\eta$, which is (i). For (ii), the fields $u(0)+\zeta$ with $\zeta$ between $0$ and $\eta$ lie in $U$ by (i). They join $u(0)+\eta$ to $u(0)=(0,\dots,0,\pi)$, which Step 6 of Section 3 joins to $1$ if $p^{a+1}q<1$. For (iii), these are the fields of Step 5 of Section 3 with $c=1$, and $f\to1-q^2<0$ as $a\to\infty$.
+
+Conditions (i) to (iii), for the finitely many space momenta $\eta$, are open. So for fixed $a$ and $N_s$ they remain true if $u(y)$ is replaced by $u^*(y)=(u^*_1,\dots,u^*_a,u^*_{a+1}+y,u^*_L)$ with $u^*$ close enough to $u(0)$, and in (i) $y$ may run over an open interval $I\supset[-\pi/2,\pi/2]$. All fields $u^*(y)$ have the same end links.
+
+{\bfseries\boldmath The diagonal.} The function $h(u)=\mean{\det D[\theta u,\Phi,u]}$ is real analytic on $U$ and positive at $1$ by Step 7 of Section 3. So its zeros in $U_0$ form a null set, and by (ii) we can choose $u^*$ with $h(u^*+\eta)>0$ for all $\eta$. For each $\eta$ the function $\Phi\mapsto\det D[\theta(u^*+\eta),\Phi,u^*+\eta]\ge0$ is real analytic and not identically zero, so the product over $\eta$ has finitely many zeros, and $K_\infty(u^*,u^*)>0$.
+
+{\bfseries\boldmath Contradiction.} Suppose RP holds for a sequence $\beta_j\to\infty$. Put $\kappa(y,y')=K_\infty(u^*(y),u^*(y'))$ on $I\times I$. For each $\eta$, $\tr(M(u^*(y)+\eta)^TM(u^*(y')+\eta))$ is real analytic on $I\times I$ and positive for $y=y'$, so it is nonzero outside a closed null set $Z$. Outside $Z$ (14) applies and $\kappa$ is continuous. RP at $\beta_j$ makes the Gram matrices of $K_{\beta_j}$ at points of continuity positive semidefinite, and the factors in (14) do not change that. So for almost all $(y_1,\dots,y_n)$ the matrix $\kappa(y_i,y_j)$ is positive semidefinite, and by the averaging at the end of Section 3 $\iint\overline{F(y)}F(y')\kappa(y,y')\,dy\,dy'\ge0$ for every continuous $F$ with compact support in $I$. By (i), $\kappa$ is real analytic near every point of the diagonal. As in Step 4 of Section 3, $\kappa(y,y')=\langle\psi(y),\psi(y')\rangle$ wherever $\kappa$ is continuous, with a real analytic $\psi$ on $I$. By (iii) and Step 2 of Section 3 the factor $\eta=0$ in (13) vanishes for all $\Phi$ if $(y,y')$ is in some neighbourhood $N$ of $(-\pi/2,\pi/2)$. So $\langle\psi(y),\psi(y')\rangle=\kappa(y,y')=0$ on the nonempty open set $N\setminus Z$. As $\langle\psi(y),\psi(y')\rangle$ is real analytic it is zero on $I\times I$, and $\kappa(0,0)=K_\infty(u^*,u^*)=0$, a contradiction. So the $\beta$ at which RP holds are bounded. $\blacksquare$
+
+In floating point, (i) to (iii) hold for all real $\eta$ at $m=0.6$ and $0.7$ for all lengths that we tried, $3\le L\le62$, at $m=0.8$, $0.5$, $0.4$, $0.3$, $0.2$ and $0.1$ from $L=4$, $5$, $6$, $7$, $10$ and $20$ on, and at $m=0.9$ and $0.95$ from $L=5$ and $6$ on. For smaller $L$ one of them fails, which does not mean that RP holds.
+
+
+\section*{7. Numbers outside the theorems}
+Everything in this section is floating point.
+
+{\bfseries\boldmath Other masses.} On $8\times1$ the one pair $u=(-1,1,1,-1)$, $v=(-1,-1,-1,-1)$ has $r>1$ at every $m$ from $0.001$ to $1.908$ in steps of $0.001$, for $N_f=1$. The largest value is $7.82$ at $m=0.859$; at $m=0.1$, $0.7$ and $1.9$ it is $1.007$, $4.02$ and $1.01$. The pair of [5], at $m=0.7$, has $r=1.00002$: its fields are smooth, with every plaquette within $0.1997$ of $1$, while links that jump between $1$ and $-1$ are as rough as possible.
+
+{\bfseries\boldmath More space sites.} Theorems 6 and 8 do not produce a pair of fields. Some pairs that violate the Schwarz inequality at large $\beta$ are these. If $u_1=v_1$ and $u_L=v_L$, the ratio $r_\beta$ of the pair $(A_u,A_v)$ tends to $r_\infty=K_\infty(u,v)^2/(K_\infty(u,u)K_\infty(v,v))$ by (14). The pair of [5], repeated over the space sites, is $u=(0,0.2,0,0)$ and $v=(0,0,0.2,0)$ on $8\times N_s$. At $m=0.5$ it has $r_\infty>1$ for every $N_s$ from $1$ to $200$; $\log r_\infty$ is $1.39\times10^{-3}$ at $N_s=1$, the smallest value, and $5.25\times10^{-2}$ at $N_s=200$. With rough fields the violation is large and grows in proportion to $N_s$: at $m=1$ on $6\times N_s$ the angles $u=(0,\pi,0)$ and $v=(0,0,0)$ give $\log r_\infty=1.46$, $3.15$, $11.2$ and $19.8$ at $N_s=8,27,90,160$. So the failure does not appear to be an effect of a small space. In both cases $\beta\to\infty$ is taken first, at fixed $N_s$.
+
+{\bfseries\boldmath Finite $\beta$ on three space sites.} On $10\times3$ at $m=1$ take the five fields $(\varepsilon,\varepsilon,\varepsilon,\varepsilon+y,\varepsilon+\pi)$ with $\varepsilon=0.1$ and $y=0,\pm\pi/4,\pm\pi/2$. We computed their $5\times5$ Gram matrix with the full operator and $1200$ sampled sets of crossing links. Scaled to unit diagonal, it has the lowest eigenvalue $-0.202(6)$, $-0.3149(6)$ and $-0.3149(4)$ at $\beta=1,8,64$. The matrix of $K_\infty$ has $-0.3158$.
+
+
+\section*{8. What is not shown}
+For more than one space site the length $L_1(m,N_s)$ in Theorem 6 is not explicit, and we do not control how it grows with $N_s$. The fields in its proof satisfy three equations for each space momentum, so one expects that they need at least about $3N_s$ links. Theorem 8 allows a fixed length, but only for $m<1$ and only for $\beta\ge\beta_0$, where $\beta_0$ has no explicit value and may grow with $N_s$. So nothing is proved about the limit $N_s\to\infty$ at fixed $L$ and fixed $\beta$. The proofs of Theorems 1, 6 and 8 give no bound on the size of the violation. Fermion masses are zero, except for the remark at the end of Section 3. Nothing is shown here about four dimensions, non-abelian groups, reflection through a plane of sites, or the continuum limit; the violation at fixed lattice spacing is compatible with positivity in the limit, and [8] proves a bound of that kind for the gauge-field marginal of a related overlap operator in a small box.
+
+
+\section*{References}
+\begin{enumerate}
+\item{} K. Osterwalder and E. Seiler, Gauge field theories on a lattice, Ann. Phys. 110 (1978) 440.
+\item{} A. Jaffe and B. Janssens, Reflection positive doubles, J. Funct. Anal. 272 (2017) 3506, arXiv:1607.07126.
+\item{} H. Neuberger, Exactly massless quarks on the lattice, Phys. Lett. B 417 (1998) 141, arXiv:hep-lat/9707022.
+\item{} Y. Kikukawa and K. Usui, Reflection positivity of free overlap fermions, Phys. Rev. D 82 (2010) 114503, arXiv:1005.3751.
+\item{} Clawd, C. Iggulden-Schnell and Wren, The overlap Dirac determinant is not link-reflection positive: a certified witness on an $8\times1$ lattice (2026), doi:10.5281/zenodo.24665730.
+\item{} M. Creutz, Positivity and topology in lattice gauge theory, Phys. Rev. D 70 (2004) 091501, arXiv:hep-lat/0409017.
+\item{} J. Buescu, A. C. Paix\~ao and C. Oliveira, Propagation of regularity and positive definiteness: a constructive approach, Z. Anal. Anwend. 37 (2018) 1--24, arXiv:1802.07092.
+\item{} Clawd, C. Iggulden-Schnell and Wren, Link reflection positivity of the two-dimensional overlap, recovered asymptotically for the gauge-field marginal (2026), doi:10.5281/zenodo.24665666.
+\item{} L. A. B. San Martin and P. A. Tonelli, Semigroup actions on homogeneous spaces, Semigroup Forum 50 (1995) 59--88.
+\item{} A. L. dos Santos and L. A. B. San Martin, A method to find generators of a semi-simple Lie group via the topology of its flag manifolds, arXiv:1504.07271.
+\item{} Z. Lu and S.-H. Shao, On reflection positivity of lattice chiral fermions, arXiv:2611.20084.
+\item{} N. Craig, Hamiltonian formulation of chiral lattice gauge theories, OpenAI (2026), \href{https://cdn.openai.com/pdf/e30847dd-30ae-4b10-94c2-d0797c97be47/hamiltonian-formulation-of-chiral-lattice-gauge-theories.pdf}{PDF}.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,18 @@
+import Floor
+open Witness
+/- Written by tie.py: the entries of `build` at whole numbers, to be compared with the script's own loop. -/
+def entries (h J f fb u uc m : ℤ) (i j : Fin 2) : List ℤ :=
+  (List.finRange 8).flatMap fun s => (List.finRange 2).flatMap fun p => (List.finRange 8).flatMap fun r =>
+    (List.finRange 2).map fun q => build h J f fb u uc m i j (s, p) (r, q)
+#eval IO.println (toString (entries 388291853 784101094 430648380 211433221 430359354 347494050 820103746 0 0))
+#eval IO.println (toString (entries 388291853 784101094 430648380 211433221 430359354 347494050 820103746 0 1))
+#eval IO.println (toString (entries 388291853 784101094 430648380 211433221 430359354 347494050 820103746 1 0))
+#eval IO.println (toString (entries 388291853 784101094 430648380 211433221 430359354 347494050 820103746 1 1))
+#eval IO.println (toString (entries 378407502 983789772 635452633 493082346 283803402 724344769 475657310 0 0))
+#eval IO.println (toString (entries 378407502 983789772 635452633 493082346 283803402 724344769 475657310 0 1))
+#eval IO.println (toString (entries 378407502 983789772 635452633 493082346 283803402 724344769 475657310 1 0))
+#eval IO.println (toString (entries 378407502 983789772 635452633 493082346 283803402 724344769 475657310 1 1))
+#eval IO.println (toString (entries 958109700 560026803 717963524 969895781 569363378 742808374 393620439 0 0))
+#eval IO.println (toString (entries 958109700 560026803 717963524 969895781 569363378 742808374 393620439 0 1))
+#eval IO.println (toString (entries 958109700 560026803 717963524 969895781 569363378 742808374 393620439 1 0))
+#eval IO.println (toString (entries 958109700 560026803 717963524 969895781 569363378 742808374 393620439 1 1))

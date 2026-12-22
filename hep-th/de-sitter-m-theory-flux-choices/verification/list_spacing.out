@@ -1,0 +1,6 @@
+START 2026-12-22 00:26:14 cmd: python list_minima.py spacing
+201 values of n1 from 0.667 to 267.333, g0 from 79855.64 to 2775.62
+step of V per 8 in g: smallest 4.769e-36 at n1=38.00; in parts per million of |Cas| from 66.1 to 192.2
+expected smallest positive energy for random offsets, 1/sum(2/step): 3.465e-38
+smallest |Cas|/M4^4 on the list 1e-31.142, largest 1e-21.169
+DONE exit=0 2026-12-22 00:26:16 total=2s

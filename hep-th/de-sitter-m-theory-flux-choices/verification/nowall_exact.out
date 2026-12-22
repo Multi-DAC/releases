@@ -1,0 +1,8 @@
+START 2026-12-22 00:25:33 cmd: python nowall_exact.py 320 -8.5 6
+grid 320 on [-8.5,6]. Homogeneity: -grad.1/D = 11.0000000000 (exact 11), 1.H.1/D = 121.0000000000 (exact 121)
+gradient against differences of vref.Dcas: largest gap / D 4.0e-12
+    bound used in the proof: second derivative of E in d_w 881.1738 D <= H = 885.9379 D
+E/D 4.041e-16, largest gradient component / D 2e-12, a^2/D 1764, n1 = n2 = 13.5590, d_w -2.268e-03: Hessian/D has lowest eigenvalue -5.5213e-05, next 1.1092; along the curve with d_w fixed, best s -0.0034: 0.1632 (formula (4): 0.1632)
+    bound used in the proof: second derivative of E in d_w 881.4860 D <= H = 886.2491 D
+E/D 7.290e-05, largest gradient component / D 1e-12, a^2/D 1765, n1 = n2 = 13.5630, d_w -2.267e-03: Hessian/D has lowest eigenvalue -2.1532e-03, next 1.1096; along the curve with d_w fixed, best s -0.0034: 0.0162 (formula (4): 0.0162)
+DONE exit=0 2026-12-22 00:25:39 total=6s

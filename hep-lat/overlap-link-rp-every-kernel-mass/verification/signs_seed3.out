@@ -1,0 +1,18 @@
+START 2026-12-22 00:28:30 cmd: python -B signs.py 3
+(G) 40 random fields, N_s 1..4, m in (0.1,1.9): largest relative error with R^-1 2.1e-11; with R in place of R^-1 (control) smallest error for N_s>2 6.5e-03
+N_s 2 m 1.4 L 7 signs (1, 1), 1 fields: (11) error max 8.3e-15; unsigned (control) error median 6.6e-15
+N_s 2 m 1.4 L 7 signs (-1, -1), 3 fields: (11) error max 4.7e-12; unsigned (control) error median 3.7e-13
+N_s 2 m 1.4 L 7 signs (1, -1), 2 fields: (11) error max 2.0e-13; unsigned (control) error median 1.7e-01
+N_s 2 m 1.7 L 8 signs (1, 1), 4 fields: (11) error max 1.2e-12; unsigned (control) error median 9.5e-14
+N_s 2 m 1.7 L 8 signs (-1, 1), 2 fields: (11) error max 7.0e-13; unsigned (control) error median 3.1e-01
+N_s 3 m 1.4 L 10 signs (1, -1, -1), 1 fields: (11) error max 3.2e-14; unsigned (control) error median 2.0e-01
+N_s 3 m 1.4 L 10 signs (-1, -1, 1), 1 fields: (11) error max 9.1e-14; unsigned (control) error median 1.8e-01
+N_s 3 m 1.4 L 10 signs (-1, 1, -1), 1 fields: (11) error max 2.9e-14; unsigned (control) error median 6.2e-02
+N_s 3 m 1.4 L 10 signs (-1, 1, 1), 1 fields: (11) error max 1.3e-12; unsigned (control) error median 1.9e-01
+N_s 3 m 1.4 L 10 signs (1, 1, -1), 2 fields: (11) error max 1.3e-12; unsigned (control) error median 1.7e-01
+N_s 3 m 1.6 L 11 signs (1, 1, -1), 3 fields: (11) error max 8.3e-11; unsigned (control) error median 3.9e-01
+N_s 3 m 1.6 L 11 signs (1, -1, -1), 1 fields: (11) error max 6.2e-14; unsigned (control) error median 2.0e-01
+N_s 3 m 1.6 L 11 signs (1, -1, 1), 1 fields: (11) error max 8.4e-14; unsigned (control) error median 8.2e-02
+N_s 3 m 1.6 L 11 signs (-1, 1, -1), 1 fields: (11) error max 7.4e-13; unsigned (control) error median 2.9e-01
+N_s 2 m 0.7 L 7 signs (1, 1), 6 fields: (11) error max 2.2e-14; unsigned (control) error median 7.4e-15
+DONE exit=0 2026-12-22 00:28:45 total=15s

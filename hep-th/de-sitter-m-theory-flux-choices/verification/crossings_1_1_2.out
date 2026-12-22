@@ -1,0 +1,13 @@
+START 2026-12-22 00:25:33 cmd: python crossings.py 1 1 2
+n2=0.667 wall 2 coset 1: |g_eff| mod 8 in [2, 6]; 192 values of n1, stops: n1=256.67: step 1e-01 lowest eig -0.0089 g 3177.9 (39 s)
+   n1   0.67  g0 40077.9373  |Cas|/M4^4 1e-26.849  dV per 8 in g 1.891e-31  lowest eig/D 0.132
+   n1  36.67  g0 37205.8854  |Cas|/M4^4 1e-26.913  dV per 8 in g 1.615e-31  lowest eig/D 0.145
+   n1  72.67  g0 31483.9099  |Cas|/M4^4 1e-26.785  dV per 8 in g 2.202e-31  lowest eig/D 0.147
+   n1 108.67  g0 25116.9232  |Cas|/M4^4 1e-26.406  dV per 8 in g 5.536e-31  lowest eig/D 0.137
+   n1 144.67  g0 18854.9559  |Cas|/M4^4 1e-25.780  dV per 8 in g 2.528e-30  lowest eig/D 0.121
+   n1 180.67  g0 13009.1985  |Cas|/M4^4 1e-24.839  dV per 8 in g 2.459e-29  lowest eig/D 0.0987
+   n1 216.67  g0 7771.3276  |Cas|/M4^4 1e-23.347  dV per 8 in g 8.889e-28  lowest eig/D 0.0693
+   n1 252.67  g0 3506.0338  |Cas|/M4^4 1e-20.019  dV per 8 in g 2.804e-24  lowest eig/D 0.0208
+   n1 255.33  g0 3276.7679  |Cas|/M4^4 1e-19.306  dV per 8 in g 1.637e-23  lowest eig/D 0.0107
+   smallest positive energies (linear in g): [('1.09e-33', 'n1=20.67', '|g_eff|=39062'), ('1.48e-33', 'n1=0.67', '|g_eff|=40078'), ('2.31e-33', 'n1=36.67', '|g_eff|=37206'), ('4.04e-33', 'n1=120.67', '|g_eff|=22998')]
+DONE exit=0 2026-12-22 00:26:14 total=41s

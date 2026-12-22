@@ -1,0 +1,10 @@
+START 2026-12-22 00:25:33 cmd: python phi_sup.py
+largest (w n2)^7 rho^15 * 9^7 = 0.998623356 at w=0.33317 n2=0.33317
+p3'=20/3: sup Phi 8.3493e+09 at log ratios [-0.603  1.617 -0.538 -0.088]  |Cas| floor 1e-32.21
+p3'=44/3: sup Phi 2.2378e+09 at log ratios [-0.607  1.611 -2.443 -0.089]  |Cas| floor 1e-24.77
+tau +0.0000: sup Phi 8.3493e+09, floor 1e-32.21
+tau +0.0027: sup Phi 8.0354e+09, floor 1e-31.99
+tau -0.0027: sup Phi 8.6809e+09, floor 1e-32.43
+tau +0.0100: sup Phi 7.2662e+09, floor 1e-31.42
+tau -0.0100: sup Phi 9.6767e+09, floor 1e-33.04
+DONE exit=0 2026-12-22 00:25:46 total=13s

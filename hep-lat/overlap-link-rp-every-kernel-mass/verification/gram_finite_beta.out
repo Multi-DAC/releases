@@ -1,0 +1,5 @@
+START 2026-12-22 00:28:30 cmd: python -B gram_finite_beta.py
+10x3, m=1, beta=1: lowest normalised eigenvalue -0.2016 +- 0.0060; K(-,+) normalised 0.000; largest log weight -0.01
+10x3, m=1, beta=8: lowest normalised eigenvalue -0.3149 +- 0.0006; K(-,+) normalised -0.000; largest log weight -0.01
+10x3, m=1, beta=64: lowest normalised eigenvalue -0.3149 +- 0.0004; K(-,+) normalised 0.000; largest log weight -0.01
+DONE exit=0 2026-12-22 00:28:46 total=17s

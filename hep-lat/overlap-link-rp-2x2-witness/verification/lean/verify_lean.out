@@ -1,0 +1,69 @@
+# Run on a copy of this folder, 22 December 2026, 00:44 to 00:46 (PST). Lean 4.35.0; Mathlib v4.35.0 was there already, compiled.
+# Lean's hints about style and deprecated names are left out, and so are the lines that name each compiled file.
+
+$ lake build
+info: Det.lean:73:0: 'Witness.det_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Trig.lean:139:0: 'Witness.mean_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Trig.lean:140:0: 'Witness.trig_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: InvSqrt.lean:162:0: 'Witness.exists_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Op.lean:133:0: 'Witness.det_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Mean.lean:137:0: 'Witness.mean_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Period.lean:104:0: 'Witness.det_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Kernel.lean:77:0: 'Witness.K_108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Symm.lean:262:0: 'Witness.K_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Symm.lean:263:0: 'Witness.K_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Symm.lean:264:0: 'Witness.K_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Symm.lean:265:0: 'Witness.det_neg_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:300:0: 'Witness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Violation.lean:170:0: 'Witness.proposition_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Violation.lean:171:0: 'Witness.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Violation.lean:172:0: 'Witness.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Violation.lean:173:0: 'Witness.not_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bounds.lean:246:0: 'Overlap.det_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bounds.lean:247:0: 'Overlap.det_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bounds.lean:248:0: 'Overlap.det_contOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limit.lean:113:0: 'Overlap.integral_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Limit.lean:114:0: 'Overlap.k_contAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Peak.lean:128:0: 'Overlap.J_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Peak.lean:129:0: 'Overlap.J_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Positive.lean:161:0: 'Overlap.gauge_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Null.lean:148:0: 'Overlap.singular_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem.lean:207:0: 'Overlap.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem.lean:208:0: 'Overlap.not_reflectionPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem.lean:209:0: 'Overlap.convention' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9082 jobs).
+exit 0, 96 s
+
+$ lake env lean Controls.lean        (prints nothing when every control comes out as stated)
+exit 0
+
+$ python tie.py ../certify_2x2_iv.py write Tie.lean        (identical to the Tie.lean filed here)
+$ lake env lean Tie.lean > LOG ; python tie.py ../certify_2x2_iv.py check LOG
+3072 entries compared, 1008 of them not 0: 0 differ
+exit 0
+
+$ python paper.py
+largest difference from make_points.X: 5.6e-17
+K = [['3.784508295226029e-04', '3.784549537595636e-04'], ['3.784549537595641e-04', '3.784508295226032e-04']] imaginary parts up to 4e-20
+K00 + K11 - K01 - K10 = -8.248474e-09
+exit 0
+
+$ python make_points.py points        (all ten files identical to those filed here)
+exit 0
+
+$ python make_controls.py Controls.lean        (identical to the file filed here)
+exit 0
+
+$ lake env lean on a file with `import Theorem` and one `#print axioms` for each name
+'Overlap.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.not_reflectionPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.convention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.gauge_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.k_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.B_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.proposition_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.not_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

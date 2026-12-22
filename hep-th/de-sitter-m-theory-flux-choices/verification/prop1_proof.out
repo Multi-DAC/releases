@@ -1,0 +1,23 @@
+START 2026-12-22 00:25:33 cmd: python prop1_proof.py
+ok   dF/dlnW = -(P1^2+P2^2)/2 + d_w B_w
+ok   dF/dd_w = S_w + B_w
+ok   d2F/dd_w^2 = l^2(1+dx^2+dy^2)/2
+ok   B_w = -l d_w [l(P1^2+P2^2)-2P1P2P3]/2(l^2-P3^2)
+ok   c0: 18(1+sg)-2016e-9 sg(A+1)^2/h = 18[1-112e+sg u/N]
+ok   c1: 24b+24(1+sg)-816e-24 sg th = 12[A+1-42e+sg(1-2th)]
+ok   N = A^2+4A-mu+28e
+ok   N-P = 4A-2-2sg+86e
+ok   4b = 2(A-mu)
+ok   square - P(1-112e) - sg u - sg^2(1-2th)^2 + 112 e... = lower bound
+largest |P3|/l 0.500000 (<=1/2)
+1029506 of 4000000 points have c0>=0
+112e <= 1+sg                     smallest (scaled) 7.584e-06 ok
+mu >= 43/56 (1+sg)               smallest (scaled) 1.761e-06 ok
+theta <= 4b/N                    smallest (scaled) 0.000e+00 ok
+2 sg theta <= (sg/mu) A/(A+3)    smallest (scaled) 0.000e+00 ok
+c1 > 0                           smallest (scaled) 1.393e+00 ok
+P <= N                           smallest (scaled) 1.160e-06 ok
+lower bound > 0                  smallest (scaled) 8.119e-01 ok
+Delta = c1^2 - P c0 > 0          smallest (scaled) 1.000e+00 ok
+112A^2-121A+60 discriminant -12239 ; 52/(43/13) = 15.72 ; 1820/112*56/43 = 21.16
+DONE exit=0 2026-12-22 00:25:35 total=2s

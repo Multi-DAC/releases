@@ -1,0 +1,14 @@
+START 2026-12-22 00:28:30 cmd: python -B two_sites.py
+L=3 Nf=1: r_inf 3.36638  floor 2.73860  gap 0.0235
+L=3 Nf=2: r_inf 14.72846  floor 9.72212  gap 0.0235
+L=4 Nf=1: r_inf 3.46036  floor 2.63877  gap 0.0117
+L=4 Nf=2: r_inf 15.53337  floor 9.02623  gap 0.0117
+L=5 Nf=1: r_inf 1.00659133  formula 1.00659133  gap 0.0117
+L=5 Nf=2: r_inf 1.01322610  formula 1.01322610  gap 0.0117
+L=6 Nf=1: r_inf 1.00659133  formula 1.00659133  gap 0.0117
+L=6 Nf=2: r_inf 1.01322610  formula 1.01322610  gap 0.0117
+L=7 Nf=1: r_inf 1.00659133  formula 1.00659133  gap 0.0117
+L=7 Nf=2: r_inf 1.01322610  formula 1.01322610  gap 0.0117
+L=8 Nf=1: r_inf 1.00659133  formula 1.00659133  gap 0.0117
+L=8 Nf=2: r_inf 1.01322610  formula 1.01322610  gap 0.0117
+DONE exit=0 2026-12-22 00:28:31 total=1s

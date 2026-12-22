@@ -1,0 +1,11 @@
+START 2026-12-22 00:28:30 cmd: python -B ranges.py
+  6x1  f<0: 0.4830 to 1.9995, holes 0 | both: 0.4830 to 1.9995, holes 0
+  8x1  f<0: 0.3070 to 1.9995, holes 0 | both: 0.3070 to 1.9995, holes 0
+ 10x1  f<0: 0.2255 to 1.9995, holes 0 | both: 0.2255 to 1.9995, holes 0
+ 12x1  f<0: 0.1780 to 1.9995, holes 0 | both: 0.1870 to 1.9995, holes 0
+ 16x1  f<0: 0.1255 to 1.9995, holes 0 | both: 0.1395 to 1.9995, holes 0
+ 24x1  f<0: 0.0790 to 1.9995, holes 0 | both: 0.0925 to 1.9995, holes 0
+ 40x1  f<0: 0.0455 to 1.9995, holes 0 | both: 0.0555 to 1.9995, holes 0
+ 80x1  f<0: 0.0215 to 1.9995, holes 0 | both: 0.0280 to 1.9995, holes 0
+160x1  f<0: 0.0105 to 1.9995, holes 0 | both: 0.0140 to 1.9995, holes 0
+DONE exit=0 2026-12-22 00:28:30 total=0s

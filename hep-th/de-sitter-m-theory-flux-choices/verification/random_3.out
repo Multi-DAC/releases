@@ -1,0 +1,3 @@
+START 2026-12-22 00:26:14 cmd: python list_minima.py random 3 31 100
+n1=134.00 seed 3: 31 random starts, 3 converged; solutions (g0, lowest eigenvalue/D, log10|Cas|) and how often: {(40943.18, 0.128, -30.23): 3} ; on the list g0 = 40943.18
+DONE exit=0 2026-12-22 00:27:12 total=58s

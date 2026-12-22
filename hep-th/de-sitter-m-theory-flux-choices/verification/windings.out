@@ -1,0 +1,15 @@
+START 2026-12-22 00:26:14 cmd: python windings.py
+sup y(theta_0-1) = 0.785409
+plain: 1276.22/(F Y^2) + 862.65/(F V^2)
+control, the bound without the displacement along V: 2990.6/(F V^2)
+  V/Y=0.05   sum/new bound 0.0653   sum/control 0.01891
+  V/Y=0.2    sum/new bound 0.2476   sum/control 0.07565
+  V/Y=1      sum/new bound 0.5588   sum/control 0.3996
+  V/Y=5      sum/new bound 0.7112   sum/control 7.793
+  V/Y=20     sum/new bound 0.7285   sum/control 124.6
+  V/Y=100    sum/new bound 0.7297   sum/control 3114
+  V/Y=300    sum/new bound 0.7298   sum/control 2.803e+04
+250 random shapes, half with d_y: largest sum/new bound 0.5738; sum/control 234.8
+on the 201 crossings of the list the bound lies between 4.407e-05 and 9.828e-04
+published solution: bound 4.616e-05, true fraction 4.644e-12
+DONE exit=0 2026-12-22 00:26:23 total=9s

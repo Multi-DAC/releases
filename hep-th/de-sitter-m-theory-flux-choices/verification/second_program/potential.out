@@ -1,0 +1,26 @@
+START 2026-12-22 00:35:46 cmd: python potential.py
+Casimir check: Schwinger = 2.581258757624e-17, Direct(R=800) = 2.581210237626e-17, rel diff = 1.880e-05
+  component 0: exact +3.23738568e-30, finite difference +3.23738566e-30
+  component 1: exact +3.23471984e-30, finite difference +3.23471983e-30
+  component 2: exact -3.35819578e-30, finite difference -3.35819579e-30
+  component 3: exact -3.36947237e-30, finite difference -3.36947238e-30
+  component 4: exact -6.65146099e-30, finite difference -6.65146103e-30
+  component 5: exact -2.97768505e-32, finite difference -2.97768505e-32
+  component 6: exact -3.37804803e-30, finite difference -3.37804804e-30
+  component 7: exact -1.61753377e-36, finite difference -1.61724075e-36
+  component 8: exact +4.86812843e-37, finite difference +4.86896478e-37
+  component 9: exact +3.77132355e-33, finite difference +3.77132441e-33
+Exact gradient vs finite differences: largest error 1.812e-04 (lengths: of the largest length component)
+
+=== CONTROL TESTS (main.tex) ===
+g=79968 (g_eff=79966): V/M4^4 = 7.018800e-35 (paper: 7.02e-35), err=3.34e-12
+  L  = [1.68235525e+06 8.27637381e+03 1.85306606e+02 1.22617285e+02
+ 1.24352175e+03 9.32368346e+01 1.96491771e+02]
+  sh = (8.8305e-08, 9.9463e-06, -6.0395e-04)
+  M4 = 1.9259e+07 (paper: 1.93e+07), a/lB = 0.999462 (paper: 0.99946)
+  Hessian/V_min eigenvalues (first 6): [  16.27  109.31  852.72 2050.98 2696.48 5920.18] (paper: 16.3, 109, 853, 2050, ...)
+  b-mode curvature / V_min: 1.6269e+01
+g=79976 (g_eff=79974): V/M4^4 = +7.473598e-35, delta = +4.5480e-36  [paper rise +4.55e-36]  min_eig(H)=+1.126e-33 err=7.4e-13
+g=79856 (g_eff=79854): V/M4^4 = -1.150949e-36  [paper -1.15e-36]  min_eig(H)=+1.369e-33 err=1.3e-12
+g=79864 (g_eff=79862): V/M4^4 = +4.422826e-36  [paper +4.42e-36]  min_eig(H)=+1.353e-33 err=2.8e-12
+DONE exit=0 2026-12-22 00:35:47 total=1s

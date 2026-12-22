@@ -1,0 +1,17 @@
+START 2026-12-22 00:28:30 cmd: python -B signs_and_symmetry.py
+(1) <psi,dY psi> = [w1, dP P^-1 w1]: 300 random fields, worst relative difference 4.1e-08; Hermitian to 0e+00; opposite sign fits 0 times
+(1) D0 T(tau)^T D0 = T0 R(pi tau) to 0e+00 ; [w, dP P^-1 w] = +pi|y|^2 to 1e-13
+(2) G X_m[U1,U0] G + X_{4-m}[-U1,U0]: 0e+00 (control, U1 not flipped: at least 1.00); tr sgn Y sum 0; det X ratio-1 1e-16
+(3) m=2.3 N_s=1 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 4 | phase 1: 0, 0 | phase pi: 0, 2
+(3) m=2.3 N_s=2 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 6 | phase 1: 0, 0 | phase pi: 0, 0
+(3) m=2.3 N_s=3 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 4 | phase 1: 0, 0 | phase pi: 0, 2
+(3) m=2.3 N_s=4 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 6 | phase 1: 0, 0 | phase pi: 0, 0
+(3) m=3.0 N_s=1 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 4 | phase 1: 0, 0 | phase pi: 0, 2
+(3) m=3.0 N_s=2 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 6 | phase 1: 0, 0 | phase pi: 0, 0
+(3) m=3.0 N_s=3 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 4 | phase 1: 0, 0 | phase pi: 0, 2
+(3) m=3.0 N_s=4 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 6 | phase 1: 0, 0 | phase pi: 0, 0
+(3) m=3.7 N_s=1 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 4 | phase 1: 0, 0 | phase pi: 0, 2
+(3) m=3.7 N_s=2 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 6 | phase 1: 0, 0 | phase pi: 0, 0
+(3) m=3.7 N_s=3 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 4 | phase 1: 0, 0 | phase pi: 0, 2
+(3) m=3.7 N_s=4 zero modes of D, free field: phase 0: Phi=0 0, Phi=pi 6 | phase 1: 0, 0 | phase pi: 0, 0
+DONE exit=0 2026-12-22 00:28:31 total=1s
